@@ -148,7 +148,7 @@ export default function VisitorLogsPanel() {
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-3">
         {cards.map(({ label, value, icon: Icon }) => (
-          <div key={label} className="rounded-xl border border-[#1c2536] bg-[#0b101d] p-5">
+          <div key={label} className="rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
             <div className="flex items-center gap-2 text-[#65a30d]">
               <Icon />
               <p className="text-[10px] font-black tracking-[.14em]">{label.toUpperCase()}</p>
@@ -159,11 +159,11 @@ export default function VisitorLogsPanel() {
       </div>
 
       {stats?.topPages?.length ? (
-        <div className="rounded-xl border border-[#1c2536] bg-[#0b101d] p-5">
+        <div className="rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
           <p className="text-[10px] font-black tracking-[.14em] text-[#65a30d]">MOST VISITED PAGES</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {stats.topPages.map((item) => (
-              <span key={item.pageUrl} className="rounded-lg bg-[#0f1626] px-3 py-1.5 text-xs font-bold text-[#cbd5e1]">
+              <span key={item.pageUrl} className="rounded-sm bg-[#0f1626] px-3 py-1.5 text-xs font-bold text-[#cbd5e1]">
                 {item.pageUrl} <span className="text-[#65a30d]">· {item.views}</span>
               </span>
             ))}
@@ -171,9 +171,9 @@ export default function VisitorLogsPanel() {
         </div>
       ) : null}
 
-      <div className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]">
+      <div className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
         <div className="flex flex-wrap items-center gap-3 border-b border-[#1c2536] p-4">
-          <div className="flex items-center gap-2 rounded-lg border border-[#1c2536] px-3 py-2">
+          <div className="flex items-center gap-2 rounded-sm border border-[#1c2536] px-3 py-2">
             <FiSearch className="text-slate-500" />
             <input
               value={emailFilter}
@@ -185,7 +185,7 @@ export default function VisitorLogsPanel() {
               className="w-40 text-xs outline-none"
             />
           </div>
-          <div className="flex items-center gap-2 rounded-lg border border-[#1c2536] px-3 py-2">
+          <div className="flex items-center gap-2 rounded-sm border border-[#1c2536] px-3 py-2">
             <FiSearch className="text-slate-500" />
             <input
               value={pathFilter}

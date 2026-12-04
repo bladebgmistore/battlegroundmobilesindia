@@ -136,7 +136,7 @@ export default function AdminUcOrdersPanel({
           { label: "Delivered", value: stats.delivered, copy: "UC credited", tint: "from-[#0e9f6e] to-[#34d399]" },
           { label: "Delivered value", value: formatINR(stats.revenue), copy: "Confirmed revenue", tint: "from-[#7c3aed] to-[#a855f7]" },
         ].map((card) => (
-          <article key={card.label} className="rounded-2xl border border-[#1c2536] bg-[#0b101d] p-5">
+          <article key={card.label} className="rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
             <p className="text-xs font-bold text-slate-400">{card.label}</p>
             <p className="mt-3 text-2xl font-black tracking-[-.04em] text-[#f1f5f9]">{card.value}</p>
             <p className="mt-1 flex items-center gap-1.5 text-[9px] font-black tracking-[.11em] text-[#65a30d]">
@@ -146,7 +146,7 @@ export default function AdminUcOrdersPanel({
         ))}
       </div>
 
-      <section className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]">
+      <section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1c2536] p-5">
           <div>
             <h2 className="font-black text-[#f1f5f9]">UC Orders</h2>
@@ -175,7 +175,7 @@ export default function AdminUcOrdersPanel({
               ))}
             </select>
             <span className="rounded bg-[#0f1626] px-2 py-1 text-[10px] font-bold text-slate-400">{filtered.length} ORDERS</span>
-            <button onClick={() => void load()} className="grid h-9 w-9 place-items-center rounded-lg border border-[#1c2536] text-slate-400 transition hover:text-[#65a30d]" title="Refresh">
+            <button onClick={() => void load()} className="grid h-9 w-9 place-items-center rounded-sm border border-[#1c2536] text-slate-400 transition hover:text-[#65a30d]" title="Refresh">
               <FiRefreshCw className={loading ? "animate-spin" : ""} />
             </button>
           </div>
@@ -235,7 +235,7 @@ export default function AdminUcOrdersPanel({
                       {order.paymentScreenshot ? (
                         <button
                           onClick={() => setPreview(order)}
-                          className="group relative mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[#1c2536] px-2 py-1 text-[9px] font-black text-[#65a30d] transition hover:bg-[#0f1626]"
+                          className="group relative mt-2 inline-flex items-center gap-1.5 rounded-sm border border-[#1c2536] px-2 py-1 text-[9px] font-black text-[#65a30d] transition hover:bg-[#0f1626]"
                         >
                           <FiEye /> VIEW RECEIPT
                         </button>
@@ -278,7 +278,7 @@ export default function AdminUcOrdersPanel({
           </div>
         ) : (
           <div className="p-12 text-center">
-            <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#16240f] text-2xl text-[#65a30d]"><FiPackage /></span>
+            <span className="mx-auto grid h-14 w-14 place-items-center rounded-none bg-[#16240f] text-2xl text-[#65a30d]"><FiPackage /></span>
             <p className="mt-4 text-sm font-black text-[#f1f5f9]">
               {loading ? "Loading UC orders…" : rows.length ? "No UC orders match this filter." : "No UC orders yet."}
             </p>
@@ -289,24 +289,24 @@ export default function AdminUcOrdersPanel({
 
       {preview?.paymentScreenshot && (
         <div className="modal-overlay fixed inset-0 z-[80] grid place-items-center bg-black/70 p-4 backdrop-blur-sm" onClick={() => setPreview(null)}>
-          <div onClick={(event) => event.stopPropagation()} className="modal-card w-full max-w-2xl overflow-hidden rounded-2xl border border-[#1c2536] bg-[#0b101d] shadow-[0_30px_80px_rgba(0,0,0,.35)]">
+          <div onClick={(event) => event.stopPropagation()} className="modal-card w-full max-w-2xl overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d] shadow-[0_30px_80px_rgba(0,0,0,.35)]">
             <div className="flex items-center justify-between border-b border-[#1c2536] px-5 py-4">
               <div>
                 <p className="text-[10px] font-black tracking-[.14em] text-[#65a30d]">UC PAYMENT RECEIPT</p>
                 <p className="mt-0.5 font-mono text-sm font-black text-[#f1f5f9]">{preview.orderCode} · {formatINR(preview.amount)}</p>
               </div>
               <div className="flex items-center gap-2">
-                <a href={preview.paymentScreenshot} download={`uc-payment-${preview.orderCode}.jpg`} className="inline-flex items-center gap-1.5 rounded-lg border border-[#1c2536] px-3 py-2 text-[10px] font-black text-[#65a30d] transition hover:bg-[#0f1626]">
+                <a href={preview.paymentScreenshot} download={`uc-payment-${preview.orderCode}.jpg`} className="inline-flex items-center gap-1.5 rounded-sm border border-[#1c2536] px-3 py-2 text-[10px] font-black text-[#65a30d] transition hover:bg-[#0f1626]">
                   <FiDownload /> DOWNLOAD
                 </a>
-                <button onClick={() => setPreview(null)} aria-label="Close preview" className="grid h-9 w-9 place-items-center rounded-lg border border-[#1c2536] text-slate-400 transition hover:bg-[#0f1626] hover:text-[#f1f5f9]">
+                <button onClick={() => setPreview(null)} aria-label="Close preview" className="grid h-9 w-9 place-items-center rounded-sm border border-[#1c2536] text-slate-400 transition hover:bg-[#0f1626] hover:text-[#f1f5f9]">
                   <FiX />
                 </button>
               </div>
             </div>
             <div className="max-h-[70vh] overflow-auto bg-[#0f1626] p-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={preview.paymentScreenshot} alt={`UC payment proof ${preview.orderCode}`} className="mx-auto max-h-[64vh] rounded-xl border border-[#1c2536] object-contain" />
+              <img src={preview.paymentScreenshot} alt={`UC payment proof ${preview.orderCode}`} className="mx-auto max-h-[64vh] rounded-none border border-[#1c2536] object-contain" />
             </div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[#1c2536] px-5 py-3 text-[11px] text-slate-400">
               <span><b className="text-[#f1f5f9]">{preview.customerName}</b> · {preview.customerWhatsapp}</span>

@@ -69,9 +69,9 @@ export default function ReferEarnPage() {
     <>
       <GridBackdrop />
       <SiteHeader />
-      <main className="mx-auto max-w-6xl px-5 py-12 lg:px-8 lg:py-16">
+      <main className="mx-auto max-w-[1400px] px-5 py-12 lg:px-8 lg:py-16">
         {/* ── Hero: link + call to action ─────────────────────────── */}
-        <section className="overflow-hidden rounded-2xl bg-gradient-to-br from-[#65a30d] via-[#84cc16] to-[#4d7c0f] p-7 text-white shadow-lg lg:p-10">
+        <section className="overflow-hidden rounded-none bg-gradient-to-br from-[#65a30d] via-[#84cc16] to-[#4d7c0f] p-7 text-white shadow-lg lg:p-10">
           <div className="grid gap-8 lg:grid-cols-[1.05fr_.95fr] lg:items-center">
             <div>
               <p className="text-[10px] font-black tracking-[.22em] text-[#ffd76a]">REFER &amp; EARN</p>
@@ -82,13 +82,13 @@ export default function ReferEarnPage() {
               </p>
               <Link
                 href="/rewards"
-                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0b101d] px-5 py-3 text-xs font-black tracking-[.12em] text-[#65a30d] transition hover:bg-[#16240f]"
+                className="mt-6 inline-flex items-center gap-2 rounded-none bg-[#0b101d] px-5 py-3 text-xs font-black tracking-[.12em] text-[#65a30d] transition hover:bg-[#16240f]"
               >
                 REDEEM IN POINTS STORE <FiArrowRight />
               </Link>
             </div>
 
-            <div className="rounded-2xl border border-white/20 bg-[#0b101d]/10 p-5 backdrop-blur">
+            <div className="rounded-none border border-white/20 bg-[#0b101d]/10 p-5 backdrop-blur">
               <p className="text-[10px] font-black tracking-[.18em] text-white/70">YOUR REFERRAL LINK</p>
               {data?.referralCode ? (
                 <div className="mt-3 space-y-4">
@@ -105,9 +105,9 @@ export default function ReferEarnPage() {
         </section>
 
         {error && data === null && !loading && (
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-400">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-none border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-400">
             <span>{error}</span>
-            <button onClick={refresh} className="inline-flex items-center gap-1 rounded-lg border border-amber-300 px-3 py-1.5 text-[10px] font-black">
+            <button onClick={refresh} className="inline-flex items-center gap-1 rounded-sm border border-amber-300 px-3 py-1.5 text-[10px] font-black">
               <FiRefreshCw /> TRY AGAIN
             </button>
           </div>
@@ -121,7 +121,7 @@ export default function ReferEarnPage() {
             { label: "Points earned", value: stats?.totalEarnedPoints ?? 0, sub: "lifetime commission", icon: FiGift },
             { label: "Available points", value: stats?.availablePoints ?? 0, sub: `${formatPoints(stats?.redeemedPoints ?? 0)} redeemed so far`, icon: FiAward },
           ].map(({ label, value, sub, icon: Icon }) => (
-            <article key={label} className="rounded-2xl border border-[#1c2536] bg-[#0b101d] p-5 shadow-sm">
+            <article key={label} className="rounded-none border border-[#1c2536] bg-[#0b101d] p-5 shadow-sm">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-bold text-slate-400">{label}</p>
                 <Icon className="text-lg text-[#65a30d]" />
@@ -135,9 +135,9 @@ export default function ReferEarnPage() {
         {/* ── How it works ─────────────────────────────────────────── */}
         <section className="mt-8 grid gap-4 md:grid-cols-3">
           {STEPS.map(({ icon: Icon, title, copy }, index) => (
-            <article key={title} className="rounded-2xl border border-[#1c2536] bg-[#0b101d] p-6">
+            <article key={title} className="rounded-none border border-[#1c2536] bg-[#0b101d] p-6">
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#16240f] text-[#65a30d]">
+                <span className="grid h-10 w-10 place-items-center rounded-none bg-[#16240f] text-[#65a30d]">
                   <Icon />
                 </span>
                 <span className="text-[10px] font-black tracking-[.18em] text-slate-500">STEP {index + 1}</span>
@@ -149,7 +149,7 @@ export default function ReferEarnPage() {
         </section>
 
         {/* ── Referred friends ─────────────────────────────────────── */}
-        <section className="mt-8 overflow-hidden rounded-2xl border border-[#1c2536] bg-[#0b101d]">
+        <section className="mt-8 overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
           <div className="flex items-center justify-between border-b border-[#0f1626] p-5">
             <h2 className="flex items-center gap-2 font-black text-[#f1f5f9]">
               <FiUsers className="text-[#65a30d]" /> Your referrals
@@ -190,7 +190,7 @@ export default function ReferEarnPage() {
         </section>
 
         {/* ── Points history ───────────────────────────────────────── */}
-        <section className="mt-8 overflow-hidden rounded-2xl border border-[#1c2536] bg-[#0b101d]">
+        <section className="mt-8 overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
           <div className="flex items-center justify-between border-b border-[#0f1626] p-5">
             <h2 className="flex items-center gap-2 font-black text-[#f1f5f9]">
               <FiAward className="text-[#65a30d]" /> Points history

@@ -91,13 +91,14 @@ export default function ProofsPage() {
       <SiteHeader />
       <main>
         <PageTitle
+          index="05"
           eyebrow="100% VERIFIED DELIVERIES"
           title="Customer Proofs"
           copy="Real orders delivered to real players. Every card below is a completed BGMI account or UC delivery — published only after the handover was confirmed."
         />
 
         {/* Trust strip */}
-        <section className="mx-auto max-w-7xl px-5 pb-10 lg:px-8">
+        <section className="mx-auto max-w-[1400px] px-5 pb-10 lg:px-8">
           <div className="grid gap-4 sm:grid-cols-3">
             {[
               { icon: FiCheckCircle, label: "VERIFIED ORDERS", value: loading ? "…" : `${proofs.length}+`, sub: "Deliveries published" },
@@ -105,7 +106,7 @@ export default function ProofsPage() {
               { icon: FiClock, label: "VALUE DELIVERED", value: loading ? "…" : formatINR(totalPaid), sub: "Across published proofs" },
             ].map(({ icon: Icon, label, value, sub }) => (
               <div key={label} className="premium-card flex items-center gap-4 p-5" data-aos="fade-up">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#16240f] text-xl text-[#65a30d]">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-none bg-[#16240f] text-xl text-[#65a30d]">
                   <Icon />
                 </span>
                 <div className="min-w-0">
@@ -119,11 +120,11 @@ export default function ProofsPage() {
         </section>
 
         {/* Proofs grid */}
-        <section className="mx-auto max-w-7xl px-5 pb-8 lg:px-8">
+        <section className="mx-auto max-w-[1400px] px-5 pb-8 lg:px-8">
           {loading && (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {Array.from({ length: 8 }).map((_, index) => (
-                <div key={index} className="premium-card overflow-hidden rounded-2xl">
+                <div key={index} className="premium-card overflow-hidden rounded-none">
                   <div className="aspect-[4/3] animate-pulse bg-[#0f1626]" />
                   <div className="space-y-3 p-5">
                     <div className="h-4 w-2/3 animate-pulse rounded bg-[#0f1626]" />
@@ -136,7 +137,7 @@ export default function ProofsPage() {
           )}
 
           {!loading && offline && (
-            <div className="mb-5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-400">
+            <div className="mb-5 rounded-none border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-400">
               Live database is unreachable right now — showing the pre-loaded deliveries. Reconnect the database to see admin-published proofs.
             </div>
           )}
@@ -156,7 +157,7 @@ export default function ProofsPage() {
               className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
             >
               {proofs.map((proof) => (
-                <motion.article key={proof.id} variants={cardVariants} className="premium-card gaming-card group flex flex-col overflow-hidden rounded-2xl">
+                <motion.article key={proof.id} variants={cardVariants} className="premium-card gaming-card group flex flex-col overflow-hidden rounded-none">
                   {/* Proof image / invoice */}
                   <button
                     type="button"
@@ -212,9 +213,9 @@ export default function ProofsPage() {
         </section>
 
         {/* Reassurance CTA */}
-        <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+        <section className="mx-auto max-w-[1400px] px-5 py-16 lg:px-8">
           <div data-aos="zoom-in" className="premium-card px-7 py-10 text-center sm:px-12">
-            <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#16240f] text-2xl text-[#65a30d]">
+            <span className="mx-auto grid h-14 w-14 place-items-center rounded-none bg-[#16240f] text-2xl text-[#65a30d]">
               <FiShield />
             </span>
             <h2 className="mt-5 text-3xl font-black tracking-[-.045em] text-[#f1f5f9]">Your order could be next.</h2>
@@ -244,7 +245,7 @@ export default function ProofsPage() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
               onClick={(event) => event.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-2xl overflow-hidden rounded-2xl border border-white/20 bg-[#0b1f33] shadow-2xl"
+              className="relative max-h-[90vh] w-full max-w-2xl overflow-hidden rounded-none border border-white/20 bg-[#0b1f33] shadow-2xl"
             >
               <button
                 type="button"

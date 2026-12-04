@@ -12,26 +12,26 @@ type Variant = "primary" | "gold" | "outline" | "ghost" | "whatsapp" | "proof";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-bold tracking-[.06em] uppercase select-none disabled:opacity-50 disabled:pointer-events-none";
+  "inline-flex items-center justify-center gap-2 font-mono text-[11px] font-bold tracking-[.14em] uppercase select-none disabled:opacity-40 disabled:pointer-events-none rounded-[2px]";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-gradient-to-br from-lime-300 via-lime-400 to-lime-600 text-[#0a0f05] border border-lime-300/60 shadow-[0_6px_24px_rgba(163,230,53,.28)] hover:shadow-[0_12px_32px_rgba(163,230,53,.42)] hover:brightness-105",
+    "bg-[#c8ff3d] text-[#0a0f00] border border-[#c8ff3d] shadow-[4px_4px_0_0_rgba(0,0,0,.6)] hover:bg-[#d8ff6b]",
   gold:
-    "bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 text-[#1c1202] border border-amber-200/60 shadow-[0_6px_24px_rgba(251,191,36,.28)] hover:shadow-[0_12px_32px_rgba(251,191,36,.42)] hover:brightness-105",
+    "bg-[#ffc233] text-[#1a1200] border border-[#ffc233] shadow-[4px_4px_0_0_rgba(0,0,0,.6)] hover:bg-[#ffd05e]",
   outline:
-    "border border-white/15 bg-white/[.04] text-slate-200 backdrop-blur hover:border-lime-400/50 hover:text-lime-200 hover:bg-lime-400/[.07]",
-  ghost: "text-slate-300 hover:text-white hover:bg-white/[.06]",
+    "border border-white/22 bg-transparent text-[#c3c4bf] hover:border-[#c8ff3d] hover:bg-white/[.05] hover:text-[#f4f4f2]",
+  ghost: "text-[#8a8c85] hover:text-[#f4f4f2] hover:bg-white/[.05]",
   whatsapp:
-    "bg-gradient-to-br from-green-400 via-green-500 to-green-700 text-[#04150a] border border-green-400/50 shadow-[0_6px_24px_rgba(34,197,94,.28)] hover:shadow-[0_12px_32px_rgba(34,197,94,.4)]",
+    "border border-[#3ddc97]/50 bg-transparent text-[#3ddc97] hover:border-[#3ddc97] hover:bg-[#3ddc97]/[.12]",
   proof:
-    "border border-emerald-400/40 bg-emerald-400/[.08] text-emerald-300 hover:bg-emerald-400/[.16] hover:text-emerald-200",
+    "border border-[#35e6d0]/45 bg-transparent text-[#35e6d0] hover:border-[#35e6d0] hover:bg-[#35e6d0]/[.1]",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-4 text-[11px] rounded-xl",
-  md: "h-12 px-6 text-xs rounded-2xl",
-  lg: "h-14 px-8 text-sm rounded-2xl",
+  sm: "h-9 px-4 text-[10px]",
+  md: "h-12 px-6",
+  lg: "h-14 px-8 text-[12px]",
 };
 
 type MotionButtonProps = Omit<
@@ -53,9 +53,9 @@ export function Button({
 } & MotionButtonProps) {
   return (
     <motion.button
-      whileTap={{ scale: 0.96 }}
-      whileHover={{ y: -2 }}
-      transition={{ type: "spring", stiffness: 400, damping: 22 }}
+      whileTap={{ x: 2, y: 2 }}
+      whileHover={{ x: -2, y: -2 }}
+      transition={{ type: "spring", stiffness: 600, damping: 28 }}
       className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
       {...props}
     >
@@ -86,9 +86,9 @@ export function ButtonLink({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        whileTap={{ scale: 0.96 }}
-        whileHover={{ y: -2 }}
-        transition={{ type: "spring", stiffness: 400, damping: 22 }}
+        whileTap={{ x: 2, y: 2 }}
+        whileHover={{ x: -2, y: -2 }}
+        transition={{ type: "spring", stiffness: 600, damping: 28 }}
         className={cls}
       >
         {children}
@@ -98,9 +98,9 @@ export function ButtonLink({
   return (
     <motion.a
       href={href}
-      whileTap={{ scale: 0.96 }}
-      whileHover={{ y: -2 }}
-      transition={{ type: "spring", stiffness: 400, damping: 22 }}
+      whileTap={{ x: 2, y: 2 }}
+      whileHover={{ x: -2, y: -2 }}
+      transition={{ type: "spring", stiffness: 600, damping: 28 }}
       className={cls}
     >
       {children}

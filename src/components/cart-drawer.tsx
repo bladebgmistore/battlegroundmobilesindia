@@ -75,7 +75,7 @@ export function CartDrawer() {
             {/* Header */}
             <header className="flex items-center justify-between gap-3 border-b border-[#1c2536] px-5 py-4">
               <div className="flex items-center gap-2.5">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#16240f] text-lg text-[#65a30d]">
+                <span className="grid h-9 w-9 place-items-center rounded-none bg-[#16240f] text-lg text-[#65a30d]">
                   <FiShoppingBag />
                 </span>
                 <div>
@@ -89,7 +89,7 @@ export function CartDrawer() {
                 type="button"
                 onClick={closeCart}
                 aria-label="Close cart"
-                className="grid h-9 w-9 place-items-center rounded-lg border border-[#1c2536] text-lg text-[#cbd5e1] transition hover:border-[#65a30d] hover:text-[#65a30d]"
+                className="grid h-9 w-9 place-items-center rounded-sm border border-[#1c2536] text-lg text-[#cbd5e1] transition hover:border-[#65a30d] hover:text-[#65a30d]"
               >
                 <FiX />
               </button>
@@ -101,7 +101,7 @@ export function CartDrawer() {
                 <p className="py-16 text-center text-xs font-bold tracking-[.14em] text-slate-500">LOADING CART…</p>
               ) : items.length === 0 ? (
                 <div className="grid place-items-center gap-3 py-16 text-center">
-                  <span className="grid h-16 w-16 place-items-center rounded-2xl border border-[#1c2536] bg-white/[.04] text-2xl text-[#65a30d]">
+                  <span className="grid h-16 w-16 place-items-center rounded-none border border-[#1c2536] bg-white/[.04] text-2xl text-[#65a30d]">
                     <FiShoppingBag />
                   </span>
                   <p className="text-base font-black text-[#f1f5f9]">Your cart is empty</p>
@@ -122,9 +122,9 @@ export function CartDrawer() {
                   {items.map((item) => (
                     <li
                       key={item.id}
-                      className="fade-in flex gap-3 rounded-xl border border-[#1c2536] bg-[#0b101d] p-3 shadow-sm"
+                      className="fade-in flex gap-3 rounded-none border border-[#1c2536] bg-[#0b101d] p-3 shadow-sm"
                     >
-                      <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-[#0f1626] bg-[#0f1626]">
+                      <div className="h-16 w-16 shrink-0 overflow-hidden rounded-sm border border-[#0f1626] bg-[#0f1626]">
                         {item.image ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={item.image} alt="" className="h-full w-full object-cover" />
@@ -160,7 +160,7 @@ export function CartDrawer() {
                               type="button"
                               onClick={() => decrement(item.id)}
                               aria-label="Decrease quantity"
-                              className="grid h-7 w-7 place-items-center rounded-lg border border-[#1c2536] text-sm text-[#cbd5e1] transition hover:border-[#65a30d] hover:text-[#65a30d]"
+                              className="grid h-7 w-7 place-items-center rounded-sm border border-[#1c2536] text-sm text-[#cbd5e1] transition hover:border-[#65a30d] hover:text-[#65a30d]"
                             >
                               <FiMinus />
                             </button>
@@ -171,7 +171,7 @@ export function CartDrawer() {
                               type="button"
                               onClick={() => increment(item.id)}
                               aria-label="Increase quantity"
-                              className="grid h-7 w-7 place-items-center rounded-lg border border-[#1c2536] text-sm text-[#cbd5e1] transition hover:border-[#65a30d] hover:text-[#65a30d]"
+                              className="grid h-7 w-7 place-items-center rounded-sm border border-[#1c2536] text-sm text-[#cbd5e1] transition hover:border-[#65a30d] hover:text-[#65a30d]"
                             >
                               <FiPlus />
                             </button>
@@ -211,7 +211,7 @@ export function CartDrawer() {
                 </div>
 
                 {requiresUid ? (
-                  <p className="mt-3 rounded-lg border border-[#1c2536] bg-[#0f1626] px-3 py-2 text-[10px] font-bold leading-4 tracking-wide text-[#65a30d]">
+                  <p className="mt-3 rounded-sm border border-[#1c2536] bg-[#0f1626] px-3 py-2 text-[10px] font-bold leading-4 tracking-wide text-[#65a30d]">
                     A BGMI PLAYER UID IS REQUIRED FOR ONE OR MORE ITEMS — YOU’LL ADD IT AT CHECKOUT.
                   </p>
                 ) : null}

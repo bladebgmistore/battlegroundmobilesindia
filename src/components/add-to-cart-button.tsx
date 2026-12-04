@@ -47,7 +47,7 @@ export function AddToCartButton({
   const skins: Record<string, string> = {
     outline: "btn-outline",
     primary: "btn-primary",
-    ghost: "inline-flex items-center justify-center gap-2 rounded-xl border border-[#1c2536] bg-[#0b101d] font-bold text-[#65a30d]",
+    ghost: "inline-flex items-center justify-center gap-2 rounded-none border border-[#1c2536] bg-[#0b101d] font-bold text-[#65a30d]",
   };
 
   return (

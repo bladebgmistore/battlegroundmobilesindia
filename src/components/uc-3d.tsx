@@ -111,9 +111,9 @@ function GyroRings() {
   );
   return (
     <group>
-      <group ref={a}>{ring("#a3e635", 0.85)}</group>
-      <group ref={b}>{ring("#22d3ee", 0.6)}</group>
-      <group ref={c}>{ring("#fbbf24", 0.5)}</group>
+      <group ref={a}>{ring("#c8ff3d", 0.8)}</group>
+      <group ref={b}>{ring("#35e6d0", 0.55)}</group>
+      <group ref={c}>{ring("#ffc233", 0.45)}</group>
     </group>
   );
 }
@@ -167,14 +167,14 @@ export default function Uc3DScene({ className = "" }: { className?: string }) {
         dpr={[1, 2]}
         gl={{ antialias: true, alpha: true }}
       >
-        <ambientLight intensity={0.55} />
-        <directionalLight position={[4, 6, 4]} intensity={2.2} color="#fef3c7" />
-        <directionalLight position={[-5, -2, -3]} intensity={1.1} color="#22d3ee" />
-        <pointLight position={[0, 3, 3]} intensity={18} color="#a3e635" />
-        <pointLight position={[-3, -3, 2]} intensity={10} color="#fbbf24" />
+        <ambientLight intensity={0.42} />
+        <directionalLight position={[4, 6, 4]} intensity={2.6} color="#fff5d6" />
+        <directionalLight position={[-5, -2, -3]} intensity={0.95} color="#35e6d0" />
+        <pointLight position={[0, 3, 3]} intensity={14} color="#c8ff3d" />
+        <pointLight position={[-3, -3, 2]} intensity={9} color="#ffc233" />
         <Rig useGlb={useGlb} />
-        <Sparkles count={90} scale={[7, 5, 3]} size={3.5} speed={0.5} color="#fcd34d" opacity={0.8} />
-        <Sparkles count={50} scale={[8, 6, 4]} size={2} speed={0.35} color="#a3e635" opacity={0.55} />
+        <Sparkles count={90} scale={[7, 5, 3]} size={3.5} speed={0.5} color="#ffd67a" opacity={0.65} />
+        <Sparkles count={50} scale={[8, 6, 4]} size={1.8} speed={0.3} color="#c8ff3d" opacity={0.4} />
         <ContactShadows position={[0, -2.1, 0]} opacity={0.55} scale={9} blur={2.6} far={3} color="#000000" />
       </Canvas>
     </div>

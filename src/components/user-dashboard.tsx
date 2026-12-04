@@ -48,15 +48,15 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
     <>
       <GridBackdrop />
       <SiteHeader />
-      <main className="mx-auto max-w-6xl px-5 py-12 lg:px-8 lg:py-16">
+      <main className="mx-auto max-w-[1400px] px-5 py-12 lg:px-8 lg:py-16">
         {forbidden && (
-          <p className="mb-6 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-400">
+          <p className="mb-6 rounded-none border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-400">
             That area is restricted to the store owner.
           </p>
         )}
 
         {/* ── Profile card ─────────────────────────────────────────── */}
-        <section className="premium-card flex flex-wrap items-center gap-6 rounded-2xl border border-[#1c2536] bg-[#0b101d] p-7">
+        <section className="premium-card flex flex-wrap items-center gap-6 rounded-none border border-[#1c2536] bg-[#0b101d] p-7">
           {user.picture ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -77,7 +77,7 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
             <p className="mt-1 flex items-center gap-2 text-sm text-slate-400">
               <FiMail className="text-[#65a30d]" /> {user.email || "—"}
             </p>
-            <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#34d399]/10 px-3 py-1.5 text-[11px] font-black text-emerald-400">
+            <p className="mt-3 inline-flex items-center gap-2 rounded-sm bg-[#34d399]/10 px-3 py-1.5 text-[11px] font-black text-emerald-400">
               <FiCheckCircle /> SIGNED IN WITH GOOGLE · {user.role.toUpperCase()}
             </p>
           </div>
@@ -102,7 +102,7 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
 
         {/* ── Staff banner (owner / admin / manager / moderator) ──── */}
         {(user.adminAccess ?? user.isOwner) && (
-          <section className="mt-6 rounded-2xl border border-[#65a30d]/20 bg-[#65a30d] p-6 text-white">
+          <section className="mt-6 rounded-none border border-[#65a30d]/20 bg-[#65a30d] p-6 text-white">
             <p className="text-[10px] font-black tracking-[.2em] text-white/70">
               {user.role === "owner" ? "OWNER ACCESS" : `STAFF ACCESS · ${user.role.toUpperCase()}`}
             </p>
@@ -115,7 +115,7 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
             </p>
             <Link
               href="/admin"
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#0b101d] px-5 py-3 text-xs font-black tracking-[.12em] text-[#65a30d]"
+              className="mt-4 inline-flex items-center gap-2 rounded-none bg-[#0b101d] px-5 py-3 text-xs font-black tracking-[.12em] text-[#65a30d]"
             >
               GO TO ADMIN <FiArrowRight />
             </Link>
@@ -128,7 +128,7 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
             <Link
               key={href}
               href={href}
-              className="group rounded-2xl border border-[#1c2536] bg-[#0b101d] p-5 transition hover:border-[#65a30d] hover:shadow-lg"
+              className="group rounded-none border border-[#1c2536] bg-[#0b101d] p-5 transition hover:border-[#65a30d] hover:shadow-lg"
             >
               <Icon className="text-xl text-[#65a30d]" />
               <p className="mt-3 text-sm font-black text-[#f1f5f9]">{label}</p>
@@ -141,7 +141,7 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
         </section>
 
         {/* ── Recent orders ────────────────────────────────────────── */}
-        <section className="mt-8 overflow-hidden rounded-2xl border border-[#1c2536] bg-[#0b101d]">
+        <section className="mt-8 overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
           <div className="flex items-center justify-between border-b border-[#0f1626] p-5">
             <h2 className="flex items-center gap-2 font-black text-[#f1f5f9]">
               <FiUser className="text-[#65a30d]" /> Recent orders

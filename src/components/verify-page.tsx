@@ -105,7 +105,7 @@ export default function VerifyPage() {
     <>
       <GridBackdrop />
       <SiteHeader />
-      <main className="mx-auto max-w-5xl px-5 py-10 lg:px-8 lg:py-14">
+      <main className="mx-auto max-w-[1100px] px-5 py-10 lg:px-8 lg:py-14">
         <Link href="/account" className="inline-flex items-center gap-2 text-[10px] font-black tracking-[.12em] text-slate-400 transition-colors hover:text-[#f1f5f9]">
           <FiArrowLeft /> BACK TO ORDERS
         </Link>
@@ -114,7 +114,7 @@ export default function VerifyPage() {
           {/* Left: QR */}
           <div className="premium-card fade-in p-6 sm:p-8">
             <div className="flex items-center gap-3">
-              <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#16240f] text-[#65a30d]">{isAccount ? <FiCreditCard className="text-xl" /> : <FiZap className="text-xl" />}</div>
+              <div className="grid h-10 w-10 place-items-center rounded-none bg-[#16240f] text-[#65a30d]">{isAccount ? <FiCreditCard className="text-xl" /> : <FiZap className="text-xl" />}</div>
               <div>
                 <p className="text-[10px] font-black tracking-[.15em] text-[#65a30d]">{title.toUpperCase()}</p>
                 <h1 className="text-xl font-black text-[#f1f5f9]">{heading} · {formatINR(amount)}</h1>
@@ -122,17 +122,17 @@ export default function VerifyPage() {
             </div>
 
             <div className="mt-6 flex flex-col items-center">
-              <div className="rounded-2xl border border-[#1c2536] bg-[#0b101d] p-4 shadow-[0_10px_36px_rgba(101,163,13,.12)]">
+              <div className="rounded-none border border-[#1c2536] bg-[#0b101d] p-4 shadow-[0_10px_36px_rgba(101,163,13,.12)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={qrUrl} alt={`UPI QR for ${formatINR(amount)}`} width={280} height={280} className="h-[280px] w-[280px] object-contain" />
               </div>
               <p className="mt-4 flex items-center gap-2 rounded-full bg-[#16240f] px-3 py-1.5 text-[10px] font-black tracking-wide text-[#65a30d]"><FiClock /> QR valid for this order • Amount fixed</p>
 
-              <div className="mt-6 w-full rounded-xl border border-[#1c2536] bg-[#0f1626] p-4">
+              <div className="mt-6 w-full rounded-none border border-[#1c2536] bg-[#0f1626] p-4">
                 <p className="text-[10px] font-black tracking-[.12em] text-slate-400">UPI ID</p>
                 <div className="mt-2 flex items-center justify-between gap-3">
                   <p className="truncate font-mono text-sm font-black text-[#f1f5f9]">{upiId}</p>
-                  <button onClick={copyUpi} className="inline-flex items-center gap-1.5 rounded-lg border border-[#1c2536] bg-[#0b101d] px-3 py-2 text-[10px] font-black text-[#f1f5f9] transition-colors hover:border-[#65a30d] hover:bg-[#0f1626]">
+                  <button onClick={copyUpi} className="inline-flex items-center gap-1.5 rounded-sm border border-[#1c2536] bg-[#0b101d] px-3 py-2 text-[10px] font-black text-[#f1f5f9] transition-colors hover:border-[#65a30d] hover:bg-[#0f1626]">
                     <FiCopy /> {copied ? "COPIED" : "COPY"}
                   </button>
                 </div>
@@ -156,21 +156,21 @@ export default function VerifyPage() {
             <div className="premium-card slide-up p-6">
               <p className="text-[10px] font-bold tracking-[.15em] text-[#65a30d]">ORDER REFERENCE</p>
               <h2 className="mt-3 text-2xl font-black leading-6 text-[#f1f5f9]">{product}</h2>
-              <div className="mt-5 space-y-2.5 rounded-xl border border-[#1c2536] bg-[#0f1626] p-4 text-sm">
+              <div className="mt-5 space-y-2.5 rounded-none border border-[#1c2536] bg-[#0f1626] p-4 text-sm">
                 <div className="flex justify-between"><span className="text-slate-400">Order ID</span><span className="font-mono font-black text-[#65a30d]">{orderCode}</span></div>
                 <div className="flex justify-between"><span className="text-slate-400">Charge type</span><span className="font-bold text-[#f1f5f9]">{title}</span></div>
                 <div className="my-2 h-px bg-[#1c2536]" />
                 <div className="flex justify-between text-base"><span className="font-bold text-[#f1f5f9]">Payable</span><span className="text-xl font-black text-[#65a30d]">{formatINR(amount)}</span></div>
               </div>
 
-              <div className="mt-5 rounded-xl border border-[#1c2536] bg-[#0f1626] p-4">
+              <div className="mt-5 rounded-none border border-[#1c2536] bg-[#0f1626] p-4">
                 <p className="flex items-center gap-2 text-xs font-black text-[#65a30d]"><FiShield /> REFUNDABLE VERIFICATION PAYMENT</p>
                 <p className="mt-3 text-xs leading-6 text-[#cbd5e1]">{note}</p>
               </div>
 
               {/* Re-payment guidance applies only to account OTP generation. */}
               {isAccount && (
-                <div className="mt-4 rounded-xl border border-[#16240f] bg-[#0f1626] p-4">
+                <div className="mt-4 rounded-none border border-[#16240f] bg-[#0f1626] p-4">
                   <p className="flex items-center gap-2 text-[11px] font-black text-[#65a30d]"><FiRefreshCw /> ALREADY GENERATED A CODE BEFORE?</p>
                   <p className="mt-2 text-[11px] leading-5 text-[#cbd5e1]">
                     If you already generated a code earlier and it did not work, you can safely pay again on this page.
@@ -180,16 +180,16 @@ export default function VerifyPage() {
               )}
 
               {/* Screenshot upload */}
-              <div className={`mt-5 rounded-xl border p-4 transition-colors duration-300 ${screenshotUploaded ? "border-[#134e3a] bg-[#0c231b]" : "border-[#1c2536] bg-[#0b101d]"}`}>
+              <div className={`mt-5 rounded-none border p-4 transition-colors duration-300 ${screenshotUploaded ? "border-[#134e3a] bg-[#0c231b]" : "border-[#1c2536] bg-[#0b101d]"}`}>
                 <p className="flex items-center gap-2 text-[10px] font-black tracking-wide text-[#65a30d]">
                   <FiUpload /> UPLOAD PAYMENT SCREENSHOT <span className="text-red-500">*REQUIRED</span>
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-3">
                   {screenshot && (
                     /* eslint-disable-next-line @next/next/no-img-element */
-                    <img src={screenshot} alt="Payment screenshot preview" className="fade-in h-16 w-16 rounded-lg border border-[#1c2536] object-cover" />
+                    <img src={screenshot} alt="Payment screenshot preview" className="fade-in h-16 w-16 rounded-sm border border-[#1c2536] object-cover" />
                   )}
-                  <label className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-4 py-3 text-xs font-bold transition-all duration-200 ${uploadState === "compressing" || uploadState === "uploading" ? "border-[#1c2536] bg-[#0f1626] text-slate-500" : "border-[#1c2536] text-[#65a30d] hover:border-[#65a30d] hover:bg-[#0f1626]"}`}>
+                  <label className={`inline-flex cursor-pointer items-center gap-2 rounded-sm border px-4 py-3 text-xs font-bold transition-all duration-200 ${uploadState === "compressing" || uploadState === "uploading" ? "border-[#1c2536] bg-[#0f1626] text-slate-500" : "border-[#1c2536] text-[#65a30d] hover:border-[#65a30d] hover:bg-[#0f1626]"}`}>
                     {uploadState === "compressing" || uploadState === "uploading" ? <FiLoader className="animate-spin" /> : <FiUpload />}
                     {uploadState === "compressing" ? "COMPRESSING…" : uploadState === "uploading" ? "UPLOADING…" : screenshotUploaded ? "CHANGE IMAGE" : "CHOOSE IMAGE"}
                     <input type="file" accept="image/*" className="hidden" disabled={uploadState === "compressing" || uploadState === "uploading"} onChange={(e) => { void uploadScreenshot(e.target.files?.[0]); e.target.value = ""; }} />
@@ -198,11 +198,11 @@ export default function VerifyPage() {
                     <span className="fade-in inline-flex items-center gap-1.5 rounded-full bg-[#0e9f6e]/10 px-3 py-1.5 text-[10px] font-black text-[#0e9f6e]"><FiCheckCircle /> UPLOADED • {formatBytes(screenshotBytes)}</span>
                   )}
                 </div>
-                {uploadState === "error" && uploadError && <p className="fade-in mt-3 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-[11px] font-semibold text-red-400">{uploadError}</p>}
+                {uploadState === "error" && uploadError && <p className="fade-in mt-3 rounded-sm border border-red-500/30 bg-red-500/10 px-3 py-2 text-[11px] font-semibold text-red-400">{uploadError}</p>}
                 {!screenshotUploaded && uploadState !== "error" && <p className="mt-3 text-[10px] leading-4 text-slate-500">Image is auto-compressed under 2 MB in your browser. The <b>I Have Paid</b> button unlocks after a successful upload.</p>}
               </div>
 
-              <button onClick={handlePaid} disabled={!screenshotUploaded || busy || submitted} className={`mt-5 flex w-full items-center justify-center gap-2 rounded-xl py-4 text-sm font-black tracking-wide transition-all duration-300 ${screenshotUploaded ? "bg-[#65a30d] text-white shadow-[0_10px_26px_rgba(101,163,13,.28)] hover:-translate-y-0.5 hover:bg-[#4d7c0f]" : "cursor-not-allowed bg-white/[.08] text-slate-500"}`}>
+              <button onClick={handlePaid} disabled={!screenshotUploaded || busy || submitted} className={`mt-5 flex w-full items-center justify-center gap-2 rounded-none py-4 text-sm font-black tracking-wide transition-all duration-300 ${screenshotUploaded ? "bg-[#65a30d] text-white shadow-[0_10px_26px_rgba(101,163,13,.28)] hover:-translate-y-0.5 hover:bg-[#4d7c0f]" : "cursor-not-allowed bg-white/[.08] text-slate-500"}`}>
                 {busy ? <FiLoader className="animate-spin text-lg" /> : screenshotUploaded ? <FiCheckCircle className="text-lg" /> : <FiLock className="text-lg" />}
                 {submitted ? "PAYMENT SUBMITTED" : screenshotUploaded ? "I HAVE PAID - SUBMIT" : "UPLOAD SCREENSHOT TO UNLOCK"}
               </button>
@@ -220,7 +220,7 @@ export default function VerifyPage() {
 
         {showPaidModal && (
           <div className="modal-overlay fixed inset-0 z-50 grid place-items-center bg-black/60 p-4 backdrop-blur-sm" onClick={() => setShowPaidModal(false)}>
-            <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-md rounded-2xl border border-[#1c2536] bg-[#0b101d] p-6 text-center shadow-[0_30px_80px_rgba(0,0,0,.25)]">
+            <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-md rounded-none border border-[#1c2536] bg-[#0b101d] p-6 text-center shadow-[0_30px_80px_rgba(0,0,0,.25)]">
               <button onClick={() => setShowPaidModal(false)} aria-label="Close" className="ml-auto grid h-8 w-8 place-items-center rounded-full text-slate-500 transition-colors hover:bg-[#0f1626] hover:text-[#f1f5f9]"><FiX /></button>
               <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#0e9f6e]/12 text-2xl text-[#0e9f6e]"><FiCheckCircle /></div>
               <h3 className="mt-4 text-xl font-black text-[#f1f5f9]">

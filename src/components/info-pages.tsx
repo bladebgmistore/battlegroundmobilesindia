@@ -1,7 +1,8 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
-import { FiCheck, FiFileText } from "react-icons/fi";
+import { FiCheck, FiArrowUpRight } from "react-icons/fi";
 import { GridBackdrop, PageTitle, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { useStoreSettings } from "@/lib/use-store-settings";
 
@@ -17,16 +18,25 @@ const rules = [
 export default function InfoPage({ kind }: { kind: InfoKind }) {
   const isHow = kind === "how";
   const isTerms = kind === "terms";
-  const eyebrow = isHow ? "BUYING GUIDE" : isTerms ? "TERMS & CONDITIONS" : "REFUND POLICY";
-  const title = isHow ? "A simple, guided buying flow." : isTerms ? "Terms for a fair, transparent marketplace." : "Refund expectations, stated clearly.";
-  const copy = isHow ? "Choose your item, complete the payment, and receive your account or UC from your order section. Here is exactly how it works." : isTerms ? "Please review these conditions before beginning a purchase. They protect both buyers and the marketplace team." : "Digital goods require a precise policy. Please read this information before you make a payment.";
+  const eyebrow = isHow ? "Buying Guide" : isTerms ? "Terms & Conditions" : "Refund Policy";
+  const index = isHow ? "08" : isTerms ? "09" : "10";
+  const title = isHow
+    ? "A simple, guided buying flow."
+    : isTerms
+      ? "Terms for a fair, transparent marketplace."
+      : "Refund expectations, stated clearly.";
+  const copy = isHow
+    ? "Choose your item, complete the payment, and receive your account or UC from your order section. Here is exactly how it works."
+    : isTerms
+      ? "Please review these conditions before beginning a purchase. They protect both buyers and the marketplace team."
+      : "Digital goods require a precise policy. Please read this information before you make a payment.";
 
   return (
     <>
       <GridBackdrop />
       <SiteHeader />
       <main>
-        <PageTitle eyebrow={eyebrow} title={title} copy={copy} />
+        <PageTitle index={index} eyebrow={eyebrow} title={title} copy={copy} />
         {isHow && <HowContent />}
         {isTerms && <TermsContent />}
         {kind === "refund" && <RefundContent />}
@@ -36,6 +46,7 @@ export default function InfoPage({ kind }: { kind: InfoKind }) {
   );
 }
 
+/* ── How to buy: numbered vertical flow ─────────────────────────── */
 function HowContent() {
   const steps = [
     ["01", "Select Your Product", "Browse the store and choose the account or UC package that suits your game."],
@@ -45,86 +56,180 @@ function HowContent() {
   ];
 
   return (
-    <section className="mx-auto max-w-5xl px-5 pb-20 lg:px-8">
-      <div className="relative ml-5 border-l border-[#cfe0f2] pl-8 sm:ml-8 sm:pl-12">
-        {steps.map(([number, heading, body], i) => (
-          <div key={number} className="relative pb-10 last:pb-0">
-            <span className="absolute -left-[51px] grid h-10 w-10 place-items-center rounded-full border border-[#65a30d]/30 bg-[#0b101d] text-[11px] font-black text-[#65a30d] shadow-sm sm:-left-[69px]">{number}</span>
-            <p className="text-[10px] font-black tracking-[.15em] text-[#65a30d]">STEP {i + 1}</p>
-            <h2 className="mt-2 text-2xl font-black text-[#f1f5f9]">{heading}</h2>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">{body}</p>
+    <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
+      <div className="grid gap-8 lg:grid-cols-[.6fr_1.4fr] lg:gap-12">
+        <div>
+          <div className="section-mark">
+            <span className="text-[#5c5e58]">SEQ</span>
+            Process
           </div>
-        ))}
+          <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#8a8c85]">
+            Four steps from selection to delivery. No hidden stages, no offline negotiation.
+          </p>
+        </div>
+
+        <div className="border-t border-white/[.09]">
+          {steps.map(([number, heading, body], i) => (
+            <motion.div
+              key={number}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.45, delay: i * 0.06, ease: [0.2, 0.7, 0.3, 1] }}
+              className="group relative grid gap-3 border-b border-white/[.09] py-6 sm:grid-cols-[auto_1fr] sm:gap-6"
+            >
+              <div className="flex items-start gap-3">
+                <span className="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-black leading-none tracking-[-.05em] text-[#c8ff3d]/25 transition-colors group-hover:text-[#c8ff3d]/50">
+                  {number}
+                </span>
+              </div>
+              <div>
+                <p className="font-mono text-[8.5px] font-bold uppercase tracking-[.2em] text-[#5c5e58]">
+                  Step {i + 1}
+                </p>
+                <h2 className="mt-1.5 font-display text-[17px] font-black uppercase leading-tight tracking-[-.015em] text-[#f4f4f2]">
+                  {heading}
+                </h2>
+                <p className="mt-2 max-w-xl text-[12.5px] leading-6 text-[#8a8c85]">{body}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
       <Rules />
     </section>
   );
 }
 
+/* ── Terms: legal doc with numbered clauses ─────────────────────── */
 function TermsContent() {
   return (
-    <section className="mx-auto max-w-4xl px-5 pb-20 lg:px-8">
-      <div className="space-y-4">
+    <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
+      <div className="grid gap-8 lg:grid-cols-[.6fr_1.4fr] lg:gap-12">
+        <div>
+          <div className="section-mark">
+            <span className="text-[#5c5e58]">DOC</span>
+            Clauses
+          </div>
+          <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#8a8c85]">
+            Five clauses covering marketplace status, listing accuracy, buyer obligations, delivery
+            and conduct.
+          </p>
+        </div>
+
+        <div className="border-t border-white/[.09]">
+          {[
+            ["Independent marketplace", "Battleground Official India Store is an independent BGMI digital marketplace. It is not affiliated with, endorsed by, or sponsored by Krafton or BGMI."],
+            ["Product information", "Listings are provided with material inventory details. Buyers should read a listing and clarify any concerns with support before payment."],
+            ["Buyer responsibility", "Buyers must provide accurate contact details, protect their personal security details, and follow the handover instructions shared by support."],
+            ["Delivery confirmation", "The delivery process is treated as completed after the buyer has been provided the agreed product and confirms the delivery flow."],
+            ["Acceptable conduct", "Threatening, abusive, fraudulent, or deceptive behavior may result in a request being declined and access to support being restricted."],
+          ].map(([h, b], i) => (
+            <motion.article
+              key={h}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.4, delay: i * 0.05 }}
+              className="grid gap-3 border-b border-white/[.09] py-5 sm:grid-cols-[auto_1fr] sm:gap-6"
+            >
+              <span className="font-mono text-[10px] font-bold tracking-[.1em] text-[#c8ff3d]/40">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h2 className="font-display text-[15px] font-black uppercase tracking-[-.01em] text-[#f4f4f2]">{h}</h2>
+                <p className="mt-1.5 text-[12.5px] leading-6 text-[#8a8c85]">{b}</p>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+      <Rules />
+    </section>
+  );
+}
+
+/* ── Refund ──────────────────────────────────────────────────────── */
+function RefundContent() {
+  return (
+    <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
+      <div className="relative overflow-hidden border border-[#ff5b5b]/25 bg-[#0d0e13] p-6 sm:p-8">
+        <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#ff5b5b]" />
+        <span className="absolute inset-0 bg-[linear-gradient(115deg,rgba(255,91,91,.06),transparent_55%)]" />
+        <div className="relative">
+          <p className="font-mono text-[9px] font-bold uppercase tracking-[.2em] text-[#ff5b5b]">
+            Digital goods policy
+          </p>
+          <h2 className="mt-3 max-w-2xl font-display text-[clamp(1.5rem,3.4vw,2.3rem)] font-black uppercase leading-[.98] tracking-[-.03em] text-[#f4f4f2]">
+            No refund after successful delivery.
+          </h2>
+          <p className="mt-3 max-w-2xl text-[13px] leading-6 text-[#8a8c85]">
+            Because products are digital and account ownership can transfer immediately, we cannot
+            reverse a completed delivery. Please inspect the listing and ask support any questions
+            before making payment.
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {[
-          ["Independent marketplace", "Battleground Official India Store is an independent BGMI digital marketplace. It is not affiliated with, endorsed by, or sponsored by Krafton or BGMI."],
-          ["Product information", "Listings are provided with material inventory details. Buyers should read a listing and clarify any concerns with support before payment."],
-          ["Buyer responsibility", "Buyers must provide accurate contact details, protect their personal security details, and follow the handover instructions shared by support."],
-          ["Delivery confirmation", "The delivery process is treated as completed after the buyer has been provided the agreed product and confirms the delivery flow."],
-          ["Acceptable conduct", "Threatening, abusive, fraudulent, or deceptive behavior may result in a request being declined and access to support being restricted."],
-        ].map(([h, b]) => (
-          <article key={h} className="rounded-xl border border-[#1c2536] premium-card p-6">
-            <FiFileText className="text-[#65a30d]" />
-            <h2 className="mt-3 text-lg font-black text-[#f1f5f9]">{h}</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-400">{b}</p>
+          ["Before delivery", "If a confirmed item becomes unavailable before delivery, our support team will offer an alternative option or discuss the appropriate resolution."],
+          ["Record the process", "We strongly recommend a continuous screen recording during account handover. It provides useful evidence for all parties."],
+        ].map(([h, b], i) => (
+          <article key={h} className="border border-white/[.1] bg-[#0d0e13] p-5">
+            <p className="font-mono text-[8.5px] font-bold uppercase tracking-[.2em] text-[#5c5e58]">
+              {String(i + 1).padStart(2, "0")}
+            </p>
+            <h2 className="mt-2 font-display text-[15px] font-black uppercase tracking-[-.01em] text-[#f4f4f2]">
+              {h}
+            </h2>
+            <p className="mt-2 text-[12.5px] leading-6 text-[#8a8c85]">{b}</p>
           </article>
         ))}
       </div>
+
       <Rules />
     </section>
   );
 }
 
-function RefundContent() {
-  return (
-    <section className="mx-auto max-w-4xl px-5 pb-20 lg:px-8">
-      <div className="rounded-2xl border border-[#65a30d]/20 premium-card p-7">
-        <p className="text-[10px] font-black tracking-[.16em] text-[#65a30d]">DIGITAL GOODS POLICY</p>
-        <h2 className="mt-3 text-2xl font-black text-[#f1f5f9]">No refund after successful delivery.</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">Because products are digital and account ownership can transfer immediately, we cannot reverse a completed delivery. Please inspect the listing and ask support any questions before making payment.</p>
-      </div>
-      <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        <article className="rounded-xl premium-card p-6">
-          <h2 className="text-lg font-black text-[#f1f5f9]">Before delivery</h2>
-          <p className="mt-3 text-sm leading-6 text-slate-400">If a confirmed item becomes unavailable before delivery, our support team will offer an alternative option or discuss the appropriate resolution.</p>
-        </article>
-        <article className="rounded-xl premium-card p-6">
-          <h2 className="text-lg font-black text-[#f1f5f9]">Record the process</h2>
-          <p className="mt-3 text-sm leading-6 text-slate-400">We strongly recommend a continuous screen recording during account handover. It provides useful evidence for all parties.</p>
-        </article>
-      </div>
-      <Rules />
-    </section>
-  );
-}
-
+/* ── Shared rules block ──────────────────────────────────────────── */
 function Rules() {
   const { whatsapp, whatsappEnabled } = useStoreSettings();
 
   return (
-    <div className="mt-10 premium-card p-6">
-      <p className="text-[10px] font-bold tracking-[.17em] text-[#65a30d]">IMPORTANT RULES</p>
-      <div className="mt-5 grid gap-3 md:grid-cols-2">
-        {rules.map((rule) => (
-          <p key={rule} className="flex gap-2 text-xs leading-5 text-slate-400">
-            <FiCheck className="mt-0.5 shrink-0 text-[#65a30d]" />
+    <div className="mt-12 border border-white/[.1] bg-[#0d0e13]">
+      <div className="border-b border-white/[.09] px-5 py-2.5">
+        <div className="section-mark">
+          <span className="text-[#5c5e58]">R</span>
+          Important rules
+        </div>
+      </div>
+      <div className="grid divide-y divide-white/[.09] md:grid-cols-2 md:divide-x md:divide-y-0">
+        {rules.map((rule, i) => (
+          <p
+            key={rule}
+            className={`flex items-start gap-2.5 px-5 py-4 text-[12.5px] leading-5 text-[#8a8c85] ${
+              i > 1 ? "md:border-t md:border-white/[.09]" : ""
+            } ${i === 2 ? "md:border-l-0" : ""}`}
+          >
+            <FiCheck className="mt-0.5 shrink-0 text-[11px] text-[#c8ff3d]" />
             {rule}
           </p>
         ))}
       </div>
       {whatsappEnabled && whatsapp && (
-        <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-[10px] font-black tracking-[.12em] text-[#65a30d]">
-          <FaWhatsapp className="text-base" /> ASK SUPPORT A QUESTION
-        </a>
+        <div className="border-t border-white/[.09] px-5 py-3.5">
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[.14em] text-[#c8ff3d] transition-colors hover:text-[#f4f4f2]"
+          >
+            <FaWhatsapp className="text-[13px]" /> Ask support a question
+            <FiArrowUpRight className="text-[11px] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        </div>
       )}
     </div>
   );

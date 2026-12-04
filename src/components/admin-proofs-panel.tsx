@@ -62,7 +62,7 @@ function Action({ onClick, label, icon: Icon, danger = false }: { onClick: () =>
       onClick={onClick}
       title={label}
       aria-label={label}
-      className={`grid h-8 w-8 place-items-center rounded-lg border text-sm transition ${
+      className={`grid h-8 w-8 place-items-center rounded-sm border text-sm transition ${
         danger
           ? "border-red-500/30 text-red-400 hover:bg-red-500/10"
           : "border-[#1c2536] text-slate-400 hover:border-[#65a30d] hover:text-[#65a30d]"
@@ -216,7 +216,7 @@ export default function AdminProofsPanel() {
   return (
     <div className="grid gap-5 xl:grid-cols-[.8fr_1.2fr]">
       {/* Add / edit form */}
-      <section className="h-fit rounded-xl border border-[#1c2536] bg-[#0b101d] p-5">
+      <section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
         <PanelHeader
           icon={editingId ? FiEdit3 : FiPlus}
           title={editingId ? "Edit Customer Proof" : "Add Customer Proof"}
@@ -244,7 +244,7 @@ export default function AdminProofsPanel() {
               <button
                 type="button"
                 onClick={() => setForm({ ...form, orderCode: generateOrderCode() })}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#1c2536] bg-[#0b101d] px-3 text-[10px] font-black text-[#65a30d] hover:bg-[#0f1626]"
+                className="inline-flex items-center justify-center gap-2 rounded-sm border border-[#1c2536] bg-[#0b101d] px-3 text-[10px] font-black text-[#65a30d] hover:bg-[#0f1626]"
               >
                 <FiShuffle /> RANDOM
               </button>
@@ -312,7 +312,7 @@ export default function AdminProofsPanel() {
       </section>
 
       {/* Proofs list */}
-      <section className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]">
+      <section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
         <div className="flex items-center justify-between border-b border-[#1c2536] px-5 py-4">
           <div>
             <h2 className="font-black text-[#f1f5f9]">Published proofs</h2>
@@ -321,7 +321,7 @@ export default function AdminProofsPanel() {
           <button
             type="button"
             onClick={load}
-            className="inline-flex items-center gap-2 rounded-lg border border-[#1c2536] px-3 py-2 text-[10px] font-black text-[#65a30d] transition hover:bg-[#0f1626]"
+            className="inline-flex items-center gap-2 rounded-sm border border-[#1c2536] px-3 py-2 text-[10px] font-black text-[#65a30d] transition hover:bg-[#0f1626]"
           >
             <FiRefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
           </button>
@@ -345,7 +345,7 @@ export default function AdminProofsPanel() {
                 <img
                   src={proof.proofImage || PLACEHOLDER_PROOF_IMAGE}
                   alt={`Proof ${proof.orderCode}`}
-                  className="h-16 w-20 shrink-0 rounded-lg border border-[#1c2536] object-cover"
+                  className="h-16 w-20 shrink-0 rounded-sm border border-[#1c2536] object-cover"
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">

@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { motion } from "framer-motion";
 import { FaBolt, FaWhatsapp } from "react-icons/fa";
-import { FiArrowLeft, FiArrowRight, FiRefreshCw, FiShield } from "react-icons/fi";
+import { FiArrowLeft, FiArrowRight, FiRefreshCw, FiShield, FiZap } from "react-icons/fi";
 import { isVisible } from "@/lib/catalog";
 import { PriceTag } from "@/components/price-tag";
 import { AddToCartButton } from "@/components/add-to-cart-button";
@@ -23,121 +24,189 @@ export default function UcPage() {
   const catalogLoaded = !loading;
   const unavailable = !error && categories.length > 0 && !category;
 
+  const checkout = async (pack: (typeof packs)[number]) => {
+    const title = `${pack.ucAmount.toLocaleString("en-IN")} UC Package`;
+    addToCart({ id: pack.id, name: title, price: pack.price, category: "uc" });
+    const target = `/checkout?product=${encodeURIComponent(title)}&amount=${pack.price}&uid=1&category=uc`;
+    await navigateToCheckout(router, target);
+  };
+
   return (
     <>
       <GridBackdrop />
       <SiteHeader />
       <main>
         <PageTitle
+          index="02"
           eyebrow="BGMI UC PURCHASE"
           title={category?.name ?? "BGMI UC Purchase"}
-          copy={category?.description || "Live UC packages are loaded from your admin database."}
+          copy={category?.description || "Live UC packages are loaded directly from the admin database."}
         />
-        <section className="mx-auto max-w-7xl px-5 pb-20 lg:px-8">
-          <div className="relative mb-8 overflow-hidden rounded-2xl border border-[#1c2536] bg-[#0b101d] shadow-sm">
-            {category?.image ? (
-              <img src={category.image} alt={category.name} className="absolute inset-0 h-full w-full object-cover opacity-10" />
-            ) : (
-              <div className="absolute inset-0 bg-gradient-to-br from-[#0c2230] via-[#0b101d] to-[#0f1626]" />
-            )}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#eef4fb] via-[#0b101d] to-transparent" />
-            <div className="relative flex flex-col justify-between gap-6 p-7 sm:flex-row sm:items-center">
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#16240f] px-3 py-1.5 text-[9px] font-bold tracking-[.14em] text-[#65a30d]"><FaBolt /> INSTANT SUPPORT ROUTE</div>
-                <h2 className="mt-4 text-2xl font-black tracking-[-.04em] text-[#f1f5f9]">{category?.name ?? "UC"} packages.</h2>
-                <p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">{category?.description ?? "Only live database packages are shown."}</p>
+
+        <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
+          {/* ── Status bar ─────────────────────────────────────── */}
+          <div className="grid grid-cols-2 border border-white/[.1] bg-[#0d0e13] lg:grid-cols-4">
+            {[
+              { icon: FaBolt, label: "Instant Route", value: "Admin verified" },
+              { icon: FiShield, label: "Handover", value: "Guided by team" },
+              { icon: FiZap, label: "Bundles Live", value: String(packs.length).padStart(2, "0") },
+              { icon: FaWhatsapp, label: "Support", value: whatsappEnabled ? "WhatsApp" : "Order desk" },
+            ].map(({ icon: Icon, label, value }, i) => (
+              <div
+                key={label}
+                className={`flex items-start gap-2.5 px-3.5 py-3 ${
+                  i % 2 !== 0 ? "border-l border-white/[.09]" : ""
+                } ${i > 1 ? "border-t border-white/[.09] lg:border-t-0" : ""} ${
+                  i === 2 ? "lg:border-l lg:border-white/[.09]" : ""
+                }`}
+              >
+                <Icon className="mt-0.5 shrink-0 text-[12px] text-[#c8ff3d]" />
+                <div className="min-w-0">
+                  <p className="font-mono text-[7.5px] uppercase tracking-[.18em] text-[#5c5e58]">{label}</p>
+                  <p className="mt-0.5 truncate font-mono text-[10px] font-bold uppercase tracking-[.06em] text-[#c3c4bf]">
+                    {value}
+                  </p>
+                </div>
               </div>
-              <div className="flex items-center gap-3 rounded-xl border border-[#1c2536] bg-[#0b101d] px-4 py-3 text-xs font-bold text-[#cbd5e1]"><FiShield className="text-lg text-[#65a30d]" /> Verified support path</div>
-            </div>
+            ))}
           </div>
 
+          {/* ── Package grid ───────────────────────────────────── */}
           {!catalogLoaded ? (
-            <div className="rounded-2xl border border-dashed border-[#2a3648] bg-[#0b101d]/60 py-20 text-center" data-aos="fade-up">
-              <p className="text-lg font-black text-[#f1f5f9]">Loading live UC packages…</p>
-              <p className="mt-2 text-sm text-slate-400">Only database packages are shown here.</p>
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="border border-white/[.09] bg-[#0d0e13] p-5">
+                  <div className="h-8 w-2/3 animate-pulse bg-white/[.05]" />
+                  <div className="mt-4 h-2 w-1/3 animate-pulse bg-white/[.04]" />
+                  <div className="mt-6 h-10 w-full animate-pulse bg-white/[.05]" />
+                </div>
+              ))}
             </div>
           ) : error ? (
-            <div className="rounded-2xl border border-dashed border-[#2a3648] bg-[#0b101d]/60 py-20 text-center">
-              <p className="text-lg font-black text-[#f1f5f9]">UC packages could not be loaded.</p>
-              <p className="mt-2 text-sm text-slate-400">This is usually a temporary database connection issue.</p>
-              <button onClick={() => void refresh()} className="btn-outline mt-6 inline-flex items-center gap-2">
-                <FiRefreshCw /> RETRY
+            <div className="mt-8 border border-[#ff5b5b]/30 bg-[#ff5b5b]/[.04] p-6">
+              <p className="font-mono text-[9px] font-bold uppercase tracking-[.18em] text-[#ff5b5b]">Packages Offline</p>
+              <p className="mt-2 text-[13px] leading-6 text-[#c3c4bf]">
+                UC packages could not be loaded. This is usually a temporary database connection issue.
+              </p>
+              <button onClick={() => void refresh()} className="btn-outline mt-4">
+                <FiRefreshCw /> Retry
               </button>
             </div>
           ) : unavailable ? (
-            <div className="rounded-2xl border border-dashed border-[#2a3648] bg-[#0b101d]/60 py-20 text-center">
-              <p className="text-lg font-black text-[#f1f5f9]">UC Purchase is temporarily unavailable.</p>
-              <p className="mt-2 text-sm text-slate-400">Please check back soon or contact the official support desk.</p>
-              <Link href="/" className="btn-primary mt-6 inline-flex items-center gap-2"><FiArrowLeft /> BACK TO STORE</Link>
+            <div className="mt-8 border border-dashed border-white/15 px-6 py-16 text-center">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf]">
+                UC Purchase temporarily unavailable
+              </p>
+              <p className="mt-2 text-[12px] text-[#5c5e58]">Please check back soon or contact the support desk.</p>
+              <Link href="/" className="btn-primary mt-6">
+                <FiArrowLeft /> Back to Store
+              </Link>
             </div>
           ) : packs.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#2a3648] bg-[#0b101d]/60 py-20 text-center" data-aos="fade-up">
-              <p className="text-lg font-black text-[#f1f5f9]">No UC packages are live right now.</p>
-              <p className="mt-2 text-sm text-slate-400">Add active UC packages in admin to show them here.</p>
+            <div className="mt-8 border border-dashed border-white/15 px-6 py-16 text-center">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf]">
+                No UC packages live
+              </p>
+              <p className="mt-2 text-[12px] text-[#5c5e58]">
+                Add active UC packages in admin to show them here.
+              </p>
             </div>
           ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {packs.map((pack, index) => (
-              <article
-                key={pack.id}
-                data-aos={index % 2 === 0 ? "fade-up" : "zoom-in"}
-                data-aos-delay={Math.min(index * 70, 350)}
-                className="premium-card gaming-card group p-6"
-              >
-                <div className="flex items-start justify-between">
-                  <span className="rounded bg-[#16240f] px-2 py-1 text-[9px] font-bold tracking-[.12em] text-[#65a30d]">{pack.bonusLabel ?? "UC BUNDLE"}</span>
-                  <FaBolt className="text-2xl text-[#f4b400]" />
-                </div>
-                <div className="mt-6">
-                  <p className="text-4xl font-black tracking-[-.06em] text-[#f1f5f9]">{pack.ucAmount.toLocaleString("en-IN")} <span className="text-lg text-[#65a30d]">UC</span></p>
-                  <p className="mt-1 text-xs font-bold text-slate-400">UNKNOWN CASH</p>
-                </div>
-                <div className="relative mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#1c2536] pt-5">
-                  <PriceTag price={pack.price} align="start" priceClass="text-xl font-black text-[#f1f5f9]" />
-                  <div className="flex items-center gap-2">
-                    <AddToCartButton
-                      item={{
-                        id: pack.id,
-                        title: `${pack.ucAmount.toLocaleString("en-IN")} UC Package`,
-                        price: pack.price,
-                        categorySlug: "uc",
-                      }}
-                      compact
-                      label="ADD"
-                      addedLabel="ADDED"
-                    />
-                    <button
-                      onClick={async () => {
-                        addToCart({ id: pack.id, name: `${pack.ucAmount.toLocaleString("en-IN")} UC Package`, price: pack.price, category: "uc" });
-                        const target = `/checkout?product=${encodeURIComponent(`${pack.ucAmount.toLocaleString("en-IN")} UC Package`)}&amount=${pack.price}&uid=1&category=uc`;
-                        await navigateToCheckout(router, target);
-                      }}
-                      className="btn-primary group !py-2 !px-3.5 !text-[10px]"
-                    >
-                      CHECKOUT <FiArrowRight className="transition-transform group-hover:translate-x-0.5" />
-                    </button>
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {packs.map((pack, index) => (
+                <motion.article
+                  key={pack.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: Math.min(index * 0.045, 0.3), ease: [0.2, 0.7, 0.3, 1] }}
+                  className="premium-card gaming-card group relative flex flex-col overflow-hidden p-5"
+                >
+                  {/* gold hairline accent for UC */}
+                  <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#ffc233] via-[#ffc233]/40 to-transparent" />
+
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="font-mono text-[8px] font-bold uppercase tracking-[.18em] text-[#ffc233]">
+                      {pack.bonusLabel ?? "UC Bundle"}
+                    </span>
+                    <span className="font-mono text-[8px] uppercase tracking-[.14em] text-[#5c5e58]">
+                      #{String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
+
+                  <div className="mt-5">
+                    <p className="font-display text-[clamp(1.75rem,3.4vw,2.4rem)] font-black leading-none tracking-[-.04em] text-[#f4f4f2]">
+                      {pack.ucAmount.toLocaleString("en-IN")}
+                      <span className="ml-1.5 font-mono text-[11px] font-bold tracking-[.12em] text-[#ffc233]">UC</span>
+                    </p>
+                    <p className="mt-1.5 font-mono text-[8px] uppercase tracking-[.2em] text-[#5c5e58]">
+                      Unknown Cash
+                    </p>
+                  </div>
+
+                  <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-white/[.09] pt-4">
+                    <div>
+                      <p className="font-mono text-[7.5px] uppercase tracking-[.2em] text-[#5c5e58]">Price</p>
+                      <PriceTag price={pack.price} align="start" priceClass="mt-0.5 font-mono text-[17px] font-bold text-[#f4f4f2]" />
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <AddToCartButton
+                        item={{
+                          id: pack.id,
+                          title: `${pack.ucAmount.toLocaleString("en-IN")} UC Package`,
+                          price: pack.price,
+                          categorySlug: "uc",
+                        }}
+                        compact
+                        label="Add"
+                        addedLabel="Added"
+                      />
+                      <button onClick={() => checkout(pack)} className="btn-gold group !px-2.5">
+                        Checkout
+                        <FiArrowRight className="text-[10px] transition-transform group-hover:translate-x-0.5" />
+                      </button>
+                    </div>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
           )}
 
-          <div className="mt-14 grid gap-4 rounded-2xl border border-[#1c2536] bg-[#0b101d] p-6 md:grid-cols-3 shadow-sm">
-            {[["01", "SELECT PACKAGE"], ["02", "TAP CHECKOUT"], ["03", "COMPLETE PAYMENT"]].map(([no, text]) => (
-              <div className="flex items-center gap-3" key={no}>
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-[#16240f] text-xs font-bold text-[#65a30d]">{no}</span>
-                <span className="text-[10px] font-bold tracking-[.12em] text-slate-400">{text}</span>
-              </div>
-            ))}
+          {/* ── Process steps ──────────────────────────────────── */}
+          <div className="mt-12 border border-white/[.1] bg-[#0d0e13]">
+            <div className="border-b border-white/[.09] px-4 py-2.5">
+              <div className="section-mark !text-[#8a8c85]">Purchase Flow</div>
+            </div>
+            <div className="grid divide-y divide-white/[.09] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              {[
+                ["01", "Select Package", "Choose the UC bundle that fits your target."],
+                ["02", "Enter Player UID", "Confirm the BGMI UID that receives the currency."],
+                ["03", "Complete Payment", "Pay, upload proof, and track approval in your dashboard."],
+              ].map(([no, title, copy]) => (
+                <div key={no} className="p-4">
+                  <p className="font-display text-[24px] font-black leading-none tracking-[-.04em] text-[#c8ff3d]/25">{no}</p>
+                  <p className="mt-2 font-mono text-[9px] font-bold uppercase tracking-[.16em] text-[#f4f4f2]">{title}</p>
+                  <p className="mt-1.5 text-[12px] leading-5 text-[#8a8c85]">{copy}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-xl border border-[#1c2536] bg-[#0b101d] p-5 text-center sm:flex-row sm:text-left shadow-sm">
-            <p className="text-sm text-slate-400">Need help choosing a UC quantity? Speak to the official support desk.</p>
+          {/* ── Support strip ──────────────────────────────────── */}
+          <div className="mt-4 flex flex-col items-start justify-between gap-4 border border-white/[.1] bg-[#0d0e13] p-4 sm:flex-row sm:items-center">
+            <div>
+              <p className="font-mono text-[9px] font-bold uppercase tracking-[.16em] text-[#f4f4f2]">
+                Need help choosing a quantity?
+              </p>
+              <p className="mt-1 text-[12px] text-[#8a8c85]">Speak to the official support desk before you pay.</p>
+            </div>
             {whatsappEnabled && whatsapp ? (
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline !py-2.5 !px-4 text-xs"><FaWhatsapp className="text-sm" /> WHATSAPP SUPPORT</a>
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn-whatsapp shrink-0">
+                <FaWhatsapp className="text-sm" /> WhatsApp Support
+              </a>
             ) : (
-              <Link href="/contact" className="btn-outline !py-2.5 !px-4 text-xs">CONTACT SUPPORT</Link>
+              <Link href="/contact" className="btn-outline shrink-0">
+                Contact Support
+              </Link>
             )}
           </div>
         </section>

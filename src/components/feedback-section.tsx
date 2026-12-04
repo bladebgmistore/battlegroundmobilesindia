@@ -142,7 +142,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
   };
 
   return (
-    <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+    <section className="mx-auto max-w-[1400px] px-5 py-20 lg:px-8">
       <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
         <div data-aos="fade-right" data-aos-delay="80">
           <motion.p
@@ -208,7 +208,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                 exit={{ opacity: 0, y: -8, height: 0 }}
                 className="mt-4 overflow-hidden"
               >
-                <p className="flex items-start gap-2 rounded-xl border border-[#34d399]/30 bg-[#34d399]/10 p-3 text-xs font-semibold leading-5 text-[#6ee7b7]">
+                <p className="flex items-start gap-2 rounded-none border border-[#34d399]/30 bg-[#34d399]/10 p-3 text-xs font-semibold leading-5 text-[#6ee7b7]">
                   <FiCheckCircle className="mt-0.5 shrink-0 text-sm" />
                   Thanks! Your review has been sent for approval. It will appear here once our team accepts it.
                 </p>
@@ -269,7 +269,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                     rows={4}
                     maxLength={1000}
                     placeholder="How was your buying experience? (min 10 characters)"
-                    className="w-full rounded-lg border border-[#1c2536] bg-[#0b101d] p-3 text-sm text-[#f1f5f9] outline-none focus:border-[#65a30d]"
+                    className="w-full rounded-sm border border-[#1c2536] bg-[#0b101d] p-3 text-sm text-[#f1f5f9] outline-none focus:border-[#65a30d]"
                   />
 
                   {error && <p className="text-[11px] font-bold text-red-400">{error}</p>}

@@ -200,7 +200,7 @@ export default function AdminReferralsPanel() {
           { label: "Points credited", value: formatPoints(stats?.creditedPoints ?? 0), sub: `${money(stats?.referredSales ?? 0)} referred sales`, icon: FiAward },
           { label: "Pending redemptions", value: pendingCount, sub: `${formatPoints(counts?.pending.points ?? 0)} points waiting`, icon: FiRefreshCw },
         ].map(({ label, value, sub, icon: Icon }) => (
-          <article key={label} className="rounded-xl border border-[#1c2536] bg-[#0b101d] p-5">
+          <article key={label} className="rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
             <div className="flex items-start justify-between">
               <p className="text-xs font-bold text-slate-400">{label}</p>
               <Icon className="text-[#65a30d]" />
@@ -212,7 +212,7 @@ export default function AdminReferralsPanel() {
       </div>
 
       {notice && (
-        <div className={`rounded-xl border px-4 py-3 text-xs font-bold ${notice.kind === "ok" ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-red-500/30 bg-red-500/10 text-red-400"}`}>
+        <div className={`rounded-none border px-4 py-3 text-xs font-bold ${notice.kind === "ok" ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-red-500/30 bg-red-500/10 text-red-400"}`}>
           {notice.text}
         </div>
       )}
@@ -226,7 +226,7 @@ export default function AdminReferralsPanel() {
             <button
               key={id}
               onClick={() => setTab(id)}
-              className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-[11px] font-black tracking-[.08em] transition ${
+              className={`inline-flex items-center gap-2 rounded-none border px-4 py-2.5 text-[11px] font-black tracking-[.08em] transition ${
                 active ? "border-[#65a30d] bg-[#65a30d] text-white" : "border-[#1c2536] bg-[#0b101d] text-[#cbd5e1] hover:border-[#65a30d]"
               }`}
             >
@@ -237,14 +237,14 @@ export default function AdminReferralsPanel() {
             </button>
           );
         })}
-        <button onClick={() => void load()} className="ml-auto inline-flex items-center gap-1 rounded-xl border border-[#1c2536] bg-[#0b101d] px-3 py-2.5 text-[10px] font-black text-slate-400">
+        <button onClick={() => void load()} className="ml-auto inline-flex items-center gap-1 rounded-none border border-[#1c2536] bg-[#0b101d] px-3 py-2.5 text-[10px] font-black text-slate-400">
           <FiRefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
         </button>
       </div>
 
       {/* ── Redemptions ──────────────────────────────────────────── */}
       {tab === "redemptions" && (
-        <section className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]">
+        <section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1c2536] p-5">
             <div>
               <h2 className="font-black text-[#f1f5f9]">Points → UC redemptions</h2>
@@ -257,7 +257,7 @@ export default function AdminReferralsPanel() {
                   <button
                     key={item}
                     onClick={() => setFilter(item)}
-                    className={`rounded-lg border px-3 py-2 text-[10px] font-black tracking-[.1em] ${
+                    className={`rounded-sm border px-3 py-2 text-[10px] font-black tracking-[.1em] ${
                       filter === item ? "border-[#65a30d] bg-[#16240f] text-[#65a30d]" : "border-[#1c2536] text-slate-400"
                     }`}
                   >
@@ -349,7 +349,7 @@ export default function AdminReferralsPanel() {
 
       {/* ── Referral tree ────────────────────────────────────────── */}
       {tab === "referrals" && (
-        <section className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]">
+        <section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
           <div className="border-b border-[#1c2536] p-5">
             <h2 className="font-black text-[#f1f5f9]">Who referred whom</h2>
             <p className="mt-1 text-xs text-slate-400">Each row is a signed-up friend and the account that referred them.</p>
@@ -395,7 +395,7 @@ export default function AdminReferralsPanel() {
 
       {/* ── Commission logs ──────────────────────────────────────── */}
       {tab === "commissions" && (
-        <section className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]">
+        <section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
           <div className="border-b border-[#1c2536] p-5">
             <h2 className="font-black text-[#f1f5f9]">Commission logs</h2>
             <p className="mt-1 text-xs text-slate-400">
@@ -453,7 +453,7 @@ export default function AdminReferralsPanel() {
       {/* ── Store items ──────────────────────────────────────────── */}
       {tab === "items" && (
         <div className="grid gap-5 xl:grid-cols-[360px_1fr]">
-          <section className="h-fit rounded-xl border border-[#1c2536] bg-[#0b101d] p-5">
+          <section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
             <h2 className="font-black text-[#f1f5f9]">{editingId ? "Edit reward" : "Add a reward"}</h2>
             <p className="mt-1 text-xs text-slate-400">Customers spend points on these packages in the Points Store.</p>
             <div className="mt-5 space-y-4">
@@ -489,13 +489,13 @@ export default function AdminReferralsPanel() {
                   {saving ? "SAVING…" : editingId ? "SAVE CHANGES" : "ADD REWARD"}
                 </button>
                 {editingId && (
-                  <button onClick={resetForm} className="rounded-xl border border-[#1c2536] px-4 py-3 text-[10px] font-black text-slate-400">CANCEL</button>
+                  <button onClick={resetForm} className="rounded-none border border-[#1c2536] px-4 py-3 text-[10px] font-black text-slate-400">CANCEL</button>
                 )}
               </div>
             </div>
           </section>
 
-          <section className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]">
+          <section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
             <div className="border-b border-[#1c2536] p-5">
               <h2 className="font-black text-[#f1f5f9]">Points store catalogue</h2>
               <p className="mt-1 text-xs text-slate-400">{items.length} rewards · {items.filter((i) => i.isActive).length} visible to customers</p>

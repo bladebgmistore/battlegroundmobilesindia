@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
-import { FiArrowLeft, FiCheck, FiCopy, FiRefreshCw, FiSearch, FiSliders, FiX, FiZoomIn } from "react-icons/fi";
+import { FiArrowLeft, FiCheck, FiCopy, FiRefreshCw, FiSearch, FiSliders, FiX, FiMaximize2 } from "react-icons/fi";
 import { formatINR, Product } from "@/lib/store-data";
 import { isVisible } from "@/lib/catalog";
 import { PriceTag } from "@/components/price-tag";
@@ -23,8 +23,6 @@ export default function AccountsPage() {
     [products],
   );
   const catalogLoaded = !loading;
-  // Disabled in admin → no products, no Checkout buttons. If the catalog API
-  // failed altogether, `error` is shown instead of an "unavailable" message.
   const unavailable = !error && categories.length > 0 && !categories.some((category) => category.slug === "accounts");
   const [query, setQuery] = useState("");
   const [maxPrice, setMaxPrice] = useState(100000);
@@ -53,13 +51,11 @@ export default function AccountsPage() {
     localStorage.setItem("bgmi-wishlist", JSON.stringify(next));
   };
 
-  // Meta Pixel: opening a listing's quick view is a product detail view.
   useEffect(() => {
     if (!selected) return;
     viewContent({ id: selected.id, name: selected.title, price: selected.price, category: selected.categorySlug });
   }, [selected]);
 
-  // Accounts never require Player UID; only UC, Super Cars and X-Suits do.
   const checkout = async (item: Product) => {
     addToCart({ id: item.id, name: item.title, price: item.price, category: item.categorySlug });
     const target = `/checkout?product=${encodeURIComponent(item.title)}&amount=${item.price}&category=accounts`;
@@ -72,193 +68,308 @@ export default function AccountsPage() {
     setTimeout(() => setCopied(false), 1400);
   };
 
+  const activeFilters = (query ? 1 : 0) + (maxPrice < 100000 ? 1 : 0);
+
   return (
     <>
       <GridBackdrop />
       <SiteHeader />
       <main>
         <PageTitle
+          index="01"
           eyebrow="PREMIUM ACCOUNT STORE"
           title="Find the account that matches your game."
           copy="Browse detailed collections at your own pace. Every listing is presented with its key inventory so you can make an informed selection before speaking with support."
         />
-        <section className="mx-auto max-w-7xl px-5 pb-20 lg:px-8">
-          <div className="flex flex-col gap-4 rounded-2xl border border-[#1c2536] bg-[#0b101d] p-4 md:flex-row md:items-center shadow-sm">
-            <div className="relative flex-1">
-              <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search XSUIT, mythic, supercar..."
-                className="h-12 w-full rounded-xl border border-[#1c2536] bg-[#0b101d] pl-11 pr-4 text-sm text-[#f1f5f9] outline-none placeholder:text-slate-400 focus:border-[#65a30d]"
-              />
+
+        <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
+          {/* ── Filter rail ────────────────────────────────────── */}
+          <div className="border border-white/[.1] bg-[#0d0e13]">
+            <div className="flex items-center justify-between border-b border-white/[.09] px-3 py-2">
+              <div className="flex items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[.18em] text-[#8a8c85]">
+                <FiSliders className="text-[11px] text-[#c8ff3d]" />
+                Filters
+                {activeFilters > 0 && (
+                  <span className="bg-[#c8ff3d] px-1.5 py-0.5 text-[8px] font-bold text-[#0a0f00]">
+                    {activeFilters}
+                  </span>
+                )}
+              </div>
+              <button
+                onClick={() => {
+                  setQuery("");
+                  setMaxPrice(100000);
+                }}
+                className="font-mono text-[9px] font-bold uppercase tracking-[.14em] text-[#5c5e58] transition-colors hover:text-[#c8ff3d]"
+              >
+                Reset
+              </button>
             </div>
-            <div className="flex items-center gap-3 rounded-xl border border-[#1c2536] bg-[#0b101d] px-4 py-2.5 md:w-[270px]">
-              <FiSliders className="text-[#65a30d]" />
-              <label className="grow text-[10px] font-bold tracking-[.12em] text-slate-400">UP TO {formatINR(maxPrice)}</label>
-              <input
-                value={maxPrice}
-                onChange={(e) => setMaxPrice(Number(e.target.value))}
-                type="range"
-                min="1000"
-                max="100000"
-                step="1000"
-                aria-label="Maximum price"
-                className="accent-[#65a30d]"
-              />
+
+            <div className="flex flex-col gap-px bg-white/[.07] md:flex-row">
+              {/* search */}
+              <div className="relative flex-1 bg-[#0d0e13]">
+                <FiSearch className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[13px] text-[#5c5e58]" />
+                <input
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search XSUIT, mythic, supercar…"
+                  className="h-12 w-full border-0 bg-transparent pl-10 pr-3 font-mono text-[12px] text-[#f4f4f2] outline-none placeholder:text-[#5c5e58]"
+                />
+              </div>
+
+              {/* price */}
+              <div className="flex items-center gap-3 bg-[#0d0e13] px-3.5 md:w-[300px]">
+                <span className="shrink-0 font-mono text-[9px] font-bold uppercase tracking-[.14em] text-[#5c5e58]">
+                  Max
+                </span>
+                <input
+                  value={maxPrice}
+                  onChange={(e) => setMaxPrice(Number(e.target.value))}
+                  type="range"
+                  min="1000"
+                  max="100000"
+                  step="1000"
+                  aria-label="Maximum price"
+                  className="h-1 flex-1 cursor-pointer appearance-none bg-white/15 accent-[#c8ff3d] outline-none"
+                />
+                <span className="w-[74px] shrink-0 text-right font-mono text-[11px] font-bold text-[#c8ff3d]">
+                  {formatINR(maxPrice)}
+                </span>
+              </div>
             </div>
-          </div>
-          <div className="mt-5 flex items-center justify-between">
-            <p className="text-xs font-bold text-slate-400">
-              <span className="text-[#65a30d]">{shown.length}</span> curated listings found
-            </p>
-            <button onClick={() => { setQuery(""); setMaxPrice(100000); }} className="text-[10px] font-bold tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">
-              RESET FILTERS
-            </button>
           </div>
 
+          {/* ── Result strip ───────────────────────────────────── */}
+          <div className="flex items-center justify-between border-x border-b border-white/[.1] px-3 py-2">
+            <p className="font-mono text-[9px] uppercase tracking-[.16em] text-[#5c5e58]">
+              <span className="text-[#c8ff3d]">{String(shown.length).padStart(2, "0")}</span> / {items.length} listings
+            </p>
+            <p className="hidden font-mono text-[9px] uppercase tracking-[.16em] text-[#5c5e58] sm:block">
+              Accounts · No UID Required
+            </p>
+          </div>
+
+          {/* ── Grid ───────────────────────────────────────────── */}
           {!catalogLoaded ? (
-            <div className="mt-7 rounded-2xl border border-dashed border-[#1c2536] bg-[#0b101d]/60 py-20 text-center" data-aos="fade-up">
-              <p className="text-lg font-black text-[#f1f5f9]">Loading live account listings…</p>
-              <p className="mt-2 text-sm text-slate-400">Only database products are shown here.</p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {Array.from({ length: 8 }).map((_, i) => (
+                <div key={i} className="border border-white/[.09] bg-[#0d0e13]">
+                  <div className="aspect-[4/3] animate-pulse bg-white/[.04]" />
+                  <div className="space-y-2 p-3.5">
+                    <div className="h-3 w-4/5 animate-pulse bg-white/[.05]" />
+                    <div className="h-2 w-3/5 animate-pulse bg-white/[.04]" />
+                    <div className="mt-3 h-9 w-full animate-pulse bg-white/[.05]" />
+                  </div>
+                </div>
+              ))}
             </div>
           ) : error ? (
-            <div className="mt-7 rounded-2xl border border-dashed border-[#1c2536] bg-[#0b101d]/60 py-20 text-center">
-              <p className="text-lg font-black text-[#f1f5f9]">Account listings could not be loaded.</p>
-              <p className="mt-2 text-sm text-slate-400">This is usually a temporary database connection issue.</p>
-              <button onClick={() => void refresh()} className="btn-outline mt-6 inline-flex items-center gap-2">
-                <FiRefreshCw /> RETRY
+            <div className="mt-8 border border-[#ff5b5b]/30 bg-[#ff5b5b]/[.04] p-6">
+              <p className="font-mono text-[9px] font-bold uppercase tracking-[.18em] text-[#ff5b5b]">
+                Listings Offline
+              </p>
+              <p className="mt-2 text-[13px] leading-6 text-[#c3c4bf]">
+                Account listings could not be loaded. This is usually a temporary database connection issue.
+              </p>
+              <button onClick={() => void refresh()} className="btn-outline mt-4">
+                <FiRefreshCw /> Retry
               </button>
             </div>
           ) : unavailable ? (
-            <div className="mt-7 rounded-2xl border border-dashed border-[#1c2536] bg-[#0b101d]/60 py-20 text-center">
-              <p className="text-lg font-black text-[#f1f5f9]">The account store is temporarily unavailable.</p>
-              <p className="mt-2 text-sm text-slate-400">Please check back soon or contact the official support desk.</p>
-              <Link href="/" className="btn-primary mt-6 inline-flex items-center gap-2"><FiArrowLeft /> BACK TO STORE</Link>
+            <div className="mt-8 border border-dashed border-white/15 px-6 py-16 text-center">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf]">
+                Store temporarily unavailable
+              </p>
+              <p className="mt-2 text-[12px] text-[#5c5e58]">
+                Please check back soon or contact the official support desk.
+              </p>
+              <Link href="/" className="btn-primary mt-6">
+                <FiArrowLeft /> Back to Store
+              </Link>
             </div>
           ) : shown.length ? (
-            <div className="mt-7 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {shown.map((item, index) => (
-                <article
-                  key={item.id}
-                  data-aos={index % 2 === 0 ? "fade-up" : "zoom-in"}
-                  data-aos-delay={Math.min(index * 70, 350)}
-                  className="group premium-card gaming-card overflow-hidden rounded-2xl"
-                >
-                  <div className="relative aspect-[1.22] overflow-hidden">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
-                    {item.badge && (
-                      <span className="absolute left-4 top-4 rounded-md bg-[#65a30d] px-2.5 py-1 text-[9px] font-bold tracking-[.14em] text-white">
-                        {item.badge}
-                      </span>
-                    )}
-                    <button
-                      onClick={() => toggleWishlist(item.id)}
-                      className={`absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-lg backdrop-blur transition ${
-                        wishlist.includes(item.id) ? "bg-[#65a30d] text-white" : "bg-[#0b101d]/90 text-[#65a30d]"
-                      }`}
-                      aria-label="Add to wishlist"
-                    >
-                      {wishlist.includes(item.id) ? <FaHeart /> : <FaRegHeart />}
-                    </button>
-                    <button
-                      onClick={() => setSelected(item)}
-                      className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-lg bg-[#0b101d]/90 px-3 py-2 text-[10px] font-bold text-[#f1f5f9] backdrop-blur"
-                    >
-                      <FiZoomIn /> QUICK VIEW
-                    </button>
-                  </div>
-                  <div className="p-5">
-                    <div className="flex justify-between gap-4">
-                      <h2 className="text-[15px] font-black leading-5 text-[#f1f5f9]">{item.title}</h2>
-                      <PriceTag price={item.price} className="shrink-0" priceClass="text-base font-black text-[#65a30d]" />
-                    </div>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {item.features.slice(0, 3).map((x) => (
-                        <span key={x} className="rounded bg-[#0f1626] px-2 py-1 text-[9px] font-bold tracking-wide text-slate-400">
-                          {x}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="mt-5 grid gap-2 sm:grid-cols-2">
-                      <AddToCartButton
-                        item={{
-                          id: item.id,
-                          title: item.title,
-                          price: item.price,
-                          image: item.image,
-                          categorySlug: item.categorySlug,
-                        }}
-                        compact
-                        label="ADD TO CART"
-                        addedLabel="ADDED"
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {shown.map((item, index) => {
+                const liked = wishlist.includes(item.id);
+                return (
+                  <motion.article
+                    key={item.id}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.3), ease: [0.2, 0.7, 0.3, 1] }}
+                    className="premium-card gaming-card group flex flex-col overflow-hidden"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden bg-[#12131a]">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
                       />
-                      <button onClick={() => checkout(item)} className="btn-primary !py-3.5 text-[11px]">
-                        PROCEED TO CHECKOUT
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/20 to-transparent" />
+
+                      {/* top strip */}
+                      <div className="absolute inset-x-0 top-0 flex items-start justify-between p-2.5">
+                        <span className="border border-white/15 bg-[#07070a]/80 px-1.5 py-0.5 font-mono text-[8px] font-bold tracking-[.14em] text-[#8a8c85] backdrop-blur">
+                          {item.id.slice(0, 5).toUpperCase()}
+                        </span>
+                        {item.badge && (
+                          <span className="bg-[#c8ff3d] px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[.14em] text-[#0a0f00]">
+                            {item.badge}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* wishlist + quick view */}
+                      <div className="absolute right-2.5 top-9 flex flex-col gap-1.5">
+                        <button
+                          onClick={() => toggleWishlist(item.id)}
+                          className={`grid h-7 w-7 place-items-center border backdrop-blur transition-colors ${
+                            liked
+                              ? "border-[#ff5b5b]/50 bg-[#ff5b5b]/15 text-[#ff5b5b]"
+                              : "border-white/15 bg-[#07070a]/80 text-[#8a8c85] hover:border-[#ff5b5b]/40 hover:text-[#ff5b5b]"
+                          }`}
+                          aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
+                        >
+                          {liked ? <FaHeart className="text-[11px]" /> : <FaRegHeart className="text-[11px]" />}
+                        </button>
+                      </div>
+
+                      <button
+                        onClick={() => setSelected(item)}
+                        className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 border border-white/15 bg-[#07070a]/85 px-2 py-1.5 font-mono text-[8px] font-bold uppercase tracking-[.14em] text-[#c3c4bf] backdrop-blur transition-colors hover:border-[#c8ff3d]/50 hover:text-[#c8ff3d]"
+                      >
+                        <FiMaximize2 className="text-[10px]" /> Quick View
                       </button>
+
+                      <div className="absolute bottom-0 right-0 border-l border-t border-white/15 bg-[#07070a]/92 px-2.5 py-1.5 backdrop-blur">
+                        <PriceTag price={item.price} align="start" priceClass="font-mono text-[14px] font-bold text-[#c8ff3d]" />
+                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
+
+                    <div className="flex flex-1 flex-col p-3.5">
+                      <h2 className="line-clamp-2 min-h-[36px] text-[13px] font-bold leading-[1.35] text-[#f4f4f2]">
+                        {item.title}
+                      </h2>
+
+                      <div className="mt-2.5 flex flex-wrap gap-1">
+                        {item.features.slice(0, 3).map((x) => (
+                          <span
+                            key={x}
+                            className="line-clamp-1 max-w-full border border-white/[.09] px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[.06em] text-[#8a8c85]"
+                          >
+                            {x}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="mt-auto grid grid-cols-[1fr_1.35fr] gap-1.5 pt-3.5">
+                        <AddToCartButton
+                          item={{
+                            id: item.id,
+                            title: item.title,
+                            price: item.price,
+                            image: item.image,
+                            categorySlug: item.categorySlug,
+                          }}
+                          compact
+                          label="Add"
+                          addedLabel="Added"
+                        />
+                        <button onClick={() => checkout(item)} className="btn-primary !px-2">
+                          Checkout
+                        </button>
+                      </div>
+                    </div>
+                  </motion.article>
+                );
+              })}
             </div>
           ) : (
-            <div className="mt-7 rounded-2xl border border-dashed border-[#1c2536] bg-[#0b101d]/60 py-20 text-center">
-              <p className="text-lg font-black text-[#f1f5f9]">No listings match that search.</p>
-              <p className="mt-2 text-sm text-slate-400">Try widening the price filter or searching another collection.</p>
+            <div className="mt-8 border border-dashed border-white/15 px-6 py-16 text-center">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf]">
+                No listings match
+              </p>
+              <p className="mt-2 text-[12px] text-[#5c5e58]">
+                Try widening the price filter or searching another collection.
+              </p>
+              <button
+                onClick={() => {
+                  setQuery("");
+                  setMaxPrice(100000);
+                }}
+                className="btn-outline mt-5"
+              >
+                Clear filters
+              </button>
             </div>
           )}
         </section>
       </main>
       <SiteFooter />
 
+      {/* ── Quick view modal ─────────────────────────────────── */}
       <AnimatePresence>
         {selected && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 grid place-items-center bg-black/45 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-[#07070a]/85 p-4 backdrop-blur-md"
             onMouseDown={() => setSelected(null)}
           >
             <motion.div
-              initial={{ scale: 0.96, y: 10 }}
+              initial={{ scale: 0.985, y: 12 }}
               animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.96, y: 10 }}
+              exit={{ scale: 0.985, y: 12 }}
+              transition={{ duration: 0.28, ease: [0.2, 0.7, 0.3, 1] }}
               onMouseDown={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-4xl overflow-auto rounded-2xl border border-[#1c2536] bg-[#0b101d] p-3 shadow-2xl"
+              className="relative my-auto w-full max-w-5xl border border-white/[.14] bg-[#0d0e13]"
             >
+              <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#c8ff3d]" />
+              <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#c8ff3d]" />
+
               <button
                 onClick={() => setSelected(null)}
-                className="absolute right-5 top-5 z-10 grid h-9 w-9 place-items-center rounded-full bg-[#0f1626] text-lg text-[#cbd5e1]"
+                className="absolute right-3 top-3 z-10 grid h-8 w-8 place-items-center border border-white/15 bg-[#07070a]/85 text-[#c3c4bf] backdrop-blur transition-colors hover:border-[#ff5b5b]/50 hover:text-[#ff5b5b]"
+                aria-label="Close"
               >
                 <FiX />
               </button>
-              <div className="grid md:grid-cols-2">
-                <div className="relative min-h-[300px] overflow-hidden rounded-xl">
+
+              <div className="grid md:grid-cols-[1.05fr_.95fr]">
+                <div className="relative aspect-[4/3] overflow-hidden border-b border-white/[.09] md:aspect-auto md:border-b-0 md:border-r">
                   <img src={selected.image} alt={selected.title} className="absolute inset-0 h-full w-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b101d]/60 via-[#0b101d]/20 to-transparent" />
-                  <div className="absolute bottom-5 left-5 rounded-xl bg-[#0b101d]/85 px-3 py-2 backdrop-blur"><PriceTag price={selected.price} align="start" priceClass="text-2xl font-black text-[#f1f5f9]" /></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d0e13] via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-3 border border-white/15 bg-[#07070a]/90 px-3 py-2 backdrop-blur">
+                    <p className="font-mono text-[7.5px] uppercase tracking-[.2em] text-[#5c5e58]">Price</p>
+                    <PriceTag price={selected.price} align="start" priceClass="mt-0.5 font-display text-[20px] font-black text-[#c8ff3d]" />
+                  </div>
                 </div>
-                <div className="p-6">
-                  <p className="text-[10px] font-bold tracking-[.16em] text-[#65a30d]">ACCOUNT INVENTORY</p>
-                  <h2 className="mt-3 text-2xl font-black leading-7 text-[#f1f5f9]">{selected.title}</h2>
-                  <div className="mt-5 grid gap-2">
+
+                <div className="p-5 sm:p-6">
+                  <div className="flex items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[.18em] text-[#c8ff3d]">
+                    <span className="h-px w-5 bg-[#c8ff3d]" />
+                    Account Inventory
+                  </div>
+                  <h2 className="mt-3 font-display text-[20px] font-black uppercase leading-[1.05] tracking-[-.02em] text-[#f4f4f2]">
+                    {selected.title}
+                  </h2>
+
+                  <div className="mt-5 border-t border-white/[.09]">
                     {selected.features.map((f) => (
-                      <p key={f} className="flex items-start gap-2 text-xs leading-5 text-slate-400">
-                        <FiCheck className="mt-0.5 shrink-0 text-[#0e9f6e]" />
+                      <p key={f} className="flex items-start gap-2 border-b border-white/[.09] py-2 text-[12px] leading-5 text-[#c3c4bf]">
+                        <FiCheck className="mt-0.5 shrink-0 text-[11px] text-[#3ddc97]" />
                         {f}
                       </p>
                     ))}
                   </div>
-                  <div className="mt-7 grid gap-3 sm:grid-cols-3">
-                    <button onClick={copy} className="inline-flex items-center justify-center gap-2 rounded-xl btn-outline py-3 text-[10px]">
-                      <FiCopy />
-                      {copied ? "LINK COPIED" : "COPY LINK"}
+
+                  <div className="mt-5 grid gap-2 sm:grid-cols-3">
+                    <button onClick={copy} className="btn-outline !px-2">
+                      <FiCopy className="text-[11px]" />
+                      <span className="text-[9px]">{copied ? "Copied" : "Copy"}</span>
                     </button>
                     <AddToCartButton
                       item={{
@@ -269,12 +380,12 @@ export default function AccountsPage() {
                         categorySlug: selected.categorySlug,
                       }}
                       compact
-                      label="ADD TO CART"
-                      addedLabel="ADDED"
+                      label="Add"
+                      addedLabel="Added"
                       openDrawer
                     />
-                    <button onClick={() => checkout(selected)} className="btn-primary py-3 text-[10px]">
-                      CHECKOUT NOW
+                    <button onClick={() => checkout(selected)} className="btn-primary !px-2">
+                      Checkout
                     </button>
                   </div>
                 </div>

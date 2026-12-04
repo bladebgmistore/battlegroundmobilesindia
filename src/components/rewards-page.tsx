@@ -65,16 +65,17 @@ export default function RewardsPage() {
       <SiteHeader />
       <main>
         <PageTitle
+          index="04"
           eyebrow="POINTS STORE"
           title="Redeem points for UC"
           copy="Turn your referral points into UC. Pick a package, enter your BGMI character ID and our team delivers the UC to that account."
         />
 
-        <section className="mx-auto max-w-7xl px-5 pb-20 lg:px-8">
+        <section className="mx-auto max-w-[1400px] px-5 pb-20 lg:px-8">
           {/* ── Balance ──────────────────────────────────────────── */}
           <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div className="premium-card flex flex-wrap items-center gap-6 rounded-2xl border border-[#1c2536] bg-[#0b101d] p-6">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#2a1f08] text-2xl text-[#b7791f]">
+            <div className="premium-card flex flex-wrap items-center gap-6 rounded-none border border-[#1c2536] bg-[#0b101d] p-6">
+              <span className="grid h-14 w-14 place-items-center rounded-none bg-[#2a1f08] text-2xl text-[#b7791f]">
                 <FaBolt />
               </span>
               <div>
@@ -93,16 +94,16 @@ export default function RewardsPage() {
           </div>
 
           {notice && (
-            <div className="mt-6 flex items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-bold text-emerald-400">
+            <div className="mt-6 flex items-start gap-3 rounded-none border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-bold text-emerald-400">
               <FiCheckCircle className="mt-0.5 shrink-0 text-base" />
               <span className="flex-1">{notice}</span>
               <button onClick={() => setNotice("")} aria-label="Dismiss" className="text-emerald-400"><FiX /></button>
             </div>
           )}
           {error && (
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-400">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-none border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-400">
               <span>{error}</span>
-              <button onClick={refresh} className="inline-flex items-center gap-1 rounded-lg border border-amber-300 px-3 py-1.5 text-[10px] font-black">
+              <button onClick={refresh} className="inline-flex items-center gap-1 rounded-sm border border-amber-300 px-3 py-1.5 text-[10px] font-black">
                 <FiRefreshCw /> TRY AGAIN
               </button>
             </div>
@@ -113,7 +114,7 @@ export default function RewardsPage() {
             {loading && items.length === 0 ? (
               <div className="grid place-items-center py-20"><div className="spinner" /></div>
             ) : items.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#2a3648] bg-[#0b101d]/60 py-20 text-center">
+              <div className="rounded-none border border-dashed border-[#2a3648] bg-[#0b101d]/60 py-20 text-center">
                 <p className="text-lg font-black text-[#f1f5f9]">No rewards are live right now.</p>
                 <p className="mt-2 text-sm text-slate-400">Check back soon — new UC packages are added regularly.</p>
               </div>
@@ -146,7 +147,7 @@ export default function RewardsPage() {
                             REDEEM <FiArrowRight />
                           </button>
                         ) : (
-                          <span className="rounded-lg bg-[#0f1626] px-3 py-2 text-[10px] font-black tracking-[.1em] text-slate-400">
+                          <span className="rounded-sm bg-[#0f1626] px-3 py-2 text-[10px] font-black tracking-[.1em] text-slate-400">
                             NEED {formatPoints(missing)} MORE
                           </span>
                         )}
@@ -159,7 +160,7 @@ export default function RewardsPage() {
           </div>
 
           {/* ── My redemptions ───────────────────────────────────── */}
-          <section className="mt-12 overflow-hidden rounded-2xl border border-[#1c2536] bg-[#0b101d]">
+          <section className="mt-12 overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
             <div className="flex items-center justify-between border-b border-[#0f1626] p-5">
               <h2 className="font-black text-[#f1f5f9]">My redemptions</h2>
               <span className="text-[10px] font-bold text-slate-400">{redemptions.length} REQUESTS</span>
@@ -323,7 +324,7 @@ function RedeemDialog({
         aria-modal="true"
         aria-labelledby="redeem-title"
         onClick={(event) => event.stopPropagation()}
-        className="modal-card w-full max-w-md rounded-2xl border border-[#1c2536] bg-[#0b101d] p-6 shadow-[0_30px_80px_rgba(0,0,0,.3)]"
+        className="modal-card w-full max-w-md rounded-none border border-[#1c2536] bg-[#0b101d] p-6 shadow-[0_30px_80px_rgba(0,0,0,.3)]"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -335,7 +336,7 @@ function RedeemDialog({
           <button onClick={onClose} aria-label="Close" className="text-slate-400"><FiX /></button>
         </div>
 
-        <div className="mt-5 rounded-xl border border-[#1c2536] bg-[#0f1626] p-4 text-xs leading-5 text-[#cbd5e1]">
+        <div className="mt-5 rounded-none border border-[#1c2536] bg-[#0f1626] p-4 text-xs leading-5 text-[#cbd5e1]">
           <div className="flex justify-between"><span>Points now</span><b>{formatPoints(balance)}</b></div>
           <div className="flex justify-between"><span>Points spent</span><b>−{formatPoints(item.pointsCost)}</b></div>
           <div className="mt-2 flex justify-between border-t border-[#1c2536] pt-2"><span>Points left</span><b>{formatPoints(remaining)}</b></div>
@@ -359,7 +360,7 @@ function RedeemDialog({
           {(verify === "soft" || verify === "error") && <span className={verify === "error" ? "text-red-400" : "text-amber-400"}>{verifyMessage}</span>}
         </p>
 
-        {formError && <p className="mt-3 rounded-lg bg-red-500/10 px-3 py-2 text-xs font-bold text-red-400">{formError}</p>}
+        {formError && <p className="mt-3 rounded-sm bg-red-500/10 px-3 py-2 text-xs font-bold text-red-400">{formError}</p>}
 
         <div className="mt-6 flex flex-col gap-2 sm:flex-row">
           <button onClick={onClose} className="btn-outline flex-1 justify-center py-3 text-xs font-black tracking-[.12em]">CANCEL</button>

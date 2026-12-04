@@ -51,7 +51,7 @@ export function UserNav() {
 
   if (loading) {
     return (
-      <span className="grid h-9 w-9 place-items-center rounded-lg border border-[#1c2536] text-slate-500">
+      <span className="grid h-9 w-9 place-items-center rounded-sm border border-[#1c2536] text-slate-500">
         <FiRefreshCw className="animate-spin text-sm" />
       </span>
     );
@@ -63,7 +63,7 @@ export function UserNav() {
       <div className="hidden items-center gap-2 sm:flex">
         <Link
           href="/login?next=/dashboard"
-          className="flex items-center gap-1.5 rounded-xl border border-[#1c2536] bg-[#0b101d] px-3.5 py-2 text-xs font-black tracking-[.08em] text-[#f1f5f9] shadow-sm transition hover:border-[#65a30d] hover:shadow-md"
+          className="flex items-center gap-1.5 rounded-none border border-[#1c2536] bg-[#0b101d] px-3.5 py-2 text-xs font-black tracking-[.08em] text-[#f1f5f9] shadow-sm transition hover:border-[#65a30d] hover:shadow-md"
         >
           <FcGoogle className="text-base" /> LOGIN
         </Link>
@@ -78,7 +78,7 @@ export function UserNav() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-xl border border-[#1c2536] bg-[#0b101d] px-3 py-2 text-xs font-bold text-[#cbd5e1] transition hover:border-[#65a30d] hover:text-[#65a30d]"
+        className="flex items-center gap-2 rounded-none border border-[#1c2536] bg-[#0b101d] px-3 py-2 text-xs font-bold text-[#cbd5e1] transition hover:border-[#65a30d] hover:text-[#65a30d]"
       >
         {user.picture ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -93,7 +93,7 @@ export function UserNav() {
       {open && (
         <>
           <div className="fixed inset-0 z-30" onClick={close} />
-          <div className="absolute right-0 z-40 mt-2 w-60 overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d] shadow-xl">
+          <div className="absolute right-0 z-40 mt-2 w-60 overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d] shadow-xl">
             <div className="border-b border-[#0f1626] px-4 py-3">
               <p className="text-sm font-extrabold text-[#f1f5f9]">{user.name}</p>
               <p className="mt-0.5 truncate text-xs text-slate-400">{user.email}</p>

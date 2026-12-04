@@ -53,7 +53,7 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-[#1c2536] bg-[#0b101d] p-6">
+      <div className="rounded-none border border-[#1c2536] bg-[#0b101d] p-6">
         <div className="flex items-center gap-2 text-[#65a30d]">
           <FiShield />
           <p className="text-[10px] font-black tracking-[.14em]">ACCESS CONTROL</p>
@@ -65,12 +65,12 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
           The owner role itself comes from the <code className="rounded bg-[#0f1626] px-1">OWNER_EMAIL</code>{" "}
           environment variable and can never be edited from the UI.
         </p>
-        <p className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#16240f] px-3 py-2 text-xs font-black text-[#65a30d]">
+        <p className="mt-4 inline-flex items-center gap-2 rounded-sm bg-[#16240f] px-3 py-2 text-xs font-black text-[#65a30d]">
           OWNER: {ownerEmail}
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]">
+      <div className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
         <div className="flex items-center justify-between border-b border-[#1c2536] p-5">
           <h2 className="flex items-center gap-2 font-black text-[#f1f5f9]">
             <FiUsers className="text-[#65a30d]" /> Signed-in users

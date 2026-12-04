@@ -161,7 +161,7 @@ export default function WhatsappPrompt() {
         aria-modal="true"
         aria-labelledby="whatsapp-prompt-title"
         onClick={(event) => event.stopPropagation()}
-        className="my-auto w-full max-w-md overflow-hidden rounded-2xl border border-[#1c2536] bg-[#0b101d] shadow-[0_30px_80px_rgba(0,0,0,.3)]"
+        className="my-auto w-full max-w-md overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d] shadow-[0_30px_80px_rgba(0,0,0,.3)]"
       >
         <div className="relative bg-gradient-to-br from-[#65a30d] to-[#84cc16] p-6 text-white">
           {!saved && (
@@ -174,7 +174,7 @@ export default function WhatsappPrompt() {
               <FiX />
             </button>
           )}
-          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#0b101d]/15 text-2xl">
+          <span className="grid h-12 w-12 place-items-center rounded-none bg-[#0b101d]/15 text-2xl">
             <FaWhatsapp />
           </span>
           <p className="mt-4 text-[10px] font-black tracking-[.22em] text-[#ffd76a]">
@@ -191,7 +191,7 @@ export default function WhatsappPrompt() {
 
         <div className="space-y-4 p-6">
           {saved ? (
-            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center">
+            <div className="rounded-none border border-emerald-500/30 bg-emerald-500/10 p-4 text-center">
               <FiCheckCircle className="mx-auto text-2xl text-[#0e9f6e]" />
               <p className="mt-2 text-sm font-black text-[#f1f5f9]">WhatsApp number saved</p>
               <p className="mt-1 font-mono text-sm font-bold text-[#0e9f6e]">{saved}</p>
@@ -232,7 +232,7 @@ export default function WhatsappPrompt() {
               </div>
 
               {error && (
-                <p className="flex items-center gap-2 rounded-lg bg-red-500/10 px-3 py-2 text-[11px] font-bold text-red-400">
+                <p className="flex items-center gap-2 rounded-sm bg-red-500/10 px-3 py-2 text-[11px] font-bold text-red-400">
                   <FiAlertCircle /> {error}
                 </p>
               )}

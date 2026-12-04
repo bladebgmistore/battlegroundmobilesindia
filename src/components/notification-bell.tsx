@@ -159,7 +159,7 @@ export function NotificationBell() {
   if (signedIn === false) return null;
   if (signedIn === null) {
     return (
-      <span className="grid h-9 w-9 place-items-center rounded-lg border border-[#1c2536] text-[#e2e8f0]" aria-hidden>
+      <span className="grid h-9 w-9 place-items-center rounded-sm border border-[#1c2536] text-[#e2e8f0]" aria-hidden>
         <FiBell />
       </span>
     );
@@ -171,7 +171,7 @@ export function NotificationBell() {
         type="button"
         onClick={toggle}
         aria-label="Notifications"
-        className="relative grid h-9 w-9 place-items-center rounded-lg border border-[#1c2536] bg-[#0b101d] text-[#cbd5e1] transition hover:border-[#65a30d] hover:text-[#65a30d]"
+        className="relative grid h-9 w-9 place-items-center rounded-sm border border-[#1c2536] bg-[#0b101d] text-[#cbd5e1] transition hover:border-[#65a30d] hover:text-[#65a30d]"
       >
         <FiBell />
         {unreadCount > 0 && (
@@ -182,7 +182,7 @@ export function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-[min(22rem,calc(100vw-2.5rem))] overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d] shadow-xl">
+        <div className="absolute right-0 z-50 mt-2 w-[min(22rem,calc(100vw-2.5rem))] overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d] shadow-xl">
           <div className="flex items-center justify-between border-b border-[#0f1626] px-4 py-3">
             <p className="text-sm font-extrabold text-[#f1f5f9]">Notifications</p>
             {unreadCount > 0 ? (
@@ -211,7 +211,7 @@ export function NotificationBell() {
                 const label = n.type === "announcement" && n.badge ? n.badge.toUpperCase() : meta.label;
                 const inner = (
                   <div className={`flex gap-3 px-4 py-3 transition hover:bg-[#0f1626] ${n.isRead ? "" : "bg-[#0f1626]"}`}>
-                    <span className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg ${meta.className.replace(/bg-\[[^\]]+\]\s*/, "bg-[#0f1626] ")} text-[#65a30d]`}>
+                    <span className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-sm ${meta.className.replace(/bg-\[[^\]]+\]\s*/, "bg-[#0f1626] ")} text-[#65a30d]`}>
                       <Icon className="text-sm" />
                     </span>
                     <div className="min-w-0 flex-1">

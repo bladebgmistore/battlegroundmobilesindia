@@ -130,7 +130,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
   return (
     <div className="grid gap-5 xl:grid-cols-[.8fr_1.2fr]">
       {/* Composer */}
-      <section className="h-fit rounded-xl border border-[#1c2536] bg-[#0b101d] p-5">
+      <section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
         <div className="flex items-center gap-2 text-[#65a30d]">
           <FiRadio />
           <p className="text-[10px] font-black tracking-[.14em]">BROADCAST</p>
@@ -154,7 +154,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
                   key={b}
                   type="button"
                   onClick={() => setBadge(b)}
-                  className={`rounded-xl border px-3 py-2.5 text-[10px] font-black transition ${badge === b ? "border-[#65a30d] bg-[#65a30d] text-white shadow-[0_6px_18px_rgba(101,163,13,.25)]" : "border-[#1c2536] bg-[#0b101d] text-slate-400 hover:text-[#f1f5f9]"}`}
+                  className={`rounded-none border px-3 py-2.5 text-[10px] font-black transition ${badge === b ? "border-[#65a30d] bg-[#65a30d] text-white shadow-[0_6px_18px_rgba(101,163,13,.25)]" : "border-[#1c2536] bg-[#0b101d] text-slate-400 hover:text-[#f1f5f9]"}`}
                 >
                   {b.toUpperCase()}
                 </button>
@@ -166,14 +166,14 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
               <button
                 type="button"
                 onClick={() => setTarget("all")}
-                className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-[10px] font-black transition ${target === "all" ? "border-[#65a30d] bg-[#65a30d] text-white" : "border-[#1c2536] bg-[#0b101d] text-slate-400 hover:text-[#f1f5f9]"}`}
+                className={`inline-flex items-center justify-center gap-1.5 rounded-none border px-3 py-2.5 text-[10px] font-black transition ${target === "all" ? "border-[#65a30d] bg-[#65a30d] text-white" : "border-[#1c2536] bg-[#0b101d] text-slate-400 hover:text-[#f1f5f9]"}`}
               >
                 <FiUsers /> ALL USERS
               </button>
               <button
                 type="button"
                 onClick={() => setTarget("user")}
-                className={`rounded-xl border px-3 py-2.5 text-[10px] font-black transition ${target === "user" ? "border-[#65a30d] bg-[#65a30d] text-white" : "border-[#1c2536] bg-[#0b101d] text-slate-400 hover:text-[#f1f5f9]"}`}
+                className={`rounded-none border px-3 py-2.5 text-[10px] font-black transition ${target === "user" ? "border-[#65a30d] bg-[#65a30d] text-white" : "border-[#1c2536] bg-[#0b101d] text-slate-400 hover:text-[#f1f5f9]"}`}
               >
                 SPECIFIC USER
               </button>
@@ -187,7 +187,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
               </select>
             </label>
           )}
-          {error && <p className="rounded-lg bg-red-500/10 px-3 py-2 text-[11px] font-bold text-red-400">{error}</p>}
+          {error && <p className="rounded-sm bg-red-500/10 px-3 py-2 text-[11px] font-bold text-red-400">{error}</p>}
           <button onClick={() => void publish()} disabled={publishing} className="admin-primary">
             {publishing ? <FiRefreshCw className="animate-spin" /> : <FiPlus />} {publishing ? "PUBLISHING…" : "PUBLISH ANNOUNCEMENT"}
           </button>
@@ -195,7 +195,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
       </section>
 
       {/* Broadcast log */}
-      <section className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]">
+      <section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
         <div className="flex items-center justify-between border-b border-[#1c2536] p-5">
           <div>
             <h2 className="font-black text-[#f1f5f9]">Announcement Log</h2>
@@ -209,7 +209,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#16240f] text-[#65a30d]"><FiBell /></span>
+                    <span className="grid h-8 w-8 place-items-center rounded-sm bg-[#16240f] text-[#65a30d]"><FiBell /></span>
                     <p className="text-sm font-black text-[#f1f5f9]">{a.title}</p>
                     <span className={`rounded-full border px-2 py-0.5 text-[9px] font-black uppercase ${BADGE_STYLE[a.badge] ?? BADGE_STYLE.General}`}>{a.badge}</span>
                     <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[9px] font-black ${a.target === "all" ? "border-[#65a30d]/30 bg-[#16240f] text-[#65a30d]" : "border-[#1c2536] bg-[#0f1626] text-slate-400"}`}>

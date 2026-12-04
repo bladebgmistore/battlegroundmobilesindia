@@ -127,7 +127,7 @@ export default function PaymentPage() {
     <>
       <GridBackdrop />
       <SiteHeader />
-      <main className="mx-auto max-w-6xl px-5 py-10 lg:px-8 lg:py-14">
+      <main className="mx-auto max-w-[1400px] px-5 py-10 lg:px-8 lg:py-14">
         <Link href="/" className="inline-flex items-center gap-2 text-[10px] font-black tracking-[.12em] text-slate-400 transition-colors hover:text-[#f1f5f9]">
           <FiArrowLeft /> BACK TO HOME
         </Link>
@@ -136,7 +136,7 @@ export default function PaymentPage() {
           {/* Left: QR */}
           <div className="premium-card fade-in p-6 sm:p-8">
             <div className="flex items-center gap-3">
-              <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#16240f] text-[#65a30d]"><FiCreditCard className="text-xl" /></div>
+              <div className="grid h-10 w-10 place-items-center rounded-none bg-[#16240f] text-[#65a30d]"><FiCreditCard className="text-xl" /></div>
               <div>
                 <p className="text-[10px] font-black tracking-[.15em] text-[#65a30d]">SECURE UPI PAYMENT</p>
                 <h1 className="text-xl font-black text-[#f1f5f9]">Scan & Pay {formatINR(amount)}</h1>
@@ -144,17 +144,17 @@ export default function PaymentPage() {
             </div>
 
             <div className="mt-6 flex flex-col items-center">
-              <div className="rounded-2xl border border-[#1c2536] bg-[#0b101d] p-4 shadow-[0_10px_36px_rgba(101,163,13,.12)]">
+              <div className="rounded-none border border-[#1c2536] bg-[#0b101d] p-4 shadow-[0_10px_36px_rgba(101,163,13,.12)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={qrUrl} alt={`UPI QR for ${formatINR(amount)}`} width={280} height={280} className="h-[280px] w-[280px] object-contain" />
               </div>
               <p className="mt-4 flex items-center gap-2 rounded-full bg-[#16240f] px-3 py-1.5 text-[10px] font-black tracking-wide text-[#65a30d]"><FiClock /> QR valid for this order • Amount fixed</p>
 
-              <div className="mt-6 w-full rounded-xl border border-[#1c2536] bg-[#0f1626] p-4">
+              <div className="mt-6 w-full rounded-none border border-[#1c2536] bg-[#0f1626] p-4">
                 <p className="text-[10px] font-black tracking-[.12em] text-slate-400">UPI ID</p>
                 <div className="mt-2 flex items-center justify-between gap-3">
                   <p className="truncate font-mono text-sm font-black text-[#f1f5f9]">{upiId}</p>
-                  <button onClick={copyUpi} className="inline-flex items-center gap-1.5 rounded-lg border border-[#1c2536] bg-[#0b101d] px-3 py-2 text-[10px] font-black text-[#f1f5f9] transition-colors hover:border-[#65a30d] hover:bg-[#0f1626]">
+                  <button onClick={copyUpi} className="inline-flex items-center gap-1.5 rounded-sm border border-[#1c2536] bg-[#0b101d] px-3 py-2 text-[10px] font-black text-[#f1f5f9] transition-colors hover:border-[#65a30d] hover:bg-[#0f1626]">
                     <FiCopy /> {copied ? "COPIED" : "COPY"}
                   </button>
                 </div>
@@ -185,7 +185,7 @@ export default function PaymentPage() {
             <div className="premium-card slide-up p-6">
               <p className="text-[10px] font-bold tracking-[.15em] text-[#65a30d]">ORDER CONFIRMED</p>
               <h2 className="mt-3 text-2xl font-black leading-6 text-[#f1f5f9]">{product}</h2>
-              <div className="mt-5 space-y-2.5 rounded-xl border border-[#1c2536] bg-[#0f1626] p-4 text-sm">
+              <div className="mt-5 space-y-2.5 rounded-none border border-[#1c2536] bg-[#0f1626] p-4 text-sm">
                 <div className="flex justify-between"><span className="text-slate-400">Order ID</span><span className="font-mono font-black text-[#65a30d]">{orderCode}</span></div>
                 <div className="flex justify-between"><span className="text-slate-400">Product</span><span className="font-bold text-[#f1f5f9] text-right max-w-[60%] truncate">{product}</span></div>
                 {uid && <div className="flex justify-between"><span className="text-slate-400">BGMI UID</span><span className="font-mono font-black text-[#65a30d]">{uid}</span></div>}
@@ -196,7 +196,7 @@ export default function PaymentPage() {
                 <div className="flex justify-between text-base"><span className="font-bold text-[#f1f5f9]">Payable</span><span className="text-xl font-black text-[#65a30d]">{formatINR(amount)}</span></div>
               </div>
 
-              <div className="mt-5 rounded-xl border border-[#1c2536] bg-[#0f1626] p-4">
+              <div className="mt-5 rounded-none border border-[#1c2536] bg-[#0f1626] p-4">
                 <p className="flex items-center gap-2 text-xs font-black text-[#65a30d]"><FiShield /> HOW TO PAY</p>
                 <ol className="mt-3 list-decimal list-inside space-y-2 text-xs leading-5 text-[#cbd5e1]">
                   <li>Open any UPI app (GPay / PhonePe / Paytm)</li>
@@ -209,7 +209,7 @@ export default function PaymentPage() {
 
               {/* UPI transaction reference (UTR) — required for UC orders so the
                   admin can reconcile the payment in the UC Orders desk. */}
-              <div className="mt-5 rounded-xl border border-[#1c2536] bg-[#0b101d] p-4">
+              <div className="mt-5 rounded-none border border-[#1c2536] bg-[#0b101d] p-4">
                 <label htmlFor="transaction-ref" className="flex flex-wrap items-center gap-2 text-[10px] font-black tracking-wide text-[#65a30d]">
                   <FiCreditCard /> TRANSACTION ID / UTR
                   {isUcOrder ? <span className="text-red-500">*REQUIRED</span> : <span className="font-bold text-slate-500">(OPTIONAL)</span>}
@@ -221,7 +221,7 @@ export default function PaymentPage() {
                   inputMode="text"
                   autoComplete="off"
                   placeholder="e.g. 412345678901"
-                  className="mt-2 w-full rounded-xl border border-[#1c2536] px-3.5 py-3 font-mono text-sm font-bold text-[#f1f5f9] outline-none transition focus:border-[#65a30d]"
+                  className="mt-2 w-full rounded-none border border-[#1c2536] px-3.5 py-3 font-mono text-sm font-bold text-[#f1f5f9] outline-none transition focus:border-[#65a30d]"
                 />
                 <p className="mt-2 text-[10px] leading-4 text-slate-500">
                   Copy the 12-digit reference from your UPI app (GPay / PhonePe / Paytm) — found in the payment details of the transaction.
@@ -229,16 +229,16 @@ export default function PaymentPage() {
               </div>
 
               {/* Screenshot upload — REQUIRED to unlock the paid button */}
-              <div className={`mt-5 rounded-xl border p-4 transition-colors duration-300 ${screenshotUploaded ? "border-[#134e3a] bg-[#0c231b]" : "border-[#1c2536] bg-[#0b101d]"}`}>
+              <div className={`mt-5 rounded-none border p-4 transition-colors duration-300 ${screenshotUploaded ? "border-[#134e3a] bg-[#0c231b]" : "border-[#1c2536] bg-[#0b101d]"}`}>
                 <p className="flex items-center gap-2 text-[10px] font-black tracking-wide text-[#65a30d]">
                   <FiUpload /> UPLOAD PAYMENT SCREENSHOT <span className="text-red-500">*REQUIRED</span>
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-3">
                   {screenshot && (
                     /* eslint-disable-next-line @next/next/no-img-element */
-                    <img src={screenshot} alt="Payment screenshot preview" className="fade-in h-16 w-16 rounded-lg border border-[#1c2536] object-cover" />
+                    <img src={screenshot} alt="Payment screenshot preview" className="fade-in h-16 w-16 rounded-sm border border-[#1c2536] object-cover" />
                   )}
-                  <label className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-4 py-3 text-xs font-bold transition-all duration-200 ${uploadState === "compressing" || uploadState === "uploading" ? "border-[#1c2536] bg-[#0f1626] text-slate-500" : "border-[#1c2536] text-[#65a30d] hover:border-[#65a30d] hover:bg-[#0f1626]"}`}>
+                  <label className={`inline-flex cursor-pointer items-center gap-2 rounded-sm border px-4 py-3 text-xs font-bold transition-all duration-200 ${uploadState === "compressing" || uploadState === "uploading" ? "border-[#1c2536] bg-[#0f1626] text-slate-500" : "border-[#1c2536] text-[#65a30d] hover:border-[#65a30d] hover:bg-[#0f1626]"}`}>
                     {uploadState === "compressing" || uploadState === "uploading" ? <FiLoader className="animate-spin" /> : <FiUpload />}
                     {uploadState === "compressing" ? "COMPRESSING…" : uploadState === "uploading" ? "UPLOADING…" : screenshotUploaded ? "CHANGE IMAGE" : "CHOOSE IMAGE"}
                     <input
@@ -259,7 +259,7 @@ export default function PaymentPage() {
                   )}
                 </div>
                 {uploadState === "error" && uploadError && (
-                  <p className="fade-in mt-3 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-[11px] font-semibold text-red-400">{uploadError}</p>
+                  <p className="fade-in mt-3 rounded-sm border border-red-500/30 bg-red-500/10 px-3 py-2 text-[11px] font-semibold text-red-400">{uploadError}</p>
                 )}
                 {!screenshotUploaded && uploadState !== "error" && (
                   <p className="mt-3 text-[10px] leading-4 text-slate-500">Image is auto-compressed under 2 MB in your browser before upload. The <b>I Have Paid</b> button unlocks after a successful upload.</p>
@@ -269,7 +269,7 @@ export default function PaymentPage() {
               <button
                 onClick={handlePaid}
                 disabled={!canConfirm || busy}
-                className={`mt-5 flex w-full items-center justify-center gap-2 rounded-xl py-4 text-sm font-black tracking-wide transition-all duration-300 ${
+                className={`mt-5 flex w-full items-center justify-center gap-2 rounded-none py-4 text-sm font-black tracking-wide transition-all duration-300 ${
                   canConfirm
                     ? "bg-[#65a30d] text-white shadow-[0_10px_26px_rgba(101,163,13,.28)] hover:-translate-y-0.5 hover:bg-[#4d7c0f]"
                     : "cursor-not-allowed bg-white/[.08] text-slate-500"
@@ -301,7 +301,7 @@ export default function PaymentPage() {
 
         {showPaidModal && (
           <div className="modal-overlay fixed inset-0 z-50 grid place-items-center bg-black/60 p-4 backdrop-blur-sm" onClick={() => setShowPaidModal(false)}>
-            <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-md rounded-2xl border border-[#1c2536] bg-[#0b101d] p-6 text-center shadow-[0_30px_80px_rgba(0,0,0,.25)]">
+            <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-md rounded-none border border-[#1c2536] bg-[#0b101d] p-6 text-center shadow-[0_30px_80px_rgba(0,0,0,.25)]">
               <button onClick={() => setShowPaidModal(false)} aria-label="Close" className="ml-auto grid h-8 w-8 place-items-center rounded-full text-slate-500 transition-colors hover:bg-[#0f1626] hover:text-[#f1f5f9]"><FiX /></button>
               <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#0e9f6e]/12 text-2xl text-[#0e9f6e]"><FiCheckCircle /></div>
               <h3 className="mt-4 text-xl font-black text-[#f1f5f9]">
@@ -313,7 +313,7 @@ export default function PaymentPage() {
                   : <>Your order <b className="text-[#f1f5f9]">{orderCode}</b> for <b className="text-[#f1f5f9]">{formatINR(amount)}</b> has been saved with your payment screenshot. Admin verification will happen shortly before delivery.</>}
               </p>
               {isUcOrder && (
-                <p className="mt-3 rounded-lg border border-[#16240f] bg-[#0f1626] px-3 py-2 text-[11px] leading-5 text-[#65a30d]">
+                <p className="mt-3 rounded-sm border border-[#16240f] bg-[#0f1626] px-3 py-2 text-[11px] leading-5 text-[#65a30d]">
                   Your UC will be credited to Player ID <b className="font-mono">{uid || "—"}</b>. Keep an eye on WhatsApp for the delivery update.
                 </p>
               )}

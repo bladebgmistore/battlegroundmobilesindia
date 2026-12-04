@@ -1,17 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import {
-  FiCheckCircle,
-  FiInfo,
-  FiMail,
-  FiRefreshCw,
-  FiShield,
-  FiSlash,
-  FiTrash2,
-  FiUserPlus,
-  FiUsers,
-} from "react-icons/fi";
+import { Ban, CircleCheck, Info, Mail, RefreshCw, ShieldCheck, Trash2, UserPlus, Users } from "lucide-react";
+
 import {
   ROLE_META,
   ROLE_SCOPES,
@@ -166,8 +157,8 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
       {/* ── Add member + role guide ─────────────────────────────── */}
       <div className="grid gap-5 xl:grid-cols-[.85fr_1.15fr]">
         <section className="h-fit rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-6">
-          <div className="flex items-center gap-2 text-[#5eead4]">
-            <FiUserPlus />
+          <div className="flex items-center gap-2 text-[#a3ff12]">
+            <UserPlus />
             <p className="text-[10px] font-black tracking-[.14em]">TEAM MANAGEMENT</p>
           </div>
           <h2 className="mt-3 text-xl font-black text-[#f1f5f9]">Add team member</h2>
@@ -202,7 +193,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                     onClick={() => setRole(r)}
                     className={`flex items-start gap-3 rounded-[2px] border p-3 text-left transition ${
                       role === r
-                        ? "border-[#5eead4]/40 bg-[#12131a] shadow-[0_6px_18px_rgba(101,163,13,.12)]"
+                        ? "border-[#a3ff12]/40 bg-[#12131a] shadow-[0_6px_18px_rgba(101,163,13,.12)]"
                         : "border-white/[.1] bg-[#0d0e13] hover:border-white/[.14]"
                     }`}
                   >
@@ -216,14 +207,14 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
             </div>
 
             <button onClick={add} disabled={adding} className="admin-primary disabled:opacity-60">
-              <FiUserPlus /> {adding ? "ADDING…" : "ADD TO TEAM"}
+              <UserPlus /> {adding ? "ADDING…" : "ADD TO TEAM"}
             </button>
           </div>
 
           <div className="mt-5 flex items-start gap-2 rounded-[2px] border border-[#16240f] bg-[#12131a] p-3 text-[11px] leading-4 text-slate-400">
-            <FiInfo className="mt-0.5 shrink-0 text-[#5eead4]" />
+            <Info className="mt-0.5 shrink-0 text-[#a3ff12]" />
             <span>
-              <b className="text-[#5eead4]">Owner</b> role sirf <code className="rounded bg-[#0d0e13] px-1">OWNER_EMAIL</code>{" "}
+              <b className="text-[#a3ff12]">Owner</b> role sirf <code className="rounded bg-[#0d0e13] px-1">OWNER_EMAIL</code>{" "}
               env variable se aata hai ({ownerEmail}) — yahan se change nahi ho sakta, taaki site kabhi lock na ho.
             </span>
           </div>
@@ -231,8 +222,8 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
 
         {/* ── Role permission guide ─────────────────────────────── */}
         <section className="h-fit rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-6">
-          <div className="flex items-center gap-2 text-[#5eead4]">
-            <FiShield />
+          <div className="flex items-center gap-2 text-[#a3ff12]">
+            <ShieldCheck />
             <p className="text-[10px] font-black tracking-[.14em]">PERMISSION GUIDE</p>
           </div>
           <h2 className="mt-3 text-xl font-black text-[#f1f5f9]">Kaun kya kar sakta hai</h2>
@@ -248,7 +239,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                 <ul className="mt-3 space-y-1.5">
                   {ROLE_SCOPES[r].map((scope) => (
                     <li key={scope} className="flex items-center gap-1.5 text-[11px] font-bold text-[#cbd5e1]">
-                      <FiCheckCircle className="shrink-0 text-[#3ddc97]" /> {SCOPE_LABEL[scope]}
+                      <CircleCheck className="shrink-0 text-[#3ddc97]" /> {SCOPE_LABEL[scope]}
                     </li>
                   ))}
                 </ul>
@@ -267,7 +258,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
       <section className="overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13]">
         <div className="flex items-center justify-between border-b border-white/[.1] p-5">
           <h2 className="flex items-center gap-2 font-black text-[#f1f5f9]">
-            <FiUsers className="text-[#5eead4]" /> Team members
+            <Users className="text-[#a3ff12]" /> Team members
           </h2>
           <div className="flex items-center gap-2">
             <span className="rounded bg-[#12131a] px-2 py-1 text-[10px] font-bold text-slate-400">
@@ -277,7 +268,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
               onClick={load}
               className="inline-flex items-center gap-1 rounded border border-white/[.1] px-3 py-2 text-[10px] font-black text-slate-400 transition hover:text-[#f1f5f9]"
             >
-              <FiRefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
+              <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
             </button>
           </div>
         </div>
@@ -297,7 +288,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
         {/* Owner row (from env — not editable) */}
         <div className="divide-y divide-[#0f1626]">
           <div className="flex flex-wrap items-center gap-3 bg-[#12131a] p-4">
-            <span className="grid h-10 w-10 place-items-center rounded-[2px] bg-[#5eead4] text-sm font-black text-white">
+            <span className="grid h-10 w-10 place-items-center rounded-[2px] bg-[#a3ff12] text-sm font-black text-white">
               {ownerEmail?.[0]?.toUpperCase() ?? "O"}
             </span>
             <div className="min-w-0 grow">
@@ -307,7 +298,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                 <span className="rounded-[2px] bg-emerald-500/10 px-2 py-0.5 text-[9px] font-black text-emerald-400">ALWAYS ACTIVE</span>
               </p>
               <p className="mt-1 flex items-center gap-1.5 truncate text-xs text-slate-400">
-                <FiMail className="shrink-0 text-[#5eead4]" /> {ownerEmail}{" "}
+                <Mail className="shrink-0 text-[#a3ff12]" /> {ownerEmail}{" "}
                 <span className="text-slate-500">· OWNER_EMAIL env se — yahan se edit nahi hota</span>
               </p>
             </div>
@@ -322,7 +313,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
 
           {members.map((m) => (
             <div key={m.id} className={`flex flex-wrap items-center gap-3 p-4 ${m.isActive ? "" : "opacity-60"}`}>
-              <span className="grid h-10 w-10 place-items-center rounded-[2px] bg-[#5eead4]/[.08] text-sm font-black text-[#5eead4]">
+              <span className="grid h-10 w-10 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-sm font-black text-[#a3ff12]">
                 {(m.name || m.email)?.[0]?.toUpperCase() ?? "M"}
               </span>
               <div className="min-w-0 grow">
@@ -338,7 +329,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                 </p>
                 <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 truncate text-xs text-slate-400">
                   <span className="inline-flex items-center gap-1.5">
-                    <FiMail className="shrink-0 text-[#5eead4]" /> {m.email}
+                    <Mail className="shrink-0 text-[#a3ff12]" /> {m.email}
                   </span>
                   <span className="text-slate-500">
                     Added {when(m.createdAt)}{m.addedBy ? ` · by ${m.addedBy}` : ""}
@@ -375,14 +366,14 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                       : "border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10"
                   }`}
                 >
-                  {m.isActive ? <FiSlash /> : <FiCheckCircle />} {m.isActive ? "SUSPEND" : "ACTIVATE"}
+                  {m.isActive ? <Ban /> : <CircleCheck />} {m.isActive ? "SUSPEND" : "ACTIVATE"}
                 </button>
                 <button
                   disabled={busyId === m.id}
                   onClick={() => remove(m)}
                   className="inline-flex items-center gap-1 rounded border border-red-500/30 px-2.5 py-2 text-[9px] font-black text-red-400 transition hover:bg-red-500/10 disabled:opacity-50"
                 >
-                  <FiTrash2 /> REMOVE
+                  <Trash2 /> REMOVE
                 </button>
               </div>
             </div>

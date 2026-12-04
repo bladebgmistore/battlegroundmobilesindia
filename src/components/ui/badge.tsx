@@ -6,9 +6,9 @@ import type { ReactNode } from "react";
 type Tone = "lime" | "gold" | "cyan" | "success" | "danger" | "neutral";
 
 const tones: Record<Tone, string> = {
-  lime: "border-[#5eead4]/38 bg-[#5eead4]/[.1] text-[#5eead4]",
-  gold: "border-[#f5b942]/35 bg-[#f5b942]/[.1] text-[#f5b942]",
-  cyan: "border-[#7dd3fc]/35 bg-[#7dd3fc]/[.1] text-[#7dd3fc]",
+  lime: "border-[#a3ff12]/38 bg-[#a3ff12]/[.1] text-[#a3ff12]",
+  gold: "border-[#ffc93c]/35 bg-[#ffc93c]/[.1] text-[#ffc93c]",
+  cyan: "border-[#4dd6ff]/35 bg-[#4dd6ff]/[.1] text-[#4dd6ff]",
   success: "border-[#3ddc97]/32 bg-[#3ddc97]/[.1] text-[#3ddc97]",
   danger: "border-[#ff5b5b]/35 bg-[#ff5b5b]/[.1] text-[#ff5b5b]",
   neutral: "border-white/15 bg-white/[.05] text-[#c3c4bf]",

@@ -4,9 +4,10 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { motion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
-import { FiCheckCircle, FiClock, FiMail, FiSend, FiShield, FiArrowUpRight } from "react-icons/fi";
 import { GridBackdrop, PageTitle, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { useStoreSettings } from "@/lib/use-store-settings";
+
+import { ArrowUpRight, CircleCheck, Clock, Mail, Send, ShieldCheck } from "lucide-react";
 
 type ContactForm = { name: string; whatsapp: string; message: string };
 
@@ -66,7 +67,7 @@ export default function ContactPage() {
                 <span className="absolute -left-px -top-px h-3 w-3 border-l border-t border-[#3ddc97]" />
                 <div className="flex items-start justify-between">
                   <FaWhatsapp className="text-[26px] text-[#3ddc97]" />
-                  <FiArrowUpRight className="text-[15px] text-[#5f625d] transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#3ddc97]" />
+                  <ArrowUpRight className="text-[15px] text-[#5f625d] transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#3ddc97]" />
                 </div>
                 <p className="mt-4 font-mono text-[8.5px] font-bold uppercase tracking-[.18em] text-[#3ddc97]">
                   Fastest response
@@ -85,14 +86,14 @@ export default function ContactPage() {
                 </span>
               </div>
               {[
-                [FiClock, "Support hours", "Every day · prompt online responses"],
-                [FiShield, "Official channel", "Use only the number shown on this website"],
-                [FiMail, "Message support", "Leave a request with your purchase question"],
+                [Clock, "Support hours", "Every day · prompt online responses"],
+                [ShieldCheck, "Official channel", "Use only the number shown on this website"],
+                [Mail, "Message support", "Leave a request with your purchase question"],
               ].map(([Icon, h, b], i) => {
-                const IconComp = Icon as typeof FiClock;
+                const IconComp = Icon as typeof Clock;
                 return (
                   <div key={h as string} className={`flex gap-3 px-4 py-3.5 ${i !== 0 ? "border-t border-white/[.09]" : ""}`}>
-                    <IconComp className="mt-0.5 shrink-0 text-[13px] text-[#5eead4]" />
+                    <IconComp className="mt-0.5 shrink-0 text-[13px] text-[#a3ff12]" />
                     <div className="min-w-0">
                       <p className="font-mono text-[9px] font-bold uppercase tracking-[.12em] text-[#f2f2ef]">{h as string}</p>
                       <p className="mt-1 text-[11.5px] leading-5 text-[#8f918a]">{b as string}</p>
@@ -106,11 +107,11 @@ export default function ContactPage() {
           {/* ── Form ─────────────────────────────────────────── */}
           <section className="border border-white/[.1] bg-[#0d0e13]">
             <div className="border-b border-white/[.09] px-5 py-4 sm:px-6">
-              <div className="section-mark">
+              <div className="wm-eyebrow"><span>{"//"}</span><span>
                 <span className="text-[#5f625d]">MSG</span>
                 Send a message
-              </div>
-              <h2 className="mt-3 font-display text-[22px] font-black uppercase leading-[1.05] tracking-[-.025em] text-[#f2f2ef]">
+              </span></div>
+              <h2 className="mt-3 font-sans text-[22px] font-extrabold leading-[1.08] tracking-[-.034em] text-[#f2f2ef]">
                 What can we help with?
               </h2>
             </div>
@@ -151,7 +152,7 @@ export default function ContactPage() {
                   animate={{ opacity: 1, y: 0 }}
                   className="flex items-center gap-2 border-l-2 border-[#3ddc97] bg-[#3ddc97]/[.07] px-3 py-2.5"
                 >
-                  <FiCheckCircle className="shrink-0 text-[13px] text-[#3ddc97]" />
+                  <CircleCheck className="shrink-0 text-[13px] text-[#3ddc97]" />
                   <p className="text-[11.5px] text-[#3ddc97]">Message sent to the support inbox.</p>
                 </motion.div>
               )}
@@ -164,7 +165,7 @@ export default function ContactPage() {
               )}
 
               <button disabled={isSubmitting} className="btn-primary w-fit">
-                <FiSend />
+                <Send />
                 {isSubmitting ? "Sending…" : "Send support message"}
               </button>
             </form>

@@ -2,11 +2,12 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
-import { FiCalendar, FiCheckCircle, FiClock, FiEye, FiShield, FiUser, FiX } from "react-icons/fi";
 import { GridBackdrop, PageTitle, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { formatINR } from "@/lib/store-data";
 import { PROOF_SEED, proofImageFor } from "@/lib/proof-seed";
 import { PLACEHOLDER_PROOF_IMAGE, type Proof } from "@/lib/proof-shared";
+
+import { Calendar, CircleCheck, Clock, Eye, ShieldCheck, User, X } from "lucide-react";
 
 /**
  * Offline fallback — the pre-loaded deliveries straight from
@@ -101,12 +102,12 @@ export default function ProofsPage() {
         <section className="mx-auto max-w-[1400px] px-5 pb-10 lg:px-8">
           <div className="grid gap-4 sm:grid-cols-3">
             {[
-              { icon: FiCheckCircle, label: "VERIFIED ORDERS", value: loading ? "…" : `${proofs.length}+`, sub: "Deliveries published" },
-              { icon: FiShield, label: "SECURE HANDOVERS", value: "100%", sub: "Guided & recorded" },
-              { icon: FiClock, label: "VALUE DELIVERED", value: loading ? "…" : formatINR(totalPaid), sub: "Across published proofs" },
+              { icon: CircleCheck, label: "VERIFIED ORDERS", value: loading ? "…" : `${proofs.length}+`, sub: "Deliveries published" },
+              { icon: ShieldCheck, label: "SECURE HANDOVERS", value: "100%", sub: "Guided & recorded" },
+              { icon: Clock, label: "VALUE DELIVERED", value: loading ? "…" : formatINR(totalPaid), sub: "Across published proofs" },
             ].map(({ icon: Icon, label, value, sub }) => (
               <div key={label} className="premium-card flex items-center gap-4 p-5" data-aos="fade-up">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[2px] bg-[#5eead4]/[.08] text-xl text-[#5eead4]">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-xl text-[#a3ff12]">
                   <Icon />
                 </span>
                 <div className="min-w-0">
@@ -173,13 +174,13 @@ export default function ProofsPage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
                     <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-[2px] bg-[#3ddc97] px-2 py-1 text-[9px] font-black tracking-[.12em] text-white shadow">
-                      <FiCheckCircle /> VERIFIED
+                      <CircleCheck /> VERIFIED
                     </span>
-                    <span className="absolute right-3 top-3 rounded-[2px] bg-[#0d0e13]/95 px-2 py-1 font-mono text-[10px] font-black tracking-[.06em] text-[#5eead4] shadow">
+                    <span className="absolute right-3 top-3 rounded-[2px] bg-[#0d0e13]/95 px-2 py-1 font-mono text-[10px] font-black tracking-[.06em] text-[#a3ff12] shadow">
                       {proof.orderCode}
                     </span>
                     <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-[2px] bg-black/55 px-2 py-1 text-[9px] font-bold tracking-[.1em] text-white backdrop-blur">
-                      <FiEye /> VIEW PROOF
+                      <Eye /> VIEW PROOF
                     </span>
                   </button>
 
@@ -187,10 +188,10 @@ export default function ProofsPage() {
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#f2f2ef]">
-                        <FiUser className="text-[#5eead4]" /> {proof.customerName}
+                        <User className="text-[#a3ff12]" /> {proof.customerName}
                       </span>
                       <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-400">
-                        <FiCalendar className="text-slate-500" /> {deliveredLabel(proof.deliveredAt)}
+                        <Calendar className="text-slate-500" /> {deliveredLabel(proof.deliveredAt)}
                       </span>
                     </div>
                     <h3 className="mt-3 line-clamp-2 min-h-[40px] text-[13px] font-black leading-5 tracking-[.01em] text-[#f2f2ef]">
@@ -199,9 +200,9 @@ export default function ProofsPage() {
                     <div className="mt-auto flex items-end justify-between border-t border-white/[.1] pt-4">
                       <div>
                         <p className="text-[9px] font-black tracking-[.14em] text-slate-500">AMOUNT PAID</p>
-                        <p className="mt-0.5 text-lg font-black tracking-[-.02em] text-[#5eead4]">{formatINR(proof.amount)}</p>
+                        <p className="mt-0.5 text-lg font-black tracking-[-.02em] text-[#a3ff12]">{formatINR(proof.amount)}</p>
                       </div>
-                      <span className="rounded-[2px] bg-[#5eead4]/[.08] px-2 py-1 font-mono text-[10px] font-black tracking-[.06em] text-[#5eead4]">
+                      <span className="rounded-[2px] bg-[#a3ff12]/[.08] px-2 py-1 font-mono text-[10px] font-black tracking-[.06em] text-[#a3ff12]">
                         {proof.orderCode}
                       </span>
                     </div>
@@ -215,8 +216,8 @@ export default function ProofsPage() {
         {/* Reassurance CTA */}
         <section className="mx-auto max-w-[1400px] px-5 py-16 lg:px-8">
           <div data-aos="zoom-in" className="premium-card px-7 py-10 text-center sm:px-12">
-            <span className="mx-auto grid h-14 w-14 place-items-center rounded-[2px] bg-[#5eead4]/[.08] text-2xl text-[#5eead4]">
-              <FiShield />
+            <span className="mx-auto grid h-14 w-14 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-2xl text-[#a3ff12]">
+              <ShieldCheck />
             </span>
             <h2 className="mt-5 text-3xl font-black tracking-[-.045em] text-[#f2f2ef]">Your order could be next.</h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-400">
@@ -253,7 +254,7 @@ export default function ProofsPage() {
                 aria-label="Close"
                 className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-[2px] bg-black/50 text-white transition hover:bg-black/70"
               >
-                <FiX />
+                <X />
               </button>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -267,7 +268,7 @@ export default function ProofsPage() {
                   <p className="mt-0.5 text-[11px] font-bold text-white/60">{deliveredLabel(lightbox.deliveredAt)}</p>
                 </div>
                 <div className="text-right">
-                  <p className="font-mono text-xs font-black text-[#7dd3fc]">{lightbox.orderCode}</p>
+                  <p className="font-mono text-xs font-black text-[#4dd6ff]">{lightbox.orderCode}</p>
                   <p className="mt-0.5 text-lg font-black text-[#fbbf24]">{formatINR(lightbox.amount)}</p>
                 </div>
               </div>

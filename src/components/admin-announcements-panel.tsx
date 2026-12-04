@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { FiBell, FiPlus, FiRadio, FiRefreshCw, FiTrash2, FiUsers } from "react-icons/fi";
+
+import { Bell, Plus, Radio, RefreshCw, Trash2, Users } from "lucide-react";
 
 type Announcement = {
   id: string;
@@ -131,8 +132,8 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
     <div className="grid gap-5 xl:grid-cols-[.8fr_1.2fr]">
       {/* Composer */}
       <section className="h-fit rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-5">
-        <div className="flex items-center gap-2 text-[#5eead4]">
-          <FiRadio />
+        <div className="flex items-center gap-2 text-[#a3ff12]">
+          <Radio />
           <p className="text-[10px] font-black tracking-[.14em]">BROADCAST</p>
         </div>
         <h2 className="mt-3 text-xl font-black text-[#f1f5f9]">New Announcement</h2>
@@ -154,7 +155,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
                   key={b}
                   type="button"
                   onClick={() => setBadge(b)}
-                  className={`rounded-[2px] border px-3 py-2.5 text-[10px] font-black transition ${badge === b ? "border-[#5eead4]/40 bg-[#5eead4] text-white shadow-[0_6px_18px_rgba(101,163,13,.25)]" : "border-white/[.1] bg-[#0d0e13] text-slate-400 hover:text-[#f1f5f9]"}`}
+                  className={`rounded-[2px] border px-3 py-2.5 text-[10px] font-black transition ${badge === b ? "border-[#a3ff12]/40 bg-[#a3ff12] text-white shadow-[0_6px_18px_rgba(101,163,13,.25)]" : "border-white/[.1] bg-[#0d0e13] text-slate-400 hover:text-[#f1f5f9]"}`}
                 >
                   {b.toUpperCase()}
                 </button>
@@ -166,14 +167,14 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
               <button
                 type="button"
                 onClick={() => setTarget("all")}
-                className={`inline-flex items-center justify-center gap-1.5 rounded-[2px] border px-3 py-2.5 text-[10px] font-black transition ${target === "all" ? "border-[#5eead4]/40 bg-[#5eead4] text-white" : "border-white/[.1] bg-[#0d0e13] text-slate-400 hover:text-[#f1f5f9]"}`}
+                className={`inline-flex items-center justify-center gap-1.5 rounded-[2px] border px-3 py-2.5 text-[10px] font-black transition ${target === "all" ? "border-[#a3ff12]/40 bg-[#a3ff12] text-white" : "border-white/[.1] bg-[#0d0e13] text-slate-400 hover:text-[#f1f5f9]"}`}
               >
-                <FiUsers /> ALL USERS
+                <Users /> ALL USERS
               </button>
               <button
                 type="button"
                 onClick={() => setTarget("user")}
-                className={`rounded-[2px] border px-3 py-2.5 text-[10px] font-black transition ${target === "user" ? "border-[#5eead4]/40 bg-[#5eead4] text-white" : "border-white/[.1] bg-[#0d0e13] text-slate-400 hover:text-[#f1f5f9]"}`}
+                className={`rounded-[2px] border px-3 py-2.5 text-[10px] font-black transition ${target === "user" ? "border-[#a3ff12]/40 bg-[#a3ff12] text-white" : "border-white/[.1] bg-[#0d0e13] text-slate-400 hover:text-[#f1f5f9]"}`}
               >
                 SPECIFIC USER
               </button>
@@ -189,7 +190,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
           )}
           {error && <p className="rounded-[2px] bg-red-500/10 px-3 py-2 text-[11px] font-bold text-red-400">{error}</p>}
           <button onClick={() => void publish()} disabled={publishing} className="admin-primary">
-            {publishing ? <FiRefreshCw className="animate-spin" /> : <FiPlus />} {publishing ? "PUBLISHING…" : "PUBLISH ANNOUNCEMENT"}
+            {publishing ? <RefreshCw className="animate-spin" /> : <Plus />} {publishing ? "PUBLISHING…" : "PUBLISH ANNOUNCEMENT"}
           </button>
         </div>
       </section>
@@ -209,11 +210,11 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="grid h-8 w-8 place-items-center rounded-[2px] bg-[#5eead4]/[.08] text-[#5eead4]"><FiBell /></span>
+                    <span className="grid h-8 w-8 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-[#a3ff12]"><Bell /></span>
                     <p className="text-sm font-black text-[#f1f5f9]">{a.title}</p>
                     <span className={`rounded-[2px] border px-2 py-0.5 text-[9px] font-black uppercase ${BADGE_STYLE[a.badge] ?? BADGE_STYLE.General}`}>{a.badge}</span>
-                    <span className={`inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5 text-[9px] font-black ${a.target === "all" ? "border-[#5eead4]/40/30 bg-[#5eead4]/[.08] text-[#5eead4]" : "border-white/[.1] bg-[#12131a] text-slate-400"}`}>
-                      <FiUsers /> {a.target === "all" ? "ALL USERS" : a.targetEmail ?? "SPECIFIC USER"}
+                    <span className={`inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5 text-[9px] font-black ${a.target === "all" ? "border-[#a3ff12]/40/30 bg-[#a3ff12]/[.08] text-[#a3ff12]" : "border-white/[.1] bg-[#12131a] text-slate-400"}`}>
+                      <Users /> {a.target === "all" ? "ALL USERS" : a.targetEmail ?? "SPECIFIC USER"}
                     </span>
                   </div>
                   <p className="mt-2 text-sm leading-6 text-slate-400">{a.message}</p>
@@ -226,7 +227,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
                   onClick={() => void remove(a.id)}
                   className="inline-flex items-center gap-1 rounded border border-red-500/30 px-2 py-1 text-[9px] font-black text-red-400 transition-colors hover:bg-red-500/10"
                 >
-                  <FiTrash2 /> DELETE
+                  <Trash2 /> DELETE
                 </button>
               </div>
             </article>

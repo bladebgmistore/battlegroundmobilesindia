@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FaBolt } from "react-icons/fa";
-import { FiArrowRight, FiCheckCircle, FiLoader, FiRefreshCw, FiX } from "react-icons/fi";
 import { GridBackdrop, PageTitle, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { StatusChip, formatDateTime, formatPoints, formatSignedPoints } from "@/components/referral-ui";
 import type { RewardItem, Redemption } from "@/lib/rewards";
+
+import { ArrowRight, CircleCheck, Loader, RefreshCw, X } from "lucide-react";
 
 const UID_PATTERN = /^\d{8,12}$/;
 
@@ -89,22 +90,22 @@ export default function RewardsPage() {
               </p>
             </div>
             <Link href="/refer-earn" className="btn-outline justify-center px-5 py-4 text-xs font-black tracking-[.12em]">
-              EARN MORE POINTS <FiArrowRight />
+              EARN MORE POINTS <ArrowRight />
             </Link>
           </div>
 
           {notice && (
             <div className="mt-6 flex items-start gap-3 rounded-[2px] border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-bold text-emerald-400">
-              <FiCheckCircle className="mt-0.5 shrink-0 text-base" />
+              <CircleCheck className="mt-0.5 shrink-0 text-base" />
               <span className="flex-1">{notice}</span>
-              <button onClick={() => setNotice("")} aria-label="Dismiss" className="text-emerald-400"><FiX /></button>
+              <button onClick={() => setNotice("")} aria-label="Dismiss" className="text-emerald-400"><X /></button>
             </div>
           )}
           {error && (
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-400">
               <span>{error}</span>
               <button onClick={refresh} className="inline-flex items-center gap-1 rounded-[2px] border border-amber-300 px-3 py-1.5 text-[10px] font-black">
-                <FiRefreshCw /> TRY AGAIN
+                <RefreshCw /> TRY AGAIN
               </button>
             </div>
           )}
@@ -126,14 +127,14 @@ export default function RewardsPage() {
                   return (
                     <article key={item.id} className="premium-card gaming-card group p-6">
                       <div className="flex items-start justify-between">
-                        <span className="rounded bg-[#5eead4]/[.08] px-2 py-1 text-[9px] font-bold tracking-[.12em] text-[#5eead4]">
+                        <span className="rounded bg-[#a3ff12]/[.08] px-2 py-1 text-[9px] font-bold tracking-[.12em] text-[#a3ff12]">
                           {item.badge ?? "UC REWARD"}
                         </span>
-                        <FaBolt className="text-2xl text-[#f5b942]" />
+                        <FaBolt className="text-2xl text-[#ffc93c]" />
                       </div>
                       <div className="mt-6">
                         <p className="text-4xl font-black tracking-[-.06em] text-[#f2f2ef]">
-                          {formatPoints(item.ucAmount)} <span className="text-lg text-[#5eead4]">UC</span>
+                          {formatPoints(item.ucAmount)} <span className="text-lg text-[#a3ff12]">UC</span>
                         </p>
                         <p className="mt-1 text-xs font-bold text-slate-400">{item.title}</p>
                       </div>
@@ -144,7 +145,7 @@ export default function RewardsPage() {
                         </p>
                         {canAfford ? (
                           <button onClick={() => setSelected(item)} className="btn-primary !py-2.5 !px-4 text-[11px]">
-                            REDEEM <FiArrowRight />
+                            REDEEM <ArrowRight />
                           </button>
                         ) : (
                           <span className="rounded-[2px] bg-[#12131a] px-3 py-2 text-[10px] font-black tracking-[.1em] text-slate-400">
@@ -328,12 +329,12 @@ function RedeemDialog({
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-[10px] font-black tracking-[.18em] text-[#5eead4]">CONFIRM REDEMPTION</p>
+            <p className="text-[10px] font-black tracking-[.18em] text-[#a3ff12]">CONFIRM REDEMPTION</p>
             <h2 id="redeem-title" className="mt-1 text-xl font-black text-[#f2f2ef]">
               {formatPoints(item.ucAmount)} UC · {formatPoints(item.pointsCost)} points
             </h2>
           </div>
-          <button onClick={onClose} aria-label="Close" className="text-slate-400"><FiX /></button>
+          <button onClick={onClose} aria-label="Close" className="text-slate-400"><X /></button>
         </div>
 
         <div className="mt-5 rounded-[2px] border border-white/[.1] bg-[#12131a] p-4 text-xs leading-5 text-[#cbd5e1]">
@@ -355,7 +356,7 @@ function RedeemDialog({
           className="form-input mt-2"
         />
         <p className="mt-2 min-h-[1.25rem] text-xs font-semibold">
-          {verify === "checking" && <span className="inline-flex items-center gap-1 text-slate-400"><FiLoader className="animate-spin" /> Checking UID…</span>}
+          {verify === "checking" && <span className="inline-flex items-center gap-1 text-slate-400"><Loader className="animate-spin" /> Checking UID…</span>}
           {verify === "verified" && <span className="text-emerald-400">Player found: {playerName}</span>}
           {(verify === "soft" || verify === "error") && <span className={verify === "error" ? "text-red-400" : "text-amber-400"}>{verifyMessage}</span>}
         </p>
@@ -369,7 +370,7 @@ function RedeemDialog({
             disabled={submitting || verify === "checking"}
             className="btn-primary flex-[1.4] justify-center py-3 text-xs font-black tracking-[.12em] disabled:opacity-60"
           >
-            {submitting ? <FiLoader className="animate-spin" /> : null} {submitting ? "REDEEMING…" : "CONFIRM & REDEEM"}
+            {submitting ? <Loader className="animate-spin" /> : null} {submitting ? "REDEEMING…" : "CONFIRM & REDEEM"}
           </button>
         </div>
         <p className="mt-4 text-center text-[11px] leading-5 text-slate-500">

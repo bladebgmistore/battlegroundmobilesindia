@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { FiAlertCircle, FiCheckCircle, FiMessageCircle, FiX } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { WhatsappInput, isCompleteWhatsapp } from "@/components/whatsapp-input";
 import { formatWhatsapp, splitWhatsapp } from "@/lib/phone";
+import { CircleAlert, CircleCheck, MessageCircle, X } from "lucide-react";
+
 import {
   SIGNUP_COOKIE,
   WHATSAPP_PROMPT_DISMISS_KEY,
@@ -171,7 +172,7 @@ export default function WhatsappPrompt() {
               aria-label="Close"
               className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-[2px] bg-[#0d0e13]/15 transition hover:bg-[#0d0e13]/25"
             >
-              <FiX />
+              <X />
             </button>
           )}
           <span className="grid h-12 w-12 place-items-center rounded-[2px] bg-[#0d0e13]/15 text-2xl">
@@ -192,7 +193,7 @@ export default function WhatsappPrompt() {
         <div className="space-y-4 p-6">
           {saved ? (
             <div className="rounded-[2px] border border-emerald-500/30 bg-emerald-500/10 p-4 text-center">
-              <FiCheckCircle className="mx-auto text-2xl text-[#3ddc97]" />
+              <CircleCheck className="mx-auto text-2xl text-[#3ddc97]" />
               <p className="mt-2 text-sm font-black text-[#f2f2ef]">WhatsApp number saved</p>
               <p className="mt-1 font-mono text-sm font-bold text-[#3ddc97]">{saved}</p>
             </div>
@@ -223,9 +224,9 @@ export default function WhatsappPrompt() {
                   }`}
                 >
                   {complete ? (
-                    <FiCheckCircle className="mt-0.5 shrink-0" />
+                    <CircleCheck className="mt-0.5 shrink-0" />
                   ) : (
-                    <FiAlertCircle className="mt-0.5 shrink-0 text-[#5eead4]" />
+                    <CircleAlert className="mt-0.5 shrink-0 text-[#a3ff12]" />
                   )}
                   <span>{hint}</span>
                 </p>
@@ -233,7 +234,7 @@ export default function WhatsappPrompt() {
 
               {error && (
                 <p className="flex items-center gap-2 rounded-[2px] bg-red-500/10 px-3 py-2 text-[11px] font-bold text-red-400">
-                  <FiAlertCircle /> {error}
+                  <CircleAlert /> {error}
                 </p>
               )}
 
@@ -242,7 +243,7 @@ export default function WhatsappPrompt() {
                 disabled={!complete || busy}
                 className="btn-primary w-full justify-center py-3.5 text-xs font-black tracking-[.12em] disabled:cursor-not-allowed disabled:opacity-50"
               >
-                <FiMessageCircle /> {busy ? "SAVING…" : "SAVE WHATSAPP NUMBER"}
+                <MessageCircle /> {busy ? "SAVING…" : "SAVE WHATSAPP NUMBER"}
               </button>
               <button
                 type="button"

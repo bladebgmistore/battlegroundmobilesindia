@@ -5,7 +5,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
-import { FiArrowLeft, FiCheck, FiCopy, FiRefreshCw, FiSearch, FiSliders, FiX, FiMaximize2 } from "react-icons/fi";
 import { formatINR, Product } from "@/lib/store-data";
 import { isVisible } from "@/lib/catalog";
 import { PriceTag } from "@/components/price-tag";
@@ -14,6 +13,8 @@ import { GridBackdrop, PageTitle, SiteFooter, SiteHeader } from "@/components/si
 import { useStoreCatalog } from "@/lib/use-store-catalog";
 import { addToCart, viewContent } from "@/lib/fpixel";
 import { navigateToCheckout } from "@/lib/checkout-auth";
+
+import { ArrowLeft, Check, Copy, Maximize2, RefreshCw, Search, SlidersHorizontal, X } from "lucide-react";
 
 export default function AccountsPage() {
   const router = useRouter();
@@ -87,10 +88,10 @@ export default function AccountsPage() {
           <div className="border border-white/[.1] bg-[#0d0e13]">
             <div className="flex items-center justify-between border-b border-white/[.09] px-3 py-2">
               <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.12em] text-[#8f918a]">
-                <FiSliders className="text-[11px] text-[#5eead4]" />
+                <SlidersHorizontal className="text-[11px] text-[#a3ff12]" />
                 Filters
                 {activeFilters > 0 && (
-                  <span className="bg-[#5eead4] px-1.5 py-0.5 text-[8px] font-bold text-[#03211d]">
+                  <span className="bg-[#a3ff12] px-1.5 py-0.5 text-[8px] font-bold text-[#0b1400]">
                     {activeFilters}
                   </span>
                 )}
@@ -100,7 +101,7 @@ export default function AccountsPage() {
                   setQuery("");
                   setMaxPrice(100000);
                 }}
-                className="text-[10px] font-semibold uppercase tracking-[.1em] text-[#5f625d] transition-colors hover:text-[#5eead4]"
+                className="text-[10px] font-semibold uppercase tracking-[.1em] text-[#5f625d] transition-colors hover:text-[#a3ff12]"
               >
                 Reset
               </button>
@@ -109,7 +110,7 @@ export default function AccountsPage() {
             <div className="flex flex-col gap-px bg-white/[.07] md:flex-row">
               {/* search */}
               <div className="relative flex-1 bg-[#0d0e13]">
-                <FiSearch className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[13px] text-[#5f625d]" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[13px] text-[#5f625d]" />
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
@@ -131,9 +132,9 @@ export default function AccountsPage() {
                   max="100000"
                   step="1000"
                   aria-label="Maximum price"
-                  className="h-1 flex-1 cursor-pointer appearance-none bg-white/15 accent-[#5eead4] outline-none"
+                  className="h-1 flex-1 cursor-pointer appearance-none bg-white/15 accent-[#a3ff12] outline-none"
                 />
-                <span className="w-[74px] shrink-0 text-right font-mono text-[11px] font-bold text-[#5eead4]">
+                <span className="w-[74px] shrink-0 text-right font-mono text-[11px] font-bold text-[#a3ff12]">
                   {formatINR(maxPrice)}
                 </span>
               </div>
@@ -143,7 +144,7 @@ export default function AccountsPage() {
           {/* ── Result strip ───────────────────────────────────── */}
           <div className="flex items-center justify-between border-x border-b border-white/[.1] px-3 py-2">
             <p className="font-mono text-[9px] uppercase tracking-[.16em] text-[#5f625d]">
-              <span className="text-[#5eead4]">{String(shown.length).padStart(2, "0")}</span> / {items.length} listings
+              <span className="text-[#a3ff12]">{String(shown.length).padStart(2, "0")}</span> / {items.length} listings
             </p>
             <p className="hidden font-mono text-[9px] uppercase tracking-[.16em] text-[#5f625d] sm:block">
               Accounts · No UID Required
@@ -173,7 +174,7 @@ export default function AccountsPage() {
                 Account listings could not be loaded. This is usually a temporary database connection issue.
               </p>
               <button onClick={() => void refresh()} className="btn-outline mt-4">
-                <FiRefreshCw /> Retry
+                <RefreshCw /> Retry
               </button>
             </div>
           ) : unavailable ? (
@@ -185,7 +186,7 @@ export default function AccountsPage() {
                 Please check back soon or contact the official support desk.
               </p>
               <Link href="/" className="btn-primary mt-6">
-                <FiArrowLeft /> Back to Store
+                <ArrowLeft /> Back to Store
               </Link>
             </div>
           ) : shown.length ? (
@@ -215,7 +216,7 @@ export default function AccountsPage() {
                           {item.id.slice(0, 5).toUpperCase()}
                         </span>
                         {item.badge && (
-                          <span className="bg-[#5eead4] px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[.14em] text-[#03211d]">
+                          <span className="bg-[#a3ff12] px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[.14em] text-[#0b1400]">
                             {item.badge}
                           </span>
                         )}
@@ -238,13 +239,13 @@ export default function AccountsPage() {
 
                       <button
                         onClick={() => setSelected(item)}
-                        className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 border border-white/15 bg-[#07070a]/85 px-2 py-1.5 font-mono text-[8px] font-bold uppercase tracking-[.14em] text-[#c3c4bf] backdrop-blur transition-colors hover:border-[#5eead4]/50 hover:text-[#5eead4]"
+                        className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 border border-white/15 bg-[#07070a]/85 px-2 py-1.5 font-mono text-[8px] font-bold uppercase tracking-[.14em] text-[#c3c4bf] backdrop-blur transition-colors hover:border-[#a3ff12]/50 hover:text-[#a3ff12]"
                       >
-                        <FiMaximize2 className="text-[10px]" /> Quick View
+                        <Maximize2 className="text-[10px]" /> Quick View
                       </button>
 
                       <div className="absolute bottom-0 right-0 border-l border-t border-white/15 bg-[#07070a]/92 px-2.5 py-1.5 backdrop-blur">
-                        <PriceTag price={item.price} align="start" priceClass="font-mono text-[14px] font-bold text-[#5eead4]" />
+                        <PriceTag price={item.price} align="start" priceClass="font-mono text-[14px] font-bold text-[#a3ff12]" />
                       </div>
                     </div>
 
@@ -327,15 +328,15 @@ export default function AccountsPage() {
               onMouseDown={(e) => e.stopPropagation()}
               className="relative my-auto w-full max-w-5xl border border-white/[.14] bg-[#0d0e13]"
             >
-              <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#5eead4]" />
-              <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#5eead4]" />
+              <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#a3ff12]" />
+              <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#a3ff12]" />
 
               <button
                 onClick={() => setSelected(null)}
                 className="absolute right-3 top-3 z-10 grid h-8 w-8 place-items-center border border-white/15 bg-[#07070a]/85 text-[#c3c4bf] backdrop-blur transition-colors hover:border-[#ff5b5b]/50 hover:text-[#ff5b5b]"
                 aria-label="Close"
               >
-                <FiX />
+                <X />
               </button>
 
               <div className="grid md:grid-cols-[1.05fr_.95fr]">
@@ -344,23 +345,23 @@ export default function AccountsPage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0d0e13] via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-3 border border-white/15 bg-[#07070a]/90 px-3 py-2 backdrop-blur">
                     <p className="font-mono text-[7.5px] uppercase tracking-[.2em] text-[#5f625d]">Price</p>
-                    <PriceTag price={selected.price} align="start" priceClass="mt-0.5 font-display text-[20px] font-black text-[#5eead4]" />
+                    <PriceTag price={selected.price} align="start" priceClass="mt-0.5 font-display text-[20px] font-black text-[#a3ff12]" />
                   </div>
                 </div>
 
                 <div className="p-5 sm:p-6">
-                  <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.12em] text-[#5eead4]">
-                    <span className="h-px w-5 bg-[#5eead4]" />
+                  <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.12em] text-[#a3ff12]">
+                    <span className="h-px w-5 bg-[#a3ff12]" />
                     Account Inventory
                   </div>
-                  <h2 className="mt-3 font-display text-[20px] font-black uppercase leading-[1.05] tracking-[-.02em] text-[#f2f2ef]">
+                  <h2 className="mt-3 font-sans text-[20px] font-extrabold leading-[1.08] tracking-[-.034em] text-[#f2f2ef]">
                     {selected.title}
                   </h2>
 
                   <div className="mt-5 border-t border-white/[.09]">
                     {selected.features.map((f) => (
                       <p key={f} className="flex items-start gap-2 border-b border-white/[.09] py-2 text-[12px] leading-5 text-[#c3c4bf]">
-                        <FiCheck className="mt-0.5 shrink-0 text-[11px] text-[#3ddc97]" />
+                        <Check className="mt-0.5 shrink-0 text-[11px] text-[#3ddc97]" />
                         {f}
                       </p>
                     ))}
@@ -368,7 +369,7 @@ export default function AccountsPage() {
 
                   <div className="mt-5 grid gap-2 sm:grid-cols-3">
                     <button onClick={copy} className="btn-outline !px-2">
-                      <FiCopy className="text-[11px]" />
+                      <Copy className="text-[11px]" />
                       <span className="text-[9px]">{copied ? "Copied" : "Copy"}</span>
                     </button>
                     <AddToCartButton

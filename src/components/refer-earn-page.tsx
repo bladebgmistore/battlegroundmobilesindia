@@ -2,27 +2,28 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { FiArrowRight, FiAward, FiGift, FiLink, FiRefreshCw, FiShoppingBag, FiUsers } from "react-icons/fi";
 import { GridBackdrop, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { ReferralLinkBox } from "@/components/referral-link-box";
 import { StatusChip, formatDateTime, formatPoints, formatSignedPoints } from "@/components/referral-ui";
 import type { ReferralDashboard } from "@/lib/referrals";
 
+import { ArrowRight, Award, Gift, Link2, RefreshCw, ShoppingBag, Users } from "lucide-react";
+
 type DashboardResponse = ReferralDashboard & { ok: true };
 
 const STEPS = [
   {
-    icon: FiLink,
+    icon: Link2,
     title: "Share your link",
     copy: "Copy your referral link or share it on WhatsApp. Anyone who signs up through it is linked to you.",
   },
   {
-    icon: FiShoppingBag,
+    icon: ShoppingBag,
     title: "They buy, you earn",
     copy: "When a referred friend's order is confirmed, 20% of the amount they paid is credited to you as points.",
   },
   {
-    icon: FiAward,
+    icon: Award,
     title: "Redeem for UC",
     copy: "Spend your points in the Points Store to get UC delivered to your BGMI character ID.",
   },
@@ -82,9 +83,9 @@ export default function ReferEarnPage() {
               </p>
               <Link
                 href="/rewards"
-                className="mt-6 inline-flex items-center gap-2 rounded-[2px] bg-[#0d0e13] px-5 py-3 text-xs font-black tracking-[.12em] text-[#5eead4] transition hover:bg-[#5eead4]/[.08]"
+                className="mt-6 inline-flex items-center gap-2 rounded-[2px] bg-[#0d0e13] px-5 py-3 text-xs font-black tracking-[.12em] text-[#a3ff12] transition hover:bg-[#a3ff12]/[.08]"
               >
-                REDEEM IN POINTS STORE <FiArrowRight />
+                REDEEM IN POINTS STORE <ArrowRight />
               </Link>
             </div>
 
@@ -108,7 +109,7 @@ export default function ReferEarnPage() {
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-400">
             <span>{error}</span>
             <button onClick={refresh} className="inline-flex items-center gap-1 rounded-[2px] border border-amber-300 px-3 py-1.5 text-[10px] font-black">
-              <FiRefreshCw /> TRY AGAIN
+              <RefreshCw /> TRY AGAIN
             </button>
           </div>
         )}
@@ -116,15 +117,15 @@ export default function ReferEarnPage() {
         {/* ── Totals ───────────────────────────────────────────────── */}
         <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { label: "Total referrals", value: stats?.totalReferrals ?? 0, sub: "friends who signed up", icon: FiUsers },
-            { label: "Friends who bought", value: stats?.purchasingReferrals ?? 0, sub: "with a confirmed order", icon: FiShoppingBag },
-            { label: "Points earned", value: stats?.totalEarnedPoints ?? 0, sub: "lifetime commission", icon: FiGift },
-            { label: "Available points", value: stats?.availablePoints ?? 0, sub: `${formatPoints(stats?.redeemedPoints ?? 0)} redeemed so far`, icon: FiAward },
+            { label: "Total referrals", value: stats?.totalReferrals ?? 0, sub: "friends who signed up", icon: Users },
+            { label: "Friends who bought", value: stats?.purchasingReferrals ?? 0, sub: "with a confirmed order", icon: ShoppingBag },
+            { label: "Points earned", value: stats?.totalEarnedPoints ?? 0, sub: "lifetime commission", icon: Gift },
+            { label: "Available points", value: stats?.availablePoints ?? 0, sub: `${formatPoints(stats?.redeemedPoints ?? 0)} redeemed so far`, icon: Award },
           ].map(({ label, value, sub, icon: Icon }) => (
             <article key={label} className="rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-5 shadow-sm">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-bold text-slate-400">{label}</p>
-                <Icon className="text-lg text-[#5eead4]" />
+                <Icon className="text-lg text-[#a3ff12]" />
               </div>
               <p className="mt-4 text-3xl font-black tracking-[-.04em] text-[#f2f2ef]">{formatPoints(value)}</p>
               <p className="mt-1 text-[11px] font-semibold text-slate-400">{sub}</p>
@@ -137,7 +138,7 @@ export default function ReferEarnPage() {
           {STEPS.map(({ icon: Icon, title, copy }, index) => (
             <article key={title} className="rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-6">
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-[2px] bg-[#5eead4]/[.08] text-[#5eead4]">
+                <span className="grid h-10 w-10 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-[#a3ff12]">
                   <Icon />
                 </span>
                 <span className="text-[10px] font-black tracking-[.18em] text-slate-500">STEP {index + 1}</span>
@@ -152,7 +153,7 @@ export default function ReferEarnPage() {
         <section className="mt-8 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13]">
           <div className="flex items-center justify-between border-b border-[#0f1626] p-5">
             <h2 className="flex items-center gap-2 font-black text-[#f2f2ef]">
-              <FiUsers className="text-[#5eead4]" /> Your referrals
+              <Users className="text-[#a3ff12]" /> Your referrals
             </h2>
             <span className="text-[10px] font-bold text-slate-400">{data?.referrals.length ?? 0} SHOWN</span>
           </div>
@@ -193,10 +194,10 @@ export default function ReferEarnPage() {
         <section className="mt-8 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13]">
           <div className="flex items-center justify-between border-b border-[#0f1626] p-5">
             <h2 className="flex items-center gap-2 font-black text-[#f2f2ef]">
-              <FiAward className="text-[#5eead4]" /> Points history
+              <Award className="text-[#a3ff12]" /> Points history
             </h2>
-            <button onClick={refresh} className="inline-flex items-center gap-1 text-[10px] font-black tracking-[.12em] text-[#5eead4]">
-              <FiRefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
+            <button onClick={refresh} className="inline-flex items-center gap-1 text-[10px] font-black tracking-[.12em] text-[#a3ff12]">
+              <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
             </button>
           </div>
           {!data || data.history.length === 0 ? (

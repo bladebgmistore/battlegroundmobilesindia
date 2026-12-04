@@ -55,7 +55,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       lang="en"
       style={
         {
-          "--ff-display": "'Antonio', 'Inter Tight', sans-serif",
+          "--ff-display": "'Inter', system-ui, sans-serif",
           "--ff-mono": "'JetBrains Mono', ui-monospace, monospace",
         } as React.CSSProperties
       }
@@ -65,7 +65,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
         />
         <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
         <style

@@ -1,8 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { FiCheck, FiShoppingCart } from "react-icons/fi";
 import { cartLineId, useCart, type CartInput } from "@/components/cart-provider";
+
+import { Check, ShoppingCart } from "lucide-react";
 
 /**
  * "ADD TO CART" button used on every product card.
@@ -47,7 +48,7 @@ export function AddToCartButton({
   const skins: Record<string, string> = {
     outline: "btn-outline",
     primary: "btn-primary",
-    ghost: "inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/[.1] bg-[#0d0e13] font-bold text-[#5eead4]",
+    ghost: "inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/[.1] bg-[#0d0e13] font-bold text-[#a3ff12]",
   };
 
   return (
@@ -74,7 +75,7 @@ export function AddToCartButton({
             transition={{ duration: 0.16 }}
             className="inline-flex items-center gap-2"
           >
-            <FiCheck className="text-base" />
+            <Check className="text-base" />
             {addedLabel}
           </motion.span>
         ) : (
@@ -86,7 +87,7 @@ export function AddToCartButton({
             transition={{ duration: 0.16 }}
             className="inline-flex items-center gap-2"
           >
-            <FiShoppingCart className="text-base transition-transform group-hover:-translate-y-0.5" />
+            <ShoppingCart className="text-base transition-transform group-hover:-translate-y-0.5" />
             {label}
           </motion.span>
         )}

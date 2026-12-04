@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useState, type ChangeEvent } from "react";
-import { FiChevronDown } from "react-icons/fi";
+import { ChevronDown } from "lucide-react";
+
 import {
   COUNTRY_DIAL_CODES,
   DEFAULT_DIAL_CODE,
@@ -89,7 +90,7 @@ export function WhatsappInput({
             </option>
           ))}
         </select>
-        <FiChevronDown aria-hidden="true" className="pointer-events-none absolute right-2 text-xs text-slate-500" />
+        <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-2 text-xs text-slate-500" />
       </div>
       {/* text-base (16px) on phones stops iOS Safari from zooming the page on
           focus, which made the field feel frozen while typing. */}

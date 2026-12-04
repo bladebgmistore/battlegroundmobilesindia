@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FiCheck, FiCheckCircle, FiDownload, FiImage, FiPaperclip, FiSend } from "react-icons/fi";
 import { compressImageFile, formatBytes } from "@/lib/client-image";
+
+import { Check, CircleCheck, Download, Image, Paperclip, Send } from "lucide-react";
 
 export type ChatMessage = {
   id: string;
@@ -35,8 +36,8 @@ function SeenTicks({ seen }: { seen: boolean }) {
       title={seen ? "Seen by admin" : "Delivered — not seen yet"}
       aria-label={seen ? "Seen by admin" : "Not seen yet"}
     >
-      <FiCheck className="text-[11px]" />
-      <FiCheck className="-ml-[7px] text-[11px]" />
+      <Check className="text-[11px]" />
+      <Check className="-ml-[7px] text-[11px]" />
     </span>
   );
 }
@@ -174,7 +175,7 @@ export function SupportChat({
     return (
       <div className="grid flex-1 place-items-center p-8 text-center">
         <div>
-          <span className="mx-auto grid h-14 w-14 place-items-center rounded-[2px] bg-[#0c231b] text-2xl text-[#3ddc97]"><FiCheckCircle /></span>
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-[2px] bg-[#0c231b] text-2xl text-[#3ddc97]"><CircleCheck /></span>
           <p className="mt-4 text-sm font-black text-[#f2f2ef]">This ticket has been resolved and closed.</p>
           <p className="mt-1 text-xs text-slate-400">The conversation history was cleared by the admin.</p>
         </div>
@@ -196,9 +197,9 @@ export function SupportChat({
             const isImage = Boolean(m.attachment && /^data:image\//.test(m.attachment));
             return (
               <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-                <div className={`max-w-[78%] rounded-[2px] px-4 py-3 text-sm shadow-sm ${mine ? "rounded-br-sm bg-[#5eead4] text-white" : "rounded-bl-sm border border-white/[.1] bg-[#0d0e13] text-[#f2f2ef]"}`}>
+                <div className={`max-w-[78%] rounded-[2px] px-4 py-3 text-sm shadow-sm ${mine ? "rounded-br-sm bg-[#a3ff12] text-white" : "rounded-bl-sm border border-white/[.1] bg-[#0d0e13] text-[#f2f2ef]"}`}>
                   {!mine && m.senderName && (
-                    <p className="mb-1 text-[9px] font-black tracking-[.12em] uppercase text-[#5eead4]">{m.senderName}</p>
+                    <p className="mb-1 text-[9px] font-black tracking-[.12em] uppercase text-[#a3ff12]">{m.senderName}</p>
                   )}
                   {m.attachment && (
                     <div className="mb-2">
@@ -206,8 +207,8 @@ export function SupportChat({
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={m.attachment} alt={m.attachmentName ?? "Attachment"} className="max-h-64 rounded-[2px] border border-white/20 object-contain" />
                       ) : (
-                        <a href={m.attachment ?? "#"} download={m.attachmentName ?? "attachment"} className={`inline-flex items-center gap-2 rounded-[2px] px-3 py-2 text-xs font-bold ${mine ? "bg-[#0d0e13]/15 text-white" : "bg-[#12131a] text-[#5eead4]"}`}>
-                          <FiDownload /> {m.attachmentName ?? "Download file"}
+                        <a href={m.attachment ?? "#"} download={m.attachmentName ?? "attachment"} className={`inline-flex items-center gap-2 rounded-[2px] px-3 py-2 text-xs font-bold ${mine ? "bg-[#0d0e13]/15 text-white" : "bg-[#12131a] text-[#a3ff12]"}`}>
+                          <Download /> {m.attachmentName ?? "Download file"}
                         </a>
                       )}
                     </div>
@@ -232,7 +233,7 @@ export function SupportChat({
               // eslint-disable-next-line @next/next/no-img-element
               <img src={attachment.dataUrl} alt="Preview" className="h-12 w-12 rounded-[2px] border border-white/[.1] object-cover" />
             ) : (
-              <span className="grid h-12 w-12 place-items-center rounded-[2px] border border-white/[.1] bg-[#0d0e13] text-[#5eead4]"><FiImage /></span>
+              <span className="grid h-12 w-12 place-items-center rounded-[2px] border border-white/[.1] bg-[#0d0e13] text-[#a3ff12]"><Image /></span>
             )}
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-bold text-[#f2f2ef]">{attachment.name}</p>
@@ -255,9 +256,9 @@ export function SupportChat({
             onClick={() => fileInputRef.current?.click()}
             disabled={attaching}
             title="Attach a screenshot or file"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-[2px] border border-white/[.1] text-slate-400 transition hover:border-[#5eead4]/40 hover:text-[#5eead4] disabled:opacity-50"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-[2px] border border-white/[.1] text-slate-400 transition hover:border-[#a3ff12]/40 hover:text-[#a3ff12] disabled:opacity-50"
           >
-            <FiPaperclip className={attaching ? "animate-pulse" : ""} />
+            <Paperclip className={attaching ? "animate-pulse" : ""} />
           </button>
           <textarea
             value={draft}
@@ -270,16 +271,16 @@ export function SupportChat({
             }}
             rows={1}
             placeholder="Type your message…"
-            className="max-h-32 min-h-[44px] flex-1 resize-none rounded-[2px] border border-white/[.1] px-4 py-2.5 text-sm outline-none focus:border-[#5eead4]/40"
+            className="max-h-32 min-h-[44px] flex-1 resize-none rounded-[2px] border border-white/[.1] px-4 py-2.5 text-sm outline-none focus:border-[#a3ff12]/40"
           />
           <button
             type="button"
             onClick={() => void send()}
             disabled={sending || (!draft.trim() && !attachment)}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-[2px] bg-[#5eead4] text-white shadow-sm transition hover:bg-[#4d7c0f] disabled:opacity-50"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-[2px] bg-[#a3ff12] text-white shadow-sm transition hover:bg-[#4d7c0f] disabled:opacity-50"
             title="Send message"
           >
-            <FiSend />
+            <Send />
           </button>
         </div>
       </div>

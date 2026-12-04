@@ -2,9 +2,10 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { FaWhatsapp } from "react-icons/fa";
-import { FiCheck, FiCopy } from "react-icons/fi";
 import { copyToClipboard } from "@/lib/clipboard";
 import { referralLinkPath } from "@/lib/referral-config";
+
+import { Check, Copy } from "lucide-react";
 
 const subscribeToNothing = () => () => undefined;
 const readOrigin = () => window.location.origin;
@@ -43,10 +44,10 @@ export function ReferralLinkBox({ code, variant = "light" }: { code: string; var
           type="button"
           onClick={copy}
           className={`flex items-center justify-center gap-2 rounded-[2px] px-5 py-2.5 text-xs font-black tracking-[.12em] transition ${
-            dark ? "bg-[#0d0e13] text-[#5eead4] hover:bg-[#5eead4]/[.08]" : "btn-primary !py-2.5"
+            dark ? "bg-[#0d0e13] text-[#a3ff12] hover:bg-[#a3ff12]/[.08]" : "btn-primary !py-2.5"
           }`}
         >
-          {copied ? <FiCheck /> : <FiCopy />} {copied ? "COPIED" : "COPY LINK"}
+          {copied ? <Check /> : <Copy />} {copied ? "COPIED" : "COPY LINK"}
         </button>
       </div>
       <a

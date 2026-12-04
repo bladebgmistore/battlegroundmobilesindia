@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { FiActivity, FiDownload, FiEye, FiRefreshCw, FiSearch, FiTrash2, FiUsers } from "react-icons/fi";
+
+import { Activity, Download, Eye, RefreshCw, Search, Trash2, Users } from "lucide-react";
 
 export type SiteLog = {
   id: string;
@@ -137,9 +138,9 @@ export default function VisitorLogsPanel() {
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const cards = useMemo(
     () => [
-      { label: "Total page views", value: stats?.total ?? 0, icon: FiEye },
-      { label: "Views today", value: stats?.today ?? 0, icon: FiActivity },
-      { label: "Unique signed-in users", value: stats?.uniqueVisitors ?? 0, icon: FiUsers },
+      { label: "Total page views", value: stats?.total ?? 0, icon: Eye },
+      { label: "Views today", value: stats?.today ?? 0, icon: Activity },
+      { label: "Unique signed-in users", value: stats?.uniqueVisitors ?? 0, icon: Users },
     ],
     [stats],
   );
@@ -149,7 +150,7 @@ export default function VisitorLogsPanel() {
       <div className="grid gap-4 sm:grid-cols-3">
         {cards.map(({ label, value, icon: Icon }) => (
           <div key={label} className="rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-5">
-            <div className="flex items-center gap-2 text-[#5eead4]">
+            <div className="flex items-center gap-2 text-[#a3ff12]">
               <Icon />
               <p className="text-[10px] font-black tracking-[.14em]">{label.toUpperCase()}</p>
             </div>
@@ -160,11 +161,11 @@ export default function VisitorLogsPanel() {
 
       {stats?.topPages?.length ? (
         <div className="rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-5">
-          <p className="text-[10px] font-black tracking-[.14em] text-[#5eead4]">MOST VISITED PAGES</p>
+          <p className="text-[10px] font-black tracking-[.14em] text-[#a3ff12]">MOST VISITED PAGES</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {stats.topPages.map((item) => (
               <span key={item.pageUrl} className="rounded-[2px] bg-[#12131a] px-3 py-1.5 text-xs font-bold text-[#cbd5e1]">
-                {item.pageUrl} <span className="text-[#5eead4]">· {item.views}</span>
+                {item.pageUrl} <span className="text-[#a3ff12]">· {item.views}</span>
               </span>
             ))}
           </div>
@@ -174,7 +175,7 @@ export default function VisitorLogsPanel() {
       <div className="overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13]">
         <div className="flex flex-wrap items-center gap-3 border-b border-white/[.1] p-4">
           <div className="flex items-center gap-2 rounded-[2px] border border-white/[.1] px-3 py-2">
-            <FiSearch className="text-slate-500" />
+            <Search className="text-slate-500" />
             <input
               value={emailFilter}
               onChange={(event) => {
@@ -186,7 +187,7 @@ export default function VisitorLogsPanel() {
             />
           </div>
           <div className="flex items-center gap-2 rounded-[2px] border border-white/[.1] px-3 py-2">
-            <FiSearch className="text-slate-500" />
+            <Search className="text-slate-500" />
             <input
               value={pathFilter}
               onChange={(event) => {
@@ -203,13 +204,13 @@ export default function VisitorLogsPanel() {
           </label>
           <div className="ml-auto flex items-center gap-2">
             <button onClick={load} className="inline-flex items-center gap-1 rounded border border-white/[.1] px-3 py-2 text-[10px] font-black text-slate-400">
-              <FiRefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
+              <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
             </button>
             <button onClick={exportCsv} className="inline-flex items-center gap-1 rounded border border-white/[.1] px-3 py-2 text-[10px] font-black text-slate-400">
-              <FiDownload /> CSV
+              <Download /> CSV
             </button>
             <button onClick={purge} className="inline-flex items-center gap-1 rounded border border-red-500/30 px-3 py-2 text-[10px] font-black text-red-400">
-              <FiTrash2 /> PURGE 30d+
+              <Trash2 /> PURGE 30d+
             </button>
           </div>
         </div>
@@ -243,7 +244,7 @@ export default function VisitorLogsPanel() {
                       {log.userEmail ?? <span className="rounded bg-[#12131a] px-2 py-1 text-[10px] font-black text-slate-500">NOT SIGNED IN</span>}
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-[#cbd5e1]">{log.ipAddress ?? "—"}</td>
-                    <td className="px-4 py-3 text-xs font-semibold text-[#5eead4]">{log.pageUrl}</td>
+                    <td className="px-4 py-3 text-xs font-semibold text-[#a3ff12]">{log.pageUrl}</td>
                     <td className="px-4 py-3 text-xs text-slate-400">{deviceOf(log.userAgent)}</td>
                     <td className="px-4 py-3 whitespace-nowrap text-xs text-slate-400">{formatWhen(log.createdAt)}</td>
                   </tr>

@@ -2,9 +2,10 @@
 
 import { motion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
-import { FiCheck, FiArrowUpRight } from "react-icons/fi";
 import { GridBackdrop, PageTitle, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { useStoreSettings } from "@/lib/use-store-settings";
+
+import { ArrowUpRight, Check } from "lucide-react";
 
 type InfoKind = "how" | "terms" | "refund";
 
@@ -59,8 +60,9 @@ function HowContent() {
     <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
       <div className="grid gap-8 lg:grid-cols-[.6fr_1.4fr] lg:gap-12">
         <div>
-          <div className="section-mark">
-            <span className="text-[#5f625d]">SEQ</span>
+          <div className="wm-eyebrow">
+            <span>{"//"}</span>
+            <span className="text-white/25">SEQ</span>
             Process
           </div>
           <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#8f918a]">
@@ -79,7 +81,7 @@ function HowContent() {
               className="group relative grid gap-3 border-b border-white/[.09] py-6 sm:grid-cols-[auto_1fr] sm:gap-6"
             >
               <div className="flex items-start gap-3">
-                <span className="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-black leading-none tracking-[-.05em] text-[#5eead4]/25 transition-colors group-hover:text-[#5eead4]/50">
+                <span className="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-black leading-none tracking-[-.05em] text-[#a3ff12]/25 transition-colors group-hover:text-[#a3ff12]/50">
                   {number}
                 </span>
               </div>
@@ -87,7 +89,7 @@ function HowContent() {
                 <p className="font-mono text-[8.5px] font-bold uppercase tracking-[.2em] text-[#5f625d]">
                   Step {i + 1}
                 </p>
-                <h2 className="mt-1.5 font-display text-[17px] font-black uppercase leading-tight tracking-[-.015em] text-[#f2f2ef]">
+                <h2 className="mt-1.5 font-sans text-[17px] font-bold leading-[1.15] tracking-[-.028em] text-[#f2f2ef]">
                   {heading}
                 </h2>
                 <p className="mt-2 max-w-xl text-[12.5px] leading-6 text-[#8f918a]">{body}</p>
@@ -107,8 +109,9 @@ function TermsContent() {
     <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
       <div className="grid gap-8 lg:grid-cols-[.6fr_1.4fr] lg:gap-12">
         <div>
-          <div className="section-mark">
-            <span className="text-[#5f625d]">DOC</span>
+          <div className="wm-eyebrow">
+            <span>{"//"}</span>
+            <span className="text-white/25">DOC</span>
             Clauses
           </div>
           <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#8f918a]">
@@ -133,11 +136,11 @@ function TermsContent() {
               transition={{ duration: 0.4, delay: i * 0.05 }}
               className="grid gap-3 border-b border-white/[.09] py-5 sm:grid-cols-[auto_1fr] sm:gap-6"
             >
-              <span className="font-mono text-[10px] font-bold tracking-[.1em] text-[#5eead4]/40">
+              <span className="font-mono text-[10px] font-bold tracking-[.1em] text-[#a3ff12]/40">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div>
-                <h2 className="font-display text-[15px] font-black uppercase tracking-[-.01em] text-[#f2f2ef]">{h}</h2>
+                <h2 className="font-sans text-[15px] font-bold tracking-[-.024em] text-[#f2f2ef]">{h}</h2>
                 <p className="mt-1.5 text-[12.5px] leading-6 text-[#8f918a]">{b}</p>
               </div>
             </motion.article>
@@ -160,7 +163,7 @@ function RefundContent() {
           <p className="font-mono text-[9px] font-bold uppercase tracking-[.2em] text-[#ff5b5b]">
             Digital goods policy
           </p>
-          <h2 className="mt-3 max-w-2xl font-display text-[clamp(1.5rem,3.4vw,2.3rem)] font-black uppercase leading-[.98] tracking-[-.03em] text-[#f2f2ef]">
+          <h2 className="mt-3 max-w-2xl font-sans text-[clamp(1.5rem,3.4vw,2.3rem)] font-extrabold leading-[1.04] tracking-[-.038em] text-[#f2f2ef]">
             No refund after successful delivery.
           </h2>
           <p className="mt-3 max-w-2xl text-[13px] leading-6 text-[#8f918a]">
@@ -180,7 +183,7 @@ function RefundContent() {
             <p className="font-mono text-[8.5px] font-bold uppercase tracking-[.2em] text-[#5f625d]">
               {String(i + 1).padStart(2, "0")}
             </p>
-            <h2 className="mt-2 font-display text-[15px] font-black uppercase tracking-[-.01em] text-[#f2f2ef]">
+            <h2 className="mt-2 font-sans text-[15px] font-bold tracking-[-.024em] text-[#f2f2ef]">
               {h}
             </h2>
             <p className="mt-2 text-[12.5px] leading-6 text-[#8f918a]">{b}</p>
@@ -200,8 +203,9 @@ function Rules() {
   return (
     <div className="mt-12 border border-white/[.1] bg-[#0d0e13]">
       <div className="border-b border-white/[.09] px-5 py-2.5">
-        <div className="section-mark">
-          <span className="text-[#5f625d]">R</span>
+        <div className="wm-eyebrow">
+          <span>{"//"}</span>
+          <span className="text-white/25">R</span>
           Important rules
         </div>
       </div>
@@ -213,7 +217,7 @@ function Rules() {
               i > 1 ? "md:border-t md:border-white/[.09]" : ""
             } ${i === 2 ? "md:border-l-0" : ""}`}
           >
-            <FiCheck className="mt-0.5 shrink-0 text-[11px] text-[#5eead4]" />
+            <Check className="mt-0.5 shrink-0 text-[11px] text-[#a3ff12]" />
             {rule}
           </p>
         ))}
@@ -224,10 +228,10 @@ function Rules() {
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[.1em] text-[#5eead4] transition-colors hover:text-[#f2f2ef]"
+            className="group inline-flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[.1em] text-[#a3ff12] transition-colors hover:text-[#f2f2ef]"
           >
             <FaWhatsapp className="text-[13px]" /> Ask support a question
-            <FiArrowUpRight className="text-[11px] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            <ArrowUpRight className="text-[11px] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>
       )}

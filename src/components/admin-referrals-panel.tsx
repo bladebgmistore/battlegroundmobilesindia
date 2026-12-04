@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { FiAward, FiCheckCircle, FiEdit3, FiGift, FiRefreshCw, FiTrash2, FiUsers, FiXCircle } from "react-icons/fi";
 import { StatusChip, formatDateTime, formatPoints, formatSignedPoints } from "@/components/referral-ui";
 import type { AdminReferralOverview } from "@/lib/referrals";
 import type { AdminRedemption, RedemptionCounts, RewardItem } from "@/lib/rewards";
+
+import { Award, CircleCheck, CircleX, Gift, PenLine, RefreshCw, Trash2, Users } from "lucide-react";
 
 type Tab = "redemptions" | "referrals" | "commissions" | "items";
 type RedemptionFilter = "pending" | "completed" | "rejected" | "all";
@@ -20,11 +21,11 @@ type ItemForm = {
 
 const EMPTY_FORM: ItemForm = { title: "", ucAmount: "", pointsCost: "", badge: "", sortOrder: "100", isActive: true };
 
-const TABS: { id: Tab; label: string; icon: typeof FiGift }[] = [
-  { id: "redemptions", label: "Redemptions", icon: FiAward },
-  { id: "referrals", label: "Referral tree", icon: FiUsers },
-  { id: "commissions", label: "Commission logs", icon: FiGift },
-  { id: "items", label: "Store items", icon: FiEdit3 },
+const TABS: { id: Tab; label: string; icon: typeof Gift }[] = [
+  { id: "redemptions", label: "Redemptions", icon: Award },
+  { id: "referrals", label: "Referral tree", icon: Users },
+  { id: "commissions", label: "Commission logs", icon: Gift },
+  { id: "items", label: "Store items", icon: PenLine },
 ];
 
 const FILTERS: RedemptionFilter[] = ["pending", "completed", "rejected", "all"];
@@ -195,15 +196,15 @@ export default function AdminReferralsPanel() {
       {/* ── Headline numbers ─────────────────────────────────────── */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
-          { label: "Referred users", value: stats?.referredUsers ?? 0, sub: `of ${formatPoints(stats?.totalUsers ?? 0)} accounts`, icon: FiUsers },
-          { label: "Active referrers", value: stats?.activeReferrers ?? 0, sub: "earned at least once", icon: FiGift },
-          { label: "Points credited", value: formatPoints(stats?.creditedPoints ?? 0), sub: `${money(stats?.referredSales ?? 0)} referred sales`, icon: FiAward },
-          { label: "Pending redemptions", value: pendingCount, sub: `${formatPoints(counts?.pending.points ?? 0)} points waiting`, icon: FiRefreshCw },
+          { label: "Referred users", value: stats?.referredUsers ?? 0, sub: `of ${formatPoints(stats?.totalUsers ?? 0)} accounts`, icon: Users },
+          { label: "Active referrers", value: stats?.activeReferrers ?? 0, sub: "earned at least once", icon: Gift },
+          { label: "Points credited", value: formatPoints(stats?.creditedPoints ?? 0), sub: `${money(stats?.referredSales ?? 0)} referred sales`, icon: Award },
+          { label: "Pending redemptions", value: pendingCount, sub: `${formatPoints(counts?.pending.points ?? 0)} points waiting`, icon: RefreshCw },
         ].map(({ label, value, sub, icon: Icon }) => (
           <article key={label} className="rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-5">
             <div className="flex items-start justify-between">
               <p className="text-xs font-bold text-slate-400">{label}</p>
-              <Icon className="text-[#5eead4]" />
+              <Icon className="text-[#a3ff12]" />
             </div>
             <p className="mt-3 text-3xl font-black tracking-[-.04em] text-[#f1f5f9]">{value}</p>
             <p className="mt-1 text-[10px] font-bold tracking-[.08em] text-slate-500">{sub.toUpperCase()}</p>
@@ -227,18 +228,18 @@ export default function AdminReferralsPanel() {
               key={id}
               onClick={() => setTab(id)}
               className={`inline-flex items-center gap-2 rounded-[2px] border px-4 py-2.5 text-[11px] font-black tracking-[.08em] transition ${
-                active ? "border-[#5eead4]/40 bg-[#5eead4] text-white" : "border-white/[.1] bg-[#0d0e13] text-[#cbd5e1] hover:border-[#5eead4]/40"
+                active ? "border-[#a3ff12]/40 bg-[#a3ff12] text-white" : "border-white/[.1] bg-[#0d0e13] text-[#cbd5e1] hover:border-[#a3ff12]/40"
               }`}
             >
               <Icon /> {label.toUpperCase()}
               {badge > 0 && (
-                <span className={`rounded-[2px] px-1.5 text-[10px] ${active ? "bg-[#0d0e13] text-[#5eead4]" : "bg-amber-400 text-[#231a02]"}`}>{badge}</span>
+                <span className={`rounded-[2px] px-1.5 text-[10px] ${active ? "bg-[#0d0e13] text-[#a3ff12]" : "bg-amber-400 text-[#231a02]"}`}>{badge}</span>
               )}
             </button>
           );
         })}
         <button onClick={() => void load()} className="ml-auto inline-flex items-center gap-1 rounded-[2px] border border-white/[.1] bg-[#0d0e13] px-3 py-2.5 text-[10px] font-black text-slate-400">
-          <FiRefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
+          <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
         </button>
       </div>
 
@@ -258,7 +259,7 @@ export default function AdminReferralsPanel() {
                     key={item}
                     onClick={() => setFilter(item)}
                     className={`rounded-[2px] border px-3 py-2 text-[10px] font-black tracking-[.1em] ${
-                      filter === item ? "border-[#5eead4]/40 bg-[#5eead4]/[.08] text-[#5eead4]" : "border-white/[.1] text-slate-400"
+                      filter === item ? "border-[#a3ff12]/40 bg-[#a3ff12]/[.08] text-[#a3ff12]" : "border-white/[.1] text-slate-400"
                     }`}
                   >
                     {item.toUpperCase()} · {count}
@@ -324,14 +325,14 @@ export default function AdminReferralsPanel() {
                               onClick={() => void act(row.id, "completed")}
                               className="inline-flex items-center gap-1 whitespace-nowrap rounded border border-[#3ddc97]/40 px-2 py-1.5 text-[9px] font-black text-[#3ddc97] hover:bg-[#3ddc97] hover:text-white disabled:opacity-50"
                             >
-                              <FiCheckCircle /> COMPLETED
+                              <CircleCheck /> COMPLETED
                             </button>
                             <button
                               disabled={busyId === row.id}
                               onClick={() => void act(row.id, "rejected")}
                               className="inline-flex items-center gap-1 whitespace-nowrap rounded border border-red-500/30 px-2 py-1.5 text-[9px] font-black text-red-400 hover:bg-red-500/10 disabled:opacity-50"
                             >
-                              <FiXCircle /> REJECT &amp; REFUND
+                              <CircleX /> REJECT &amp; REFUND
                             </button>
                           </div>
                         ) : (
@@ -380,7 +381,7 @@ export default function AdminReferralsPanel() {
                         <p className="font-bold text-[#f1f5f9]">{row.referrerName}</p>
                         <p className="text-[11px] text-slate-400">{row.referrerEmail}</p>
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs font-bold tracking-[.08em] text-[#5eead4]">{row.referrerCode ?? "—"}</td>
+                      <td className="px-4 py-3 font-mono text-xs font-bold tracking-[.08em] text-[#a3ff12]">{row.referrerCode ?? "—"}</td>
                       <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-400">{formatDateTime(row.joinedAt)}</td>
                       <td className="px-4 py-3 text-right font-bold text-[#cbd5e1]">{row.purchases}</td>
                       <td className="px-4 py-3 text-right font-black text-emerald-400">{formatSignedPoints(row.earnedPoints)}</td>
@@ -530,8 +531,8 @@ export default function AdminReferralsPanel() {
                         </td>
                         <td className="px-4 py-3">
                           <div className="flex justify-end gap-2">
-                            <button onClick={() => startEdit(item)} className="inline-flex items-center gap-1 rounded border border-white/[.1] px-2 py-1 text-[9px] font-black text-slate-400"><FiEdit3 /> EDIT</button>
-                            <button onClick={() => void removeItem(item)} className="inline-flex items-center gap-1 rounded border border-red-500/30 px-2 py-1 text-[9px] font-black text-red-400"><FiTrash2 /> DELETE</button>
+                            <button onClick={() => startEdit(item)} className="inline-flex items-center gap-1 rounded border border-white/[.1] px-2 py-1 text-[9px] font-black text-slate-400"><PenLine /> EDIT</button>
+                            <button onClick={() => void removeItem(item)} className="inline-flex items-center gap-1 rounded border border-red-500/30 px-2 py-1 text-[9px] font-black text-red-400"><Trash2 /> DELETE</button>
                           </div>
                         </td>
                       </tr>

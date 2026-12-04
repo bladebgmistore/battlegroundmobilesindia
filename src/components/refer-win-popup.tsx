@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { FiArrowRight, FiGift, FiX } from "react-icons/fi";
 import { ReferralLinkBox } from "@/components/referral-link-box";
 import { WELCOME_COOKIE, REFERRAL_COMMISSION_PERCENT } from "@/lib/referral-config";
+
+import { ArrowRight, Gift, X } from "lucide-react";
 
 const hasWelcomeFlag = () => document.cookie.split(";").some((part) => part.trim() === `${WELCOME_COOKIE}=1`);
 
@@ -61,10 +62,10 @@ export default function ReferWinPopup() {
             aria-label="Close"
             className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-[2px] bg-[#0d0e13]/15 text-white transition hover:bg-[#0d0e13]/25"
           >
-            <FiX />
+            <X />
           </button>
           <span className="grid h-12 w-12 place-items-center rounded-[2px] bg-[#0d0e13]/15 text-2xl">
-            <FiGift />
+            <Gift />
           </span>
           <p className="mt-4 text-[10px] font-black tracking-[.22em] text-[#ffd76a]">REFER &amp; WIN</p>
           <h2 id="refer-win-title" className="mt-1 text-2xl font-black tracking-[-.03em]">
@@ -87,7 +88,7 @@ export default function ReferWinPopup() {
               onClick={close}
               className="btn-primary flex-1 justify-center py-3 text-xs font-black tracking-[.12em]"
             >
-              VIEW REFER &amp; EARN <FiArrowRight />
+              VIEW REFER &amp; EARN <ArrowRight />
             </Link>
             <button
               type="button"

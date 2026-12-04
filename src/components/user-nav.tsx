@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { FiAward, FiChevronDown, FiGift, FiGrid, FiLogOut, FiPackage, FiRefreshCw, FiShield } from "react-icons/fi";
 import { FcGoogle } from "react-icons/fc";
+
+import { Award, ChevronDown, Gift, LayoutGrid, LogOut, Package, RefreshCw, ShieldCheck } from "lucide-react";
 
 type User = {
   id: string;
@@ -52,7 +53,7 @@ export function UserNav() {
   if (loading) {
     return (
       <span className="grid h-9 w-9 place-items-center rounded-[2px] border border-white/[.1] text-slate-500">
-        <FiRefreshCw className="animate-spin text-sm" />
+        <RefreshCw className="animate-spin text-sm" />
       </span>
     );
   }
@@ -63,7 +64,7 @@ export function UserNav() {
       <div className="hidden items-center gap-2 sm:flex">
         <Link
           href="/login?next=/dashboard"
-          className="flex items-center gap-1.5 rounded-[2px] border border-white/[.1] bg-[#0d0e13] px-3.5 py-2 text-xs font-black tracking-[.08em] text-[#f2f2ef] shadow-sm transition hover:border-[#5eead4]/40 hover:shadow-md"
+          className="flex items-center gap-1.5 rounded-[2px] border border-white/[.1] bg-[#0d0e13] px-3.5 py-2 text-xs font-black tracking-[.08em] text-[#f2f2ef] shadow-sm transition hover:border-[#a3ff12]/40 hover:shadow-md"
         >
           <FcGoogle className="text-base" /> LOGIN
         </Link>
@@ -78,16 +79,16 @@ export function UserNav() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-[2px] border border-white/[.1] bg-[#0d0e13] px-3 py-2 text-xs font-bold text-[#cbd5e1] transition hover:border-[#5eead4]/40 hover:text-[#5eead4]"
+        className="flex items-center gap-2 rounded-[2px] border border-white/[.1] bg-[#0d0e13] px-3 py-2 text-xs font-bold text-[#cbd5e1] transition hover:border-[#a3ff12]/40 hover:text-[#a3ff12]"
       >
         {user.picture ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={user.picture} alt="" referrerPolicy="no-referrer" className="h-6 w-6 rounded-[2px]" />
         ) : (
-          <span className="grid h-6 w-6 place-items-center rounded-[2px] bg-[#5eead4] text-[10px] font-black text-white">{initial}</span>
+          <span className="grid h-6 w-6 place-items-center rounded-[2px] bg-[#a3ff12] text-[10px] font-black text-white">{initial}</span>
         )}
         <span className="max-w-[10rem] truncate">{user.name.split(" ")[0]}</span>
-        <FiChevronDown />
+        <ChevronDown />
       </button>
 
       {open && (
@@ -99,24 +100,24 @@ export function UserNav() {
               <p className="mt-0.5 truncate text-xs text-slate-400">{user.email}</p>
             </div>
             <Link href="/dashboard" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#cbd5e1] hover:bg-[#12131a]">
-              <FiGrid className="text-[#5eead4]" /> My Dashboard
+              <LayoutGrid className="text-[#a3ff12]" /> My Dashboard
             </Link>
             <Link href="/account" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#cbd5e1] hover:bg-[#12131a]">
-              <FiPackage className="text-[#5eead4]" /> My Orders
+              <Package className="text-[#a3ff12]" /> My Orders
             </Link>
             <Link href="/refer-earn" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#cbd5e1] hover:bg-[#12131a]">
-              <FiGift className="text-[#5eead4]" /> Refer &amp; Earn
+              <Gift className="text-[#a3ff12]" /> Refer &amp; Earn
             </Link>
             <Link href="/rewards" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#cbd5e1] hover:bg-[#12131a]">
-              <FiAward className="text-[#5eead4]" /> Points Store
+              <Award className="text-[#a3ff12]" /> Points Store
             </Link>
             {(user.adminAccess ?? user.isOwner) && (
-              <Link href="/admin" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm font-bold text-[#5eead4] hover:bg-[#12131a]">
-                <FiShield /> Admin Panel
+              <Link href="/admin" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm font-bold text-[#a3ff12] hover:bg-[#12131a]">
+                <ShieldCheck /> Admin Panel
               </Link>
             )}
             <a href="/auth/logout" className="flex w-full items-center gap-3 border-t border-[#0f1626] px-4 py-3 text-start text-sm text-[#f87171] hover:bg-red-500/10">
-              <FiLogOut /> Sign Out
+              <LogOut /> Sign Out
             </a>
           </div>
         </>

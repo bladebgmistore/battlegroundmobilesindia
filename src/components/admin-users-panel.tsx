@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FiRefreshCw, FiShield, FiUsers } from "react-icons/fi";
 
 type AppUser = {
   id: string;
@@ -24,6 +23,8 @@ const when = (value: string | null) => {
 };
 
 import { ROLE_META } from "@/lib/rbac";
+
+import { RefreshCw, ShieldCheck, Users } from "lucide-react";
 
 /**
  * Users panel: every Google account that has signed in, with its current
@@ -54,8 +55,8 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
   return (
     <div className="space-y-5">
       <div className="rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-6">
-        <div className="flex items-center gap-2 text-[#5eead4]">
-          <FiShield />
+        <div className="flex items-center gap-2 text-[#a3ff12]">
+          <ShieldCheck />
           <p className="text-[10px] font-black tracking-[.14em]">ACCESS CONTROL</p>
         </div>
         <h2 className="mt-3 text-xl font-black text-[#f1f5f9]">Google Sign-In only</h2>
@@ -65,7 +66,7 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
           The owner role itself comes from the <code className="rounded bg-[#12131a] px-1">OWNER_EMAIL</code>{" "}
           environment variable and can never be edited from the UI.
         </p>
-        <p className="mt-4 inline-flex items-center gap-2 rounded-[2px] bg-[#5eead4]/[.08] px-3 py-2 text-xs font-black text-[#5eead4]">
+        <p className="mt-4 inline-flex items-center gap-2 rounded-[2px] bg-[#a3ff12]/[.08] px-3 py-2 text-xs font-black text-[#a3ff12]">
           OWNER: {ownerEmail}
         </p>
       </div>
@@ -73,10 +74,10 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
       <div className="overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13]">
         <div className="flex items-center justify-between border-b border-white/[.1] p-5">
           <h2 className="flex items-center gap-2 font-black text-[#f1f5f9]">
-            <FiUsers className="text-[#5eead4]" /> Signed-in users
+            <Users className="text-[#a3ff12]" /> Signed-in users
           </h2>
           <button onClick={load} className="inline-flex items-center gap-1 rounded border border-white/[.1] px-3 py-2 text-[10px] font-black text-slate-400">
-            <FiRefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
+            <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
           </button>
         </div>
 
@@ -102,7 +103,7 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={user.avatarUrl} alt="" className="h-8 w-8 rounded-[2px]" referrerPolicy="no-referrer" />
                       ) : (
-                        <span className="grid h-8 w-8 place-items-center rounded-[2px] bg-[#12131a] text-xs font-black text-[#5eead4]">
+                        <span className="grid h-8 w-8 place-items-center rounded-[2px] bg-[#12131a] text-xs font-black text-[#a3ff12]">
                           {user.name?.[0]?.toUpperCase() ?? "U"}
                         </span>
                       )}

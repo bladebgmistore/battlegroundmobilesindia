@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { FiImage, FiUpload } from "react-icons/fi";
 import { convertGoogleDriveUrl } from "@/lib/image-utils";
 import { compressImageFile } from "@/lib/client-image";
+
+import { Image, Upload } from "lucide-react";
 
 export function ImageInput({
   value,
@@ -57,8 +58,8 @@ export function ImageInput({
           placeholder={placeholder}
           className="admin-input"
         />
-        <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-white/[.1] bg-[#0d0e13] px-4 py-3 text-[10px] font-black text-[#5eead4] hover:bg-[#12131a]">
-          <FiUpload /> {busy ? "UPLOADING" : "UPLOAD"}
+        <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-white/[.1] bg-[#0d0e13] px-4 py-3 text-[10px] font-black text-[#a3ff12] hover:bg-[#12131a]">
+          <Upload /> {busy ? "UPLOADING" : "UPLOAD"}
           <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon,image/*" className="hidden" onChange={(e) => void upload(e.target.files?.[0])} />
         </label>
       </div>
@@ -79,7 +80,7 @@ export function ImageInput({
             <img src={value} alt="Preview" className={`h-14 w-14 ${square ? "object-contain p-1" : "object-cover"}`} />
           </span>
           <span className="flex items-center gap-1 text-[10px] font-medium normal-case tracking-normal text-slate-400">
-            <FiImage /> {transparent ? "PNG transparency preserved" : "Image preview"}
+            <Image /> {transparent ? "PNG transparency preserved" : "Image preview"}
           </span>
         </div>
       )}

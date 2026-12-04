@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FaWhatsapp } from "react-icons/fa";
-import { FiArrowLeft, FiArrowRight, FiCheck, FiRefreshCw } from "react-icons/fi";
 import { isVisible } from "@/lib/catalog";
 import { PriceTag } from "@/components/price-tag";
 import { AddToCartButton } from "@/components/add-to-cart-button";
@@ -12,6 +11,8 @@ import { useStoreCatalog } from "@/lib/use-store-catalog";
 import { useStoreSettings } from "@/lib/use-store-settings";
 import { addToCart } from "@/lib/fpixel";
 import { navigateToCheckout } from "@/lib/checkout-auth";
+
+import { ArrowLeft, ArrowRight, Check, RefreshCw } from "lucide-react";
 
 type Props = {
   category: string;
@@ -50,7 +51,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
             href="/"
             className="inline-flex items-center gap-2 text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f2f2ef]"
           >
-            <FiArrowLeft /> BACK TO STORE
+            <ArrowLeft /> BACK TO STORE
           </Link>
         </div>
         <PageTitle
@@ -71,14 +72,14 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
               <p className="text-lg font-black text-[#f2f2ef]">Live products could not be loaded.</p>
               <p className="mt-2 text-sm text-slate-400">This is usually a temporary database connection issue.</p>
               <button onClick={() => void refresh()} className="btn-outline mt-6 inline-flex items-center gap-2">
-                <FiRefreshCw /> RETRY
+                <RefreshCw /> RETRY
               </button>
             </div>
           ) : unavailable ? (
             <div className="rounded-[2px] border border-dashed border-white/[.12] bg-[#0d0e13]/60 py-20 text-center">
               <p className="text-lg font-black text-[#f2f2ef]">This category is temporarily unavailable.</p>
               <p className="mt-2 text-sm text-slate-400">Please check back soon or contact the official support desk.</p>
-              <Link href="/" className="btn-primary mt-6 inline-flex items-center gap-2"><FiArrowLeft /> BACK TO STORE</Link>
+              <Link href="/" className="btn-primary mt-6 inline-flex items-center gap-2"><ArrowLeft /> BACK TO STORE</Link>
             </div>
           ) : items.length ? (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-[1100px] mx-auto">
@@ -97,7 +98,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
                     {item.badge && (
-                      <span className="absolute left-4 top-4 rounded-[2px] bg-[#5eead4] px-2.5 py-1 text-[9px] font-bold tracking-[.14em] text-white">
+                      <span className="absolute left-4 top-4 rounded-[2px] bg-[#a3ff12] px-2.5 py-1 text-[9px] font-bold tracking-[.14em] text-white">
                         {item.badge}
                       </span>
                     )}
@@ -113,7 +114,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                           key={feature}
                           className="flex items-center gap-2 text-[11px] font-semibold tracking-wide text-[#cbd5e1]"
                         >
-                          <FiCheck className="shrink-0 text-[#3ddc97]" />
+                          <Check className="shrink-0 text-[#3ddc97]" />
                           {feature}
                         </div>
                       ))}
@@ -135,7 +136,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                         onClick={() => buy(item.title, item.price, item.id)}
                         className="btn-primary group !py-3.5 text-xs tracking-[.1em]"
                       >
-                        CHECKOUT <FiArrowRight className="text-base transition-transform group-hover:translate-x-1" />
+                        CHECKOUT <ArrowRight className="text-base transition-transform group-hover:translate-x-1" />
                       </button>
                     </div>
                   </div>

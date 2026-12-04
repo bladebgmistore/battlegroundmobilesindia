@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect } from "react";
-import { FiArrowRight, FiLock, FiMinus, FiPlus, FiShoppingBag, FiTrash2, FiX } from "react-icons/fi";
 import { useCart } from "@/components/cart-provider";
 import { formatINR } from "@/lib/store-data";
 import { navigateToCheckout } from "@/lib/checkout-auth";
+
+import { ArrowRight, Lock, Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 
 /**
  * Slide-over cart drawer.
@@ -75,11 +76,11 @@ export function CartDrawer() {
             {/* Header */}
             <header className="flex items-center justify-between gap-3 border-b border-white/[.1] px-5 py-4">
               <div className="flex items-center gap-2.5">
-                <span className="grid h-9 w-9 place-items-center rounded-[2px] bg-[#5eead4]/[.08] text-lg text-[#5eead4]">
-                  <FiShoppingBag />
+                <span className="grid h-9 w-9 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-lg text-[#a3ff12]">
+                  <ShoppingBag />
                 </span>
                 <div>
-                  <p className="text-[10px] font-bold tracking-[.18em] text-[#5eead4]">YOUR CART</p>
+                  <p className="text-[10px] font-bold tracking-[.18em] text-[#a3ff12]">YOUR CART</p>
                   <p className="text-sm font-black tracking-[-.02em] text-[#f2f2ef]">
                     {count === 0 ? "No items yet" : `${count} item${count === 1 ? "" : "s"}`}
                   </p>
@@ -89,9 +90,9 @@ export function CartDrawer() {
                 type="button"
                 onClick={closeCart}
                 aria-label="Close cart"
-                className="grid h-9 w-9 place-items-center rounded-[2px] border border-white/[.1] text-lg text-[#cbd5e1] transition hover:border-[#5eead4]/40 hover:text-[#5eead4]"
+                className="grid h-9 w-9 place-items-center rounded-[2px] border border-white/[.1] text-lg text-[#cbd5e1] transition hover:border-[#a3ff12]/40 hover:text-[#a3ff12]"
               >
-                <FiX />
+                <X />
               </button>
             </header>
 
@@ -101,8 +102,8 @@ export function CartDrawer() {
                 <p className="py-16 text-center text-xs font-bold tracking-[.14em] text-slate-500">LOADING CART…</p>
               ) : items.length === 0 ? (
                 <div className="grid place-items-center gap-3 py-16 text-center">
-                  <span className="grid h-16 w-16 place-items-center rounded-[2px] border border-white/[.1] bg-white/[.04] text-2xl text-[#5eead4]">
-                    <FiShoppingBag />
+                  <span className="grid h-16 w-16 place-items-center rounded-[2px] border border-white/[.1] bg-white/[.04] text-2xl text-[#a3ff12]">
+                    <ShoppingBag />
                   </span>
                   <p className="text-base font-black text-[#f2f2ef]">Your cart is empty</p>
                   <p className="max-w-[16rem] text-xs leading-5 text-slate-400">
@@ -130,7 +131,7 @@ export function CartDrawer() {
                           <img src={item.image} alt="" className="h-full w-full object-cover" />
                         ) : (
                           <span className="grid h-full w-full place-items-center text-slate-500">
-                            <FiShoppingBag />
+                            <ShoppingBag />
                           </span>
                         )}
                       </div>
@@ -144,12 +145,12 @@ export function CartDrawer() {
                             aria-label={`Remove ${item.title}`}
                             className="shrink-0 rounded-[2px] p-1.5 text-slate-500 transition hover:bg-red-500/10 hover:text-[#f87171]"
                           >
-                            <FiTrash2 />
+                            <Trash2 />
                           </button>
                         </div>
 
                         {item.categorySlug ? (
-                          <p className="mt-1 text-[9px] font-bold tracking-[.14em] text-[#5eead4]">
+                          <p className="mt-1 text-[9px] font-bold tracking-[.14em] text-[#a3ff12]">
                             {item.categorySlug.replace(/-/g, " ").toUpperCase()}
                           </p>
                         ) : null}
@@ -160,9 +161,9 @@ export function CartDrawer() {
                               type="button"
                               onClick={() => decrement(item.id)}
                               aria-label="Decrease quantity"
-                              className="grid h-7 w-7 place-items-center rounded-[2px] border border-white/[.1] text-sm text-[#cbd5e1] transition hover:border-[#5eead4]/40 hover:text-[#5eead4]"
+                              className="grid h-7 w-7 place-items-center rounded-[2px] border border-white/[.1] text-sm text-[#cbd5e1] transition hover:border-[#a3ff12]/40 hover:text-[#a3ff12]"
                             >
-                              <FiMinus />
+                              <Minus />
                             </button>
                             <span className="min-w-[2rem] text-center text-xs font-black text-[#f2f2ef]">
                               {item.quantity}
@@ -171,9 +172,9 @@ export function CartDrawer() {
                               type="button"
                               onClick={() => increment(item.id)}
                               aria-label="Increase quantity"
-                              className="grid h-7 w-7 place-items-center rounded-[2px] border border-white/[.1] text-sm text-[#cbd5e1] transition hover:border-[#5eead4]/40 hover:text-[#5eead4]"
+                              className="grid h-7 w-7 place-items-center rounded-[2px] border border-white/[.1] text-sm text-[#cbd5e1] transition hover:border-[#a3ff12]/40 hover:text-[#a3ff12]"
                             >
-                              <FiPlus />
+                              <Plus />
                             </button>
                           </div>
                           <div className="text-right">
@@ -211,13 +212,13 @@ export function CartDrawer() {
                 </div>
 
                 {requiresUid ? (
-                  <p className="mt-3 rounded-[2px] border border-white/[.1] bg-[#12131a] px-3 py-2 text-[10px] font-bold leading-4 tracking-wide text-[#5eead4]">
+                  <p className="mt-3 rounded-[2px] border border-white/[.1] bg-[#12131a] px-3 py-2 text-[10px] font-bold leading-4 tracking-wide text-[#a3ff12]">
                     A BGMI PLAYER UID IS REQUIRED FOR ONE OR MORE ITEMS — YOU’LL ADD IT AT CHECKOUT.
                   </p>
                 ) : null}
 
                 <button type="button" onClick={checkout} className="btn-primary mt-4 w-full !py-4 text-xs">
-                  PROCEED TO CHECKOUT <FiArrowRight className="text-base" />
+                  PROCEED TO CHECKOUT <ArrowRight className="text-base" />
                 </button>
                 <div className="mt-2.5 flex items-center justify-between">
                   <button
@@ -236,7 +237,7 @@ export function CartDrawer() {
                   </button>
                 </div>
                 <p className="mt-3 flex items-center justify-center gap-1.5 text-[10px] font-medium tracking-wide text-slate-500">
-                  <FiLock /> Coupons can still be applied on the checkout page.
+                  <Lock /> Coupons can still be applied on the checkout page.
                 </p>
               </footer>
             ) : null}

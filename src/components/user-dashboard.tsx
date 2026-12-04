@@ -2,18 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import {
-  FiArrowRight,
-  FiCheckCircle,
-  FiGrid,
-  FiLogOut,
-  FiMail,
-  FiPackage,
-  FiShield,
-  FiShoppingBag,
-  FiUser,
-} from "react-icons/fi";
 import { GridBackdrop, SiteHeader } from "@/components/site-chrome";
+
+import { ArrowRight, CircleCheck, LayoutGrid, LogOut, Mail, Package, ShieldCheck, ShoppingBag, User } from "lucide-react";
 
 export type DashboardUser = {
   name: string;
@@ -28,10 +19,10 @@ export type DashboardUser = {
 type Order = { id: string; orderCode: string; productName: string; amount: number; status: string; createdAt: string };
 
 const QUICK_LINKS = [
-  { href: "/", label: "Browse store", copy: "Accounts, UC packs, X-Suits and super cars.", icon: FiShoppingBag },
-  { href: "/accounts", label: "BGMI accounts", copy: "Verified accounts ready for instant delivery.", icon: FiGrid },
-  { href: "/uc-purchase", label: "Buy UC", copy: "Top up Unknown Cash at the best price.", icon: FiPackage },
-  { href: "/account", label: "My orders", copy: "Track every order and download invoices.", icon: FiPackage },
+  { href: "/", label: "Browse store", copy: "Accounts, UC packs, X-Suits and super cars.", icon: ShoppingBag },
+  { href: "/accounts", label: "BGMI accounts", copy: "Verified accounts ready for instant delivery.", icon: LayoutGrid },
+  { href: "/uc-purchase", label: "Buy UC", copy: "Top up Unknown Cash at the best price.", icon: Package },
+  { href: "/account", label: "My orders", copy: "Track every order and download invoices.", icon: Package },
 ];
 
 export default function UserDashboard({ user, forbidden }: { user: DashboardUser; forbidden?: boolean }) {
@@ -66,19 +57,19 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
               className="h-20 w-20 rounded-[2px] border-2 border-[#16240f] object-cover"
             />
           ) : (
-            <span className="grid h-20 w-20 place-items-center rounded-[2px] bg-[#5eead4]/[.08] text-2xl font-black text-[#5eead4]">
+            <span className="grid h-20 w-20 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-2xl font-black text-[#a3ff12]">
               {user.name?.[0]?.toUpperCase() ?? "U"}
             </span>
           )}
 
           <div className="min-w-[200px] flex-1">
-            <p className="text-[11px] font-bold tracking-[.22em] text-[#5eead4]">MY DASHBOARD</p>
+            <p className="text-[11px] font-bold tracking-[.22em] text-[#a3ff12]">MY DASHBOARD</p>
             <h1 className="mt-2 text-3xl font-black tracking-[-.04em] text-[#f2f2ef]">{user.name}</h1>
             <p className="mt-1 flex items-center gap-2 text-sm text-slate-400">
-              <FiMail className="text-[#5eead4]" /> {user.email || "—"}
+              <Mail className="text-[#a3ff12]" /> {user.email || "—"}
             </p>
             <p className="mt-3 inline-flex items-center gap-2 rounded-[2px] bg-[#34d399]/10 px-3 py-1.5 text-[11px] font-black text-emerald-400">
-              <FiCheckCircle /> SIGNED IN WITH GOOGLE · {user.role.toUpperCase()}
+              <CircleCheck /> SIGNED IN WITH GOOGLE · {user.role.toUpperCase()}
             </p>
           </div>
 
@@ -88,21 +79,21 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
                 href="/admin"
                 className="btn-primary flex items-center justify-center gap-2 px-5 py-3 text-xs font-black tracking-[.12em]"
               >
-                <FiShield /> OPEN ADMIN PANEL
+                <ShieldCheck /> OPEN ADMIN PANEL
               </Link>
             )}
             <a
               href="/auth/logout"
               className="btn-outline flex items-center justify-center gap-2 px-5 py-3 text-xs font-black tracking-[.12em]"
             >
-              <FiLogOut /> SIGN OUT
+              <LogOut /> SIGN OUT
             </a>
           </div>
         </section>
 
         {/* ── Staff banner (owner / admin / manager / moderator) ──── */}
         {(user.adminAccess ?? user.isOwner) && (
-          <section className="mt-6 rounded-[2px] border border-[#5eead4]/40/20 bg-[#5eead4] p-6 text-white">
+          <section className="mt-6 rounded-[2px] border border-[#a3ff12]/40/20 bg-[#a3ff12] p-6 text-white">
             <p className="text-[10px] font-black tracking-[.2em] text-white/70">
               {user.role === "owner" ? "OWNER ACCESS" : `STAFF ACCESS · ${user.role.toUpperCase()}`}
             </p>
@@ -115,9 +106,9 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
             </p>
             <Link
               href="/admin"
-              className="mt-4 inline-flex items-center gap-2 rounded-[2px] bg-[#0d0e13] px-5 py-3 text-xs font-black tracking-[.12em] text-[#5eead4]"
+              className="mt-4 inline-flex items-center gap-2 rounded-[2px] bg-[#0d0e13] px-5 py-3 text-xs font-black tracking-[.12em] text-[#a3ff12]"
             >
-              GO TO ADMIN <FiArrowRight />
+              GO TO ADMIN <ArrowRight />
             </Link>
           </section>
         )}
@@ -128,13 +119,13 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
             <Link
               key={href}
               href={href}
-              className="group rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-5 transition hover:border-[#5eead4]/40 hover:shadow-lg"
+              className="group rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-5 transition hover:border-[#a3ff12]/40 hover:shadow-lg"
             >
-              <Icon className="text-xl text-[#5eead4]" />
+              <Icon className="text-xl text-[#a3ff12]" />
               <p className="mt-3 text-sm font-black text-[#f2f2ef]">{label}</p>
               <p className="mt-1 text-xs leading-5 text-slate-400">{copy}</p>
-              <span className="mt-3 inline-flex items-center gap-1 text-[10px] font-black tracking-[.12em] text-[#5eead4]">
-                OPEN <FiArrowRight className="transition group-hover:translate-x-0.5" />
+              <span className="mt-3 inline-flex items-center gap-1 text-[10px] font-black tracking-[.12em] text-[#a3ff12]">
+                OPEN <ArrowRight className="transition group-hover:translate-x-0.5" />
               </span>
             </Link>
           ))}
@@ -144,9 +135,9 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
         <section className="mt-8 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13]">
           <div className="flex items-center justify-between border-b border-[#0f1626] p-5">
             <h2 className="flex items-center gap-2 font-black text-[#f2f2ef]">
-              <FiUser className="text-[#5eead4]" /> Recent orders
+              <User className="text-[#a3ff12]" /> Recent orders
             </h2>
-            <Link href="/account" className="text-[10px] font-black tracking-[.12em] text-[#5eead4]">
+            <Link href="/account" className="text-[10px] font-black tracking-[.12em] text-[#a3ff12]">
               VIEW ALL
             </Link>
           </div>
@@ -166,7 +157,7 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
                   </div>
                   <div className="text-right">
                     <p className="text-sm font-black text-[#f2f2ef]">₹{order.amount}</p>
-                    <p className="text-[10px] font-black tracking-[.1em] text-[#5eead4]">
+                    <p className="text-[10px] font-black tracking-[.1em] text-[#a3ff12]">
                       {order.status.replace(/_/g, " ").toUpperCase()}
                     </p>
                   </div>

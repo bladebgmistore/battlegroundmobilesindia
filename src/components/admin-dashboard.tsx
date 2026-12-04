@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { FaWhatsapp } from "react-icons/fa";
-import { FiActivity, FiAlertCircle, FiArchive, FiAward, FiBarChart2, FiBell, FiBox, FiCheckCircle, FiChevronRight, FiClock, FiDownload, FiEdit3, FiExternalLink, FiEye, FiFolder, FiGift, FiHome, FiImage, FiKey, FiLayout, FiLock, FiLogOut, FiMail, FiMapPin, FiMenu, FiMessageSquare, FiPackage, FiRadio, FiPlus, FiRefreshCw, FiSettings, FiShield, FiSliders, FiStar, FiThumbsDown, FiThumbsUp, FiTrash2, FiUser, FiUserPlus, FiUsers, FiX, FiZap } from "react-icons/fi";
 import { Category, Product, StorePage, formatINR, images, UcPackageItem } from "@/lib/store-data";
 import { canonicalCategorySlug, categoryHref, normalizeSlug, pageHref } from "@/lib/catalog";
 import { invalidateStoreCatalog } from "@/lib/use-store-catalog";
@@ -21,6 +20,8 @@ import AdminUcOrdersPanel from "@/components/admin-uc-orders-panel";
 import AdminAccountOrdersPanel from "@/components/admin-account-orders-panel";
 import AdminAnnouncementsPanel from "@/components/admin-announcements-panel";
 import { ROLE_META, roleHasScope, roleLabel, type AdminScope } from "@/lib/rbac";
+
+import { Activity, Archive, Award, Bell, Box, ChartColumn, ChevronRight, CircleAlert, CircleCheck, Clock, Download, ExternalLink, Eye, Folder, Gift, House, Image, KeyRound, LayoutDashboard, Lock, LogOut, Mail, MapPin, Menu, MessageSquare, Package, PenLine, Plus, Radio, RefreshCw, Settings, ShieldCheck, SlidersHorizontal, Star, ThumbsDown, ThumbsUp, Trash2, User, UserPlus, Users, X, Zap } from "lucide-react";
 
 type Coupon = { id: string; code: string; discountType: string; discountValue: number; usageLimit: number | null; usageCount: number; expiresAt: string | null; isActive: boolean };
 type Order = { id: string; orderCode: string; customerName: string; customerWhatsapp: string; playerUid?: string | null; playerName?: string | null; productName: string; categorySlug?: string | null; originalAmount?: number; discountAmount?: number; couponCode?: string | null; amount: number; status: string; accountLoginType?: string | null; accountEmail?: string | null; accountPassword?: string | null; otpCode?: string | null; otpRequestStatus?: string | null; otpRequestPaid?: boolean; otpRequestedAt?: string | null; otpRequestPaidAt?: string | null; otpIssuedAt?: string | null; transactionRef?: string | null; verificationPaid?: boolean; verificationPaidAt?: string | null; paymentScreenshot?: string | null; buyerIp?: string | null; buyerCity?: string | null; buyerRegion?: string | null; buyerCountry?: string | null; paidAt?: string | null; createdAt: string };
@@ -70,7 +71,7 @@ type CatalogMutation = (entity: string, data: unknown) => Promise<boolean>;
 type CatalogUpdate = (entity: string, id: string, data: unknown) => Promise<boolean>;
 type CatalogDelete = (entity: string, id: string) => Promise<boolean>;
 
-type MenuItem = { view: View; label: string; icon: typeof FiBox; scope: AdminScope };
+type MenuItem = { view: View; label: string; icon: typeof Box; scope: AdminScope };
 type MenuSection = { name: string; items: MenuItem[] };
 
 /**
@@ -81,46 +82,46 @@ type MenuSection = { name: string; items: MenuItem[] };
 const MENU: MenuSection[] = [
   {
     name: "Main",
-    items: [{ view: "overview", label: "Overview", icon: FiHome, scope: "overview" }],
+    items: [{ view: "overview", label: "Overview", icon: House, scope: "overview" }],
   },
   {
     name: "Catalog",
     items: [
-      { view: "accounts", label: "Accounts", icon: FiBox, scope: "catalog" },
-      { view: "uc", label: "UC Packages", icon: FiPackage, scope: "catalog" },
-      { view: "super-cars", label: "Super Cars", icon: FiBox, scope: "catalog" },
-      { view: "x-suits", label: "X-Suits", icon: FiShield, scope: "catalog" },
-      { view: "categories", label: "Categories", icon: FiFolder, scope: "catalog" },
-      { view: "pages", label: "Pages", icon: FiLayout, scope: "catalog" },
-      { view: "coupons", label: "Coupons", icon: FiGift, scope: "catalog" },
+      { view: "accounts", label: "Accounts", icon: Box, scope: "catalog" },
+      { view: "uc", label: "UC Packages", icon: Package, scope: "catalog" },
+      { view: "super-cars", label: "Super Cars", icon: Box, scope: "catalog" },
+      { view: "x-suits", label: "X-Suits", icon: ShieldCheck, scope: "catalog" },
+      { view: "categories", label: "Categories", icon: Folder, scope: "catalog" },
+      { view: "pages", label: "Pages", icon: LayoutDashboard, scope: "catalog" },
+      { view: "coupons", label: "Coupons", icon: Gift, scope: "catalog" },
     ],
   },
   {
     name: "Operations",
     items: [
-      { view: "orders", label: "Orders", icon: FiArchive, scope: "orders" },
-      { view: "uc-orders", label: "UC Orders", icon: FiZap, scope: "orders" },
-      { view: "account-orders", label: "Account Orders", icon: FiKey, scope: "orders" },
-      { view: "tickets", label: "Support Tickets", icon: FiMessageSquare, scope: "tickets" },
-      { view: "announcements", label: "Announcements", icon: FiRadio, scope: "announcements" },
-      { view: "referrals", label: "Referrals & Points", icon: FiAward, scope: "referrals" },
-      { view: "proofs", label: "Customer Proofs", icon: FiCheckCircle, scope: "proofs" },
-      { view: "messages", label: "Messages", icon: FiMail, scope: "messages" },
-      { view: "feedbacks", label: "Feedbacks", icon: FiStar, scope: "feedbacks" },
+      { view: "orders", label: "Orders", icon: Archive, scope: "orders" },
+      { view: "uc-orders", label: "UC Orders", icon: Zap, scope: "orders" },
+      { view: "account-orders", label: "Account Orders", icon: KeyRound, scope: "orders" },
+      { view: "tickets", label: "Support Tickets", icon: MessageSquare, scope: "tickets" },
+      { view: "announcements", label: "Announcements", icon: Radio, scope: "announcements" },
+      { view: "referrals", label: "Referrals & Points", icon: Award, scope: "referrals" },
+      { view: "proofs", label: "Customer Proofs", icon: CircleCheck, scope: "proofs" },
+      { view: "messages", label: "Messages", icon: Mail, scope: "messages" },
+      { view: "feedbacks", label: "Feedbacks", icon: Star, scope: "feedbacks" },
     ],
   },
   {
     name: "Insights",
     items: [
-      { view: "visitors", label: "Visitor Logs", icon: FiActivity, scope: "logs" },
-      { view: "users", label: "Users", icon: FiUsers, scope: "users" },
+      { view: "visitors", label: "Visitor Logs", icon: Activity, scope: "logs" },
+      { view: "users", label: "Users", icon: Users, scope: "users" },
     ],
   },
   {
     name: "Settings",
     items: [
-      { view: "site", label: "Site Controls", icon: FiSliders, scope: "site" },
-      { view: "team", label: "Team & Roles", icon: FiUserPlus, scope: "team" },
+      { view: "site", label: "Site Controls", icon: SlidersHorizontal, scope: "site" },
+      { view: "team", label: "Team & Roles", icon: UserPlus, scope: "team" },
     ],
   },
 ];
@@ -436,7 +437,7 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
     return (
       <main className="grid min-h-screen place-items-center bg-[#07070a]">
         <div className="flex items-center gap-3 border border-white/[.1] bg-[#0d0e13] px-5 py-4">
-          <span className="h-1.5 w-1.5 animate-pulse bg-[#5eead4]" />
+          <span className="h-1.5 w-1.5 animate-pulse bg-[#a3ff12]" />
           <span className="font-mono text-[10px] font-bold uppercase tracking-[.18em] text-[#8f918a]">
             Loading control centre
           </span>
@@ -453,11 +454,11 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
       </span>
       <div className="min-w-0">
         <p className="truncate font-mono text-[8px] uppercase tracking-[.24em] text-[#5f625d]">Battlegrounds Mobile</p>
-        <p className="truncate font-display text-[11px] font-black uppercase tracking-[.06em] text-[#f2f2ef]">India Store</p>
-        <p className="mt-0.5 truncate font-mono text-[7.5px] uppercase tracking-[.2em] text-[#5eead4]">Admin Control Centre</p>
+        <p className="truncate font-mono text-[11px] font-bold uppercase tracking-[.1em] text-[#f2f2ef]">India Store</p>
+        <p className="mt-0.5 truncate font-mono text-[7.5px] uppercase tracking-[.2em] text-[#a3ff12]">Admin Control Centre</p>
       </div>
       <button onClick={() => setDrawer(false)} className="ml-auto text-[#8f918a] lg:hidden" aria-label="Close menu">
-        <FiX />
+        <X />
       </button>
     </div>
 
@@ -477,16 +478,16 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
                   onClick={() => { setView(itemView); setDrawer(false); }}
                   className={`group flex w-full items-center gap-2.5 px-2.5 py-2 text-left text-[12.5px] font-medium transition-colors ${
                     active
-                      ? "border-l-2 border-[#5eead4] bg-[#5eead4]/[.07] text-[#5eead4]"
+                      ? "border-l-2 border-[#a3ff12] bg-[#a3ff12]/[.07] text-[#a3ff12]"
                       : "border-l-2 border-transparent text-[#8f918a] hover:bg-white/[.04] hover:text-[#f2f2ef]"
                   }`}
                 >
-                  <Icon className={`shrink-0 text-[13px] ${active ? "text-[#5eead4]" : "text-[#5f625d] group-hover:text-[#8f918a]"}`} />
+                  <Icon className={`shrink-0 text-[13px] ${active ? "text-[#a3ff12]" : "text-[#5f625d] group-hover:text-[#8f918a]"}`} />
                   <span className="truncate">{label}</span>
                   {badge > 0 && (
                     <span className={`ml-auto shrink-0 px-1.5 py-0.5 font-mono text-[8px] font-bold ${
-                      itemView === "feedbacks" ? "bg-[#ffab3d] text-[#241703]" :
-                      itemView === "orders" ? "bg-[#3ddc97] text-[#04150a]" : "bg-[#5eead4] text-[#03211d]"
+                      itemView === "feedbacks" ? "bg-[#ffab3d] text-[#2a1d02]" :
+                      itemView === "orders" ? "bg-[#3ddc97] text-[#04150a]" : "bg-[#a3ff12] text-[#0b1400]"
                     }`}>
                       {badge}
                     </span>
@@ -506,19 +507,19 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={session.picture} alt="" referrerPolicy="no-referrer" className="h-8 w-8 shrink-0 border border-white/20 object-cover" />
         ) : (
-          <span className="grid h-8 w-8 shrink-0 place-items-center bg-[#5eead4] font-mono text-[11px] font-bold text-[#03211d]">
+          <span className="grid h-8 w-8 shrink-0 place-items-center bg-[#a3ff12] font-mono text-[11px] font-bold text-[#0b1400]">
             {(session?.name ?? "U")[0]}
           </span>
         )}
         <div className="min-w-0">
           <p className="truncate text-[11.5px] font-semibold text-[#f2f2ef]">{session?.name ?? "User"}</p>
-          <span className="mt-0.5 inline-block font-mono text-[7.5px] font-bold uppercase tracking-[.16em] text-[#5eead4]">
+          <span className="mt-0.5 inline-block font-mono text-[7.5px] font-bold uppercase tracking-[.16em] text-[#a3ff12]">
             {roleLabel(role)}
           </span>
         </div>
       </div>
       <button onClick={signout} className="flex w-full items-center gap-2.5 border-l-2 border-transparent px-2.5 py-2 font-mono text-[9.5px] font-bold uppercase tracking-[.12em] text-[#8f918a] transition-colors hover:border-[#ff5b5b] hover:text-[#ff5b5b]">
-        <FiLogOut className="text-[12px]" /> Sign out
+        <LogOut className="text-[12px]" /> Sign out
       </button>
     </div>
   </>;
@@ -530,7 +531,7 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
     <div className="lg:pl-64">
       <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-white/[.09] bg-[#07070a]/92 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
-          <button onClick={() => setDrawer(true)} className="grid h-9 w-9 place-items-center border border-white/15 text-[#c3c4bf] lg:hidden" aria-label="Open menu"><FiMenu /></button>
+          <button onClick={() => setDrawer(true)} className="grid h-9 w-9 place-items-center border border-white/15 text-[#c3c4bf] lg:hidden" aria-label="Open menu"><Menu /></button>
           {/* Website logo at the top of the dashboard (mobile) */}
           <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden border border-white/15 bg-[#12131a] lg:hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -540,28 +541,28 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
             {/* Breadcrumb: section / current workspace */}
             <p className="flex items-center gap-1.5 font-mono text-[8.5px] font-bold uppercase tracking-[.18em] text-[#5f625d]">
               {activeSection?.name ?? "Main"}
-              <FiChevronRight className="text-[8px]" />
-              <span className="text-[#5eead4]">{activeItem?.label ?? "Overview"}</span>
+              <ChevronRight className="text-[8px]" />
+              <span className="text-[#a3ff12]">{activeItem?.label ?? "Overview"}</span>
             </p>
-            <h1 className="mt-0.5 flex items-center gap-2 font-display text-[15px] font-black uppercase tracking-[-.01em] text-[#f2f2ef]">
+            <h1 className="mt-0.5 flex items-center gap-2 font-sans text-[15px] font-bold tracking-[-.024em] text-[#f2f2ef]">
               {activeItem?.label ?? "Overview"}
-              <span className="hidden border border-[#5eead4]/35 px-1.5 py-0.5 font-mono text-[7.5px] font-bold uppercase tracking-[.14em] text-[#5eead4] sm:inline-block">
+              <span className="hidden border border-[#a3ff12]/35 px-1.5 py-0.5 font-mono text-[7.5px] font-bold uppercase tracking-[.14em] text-[#a3ff12] sm:inline-block">
                 {roleLabel(role)}
               </span>
             </h1>
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <a href="/" target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1.5 border border-white/15 px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[.1em] text-[#c3c4bf] transition-colors hover:border-[#5eead4] hover:text-[#5eead4] md:inline-flex">
-            <FiEye className="text-[11px]" /> View site
+          <a href="/" target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1.5 border border-white/15 px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[.1em] text-[#c3c4bf] transition-colors hover:border-[#a3ff12] hover:text-[#a3ff12] md:inline-flex">
+            <Eye className="text-[11px]" /> View site
           </a>
           <button onClick={signout} title="Sign out" className="grid h-8 w-8 place-items-center border border-white/12 text-[#8f918a] transition-colors hover:border-[#ff5b5b]/50 hover:text-[#ff5b5b]">
-            <FiLogOut className="text-[13px]" />
+            <LogOut className="text-[13px]" />
           </button>
         </div>
       </header>
       <div className="p-4 sm:p-6 lg:p-8">
-        {notice && <div className="fixed right-4 top-20 z-[60] border-l-2 border-[#5eead4] bg-[#0d0e13] px-3.5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[.1em] text-[#5eead4] shadow-[4px_4px_0_0_rgba(0,0,0,.6)]">{notice}</div>}
+        {notice && <div className="fixed right-4 top-20 z-[60] border-l-2 border-[#a3ff12] bg-[#0d0e13] px-3.5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[.1em] text-[#a3ff12] shadow-[4px_4px_0_0_rgba(0,0,0,.6)]">{notice}</div>}
         {databaseError && (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border border-[#ff5b5b]/30 bg-[#ff5b5b]/[.05] p-3.5">
             <span className="text-[12.5px] text-[#ff5b5b]">{databaseError}</span>
@@ -569,15 +570,15 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
               onClick={() => { void load(); }}
               className="inline-flex items-center gap-1.5 border border-[#ff5b5b]/40 px-2.5 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[.12em] text-[#ff5b5b]"
             >
-              <FiRefreshCw className="text-[10px]" /> Retry
+              <RefreshCw className="text-[10px]" /> Retry
             </button>
           </div>
         )}
         {role !== "owner" && (
-          <div className="mb-4 flex items-center gap-2.5 border-l-2 border-[#5eead4] bg-[#5eead4]/[.05] px-3.5 py-2.5">
-            <FiShield className="shrink-0 text-[13px] text-[#5eead4]" />
+          <div className="mb-4 flex items-center gap-2.5 border-l-2 border-[#a3ff12] bg-[#a3ff12]/[.05] px-3.5 py-2.5">
+            <ShieldCheck className="shrink-0 text-[13px] text-[#a3ff12]" />
             <p className="text-[11.5px] text-[#c3c4bf]">
-              Signed in as <strong className="text-[#5eead4]">{roleLabel(role)}</strong> — your workspace shows only the sections your role can manage.
+              Signed in as <strong className="text-[#a3ff12]">{roleLabel(role)}</strong> — your workspace shows only the sections your role can manage.
             </p>
           </div>
         )}
@@ -646,11 +647,11 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
   const can = (scope: AdminScope) => roleHasScope(role, scope);
   const todayCount = orders.filter((o) => new Date(o.createdAt).toDateString() === new Date().toDateString()).length;
 
-  const stats: { label: string; value: string | number; sub: string; icon: typeof FiBox; tint: string }[] = [
-    { label: "Delivered revenue", value: formatINR(totalRevenue), sub: `${deliveredCount} orders delivered`, icon: FiBarChart2, tint: "from-[#0e9f6e] to-[#34d399]" },
-    { label: "Total orders", value: orders.length, sub: `${todayCount} today`, icon: FiArchive, tint: "from-[#65a30d] to-[#84cc16]" },
-    { label: "Live products", value: productsCount + packsCount, sub: `${productsCount} products · ${packsCount} UC packs`, icon: FiBox, tint: "from-[#7c3aed] to-[#a855f7]" },
-    { label: "Needs attention", value: pendingOrders + unreadMessages + pendingFeedbacks, sub: "orders · messages · reviews", icon: FiAlertCircle, tint: "from-[#f59e0b] to-[#fbbf24]" },
+  const stats: { label: string; value: string | number; sub: string; icon: typeof Box; tint: string }[] = [
+    { label: "Delivered revenue", value: formatINR(totalRevenue), sub: `${deliveredCount} orders delivered`, icon: ChartColumn, tint: "from-[#0e9f6e] to-[#34d399]" },
+    { label: "Total orders", value: orders.length, sub: `${todayCount} today`, icon: Archive, tint: "from-[#65a30d] to-[#84cc16]" },
+    { label: "Live products", value: productsCount + packsCount, sub: `${productsCount} products · ${packsCount} UC packs`, icon: Box, tint: "from-[#7c3aed] to-[#a855f7]" },
+    { label: "Needs attention", value: pendingOrders + unreadMessages + pendingFeedbacks, sub: "orders · messages · reviews", icon: CircleAlert, tint: "from-[#f59e0b] to-[#fbbf24]" },
   ];
 
   const attention: { label: string; count: number; copy: string; view: View; scope: AdminScope; tint: string }[] = [
@@ -661,12 +662,12 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
   ];
   const visibleAttention = attention.filter((item) => can(item.scope) && item.count > 0);
 
-  const quickActions: { label: string; copy: string; view: View; scope: AdminScope; icon: typeof FiPlus }[] = [
-    { label: "Add account", copy: "List a new BGMI account deal", view: "accounts", scope: "catalog", icon: FiBox },
-    { label: "Add UC package", copy: "New UC top-up pack", view: "uc", scope: "catalog", icon: FiPackage },
-    { label: "Create coupon", copy: "Discount code for checkout", view: "coupons", scope: "catalog", icon: FiGift },
-    { label: "Site controls", copy: "UPI, logo, headline & more", view: "site", scope: "site", icon: FiSliders },
-    { label: "Team & roles", copy: "Add admins & moderators", view: "team", scope: "team", icon: FiUserPlus },
+  const quickActions: { label: string; copy: string; view: View; scope: AdminScope; icon: typeof Plus }[] = [
+    { label: "Add account", copy: "List a new BGMI account deal", view: "accounts", scope: "catalog", icon: Box },
+    { label: "Add UC package", copy: "New UC top-up pack", view: "uc", scope: "catalog", icon: Package },
+    { label: "Create coupon", copy: "Discount code for checkout", view: "coupons", scope: "catalog", icon: Gift },
+    { label: "Site controls", copy: "UPI, logo, headline & more", view: "site", scope: "site", icon: SlidersHorizontal },
+    { label: "Team & roles", copy: "Add admins & moderators", view: "team", scope: "team", icon: UserPlus },
   ];
   const visibleQuickActions = quickActions.filter((item) => can(item.scope));
 
@@ -677,8 +678,8 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
       {/* KPI row */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map(({ label, value, sub, icon: IconComp, tint }) => (
-          <article className="group relative border border-white/[.1] bg-[#0d0e13] p-4 transition-colors hover:border-[#5eead4]/35" key={label}>
-            <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#5eead4]/50 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+          <article className="group relative border border-white/[.1] bg-[#0d0e13] p-4 transition-colors hover:border-[#a3ff12]/35" key={label}>
+            <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#a3ff12]/50 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
             <div className="flex items-start justify-between">
               <p className="font-mono text-[8.5px] font-bold uppercase tracking-[.16em] text-[#8f918a]">{label}</p>
               <IconComp className="text-[13px] text-[#5f625d]" />
@@ -701,7 +702,7 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
                 <span className="block text-[12px] font-semibold text-[#f2f2ef]">{label}</span>
                 <span className="mt-0.5 block truncate font-mono text-[9px] uppercase tracking-[.06em] text-[#5f625d]">{copy}</span>
               </span>
-              <FiChevronRight className="ml-auto shrink-0 text-[#5f625d] transition-transform group-hover:translate-x-0.5" />
+              <ChevronRight className="ml-auto shrink-0 text-[#5f625d] transition-transform group-hover:translate-x-0.5" />
             </button>
           ))}
         </div>
@@ -711,10 +712,10 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
         <section className="border border-white/[.1] bg-[#0d0e13]">
           <div className="flex items-center justify-between border-b border-white/[.09] px-4 py-3">
             <div>
-              <h2 className="font-display text-[13px] font-black uppercase tracking-[-.01em] text-[#f2f2ef]">Checkout requests</h2>
+              <h2 className="font-sans text-[13px] font-bold tracking-[-.022em] text-[#f2f2ef]">Checkout requests</h2>
               <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[.16em] text-[#5f625d]">Last seven days</p>
             </div>
-            <FiBarChart2 className="text-[13px] text-[#5eead4]" />
+            <ChartColumn className="text-[13px] text-[#a3ff12]" />
           </div>
           <div className="h-60 px-2 py-4">
             <ResponsiveContainer width="100%" height="100%">
@@ -725,7 +726,7 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
                   contentStyle={{ background: "#12131a", border: "1px solid rgba(244,244,242,.14)", borderRadius: 2, fontFamily: "monospace", fontSize: 11, color: "#f2f2ef" }}
                   cursor={{ fill: "rgba(200,255,61,.07)" }}
                 />
-                <Bar dataKey="requests" fill="#5eead4" radius={[0, 0, 0, 0]} />
+                <Bar dataKey="requests" fill="#a3ff12" radius={[0, 0, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -734,12 +735,12 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
         <section className="overflow-hidden border border-white/[.1] bg-[#0d0e13]">
           <div className="flex items-center justify-between border-b border-white/[.09] px-4 py-3">
             <div>
-              <h2 className="font-display text-[13px] font-black uppercase tracking-[-.01em] text-[#f2f2ef]">Latest orders</h2>
+              <h2 className="font-sans text-[13px] font-bold tracking-[-.022em] text-[#f2f2ef]">Latest orders</h2>
               <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[.16em] text-[#5f625d]">Newest checkout requests</p>
             </div>
             {can("orders") && (
-              <button onClick={() => go("orders")} className="group inline-flex items-center gap-1 font-mono text-[9px] font-bold uppercase tracking-[.12em] text-[#5eead4]">
-                View all <FiChevronRight className="text-[10px] transition-transform group-hover:translate-x-0.5" />
+              <button onClick={() => go("orders")} className="group inline-flex items-center gap-1 font-mono text-[9px] font-bold uppercase tracking-[.12em] text-[#a3ff12]">
+                View all <ChevronRight className="text-[10px] transition-transform group-hover:translate-x-0.5" />
               </button>
             )}
           </div>
@@ -747,10 +748,10 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
             <div className="divide-y divide-white/[.07]">
               {recent.length ? recent.map((o) => (
                 <div key={o.id} className="flex items-center gap-2.5 px-4 py-2.5">
-                  <span className="grid h-7 w-7 shrink-0 place-items-center border border-white/[.09] text-[#5f625d]"><FiClock className="text-[11px]" /></span>
+                  <span className="grid h-7 w-7 shrink-0 place-items-center border border-white/[.09] text-[#5f625d]"><Clock className="text-[11px]" /></span>
                   <div className="min-w-0 grow">
                     <p className="truncate text-[11.5px] font-semibold text-[#f2f2ef]">
-                      {o.customerName} <span className="font-mono text-[10px] font-normal text-[#5eead4]">· {o.orderCode}</span>
+                      {o.customerName} <span className="font-mono text-[10px] font-normal text-[#a3ff12]">· {o.orderCode}</span>
                     </p>
                     <p className="mt-0.5 truncate font-mono text-[9px] text-[#5f625d]">{o.productName}</p>
                   </div>
@@ -780,8 +781,8 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
           </div>
           <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-5">
             {visibleQuickActions.map(({ label, copy, view, icon: Icon }) => (
-              <button key={label} onClick={() => go(view)} className="group border border-white/[.1] bg-[#0d0e13] p-3.5 text-left transition-colors hover:border-[#5eead4]/40 hover:bg-[#12131a]">
-                <span className="grid h-8 w-8 place-items-center border border-white/[.1] text-[#8f918a] transition-colors group-hover:border-[#5eead4]/50 group-hover:text-[#5eead4]"><Icon className="text-[13px]" /></span>
+              <button key={label} onClick={() => go(view)} className="group border border-white/[.1] bg-[#0d0e13] p-3.5 text-left transition-colors hover:border-[#a3ff12]/40 hover:bg-[#12131a]">
+                <span className="grid h-8 w-8 place-items-center border border-white/[.1] text-[#8f918a] transition-colors group-hover:border-[#a3ff12]/50 group-hover:text-[#a3ff12]"><Icon className="text-[13px]" /></span>
                 <span className="mt-2.5 block text-[12px] font-semibold text-[#f2f2ef]">{label}</span>
                 <span className="mt-0.5 block font-mono text-[9px] leading-4 text-[#5f625d]">{copy}</span>
               </button>
@@ -862,7 +863,7 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
     <div className="space-y-6">
       <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
         <section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
-          <PanelTitle icon={editingId ? FiEdit3 : FiPlus} title={editingId ? "Edit Category" : "Add New Category"} copy="Categories become public pages at /category/<slug> and appear in the store navigation automatically." />
+          <PanelTitle icon={editingId ? PenLine : Plus} title={editingId ? "Edit Category" : "Add New Category"} copy="Categories become public pages at /category/<slug> and appear in the store navigation automatically." />
           <div className="mt-5 grid gap-3">
             <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value, slug: editingId ? form.slug : normalizeSlug(e.target.value) })} placeholder="Category Name" className="admin-input" />
             <input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="URL Slug (example: super-cars)" className="admin-input" />
@@ -873,7 +874,7 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
               <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#65a30d]" />
               Publish this category on the storefront
             </label>
-            <button onClick={submit} disabled={!form.name.trim()} className="admin-primary disabled:opacity-50">{editingId ? <FiEdit3 /> : <FiPlus />} {editingId ? "SAVE CATEGORY" : "CREATE CATEGORY"}</button>
+            <button onClick={submit} disabled={!form.name.trim()} className="admin-primary disabled:opacity-50">{editingId ? <PenLine /> : <Plus />} {editingId ? "SAVE CATEGORY" : "CREATE CATEGORY"}</button>
             {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
           </div>
         </section>
@@ -895,12 +896,12 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
                     <p className="mt-1 font-mono text-xs text-[#65a30d]">{categoryHref(c.slug)}</p>
                     <p className="mt-1 truncate text-xs text-slate-400">{c.description}</p>
                     <div className="mt-2 flex flex-wrap gap-2">
-                      <Action onClick={() => { setSelectedSlugState(c.slug); startEdit(c); }} label="Edit" icon={FiEdit3} />
-                      <Action onClick={() => manageProducts(c.slug)} label="Manage Products" icon={FiBox} />
-                      <Action onClick={() => void togglePublish(c)} label={published ? "Unpublish" : "Publish"} icon={FiSettings} />
-                      <Action onClick={() => remove("category", c.id)} label="Delete" icon={FiTrash2} danger />
+                      <Action onClick={() => { setSelectedSlugState(c.slug); startEdit(c); }} label="Edit" icon={PenLine} />
+                      <Action onClick={() => manageProducts(c.slug)} label="Manage Products" icon={Box} />
+                      <Action onClick={() => void togglePublish(c)} label={published ? "Unpublish" : "Publish"} icon={Settings} />
+                      <Action onClick={() => remove("category", c.id)} label="Delete" icon={Trash2} danger />
                       <a href={categoryHref(c.slug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#1c2536] px-2 py-1 text-[9px] font-black text-[#65a30d]">
-                        <FiExternalLink /> VIEW
+                        <ExternalLink /> VIEW
                       </a>
                     </div>
                   </div>
@@ -1001,7 +1002,7 @@ function ProductsManager({ heading, fixedCategorySlug, products, categories, cre
   return (
     <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
       <section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
-        <PanelTitle icon={editingId ? FiEdit3 : FiPlus} title={editingId ? `Edit ${heading} Product` : `Add ${heading} Product`} copy="Published products are returned by /api/store immediately and render on the category page and homepage shelf." />
+        <PanelTitle icon={editingId ? PenLine : Plus} title={editingId ? `Edit ${heading} Product` : `Add ${heading} Product`} copy="Published products are returned by /api/store immediately and render on the category page and homepage shelf." />
         <div className="mt-5 grid gap-3">
           {!fixedCategorySlug && (
             <select value={form.categorySlug} onChange={(e) => setForm({ ...form, categorySlug: e.target.value })} className="admin-input">
@@ -1021,7 +1022,7 @@ function ProductsManager({ heading, fixedCategorySlug, products, categories, cre
             Publish on the live storefront
           </label>
           <button onClick={submit} disabled={!form.title.trim()} className="admin-primary disabled:opacity-50">
-            {editingId ? <FiEdit3 /> : <FiPlus />}
+            {editingId ? <PenLine /> : <Plus />}
             {editingId ? (form.isPublished ? "SAVE PRODUCT" : "SAVE AS DRAFT") : (form.isPublished ? "PUBLISH PRODUCT" : "SAVE DRAFT")}
           </button>
           {editingId && <button onClick={() => { setEditingId(null); setForm(makeEmpty()); }} className="text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
@@ -1045,11 +1046,11 @@ function ProductsManager({ heading, fixedCategorySlug, products, categories, cre
                   <p className="mt-1 text-sm font-black text-[#65a30d]">{formatINR(p.price)}</p>
                   <p className="mt-1 text-[10px] text-slate-400">{p.features.length} features · Category {p.categorySlug} · Order {p.sortOrder ?? 0}</p>
                   <div className="mt-2 flex flex-wrap gap-2">
-                    <Action onClick={() => startEdit(p)} label="Edit" icon={FiEdit3} />
-                    <Action onClick={() => void togglePublish(p)} label={published ? "Unpublish" : "Publish"} icon={FiSettings} />
-                    <Action onClick={() => remove("product", p.id)} label="Delete" icon={FiTrash2} danger />
+                    <Action onClick={() => startEdit(p)} label="Edit" icon={PenLine} />
+                    <Action onClick={() => void togglePublish(p)} label={published ? "Unpublish" : "Publish"} icon={Settings} />
+                    <Action onClick={() => remove("product", p.id)} label="Delete" icon={Trash2} danger />
                     <a href={categoryHref(p.categorySlug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#1c2536] px-2 py-1 text-[9px] font-black text-[#65a30d]">
-                      <FiExternalLink /> VIEW
+                      <ExternalLink /> VIEW
                     </a>
                   </div>
                 </div>
@@ -1114,7 +1115,7 @@ function PagesManager({ pages, create, update, remove }: { pages: StorePage[]; c
   return (
     <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
       <section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
-        <PanelTitle icon={editingId ? FiEdit3 : FiPlus} title={editingId ? "Edit Page" : "Create Page"} copy="Pages get their own clean route at /pages/<slug>. They never appear as a product category." />
+        <PanelTitle icon={editingId ? PenLine : Plus} title={editingId ? "Edit Page" : "Create Page"} copy="Pages get their own clean route at /pages/<slug>. They never appear as a product category." />
         <div className="mt-5 grid gap-3">
           <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value, slug: editingId ? form.slug : normalizeSlug(e.target.value) })} placeholder="Page title (example: Delivery Policy)" className="admin-input" />
           <input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="URL slug (example: delivery-policy)" className="admin-input" />
@@ -1130,7 +1131,7 @@ function PagesManager({ pages, create, update, remove }: { pages: StorePage[]; c
             <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#65a30d]" />
             Publish this page
           </label>
-          <button onClick={submit} disabled={!form.title.trim()} className="admin-primary disabled:opacity-50">{editingId ? <FiEdit3 /> : <FiPlus />} {editingId ? "SAVE PAGE" : "CREATE PAGE"}</button>
+          <button onClick={submit} disabled={!form.title.trim()} className="admin-primary disabled:opacity-50">{editingId ? <PenLine /> : <Plus />} {editingId ? "SAVE PAGE" : "CREATE PAGE"}</button>
           {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
         </div>
       </section>
@@ -1151,11 +1152,11 @@ function PagesManager({ pages, create, update, remove }: { pages: StorePage[]; c
                   <p className="mt-1 font-mono text-xs text-[#65a30d]">{pageHref(page.slug)}</p>
                   <p className="mt-1 line-clamp-2 text-xs text-slate-400">{page.content || "No content yet."}</p>
                   <div className="mt-2 flex flex-wrap gap-2">
-                    <Action onClick={() => startEdit(page)} label="Edit" icon={FiEdit3} />
-                    <Action onClick={() => void togglePublish(page)} label={published ? "Unpublish" : "Publish"} icon={FiSettings} />
-                    <Action onClick={() => remove("page", page.id)} label="Delete" icon={FiTrash2} danger />
+                    <Action onClick={() => startEdit(page)} label="Edit" icon={PenLine} />
+                    <Action onClick={() => void togglePublish(page)} label={published ? "Unpublish" : "Publish"} icon={Settings} />
+                    <Action onClick={() => remove("page", page.id)} label="Delete" icon={Trash2} danger />
                     <a href={pageHref(page.slug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#1c2536] px-2 py-1 text-[9px] font-black text-[#65a30d]">
-                      <FiExternalLink /> VIEW
+                      <ExternalLink /> VIEW
                     </a>
                   </div>
                 </div>
@@ -1182,7 +1183,7 @@ function UcManager({ packs, create, update, remove }: { packs: UcPackageItem[]; 
   return (
     <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
       <section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
-        <PanelTitle icon={editingId ? FiEdit3 : FiPlus} title={editingId ? "Edit UC package" : "Add UC package"} copy="A published package becomes visible in the UC store immediately." />
+        <PanelTitle icon={editingId ? PenLine : Plus} title={editingId ? "Edit UC package" : "Add UC package"} copy="A published package becomes visible in the UC store immediately." />
         <div className="mt-5 grid gap-3">
           <input value={form.ucAmount} onChange={(e) => setForm({ ...form, ucAmount: e.target.value })} type="number" placeholder="UC quantity" className="admin-input" />
           <input value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} type="number" placeholder="Price in INR" className="admin-input" />
@@ -1191,7 +1192,7 @@ function UcManager({ packs, create, update, remove }: { packs: UcPackageItem[]; 
             <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#65a30d]" />
             Publish on the live storefront
           </label>
-          <button onClick={submit} className="admin-primary">{editingId ? <FiEdit3 /> : <FiPlus />} {editingId ? "SAVE CHANGES" : "ADD UC PACKAGE"}</button>
+          <button onClick={submit} className="admin-primary">{editingId ? <PenLine /> : <Plus />} {editingId ? "SAVE CHANGES" : "ADD UC PACKAGE"}</button>
           {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
         </div>
       </section>
@@ -1210,9 +1211,9 @@ function UcManager({ packs, create, update, remove }: { packs: UcPackageItem[]; 
                   <Action onClick={() => {
                     setEditingId(p.id);
                     setForm({ price: String(p.price), ucAmount: String(p.ucAmount), bonusLabel: p.bonusLabel ?? "", isPublished: published });
-                  }} label="Edit" icon={FiEdit3} />
-                  <Action onClick={() => void update("uc", p.id, { isPublished: !published })} label={published ? "Unpublish" : "Publish"} icon={FiSettings} />
-                  <Action onClick={() => remove("uc", p.id)} label="Delete" icon={FiTrash2} danger />
+                  }} label="Edit" icon={PenLine} />
+                  <Action onClick={() => void update("uc", p.id, { isPublished: !published })} label={published ? "Unpublish" : "Publish"} icon={Settings} />
+                  <Action onClick={() => remove("uc", p.id)} label="Delete" icon={Trash2} danger />
                 </div>
               </div>
             );
@@ -1230,7 +1231,7 @@ function CouponManager({ coupons, create, update, remove }: { coupons: Coupon[];
     const ok = await create("coupon", { ...form, discountValue: Number(form.discountValue), usageLimit: form.usageLimit ? Number(form.usageLimit) : null });
     if (ok) setForm(empty);
   };
-  return <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]"><section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-5"><PanelTitle icon={FiGift} title="Create coupon" copy="Users can apply coupon codes on the checkout page." /><div className="mt-5 grid gap-3"><input value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} placeholder="Coupon code" className="admin-input" /><div className="grid grid-cols-2 gap-3"><input value={form.discountValue} onChange={(e) => setForm({ ...form, discountValue: e.target.value })} type="number" placeholder="Discount" className="admin-input" /><select value={form.discountType} onChange={(e) => setForm({ ...form, discountType: e.target.value })} className="admin-input"><option value="percent">Percent %</option><option value="flat">Flat INR</option></select></div><input value={form.usageLimit} onChange={(e) => setForm({ ...form, usageLimit: e.target.value })} type="number" placeholder="Usage limit (optional)" className="admin-input" /><input value={form.expiresAt} onChange={(e) => setForm({ ...form, expiresAt: e.target.value })} type="date" className="admin-input" /><button onClick={add} className="admin-primary"><FiPlus /> CREATE COUPON</button></div></section><section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]"><ListHeader title="Active coupons" count={coupons.length} /><div className="divide-y divide-[#1c2536]">{coupons.length ? coupons.map((c) => <div className="flex flex-wrap items-center justify-between gap-3 p-4" key={c.id}><div><p className="font-mono text-sm font-black text-[#65a30d]">{c.code}</p><p className="mt-1 text-xs text-slate-400">{c.discountValue}{c.discountType === "percent" ? "%" : " INR"} off · {c.usageCount}/{c.usageLimit ?? "∞"} used · {c.expiresAt ? `expires ${new Date(c.expiresAt).toLocaleDateString("en-IN")}` : "no expiry"} · {c.isActive ? "Enabled" : "Disabled"}</p></div><div className="flex gap-2"><Action onClick={() => update("coupon", c.id, { discountType: c.discountType, discountValue: c.discountValue, usageLimit: c.usageLimit, expiresAt: c.expiresAt, isActive: !c.isActive })} label={c.isActive ? "Disable" : "Enable"} icon={FiSettings} /><Action onClick={() => remove("coupon", c.id)} label="Delete" icon={FiTrash2} danger /></div></div>) : <Empty text="No promotion coupons created." />}</div></section></div>;
+  return <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]"><section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-5"><PanelTitle icon={Gift} title="Create coupon" copy="Users can apply coupon codes on the checkout page." /><div className="mt-5 grid gap-3"><input value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} placeholder="Coupon code" className="admin-input" /><div className="grid grid-cols-2 gap-3"><input value={form.discountValue} onChange={(e) => setForm({ ...form, discountValue: e.target.value })} type="number" placeholder="Discount" className="admin-input" /><select value={form.discountType} onChange={(e) => setForm({ ...form, discountType: e.target.value })} className="admin-input"><option value="percent">Percent %</option><option value="flat">Flat INR</option></select></div><input value={form.usageLimit} onChange={(e) => setForm({ ...form, usageLimit: e.target.value })} type="number" placeholder="Usage limit (optional)" className="admin-input" /><input value={form.expiresAt} onChange={(e) => setForm({ ...form, expiresAt: e.target.value })} type="date" className="admin-input" /><button onClick={add} className="admin-primary"><Plus /> CREATE COUPON</button></div></section><section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]"><ListHeader title="Active coupons" count={coupons.length} /><div className="divide-y divide-[#1c2536]">{coupons.length ? coupons.map((c) => <div className="flex flex-wrap items-center justify-between gap-3 p-4" key={c.id}><div><p className="font-mono text-sm font-black text-[#65a30d]">{c.code}</p><p className="mt-1 text-xs text-slate-400">{c.discountValue}{c.discountType === "percent" ? "%" : " INR"} off · {c.usageCount}/{c.usageLimit ?? "∞"} used · {c.expiresAt ? `expires ${new Date(c.expiresAt).toLocaleDateString("en-IN")}` : "no expiry"} · {c.isActive ? "Enabled" : "Disabled"}</p></div><div className="flex gap-2"><Action onClick={() => update("coupon", c.id, { discountType: c.discountType, discountValue: c.discountValue, usageLimit: c.usageLimit, expiresAt: c.expiresAt, isActive: !c.isActive })} label={c.isActive ? "Disable" : "Enable"} icon={Settings} /><Action onClick={() => remove("coupon", c.id)} label="Delete" icon={Trash2} danger /></div></div>) : <Empty text="No promotion coupons created." />}</div></section></div>;
 }
 
 const ORDER_STATUSES = ["awaiting_contact", "payment_review", "payment_confirmed", "delivered", "cancelled"];
@@ -1283,7 +1284,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
               <button disabled={!selected.length} onClick={deleteSelected} className="rounded border border-red-500/30 px-3 py-2 text-[10px] font-black text-red-400 transition-colors hover:bg-red-500/10 disabled:opacity-40">DELETE SELECTED ({selected.length})</button>
             ) : (
               <span className="inline-flex items-center gap-1 rounded border border-[#1c2536] px-3 py-2 text-[9px] font-black text-slate-500" title="Only the owner can delete orders">
-                <FiLock /> DELETE: OWNER ONLY
+                <Lock /> DELETE: OWNER ONLY
               </span>
             )}
           </div>
@@ -1320,7 +1321,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
                       {o.playerUid ? (
                         <div>
                           <span className="rounded bg-[#16240f] px-2 py-1 font-mono font-black text-[#65a30d]">{o.playerUid}</span>
-                          {o.playerName && <p className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-black text-[#0e9f6e]"><FiUser /> {o.playerName}</p>}
+                          {o.playerName && <p className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-black text-[#0e9f6e]"><User /> {o.playerName}</p>}
                         </div>
                       ) : <span className="text-slate-500">—</span>}
                     </td>
@@ -1328,7 +1329,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
                       {o.buyerIp ? (
                         <div>
                           <p className="font-mono font-bold text-[#f1f5f9]">{o.buyerIp}</p>
-                          <p className="mt-1 inline-flex items-center gap-1 text-[10px] text-slate-400"><FiMapPin className="shrink-0 text-[#65a30d]" /> {location(o) || "Location unavailable"}</p>
+                          <p className="mt-1 inline-flex items-center gap-1 text-[10px] text-slate-400"><MapPin className="shrink-0 text-[#65a30d]" /> {location(o) || "Location unavailable"}</p>
                         </div>
                       ) : <span className="text-slate-500">—</span>}
                     </td>
@@ -1338,7 +1339,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
                         <button onClick={() => setPreview(o)} className="group relative block overflow-hidden rounded-sm border border-[#1c2536] transition-transform hover:scale-105" title="Click to preview full screenshot">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={o.paymentScreenshot} alt={`Payment proof ${o.orderCode}`} className="h-14 w-14 object-cover" />
-                          <span className="absolute inset-0 grid place-items-center bg-white/[.07]/0 text-white opacity-0 transition-all group-hover:bg-white/[.07]/40 group-hover:opacity-100"><FiEye /></span>
+                          <span className="absolute inset-0 grid place-items-center bg-white/[.07]/0 text-white opacity-0 transition-all group-hover:bg-white/[.07]/40 group-hover:opacity-100"><Eye /></span>
                         </button>
                       ) : <span className="rounded bg-[#0f1626] px-2 py-1 text-[9px] font-black text-slate-500">NO PROOF</span>}
                     </td>
@@ -1347,12 +1348,12 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
                         <select value={o.status} onChange={(e) => setStatus(o.id, e.target.value)} className="admin-input !h-9 w-44 text-[10px]">{ORDER_STATUSES.map((s) => <option key={s} value={s}>{s.replaceAll("_", " ").toUpperCase()}</option>)}</select>
                         {o.categorySlug === "accounts" && (
                           <button onClick={() => openCredModal(o)} className="inline-flex items-center justify-center gap-1 rounded border border-[#65a30d]/30 px-2 py-1 text-[9px] font-black text-[#65a30d] transition-colors hover:bg-[#65a30d] hover:text-white">
-                            <FiKey /> {o.status === "delivered" || o.status === "payment_confirmed" ? "EDIT ID/PASSWORD / OTP" : "SET CREDENTIALS + CONFIRM"}
+                            <KeyRound /> {o.status === "delivered" || o.status === "payment_confirmed" ? "EDIT ID/PASSWORD / OTP" : "SET CREDENTIALS + CONFIRM"}
                           </button>
                         )}
                         {o.status === "delivered" && (
                           <button onClick={() => downloadInvoice(o, { upiId, whatsappNumber, whatsappEnabled })} className="inline-flex items-center justify-center gap-1 rounded border border-[#65a30d]/30 px-2 py-1 text-[9px] font-black text-[#65a30d] transition-colors hover:bg-[#65a30d] hover:text-white" title="Generate & download invoice for this delivered order">
-                            <FiDownload /> INVOICE
+                            <Download /> INVOICE
                           </button>
                         )}
                         {o.categorySlug !== "accounts" && (
@@ -1380,8 +1381,8 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
                 <p className="mt-0.5 font-mono text-sm font-black text-[#f1f5f9]">{preview.orderCode} · {formatINR(preview.amount)}</p>
               </div>
               <div className="flex items-center gap-2">
-                <a href={preview.paymentScreenshot} download={`payment-${preview.orderCode}.jpg`} className="inline-flex items-center gap-1.5 rounded-sm border border-[#1c2536] px-3 py-2 text-[10px] font-black text-[#65a30d] transition-colors hover:bg-[#0f1626]"><FiDownload /> DOWNLOAD</a>
-                <button onClick={() => setPreview(null)} aria-label="Close preview" className="grid h-9 w-9 place-items-center rounded-sm border border-[#1c2536] text-slate-400 transition-colors hover:bg-[#0f1626] hover:text-[#f1f5f9]"><FiX /></button>
+                <a href={preview.paymentScreenshot} download={`payment-${preview.orderCode}.jpg`} className="inline-flex items-center gap-1.5 rounded-sm border border-[#1c2536] px-3 py-2 text-[10px] font-black text-[#65a30d] transition-colors hover:bg-[#0f1626]"><Download /> DOWNLOAD</a>
+                <button onClick={() => setPreview(null)} aria-label="Close preview" className="grid h-9 w-9 place-items-center rounded-sm border border-[#1c2536] text-slate-400 transition-colors hover:bg-[#0f1626] hover:text-[#f1f5f9]"><X /></button>
               </div>
             </div>
             <div className="max-h-[70vh] overflow-auto bg-[#0f1626] p-4">
@@ -1391,7 +1392,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[#1c2536] px-5 py-3 text-[11px] text-slate-400">
               <span><b className="text-[#f1f5f9]">{preview.customerName}</b> · {preview.customerWhatsapp}</span>
               {preview.playerUid && <span>UID: <b className="font-mono text-[#65a30d]">{preview.playerUid}</b>{preview.playerName ? ` (${preview.playerName})` : ""}</span>}
-              {preview.buyerIp && <span className="inline-flex items-center gap-1"><FiMapPin className="text-[#65a30d]" /> {preview.buyerIp}{location(preview) ? ` · ${location(preview)}` : ""}</span>}
+              {preview.buyerIp && <span className="inline-flex items-center gap-1"><MapPin className="text-[#65a30d]" /> {preview.buyerIp}{location(preview) ? ` · ${location(preview)}` : ""}</span>}
             </div>
           </div>
         </div>
@@ -1407,7 +1408,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
                 <p className="mt-1 font-mono text-sm font-black text-[#f1f5f9]">{credModal.orderCode}</p>
                 <p className="mt-1 text-xs text-slate-400">{credModal.productName}</p>
               </div>
-              <button onClick={() => setCredModal(null)} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-sm border border-[#1c2536] text-slate-400 transition-colors hover:bg-[#0f1626] hover:text-[#f1f5f9]"><FiX /></button>
+              <button onClick={() => setCredModal(null)} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-sm border border-[#1c2536] text-slate-400 transition-colors hover:bg-[#0f1626] hover:text-[#f1f5f9]"><X /></button>
             </div>
             <p className="mt-4 rounded-sm border border-[#1c2536] bg-[#0f1626] px-3 py-2 text-[11px] leading-5 text-slate-400">
               These credentials are revealed to the buyer together with their <b className="text-[#65a30d]">automatically generated 6-digit OTP</b> once the order is marked <b className="text-[#65a30d]">Payment Confirmed</b> or <b className="text-[#65a30d]">Delivered</b>. You never need to type an OTP — confirming issues one, and approving a &quot;Get New OTP&quot; request in <b className="text-[#65a30d]">Account Orders</b> issues a fresh one.
@@ -1435,7 +1436,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
               </div>
             </div>
             <div className="mt-5 flex flex-wrap gap-2">
-              <button onClick={() => { deliver(credModal.id, credForm); setCredModal(null); }} className="admin-primary flex-[1.2]"><FiKey /> CONFIRM & SAVE</button>
+              <button onClick={() => { deliver(credModal.id, credForm); setCredModal(null); }} className="admin-primary flex-[1.2]"><KeyRound /> CONFIRM & SAVE</button>
               <button onClick={() => { deliver(credModal.id, credForm, "delivered"); setCredModal(null); }} className="rounded-none border border-[#0e9f6e]/40 px-4 py-3 text-[10px] font-black text-[#0e9f6e] transition-colors hover:bg-[#0e9f6e] hover:text-white">MARK DELIVERED</button>
               <button onClick={() => { updateCreds(credModal.id, credForm); setCredModal(null); }} className="rounded-none border border-[#1c2536] px-4 py-3 text-[10px] font-black text-slate-400 transition-colors hover:bg-[#0f1626] hover:text-[#f1f5f9]">SAVE ONLY (no status)</button>
             </div>
@@ -1473,12 +1474,12 @@ function SitePanel({ settings, save }: { settings: SettingRow[]; save: (k: strin
   const upiPreview = `upi://pay?pa=${encodeURIComponent(upiId || "battlegroundstore@upi")}&pn=${encodeURIComponent("Battleground Mobile India Store")}&am=100&cu=INR`;
   const qrPreview = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiPreview)}`;
   return <div className="grid gap-5 xl:grid-cols-2">
-    <section className="rounded-none border border-[#1c2536] bg-[#0b101d] p-6"><PanelTitle icon={FiLayout} title="Homepage & contact" copy="Public headline, WhatsApp channel & socials. Change reflects instantly on site." />
+    <section className="rounded-none border border-[#1c2536] bg-[#0b101d] p-6"><PanelTitle icon={LayoutDashboard} title="Homepage & contact" copy="Public headline, WhatsApp channel & socials. Change reflects instantly on site." />
 <div className="mt-5 grid gap-3"><input value={hero} onChange={(e) => setHero(e.target.value)} className="admin-input" placeholder="Homepage headline" />
 <label className="flex items-center justify-between rounded-sm border border-[#1c2536] bg-[#0f1626] p-4 cursor-pointer"><span><span className="block text-sm font-black text-[#f1f5f9]">WhatsApp contact channel</span><span className="mt-1 block text-xs text-slate-400">While OFF, every WhatsApp button, icon & link stays hidden site-wide (session / QR connection toggle).</span></span><input checked={whatsappEnabled} onChange={(e) => { setWhatsappEnabled(e.target.checked); save("whatsapp_enabled", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[#16a34a] cursor-pointer" /></label>
-<input value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className="admin-input" placeholder="WhatsApp number (10-digit)" disabled={!whatsappEnabled} /><ImageInput value={logo} onChange={setLogo} label="SITE LOGO (header + footer) — PNG transparency supported" placeholder="Logo URL or upload a PNG/JPG logo" transparent square maxDimension={512} /><input value={instagram} onChange={(e) => setInstagram(e.target.value)} className="admin-input" placeholder="Instagram URL" /><input value={youtube} onChange={(e) => setYoutube(e.target.value)} className="admin-input" placeholder="YouTube URL" /><button onClick={() => { save("homepage_headline", hero); save("whatsapp_number", whatsapp); save("logo_url", logo); save("instagram_url", instagram); save("youtube_url", youtube); }} className="admin-primary"><FiSettings /> SAVE PUBLIC SETTINGS</button></div></section>
+<input value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className="admin-input" placeholder="WhatsApp number (10-digit)" disabled={!whatsappEnabled} /><ImageInput value={logo} onChange={setLogo} label="SITE LOGO (header + footer) — PNG transparency supported" placeholder="Logo URL or upload a PNG/JPG logo" transparent square maxDimension={512} /><input value={instagram} onChange={(e) => setInstagram(e.target.value)} className="admin-input" placeholder="Instagram URL" /><input value={youtube} onChange={(e) => setYoutube(e.target.value)} className="admin-input" placeholder="YouTube URL" /><button onClick={() => { save("homepage_headline", hero); save("whatsapp_number", whatsapp); save("logo_url", logo); save("instagram_url", instagram); save("youtube_url", youtube); }} className="admin-primary"><Settings /> SAVE PUBLIC SETTINGS</button></div></section>
     <section className="rounded-none border border-[#1c2536] bg-[#0b101d] p-6">
-      <PanelTitle icon={FiStar} title="Browser favicon (separate from logo)" copy="Tab icon alag image se set hota hai — logo se independent. Square PNG (512x512 ya 256x256) best rehta hai, transparency bhi support hai." />
+      <PanelTitle icon={Star} title="Browser favicon (separate from logo)" copy="Tab icon alag image se set hota hai — logo se independent. Square PNG (512x512 ya 256x256) best rehta hai, transparency bhi support hai." />
       <div className="mt-5 grid gap-3">
         <ImageInput value={favicon} onChange={setFavicon} label="FAVICON IMAGE (PNG / JPG / SVG)" placeholder="Favicon URL or upload a PNG" transparent square maxDimension={256} />
         <div className="flex items-center gap-3 rounded-sm border border-[#1c2536] bg-[#0f1626] p-3">
@@ -1489,15 +1490,15 @@ function SitePanel({ settings, save }: { settings: SettingRow[]; save: (k: strin
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button onClick={() => save("favicon_url", favicon)} className="admin-primary"><FiSettings /> SAVE FAVICON</button>
+          <button onClick={() => save("favicon_url", favicon)} className="admin-primary"><Settings /> SAVE FAVICON</button>
           {favicon && <button onClick={() => { setFavicon(""); save("favicon_url", ""); }} className="rounded-sm border border-[#1c2536] px-4 py-3 text-[10px] font-black text-slate-400 hover:text-[#f1f5f9]">RESET TO LOGO</button>}
         </div>
         <p className="text-[10px] leading-4 text-slate-500">Tip: favicon update karne ke baad browser tab ko hard-refresh karein (Ctrl+Shift+R) — browsers icon 5 min cache karte hain.</p>
       </div>
     </section>
-    <section className="rounded-none border border-[#1c2536] bg-[#0b101d] p-6"><PanelTitle icon={FiImage} title="Featured Drop (hero card)" copy="Homepage hero image ke upar wala badge — label, title aur image yahi se change hote hain." /><div className="mt-5 grid gap-3"><label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">SMALL LABEL <span className="font-normal normal-case tracking-normal text-slate-500">(default: FEATURED DROP)</span><input value={featuredLabel} onChange={(e) => setFeaturedLabel(e.target.value)} className="admin-input" placeholder="FEATURED DROP" /></label><label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">BIG TITLE <span className="font-normal normal-case tracking-normal text-slate-500">(default: ELITE INVENTORY)</span><input value={featuredTitle} onChange={(e) => setFeaturedTitle(e.target.value)} className="admin-input" placeholder="ELITE INVENTORY" /></label><ImageInput value={featuredImage} onChange={setFeaturedImage} label="HERO IMAGE (khaali chhoda to pehli category ki image dikhegi)" placeholder="Image URL or upload image" /><button onClick={() => { save("featured_drop_label", featuredLabel); save("featured_drop_title", featuredTitle); save("featured_drop_image", featuredImage); }} className="admin-primary"><FiSettings /> SAVE FEATURED DROP</button></div></section>
+    <section className="rounded-none border border-[#1c2536] bg-[#0b101d] p-6"><PanelTitle icon={Image} title="Featured Drop (hero card)" copy="Homepage hero image ke upar wala badge — label, title aur image yahi se change hote hain." /><div className="mt-5 grid gap-3"><label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">SMALL LABEL <span className="font-normal normal-case tracking-normal text-slate-500">(default: FEATURED DROP)</span><input value={featuredLabel} onChange={(e) => setFeaturedLabel(e.target.value)} className="admin-input" placeholder="FEATURED DROP" /></label><label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">BIG TITLE <span className="font-normal normal-case tracking-normal text-slate-500">(default: ELITE INVENTORY)</span><input value={featuredTitle} onChange={(e) => setFeaturedTitle(e.target.value)} className="admin-input" placeholder="ELITE INVENTORY" /></label><ImageInput value={featuredImage} onChange={setFeaturedImage} label="HERO IMAGE (khaali chhoda to pehli category ki image dikhegi)" placeholder="Image URL or upload image" /><button onClick={() => { save("featured_drop_label", featuredLabel); save("featured_drop_title", featuredTitle); save("featured_drop_image", featuredImage); }} className="admin-primary"><Settings /> SAVE FEATURED DROP</button></div></section>
     <section className="rounded-none border border-[#16240f] bg-gradient-to-br from-[#0f1626] to-[#0b101d] p-6">
-      <PanelTitle icon={FiGift} title="Payment & Checkout Control" copy="Control Checkout button behaviour & UPI QR. Premium glassmorphism panel." />
+      <PanelTitle icon={Gift} title="Payment & Checkout Control" copy="Control Checkout button behaviour & UPI QR. Premium glassmorphism panel." />
       <div className="mt-5 grid gap-4">
         <label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">UPI ID <span className="font-normal normal-case tracking-normal text-slate-500">QR isi se generate hoga</span>
           <input value={upiId} onChange={(e) => setUpiId(e.target.value)} placeholder="yourname@upi" className="admin-input font-mono text-sm" />
@@ -1518,16 +1519,16 @@ function SitePanel({ settings, save }: { settings: SettingRow[]; save: (k: strin
             <p className="mt-1 text-[11px] leading-4 text-slate-400">Har order ka QR alag amount pe auto-banta hai. Coupon discount ke baad ka final amount.</p>
           </div>
         </div>
-        <button onClick={() => { save("upi_id", upiId); save("checkout_mode", checkoutMode); }} className="admin-primary w-full justify-center"><FiSettings /> SAVE PAYMENT SETTINGS</button>
+        <button onClick={() => { save("upi_id", upiId); save("checkout_mode", checkoutMode); }} className="admin-primary w-full justify-center"><Settings /> SAVE PAYMENT SETTINGS</button>
       </div>
     </section>
-    <section className="rounded-none border border-[#1c2536] bg-[#0b101d] p-6 xl:col-span-2"><PanelTitle icon={FiImage} title="Operations" copy="Maintenance & content areas." /><div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><label className="flex flex-1 items-center justify-between rounded-sm border border-[#1c2536] bg-[#0f1626] p-4 cursor-pointer"><span><span className="block text-sm font-black text-[#f1f5f9]">Maintenance mode</span><span className="mt-1 block text-xs text-slate-400">Live notice banner across storefront.</span></span><input checked={maintenance} onChange={(e) => { setMaintenance(e.target.checked); save("maintenance_mode", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[#65a30d] cursor-pointer" /></label><p className="text-xs text-slate-500 hidden sm:block">Payment settings upar alag se save hote hain</p></div></section></div>;
+    <section className="rounded-none border border-[#1c2536] bg-[#0b101d] p-6 xl:col-span-2"><PanelTitle icon={Image} title="Operations" copy="Maintenance & content areas." /><div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><label className="flex flex-1 items-center justify-between rounded-sm border border-[#1c2536] bg-[#0f1626] p-4 cursor-pointer"><span><span className="block text-sm font-black text-[#f1f5f9]">Maintenance mode</span><span className="mt-1 block text-xs text-slate-400">Live notice banner across storefront.</span></span><input checked={maintenance} onChange={(e) => { setMaintenance(e.target.checked); save("maintenance_mode", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[#65a30d] cursor-pointer" /></label><p className="text-xs text-slate-500 hidden sm:block">Payment settings upar alag se save hote hain</p></div></section></div>;
 }
 
-function PanelTitle({ icon: Icon, title, copy }: { icon: typeof FiPlus; title: string; copy: string }) { return <div><div className="flex items-center gap-2 text-[#65a30d]"><Icon /><p className="text-[10px] font-black tracking-[.14em]">MANAGEMENT</p></div><h2 className="mt-3 text-xl font-black text-[#f1f5f9]">{title}</h2><p className="mt-2 text-xs leading-5 text-slate-400">{copy}</p></div>; }
+function PanelTitle({ icon: Icon, title, copy }: { icon: typeof Plus; title: string; copy: string }) { return <div><div className="flex items-center gap-2 text-[#65a30d]"><Icon /><p className="text-[10px] font-black tracking-[.14em]">MANAGEMENT</p></div><h2 className="mt-3 text-xl font-black text-[#f1f5f9]">{title}</h2><p className="mt-2 text-xs leading-5 text-slate-400">{copy}</p></div>; }
 function ListHeader({ title, count }: { title: string; count: number }) { return <div className="flex items-center justify-between border-b border-[#1c2536] p-5"><h2 className="font-black text-[#f1f5f9]">{title}</h2><span className="rounded bg-[#0f1626] px-2 py-1 text-[10px] font-bold text-slate-400">{count} ITEMS</span></div>; }
 function Empty({ text }: { text: string }) { return <p className="p-9 text-center text-sm text-slate-400">{text}</p>; }
-function Action({ onClick, label, icon: Icon, danger }: { onClick: () => void; label: string; icon: typeof FiTrash2; danger?: boolean }) { return <button onClick={onClick} className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[9px] font-black ${danger ? "border-red-500/30 text-red-400" : "border-[#1c2536] text-slate-400"}`}><Icon />{label}</button>; }
+function Action({ onClick, label, icon: Icon, danger }: { onClick: () => void; label: string; icon: typeof Trash2; danger?: boolean }) { return <button onClick={onClick} className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[9px] font-black ${danger ? "border-red-500/30 text-red-400" : "border-[#1c2536] text-slate-400"}`}><Icon />{label}</button>; }
 
 function FeedbacksManager({ create, update, remove, onCountsChange }: { create: CatalogMutation; update: CatalogUpdate; remove: CatalogDelete; onCountsChange?: (pending: number) => void }) {
   type FeedbackItem = {
@@ -1628,7 +1629,7 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
   return (
     <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
       <section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
-        <PanelTitle icon={editingId ? FiEdit3 : FiPlus} title={editingId ? "Edit Feedback" : "Add Player Feedback"} copy="Yahan se khud review add karein (turant live). Players ke submit kiye reviews right side me approval ke liye aate hain." />
+        <PanelTitle icon={editingId ? PenLine : Plus} title={editingId ? "Edit Feedback" : "Add Player Feedback"} copy="Yahan se khud review add karein (turant live). Players ke submit kiye reviews right side me approval ke liye aate hain." />
         <div className="mt-5 grid gap-3">
           <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Player name" className="admin-input" />
           <textarea value={form.review} onChange={(e) => setForm({ ...form, review: e.target.value })} placeholder="Review / comment" rows={4} className="admin-input resize-none py-3" style={{ height: "auto" }} />
@@ -1636,13 +1637,13 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
             <input value={form.rating} onChange={(e) => setForm({ ...form, rating: e.target.value })} type="number" min="1" max="5" placeholder="Rating 1-5" className="admin-input" />
             <ImageInput value={form.avatar} onChange={(avatar) => setForm({ ...form, avatar })} label="AVATAR IMAGE" />
           </div>
-          <button onClick={submit} className="admin-primary">{editingId ? <FiEdit3 /> : <FiPlus />} {editingId ? "UPDATE FEEDBACK" : "ADD FEEDBACK"}</button>
+          <button onClick={submit} className="admin-primary">{editingId ? <PenLine /> : <Plus />} {editingId ? "UPDATE FEEDBACK" : "ADD FEEDBACK"}</button>
           {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL</button>}
         </div>
 
         {counts.pending > 0 && (
           <div className="mt-5 flex items-start gap-2 rounded-none border border-amber-500/30 bg-amber-500/10 p-3 text-[11px] font-bold leading-4 text-amber-400">
-            <FiAlertCircle className="mt-0.5 shrink-0 text-sm" />
+            <CircleAlert className="mt-0.5 shrink-0 text-sm" />
             {counts.pending} naya review approval ka wait kar raha hai. Accept karte hi website par live ho jayega.
           </div>
         )}
@@ -1693,7 +1694,7 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
                         onClick={() => moderate(f.id, "approved")}
                         className="inline-flex items-center gap-1 rounded border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[9px] font-black text-emerald-400 disabled:opacity-50"
                       >
-                        <FiThumbsUp /> ACCEPT &amp; SHOW
+                        <ThumbsUp /> ACCEPT &amp; SHOW
                       </button>
                     )}
                     {status !== "rejected" && (
@@ -1702,12 +1703,12 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
                         onClick={() => moderate(f.id, "rejected")}
                         className="inline-flex items-center gap-1 rounded border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[9px] font-black text-red-400 disabled:opacity-50"
                       >
-                        <FiThumbsDown /> DENY
+                        <ThumbsDown /> DENY
                       </button>
                     )}
-                    <Action onClick={() => startEdit(f)} label="Edit" icon={FiEdit3} />
-                    <Action onClick={async () => { await fetch("/api/admin/feedbacks", { method: "PATCH", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: f.id, isActive: f.isActive === false }) }); await loadFeedbacks(); }} label={f.isActive === false ? "Enable" : "Disable"} icon={FiSettings} />
-                    <Action onClick={async () => { if (!confirm("Delete feedback permanently?")) return; await fetch("/api/admin/feedbacks", { method: "DELETE", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: f.id }) }); await loadFeedbacks(); }} label="Delete" icon={FiTrash2} danger />
+                    <Action onClick={() => startEdit(f)} label="Edit" icon={PenLine} />
+                    <Action onClick={async () => { await fetch("/api/admin/feedbacks", { method: "PATCH", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: f.id, isActive: f.isActive === false }) }); await loadFeedbacks(); }} label={f.isActive === false ? "Enable" : "Disable"} icon={Settings} />
+                    <Action onClick={async () => { if (!confirm("Delete feedback permanently?")) return; await fetch("/api/admin/feedbacks", { method: "DELETE", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: f.id }) }); await loadFeedbacks(); }} label="Delete" icon={Trash2} danger />
                   </div>
                 </div>
               </div>

@@ -2,8 +2,9 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { FiAlertTriangle, FiArrowLeft, FiRefreshCw } from "react-icons/fi";
 import { GridBackdrop } from "@/components/site-chrome";
+
+import { ArrowLeft, RefreshCw, TriangleAlert } from "lucide-react";
 
 /**
  * Route-level error boundary.
@@ -26,7 +27,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
       <GridBackdrop />
       <div className="relative w-full max-w-md">
         <div className="mx-auto grid h-14 w-14 place-items-center border border-[#ffab3d]/35 bg-[#ffab3d]/[.08]">
-          <FiAlertTriangle className="text-xl text-[#ffab3d]" />
+          <TriangleAlert className="text-xl text-[#ffab3d]" />
         </div>
 
         <p className="mt-5 text-[10px] font-semibold uppercase tracking-[.16em] text-[#ffab3d]">
@@ -48,19 +49,19 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
 
         <div className="mt-7 flex flex-wrap justify-center gap-2.5">
           <button onClick={() => reset()} className="btn-primary">
-            <FiRefreshCw className="text-sm" /> Try again
+            <RefreshCw className="text-sm" /> Try again
           </button>
           <Link href="/" className="btn-outline">
-            <FiArrowLeft className="text-sm" /> Back to store
+            <ArrowLeft className="text-sm" /> Back to store
           </Link>
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-[#5f625d]">
-          <Link href="/accounts" className="transition-colors hover:text-[#5eead4]">Accounts</Link>
+          <Link href="/accounts" className="transition-colors hover:text-[#a3ff12]">Accounts</Link>
           <span aria-hidden>·</span>
-          <Link href="/uc-purchase" className="transition-colors hover:text-[#5eead4]">UC store</Link>
+          <Link href="/uc-purchase" className="transition-colors hover:text-[#a3ff12]">UC store</Link>
           <span aria-hidden>·</span>
-          <Link href="/contact" className="transition-colors hover:text-[#5eead4]">Support</Link>
+          <Link href="/contact" className="transition-colors hover:text-[#a3ff12]">Support</Link>
         </div>
       </div>
     </main>

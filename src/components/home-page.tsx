@@ -3,21 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import { useRef, useState, useMemo } from "react";
-import dynamic from "next/dynamic";
+import { useEffect, useRef, useState, useMemo } from "react";
 import { FaBolt, FaWhatsapp } from "react-icons/fa";
-import {
-  FiArrowRight,
-  FiArrowUpRight,
-  FiCheck,
-  FiChevronDown,
-  FiLock,
-  FiRefreshCw,
-  FiShield,
-  FiUsers,
-  FiZap,
-} from "react-icons/fi";
-import { faqs, Product, Category } from "@/lib/store-data";
+import { faqs, formatINR, Product, Category } from "@/lib/store-data";
 import { categoryHref, categoryLabel, isVisible } from "@/lib/catalog";
 import { GridBackdrop, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { PriceTag } from "@/components/price-tag";
@@ -30,7 +18,7 @@ import { navigateToCheckout } from "@/lib/checkout-auth";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 import { SpotlightCard } from "@/components/ui/card";
 
-const Uc3DScene = dynamic(() => import("@/components/uc-3d"), { ssr: false });
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Lock, RefreshCw, ShieldCheck, Users, Zap } from "lucide-react";
 
 type BuyableItem = { id?: string; title: string; price: number; categorySlug?: string };
 
@@ -55,7 +43,7 @@ export function BuyButton({
   return (
     <button onClick={buy} className="btn-primary group w-full">
       Checkout
-      <FiArrowRight className="text-sm transition-transform group-hover:translate-x-0.5" />
+      <ArrowRight className="text-sm transition-transform group-hover:translate-x-0.5" />
     </button>
   );
 }
@@ -70,7 +58,7 @@ export function UcBuyButton({ item }: { item: BuyableItem }) {
   return (
     <button onClick={buy} className="btn-gold group">
       Checkout
-      <FiArrowRight className="text-[10px] transition-transform group-hover:translate-x-0.5" />
+      <ArrowRight className="text-[10px] transition-transform group-hover:translate-x-0.5" />
     </button>
   );
 }
@@ -93,14 +81,15 @@ function SectionHead({
     <Reveal>
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="min-w-0">
-          <div className="section-mark">
-            <span className="text-[#5f625d]">{index}</span>
+          <div className="wm-eyebrow">
+            <span>{"//"}</span>
+            <span className="text-white/25">{index}</span>
             {label}
           </div>
-          <h2 className="mt-4 max-w-2xl font-display text-[clamp(1.6rem,3.6vw,2.6rem)] font-black uppercase leading-[.96] tracking-[-.03em] text-[#f2f2ef]">
+          <h2 className="mt-4 max-w-2xl font-sans text-[clamp(1.7rem,3.4vw,2.5rem)] font-extrabold leading-[1.04] tracking-[-.038em] text-[#f2f2ef]">
             {title}
           </h2>
-          {copy && <p className="mt-3 max-w-md text-[13px] leading-6 text-[#8f918a]">{copy}</p>}
+          {copy && <p className="mt-3 max-w-md text-[13.5px] leading-6 text-white/45">{copy}</p>}
         </div>
         {action}
       </div>
@@ -112,7 +101,9 @@ function SectionHead({
 function ProductTile({ item, category }: { item: Product; category: Category }) {
   const needsUid = category.slug === "super-cars" || category.slug === "x-suits";
   return (
-    <article className="premium-card gaming-card group flex h-full flex-col overflow-hidden">
+    <article className="wm-corners premium-card gaming-card group flex h-full flex-col overflow-hidden">
+      <span className="wm-corner-bl" />
+      <span className="wm-corner-br" />
       <div className="relative aspect-[4/3] overflow-hidden bg-[#12131a]">
         <img
           src={item.image}
@@ -128,7 +119,7 @@ function ProductTile({ item, category }: { item: Product; category: Category }) 
             {categoryLabel(category).slice(0, 3).toUpperCase()} · {item.id.slice(0, 4).toUpperCase()}
           </span>
           {item.badge && (
-            <span className="bg-[#f5b942] px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[.14em] text-[#241703]">
+            <span className="bg-[#ffc93c] px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[.14em] text-[#2a1d02]">
               {item.badge}
             </span>
           )}
@@ -136,7 +127,7 @@ function ProductTile({ item, category }: { item: Product; category: Category }) 
 
         {/* price plate */}
         <div className="absolute bottom-0 right-0 border-l border-t border-white/15 bg-[#07070a]/92 px-3 py-1.5 backdrop-blur">
-          <PriceTag price={item.price} align="start" priceClass="font-mono text-[15px] font-bold text-[#5eead4]" />
+          <PriceTag price={item.price} align="start" priceClass="font-mono text-[15px] font-bold text-[#a3ff12]" />
         </div>
       </div>
 
@@ -148,7 +139,7 @@ function ProductTile({ item, category }: { item: Product; category: Category }) 
         <div className="mt-3 space-y-1.5">
           {item.features.slice(0, 3).map((feature) => (
             <div key={feature} className="flex items-start gap-1.5 text-[11px] leading-4 text-[#8f918a]">
-              <FiCheck className="mt-0.5 shrink-0 text-[10px] text-[#5eead4]" />
+              <Check className="mt-0.5 shrink-0 text-[10px] text-[#a3ff12]" />
               <span className="line-clamp-1">{feature}</span>
             </div>
           ))}
@@ -187,10 +178,10 @@ function CategoryBlock({ category, products, index }: { category: Category; prod
           action={
             <Link
               href={categoryHref(category.slug)}
-              className="group inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf] transition-colors hover:border-[#5eead4] hover:text-[#5eead4]"
+              className="group inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf] transition-colors hover:border-[#a3ff12] hover:text-[#a3ff12]"
             >
               View all
-              <FiArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
           }
         />
@@ -221,8 +212,11 @@ function CategoryBlock({ category, products, index }: { category: Category; prod
 /* ══════════════════════════════════════════════════════════════════
    HOMEPAGE
    ══════════════════════════════════════════════════════════════════ */
+const ROTATING_WORDS = ["accounts", "UC top-ups", "rare sets", "the grind"] as const;
+
 export default function HomePage() {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
+  const [rotatingWord, setRotatingWord] = useState(0);
   const { whatsapp: whatsappUrl, whatsappEnabled, settings } = useStoreSettings();
   const {
     categories: rawCategories,
@@ -232,6 +226,11 @@ export default function HomePage() {
     error,
     refresh,
   } = useStoreCatalog();
+
+  useEffect(() => {
+    const id = window.setInterval(() => setRotatingWord((n) => (n + 1) % ROTATING_WORDS.length), 2800);
+    return () => window.clearInterval(id);
+  }, []);
 
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress: heroProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
@@ -261,162 +260,210 @@ export default function HomePage() {
 
   const totalListings = productList.length;
 
+  /* Hero collage — three real listings, never stock imagery, never AI art.
+     Falls back to category artwork when the catalog has no products yet. */
+  const collage = useMemo(() => {
+    const picked = productList.filter((item) => Boolean(item.image)).slice(0, 3);
+    if (picked.length > 0) return picked;
+    return categories
+      .filter((category) => Boolean(category.image))
+      .slice(0, 3)
+      .map((category) => ({
+        id: category.id,
+        title: category.name,
+        price: 0,
+        image: category.image,
+      }));
+  }, [productList, categories]);
+
   return (
     <>
       <GridBackdrop />
       <SiteHeader />
       <main>
-        {/* ══ HERO ══════════════════════════════════════════════════ */}
-        <section ref={heroRef} className="relative overflow-hidden">
-          {/* corner registration marks on the viewport frame */}
-          <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
-            <div className="grid items-center gap-10 border-x border-white/[.07] px-0 py-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-6 lg:py-16">
-              {/* ── Copy column ── */}
+        {/* ══ HERO ══════════════════════════════════════════════════
+            Modelled on Watermelon UI's landing hero
+            (src/components/landing/hero.tsx, MIT):
+            centre-aligned copy, rotating accent word, technical border
+            rules with crosshairs at the intersections, concentric
+            rings on the left edge, dot-grid field, and a collage of
+            product frames instead of a 3D model. */}
+        <section ref={heroRef} className="relative flex min-h-[92vh] w-full flex-col justify-center overflow-hidden pb-16 pt-24 sm:pt-28 lg:pb-24">
+          {/* dot-grid field */}
+          <div className="wm-dotgrid pointer-events-none absolute inset-0" />
+
+          {/* ambient glow behind the headline */}
+          <motion.div
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[400px] w-[600px] -translate-x-1/2 -translate-y-[60%]"
+            style={{
+              background:
+                "radial-gradient(ellipse at center, rgba(163,255,18,.07) 0%, rgba(163,255,18,.02) 40%, transparent 70%)",
+            }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
+          />
+
+          {/* technical border rules */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-20 hidden h-px bg-white/[.06] lg:block" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-16 hidden h-px bg-white/[.06] lg:block" />
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 left-6 hidden w-px bg-white/[.06] md:left-10 lg:block" />
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 right-6 hidden w-px bg-white/[.06] md:right-10 lg:block" />
+
+          {/* crosshairs at rule intersections */}
+          <div aria-hidden className="wm-cross wm-cross-accent left-6 top-20 hidden -translate-x-1/2 -translate-y-1/2 lg:block md:left-10" />
+          <div aria-hidden className="wm-cross right-6 top-20 hidden translate-x-1/2 -translate-y-1/2 lg:block md:right-10" />
+          <div aria-hidden className="wm-cross bottom-16 left-6 hidden -translate-x-1/2 translate-y-1/2 lg:block md:left-10" />
+          <div aria-hidden className="wm-cross bottom-16 right-6 hidden translate-x-1/2 translate-y-1/2 lg:block md:right-10" />
+
+          {/* concentric rings, left edge */}
+          <div aria-hidden className="pointer-events-none absolute left-0 top-1/2 hidden h-[760px] w-[760px] -translate-x-1/2 -translate-y-1/2 opacity-40 xl:block">
+            <div className="wm-rings h-full w-full" />
+          </div>
+
+          <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10">
+            <motion.div
+              style={{ y: heroCopyY, opacity: heroCopyOpacity }}
+              className="mx-auto flex max-w-4xl flex-col items-center text-center"
+              initial="hidden"
+              animate="visible"
+              variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.11, delayChildren: 0.12 } } }}
+            >
+              {/* badge */}
               <motion.div
-                style={{ y: heroCopyY, opacity: heroCopyOpacity }}
-                initial="hidden"
-                animate="show"
-                variants={{ hidden: {}, show: { transition: { staggerChildren: 0.09 } } }}
-                className="relative z-10"
+                variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] } } }}
+                className="mb-9 inline-flex items-center gap-2 border border-white/10 bg-white/[.03] px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[.18em] text-[#a3ff12] backdrop-blur-sm"
               >
-                {/* status strip */}
-                <motion.div
-                  variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
-                  className="flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-white/[.09] py-2.5"
-                >
-                  <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[.12em] text-[#3ddc97]">
-                    <span className="h-1 w-1 animate-pulse rounded-full bg-[#3ddc97]" />
-                    Live
-                  </span>
-                  <span className="h-3 w-px bg-white/15" />
-                  <span className="text-[10px] font-semibold uppercase tracking-[.12em] text-[#8f918a]">
-                    {totalListings} Listings
-                  </span>
-                  <span className="h-3 w-px bg-white/15" />
-                  <span className="text-[10px] font-semibold uppercase tracking-[.12em] text-[#8f918a]">
-                    Instant Handover
-                  </span>
-                </motion.div>
-
-                {/* headline */}
-                <motion.h1
-                  variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }}
-                  transition={{ duration: 0.7, ease: [0.2, 0.7, 0.3, 1] }}
-                  className="mt-7 font-display text-[clamp(2.4rem,6.6vw,5rem)] font-bold uppercase leading-[.9] tracking-[-.012em] text-[#f2f2ef]"
-                >
-                  {settings.homepage_headline ? (
-                    settings.homepage_headline
-                  ) : (
-                    <>
-                      Play
-                      <br />
-                      <span className="text-[#5eead4]">Without</span>
-                      <br />
-                      The Grind.
-                    </>
-                  )}
-                </motion.h1>
-
-                <motion.p
-                  variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}
-                  className="mt-6 max-w-lg border-l border-white/20 pl-4 text-[14px] leading-7 text-[#c3c4bf] sm:text-[15px]"
-                >
-                  Premium BGMI accounts and UC packages with clear inventory details, guided
-                  handovers and verified support from our team.
-                </motion.p>
-
-                {/* CTAs */}
-                <motion.div
-                  variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } }}
-                  className="mt-8 flex flex-wrap items-center gap-2.5"
-                >
-                  {heroLinks.map((link, i) => (
-                    <Link key={link.href} href={link.href} className={i === 0 ? "btn-primary group" : "btn-outline group"}>
-                      {link.label}
-                      {link.slug === "uc" ? (
-                        <FaBolt className="text-[10px]" />
-                      ) : (
-                        <FiArrowRight className="text-sm transition-transform group-hover:translate-x-0.5" />
-                      )}
-                    </Link>
-                  ))}
-                  <Link href="/proofs" className="btn-proof group">
-                    Proofs
-                    <FiCheck className="text-sm" />
-                  </Link>
-                </motion.div>
-
-                {/* trust strip */}
-                <motion.div
-                  variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0 } }}
-                  className="mt-9 grid max-w-lg grid-cols-3 divide-x divide-white/[.09] border-y border-white/[.09]"
-                >
-                  {[
-                    { icon: FiShield, label: "Guided Handover" },
-                    { icon: FiLock, label: "Secure Support" },
-                    { icon: FiUsers, label: "Community Trusted" },
-                  ].map(({ icon: Icon, label }) => (
-                    <div key={label} className="flex flex-col gap-1.5 px-3 py-3 first:pl-0">
-                      <Icon className="text-[13px] text-[#5eead4]" />
-                      <span className="font-mono text-[8.5px] font-bold uppercase leading-tight tracking-[.1em] text-[#8f918a]">
-                        {label}
-                      </span>
-                    </div>
-                  ))}
-                </motion.div>
+                <span className="h-1.5 w-1.5 animate-pulse bg-[#3ddc97]" />
+                Live inventory · {totalListings} listings
               </motion.div>
 
-              {/* ── 3D stage ── */}
-              <motion.div
-                style={{ y: stageY, rotate: stageRotate }}
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.9, delay: 0.15, ease: [0.2, 0.7, 0.3, 1] }}
-                className="relative mx-auto w-full max-w-[520px] lg:max-w-none"
+              {/* headline with rotating word */}
+              <motion.h1
+                variants={{ hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } } }}
+                className="font-sans text-[clamp(2.5rem,7.4vw,5.6rem)] font-extrabold leading-[.94] tracking-[-.045em] text-[#f2f2ef]"
               >
-                <div className="relative aspect-square border border-white/[.12] bg-[#0a0a0f]">
-                  {/* corner ticks */}
-                  <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#5eead4]" />
-                  <span className="absolute -right-px -top-px h-4 w-4 border-r border-t border-[#5eead4]" />
-                  <span className="absolute -bottom-px -left-px h-4 w-4 border-b border-l border-[#5eead4]" />
-                  <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#5eead4]" />
+                Everything for
+                <br />
+                <span className="relative inline-block min-w-[6ch] text-left">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={rotatingWord}
+                      className="inline-block text-[#a3ff12]"
+                      initial={{ y: 14, opacity: 0, filter: "blur(5px)" }}
+                      animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                      exit={{ y: -14, opacity: 0, filter: "blur(5px)", transition: { duration: 0.16, ease: "easeIn" } }}
+                      transition={{ duration: 0.32, ease: "easeOut" }}
+                    >
+                      {rotatingWord}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
+              </motion.h1>
 
-                  {/* radial floor behind the model */}
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_55%,rgba(255,194,51,.11),transparent_62%)]" />
-                  <Uc3DScene className="absolute inset-0 h-full w-full" />
+              {/* subheading */}
+              <motion.p
+                variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] } } }}
+                className="mb-10 mt-7 max-w-2xl text-pretty text-[15px] leading-7 text-white/50 sm:text-base"
+              >
+                Premium BGMI accounts, UC packages and limited-edition sets — with clear
+                inventories, guided handovers and verified support.
+              </motion.p>
 
-                  {/* top data strip */}
-                  <div className="absolute inset-x-0 top-0 flex items-center justify-between border-b border-white/[.09] bg-[#07070a]/70 px-3 py-2 backdrop-blur">
-                    <span className="font-mono text-[8px] font-bold uppercase tracking-[.18em] text-[#8f918a]">
-                      {settings.featured_drop_label || "Featured Drop"}
-                    </span>
-                    <span className="flex items-center gap-1 font-mono text-[8px] font-bold uppercase tracking-[.14em] text-[#3ddc97]">
-                      <span className="h-1 w-1 rounded-full bg-[#3ddc97]" />
-                      Live
-                    </span>
-                  </div>
+              {/* CTAs */}
+              <motion.div
+                variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] } } }}
+                className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
+              >
+                <Link
+                  href={heroLinks[0]?.href ?? "/accounts"}
+                  className="group inline-flex items-center justify-center gap-2 bg-[#a3ff12] px-7 py-3.5 font-mono text-[12px] font-bold uppercase tracking-[.14em] text-[#0b1400] transition-all hover:bg-[#b4ff3d] active:scale-[.97]"
+                >
+                  {heroLinks[0]?.label ?? "Browse accounts"}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+                <Link
+                  href={heroLinks[1]?.href ?? "/uc-purchase"}
+                  className="inline-flex items-center justify-center gap-2 border border-white/12 px-7 py-3.5 font-mono text-[12px] font-bold uppercase tracking-[.14em] text-[#f2f2ef] transition-all hover:bg-white/[.06] active:scale-[.97]"
+                >
+                  {heroLinks[1]?.label ?? "Buy UC"}
+                  <FaBolt className="h-3.5 w-3.5 text-[#ffc93c]" />
+                </Link>
+              </motion.div>
 
-                  {/* bottom data strip */}
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between border-t border-white/[.09] bg-[#07070a]/70 px-3 py-2.5 backdrop-blur">
-                    <div>
-                      <p className="font-mono text-[7.5px] uppercase tracking-[.2em] text-[#5f625d]">Model</p>
-                      <p className="mt-0.5 font-display text-[11px] font-black uppercase tracking-[.06em] text-[#f2f2ef]">
-                        {settings.featured_drop_title || "Elite Inventory"}
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-[9px] font-medium uppercase tracking-[.14em] text-[#5f625d]">Interaction</p>
-                      <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[.06em] text-[#5eead4]">
-                        Drag to rotate
-                      </p>
-                    </div>
-                  </div>
+              {/* social-proof strip */}
+              <motion.div
+                variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.8 } } }}
+                className="mt-14 flex flex-col items-center gap-4"
+              >
+                <div className="flex items-center gap-3 font-mono text-[10.5px] uppercase tracking-[.2em] text-white/35">
+                  <span className="h-px w-8 bg-white/12" />
+                  Trusted by the BGMI community
+                  <span className="h-px w-8 bg-white/12" />
                 </div>
-                <p className="mt-2.5 text-center font-mono text-[8.5px] uppercase tracking-[.18em] text-[#5f625d]">
-                  Interactive 3D · WebGL
-                </p>
+                <div className="flex flex-wrap items-center justify-center gap-2.5">
+                  {["12K+ players", "8.6K+ orders", "Guided handover"].map((stat) => (
+                    <span
+                      key={stat}
+                      className="border border-white/[.07] bg-white/[.02] px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[.14em] text-white/55"
+                    >
+                      {stat}
+                    </span>
+                  ))}
+                </div>
               </motion.div>
-            </div>
+            </motion.div>
+
+            {/* ── product collage (replaces the 3D stage) ─────────── */}
+            {collage.length > 0 && (
+              <motion.div
+                className="pointer-events-none relative mx-auto mt-20 flex w-full max-w-5xl items-start justify-center gap-2.5 sm:gap-4"
+                initial="hidden"
+                animate="visible"
+                variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.09, delayChildren: 0.7 } } }}
+              >
+                {collage.map((item, index) => (
+                  <motion.div
+                    key={item.id}
+                    className="pointer-events-auto relative flex-1"
+                    variants={{
+                      hidden: { opacity: 0, y: 22, filter: "blur(6px)" },
+                      visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] } },
+                    }}
+                    whileHover={{ y: -8, zIndex: 20, transition: { duration: 0.35 } }}
+                    style={{
+                      transform: `rotate(${(index - (collage.length - 1) / 2) * 1.6}deg)`,
+                      zIndex: index === 1 ? 10 : index === 0 ? 6 : 4,
+                    }}
+                  >
+                    <div
+                      className={`wm-corners relative overflow-hidden border bg-[#0d0e13] ${
+                        index === 1 ? "border-[#a3ff12]/30" : "border-white/10"
+                      }`}
+                    >
+                      <span className="wm-corner-bl" />
+                      <span className="wm-corner-br" />
+                      <div className="relative aspect-[4/5] overflow-hidden">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          loading={index === 1 ? "eager" : "lazy"}
+                          className="h-full w-full object-cover opacity-85 transition duration-700 hover:opacity-100"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-transparent to-transparent" />
+                      </div>
+                      <div className="border-t border-white/10 px-2.5 py-2">
+                        <p className="line-clamp-1 text-[10.5px] font-semibold text-[#f2f2ef]">{item.title}</p>
+                        <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[.1em] text-[#a3ff12]">
+                          {formatINR(item.price)}
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            )}
           </div>
         </section>
 
@@ -436,7 +483,7 @@ export default function HomePage() {
                     <span className="px-6 font-mono text-[10px] font-bold uppercase tracking-[.24em] text-[#8f918a]">
                       {text}
                     </span>
-                    <FiZap className="text-[11px] text-[#5eead4]" />
+                    <Zap className="text-[11px] text-[#a3ff12]" />
                   </span>
                 ))}
               </div>
@@ -484,7 +531,7 @@ export default function HomePage() {
                   <StaggerItem key={category.id}>
                     <Link
                       href={categoryHref(category.slug)}
-                      className="group relative flex min-h-[168px] flex-col justify-end overflow-hidden border border-white/[.1] bg-[#0d0e13] p-4 transition-all hover:-translate-y-0.5 hover:border-[#5eead4]/45"
+                      className="wm-corners group relative flex min-h-[168px] flex-col justify-end overflow-hidden border border-white/[.1] bg-[#0d0e13] p-4 transition-all hover:-translate-y-0.5 hover:border-[#a3ff12]/45"
                     >
                       {category.image ? (
                         <img
@@ -499,10 +546,10 @@ export default function HomePage() {
                       <span className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/70 to-transparent" />
 
                       <span className="relative flex items-center justify-between">
-                        <span className="font-mono text-[8px] font-bold uppercase tracking-[.16em] text-[#5eead4]">
+                        <span className="font-mono text-[8px] font-bold uppercase tracking-[.16em] text-[#a3ff12]">
                           {String(count).padStart(2, "0")} {count === 1 ? "Listing" : "Listings"}
                         </span>
-                        <FiArrowUpRight className="text-[13px] text-[#8f918a] transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#5eead4]" />
+                        <ArrowUpRight className="text-[13px] text-[#8f918a] transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#a3ff12]" />
                       </span>
                       <span className="relative mt-1.5 block text-[15px] font-bold leading-tight tracking-[-.01em] text-[#f2f2ef]">
                         {categoryLabel(category)}
@@ -548,7 +595,7 @@ export default function HomePage() {
                 connection issue — categories and products return as soon as the API responds.
               </p>
               <button onClick={() => void refresh()} className="btn-outline mt-4">
-                <FiRefreshCw /> Retry
+                <RefreshCw /> Retry
               </button>
             </div>
           </section>
@@ -588,10 +635,10 @@ export default function HomePage() {
                 action={
                   <Link
                     href="/uc-purchase"
-                    className="group inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf] transition-colors hover:border-[#f5b942] hover:text-[#f5b942]"
+                    className="group inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf] transition-colors hover:border-[#ffc93c] hover:text-[#ffc93c]"
                   >
                     Full UC store
-                    <FiArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </Link>
                 }
               />
@@ -599,17 +646,34 @@ export default function HomePage() {
               <div className="mt-8 grid gap-6 lg:grid-cols-[.9fr_1.1fr] lg:gap-8">
                 {/* gold display panel */}
                 <Reveal>
-                  <div className="relative h-full min-h-[260px] overflow-hidden border border-[#f5b942]/25 bg-[#0d0e13]">
-                    <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#f5b942]" />
-                    <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#f5b942]" />
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(255,194,51,.14),transparent_64%)]" />
-                    <div className="relative h-full min-h-[260px]">
-                      <Uc3DScene className="absolute inset-0 h-full w-full" />
+                  <div className="relative h-full min-h-[260px] overflow-hidden border border-[#ffc93c]/25 bg-[#0d0e13]">
+                    <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#ffc93c]" />
+                    <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#ffc93c]" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(255,201,60,.12),transparent_64%)]" />
+
+                    {/* UC denomination ladder — the real product, no render */}
+                    <div className="relative flex h-full min-h-[260px] flex-col justify-center gap-1.5 p-6">
+                      {[0, 1, 2, 3].map((row) => (
+                        <div
+                          key={row}
+                          className="flex items-center justify-between border border-[#ffc93c]/20 bg-[#ffc93c]/[.05] px-3.5 py-2.5"
+                          style={{ marginLeft: row * 12, marginRight: (3 - row) * 12 }}
+                        >
+                          <span className="font-mono text-[11px] font-bold uppercase tracking-[.12em] text-[#ffc93c]">
+                            {["60", "325", "660", "1800"][row]} UC
+                          </span>
+                          <span className="font-mono text-[9px] uppercase tracking-[.1em] text-white/30">bundle</span>
+                        </div>
+                      ))}
+                      <div className="mt-2 flex items-center justify-center gap-2 font-mono text-[9px] uppercase tracking-[.18em] text-white/30">
+                        <span className="h-1 w-1 bg-[#ffc93c]" /> verified delivery
+                      </div>
                     </div>
-                    <div className="relative flex items-end justify-between border-t border-[#f5b942]/20 bg-[#07070a]/70 px-4 py-3 backdrop-blur">
+
+                    <div className="relative flex items-end justify-between border-t border-[#ffc93c]/20 bg-[#07070a]/70 px-4 py-3 backdrop-blur">
                       <div>
                         <p className="font-mono text-[8px] uppercase tracking-[.2em] text-[#5f625d]">Currency</p>
-                        <p className="mt-0.5 font-display text-[13px] font-black uppercase tracking-[.06em] text-[#f5b942]">
+                        <p className="mt-0.5 font-mono text-[13px] font-bold uppercase tracking-[.1em] text-[#ffc93c]">
                           Unknown Cash
                         </p>
                       </div>
@@ -628,11 +692,11 @@ export default function HomePage() {
                         <div className="flex items-start justify-between gap-2">
                           <p className="font-display text-[22px] font-black leading-none tracking-[-.03em] text-[#f2f2ef]">
                             {pack.ucAmount.toLocaleString("en-IN")}
-                            <span className="ml-1 font-mono text-[10px] font-bold tracking-[.1em] text-[#f5b942]">
+                            <span className="ml-1 font-mono text-[10px] font-bold tracking-[.1em] text-[#ffc93c]">
                               UC
                             </span>
                           </p>
-                          <FaBolt className="shrink-0 text-[13px] text-[#f5b942]/60" />
+                          <FaBolt className="shrink-0 text-[13px] text-[#ffc93c]/60" />
                         </div>
                         <p className="mt-1 font-mono text-[8px] uppercase tracking-[.16em] text-[#5f625d]">
                           {pack.bonusLabel ?? "UC Bundle"}
@@ -696,11 +760,12 @@ export default function HomePage() {
           <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
             <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
               <div>
-                <div className="section-mark">
-                  <span className="text-[#5f625d]">06</span>
-                  Briefing
+                <div className="wm-eyebrow">
+                  <span>{"//"}</span>
+                  <span className="text-white/25">06</span>
+                  FAQ
                 </div>
-                <h2 className="mt-4 font-display text-[clamp(1.6rem,3.6vw,2.6rem)] font-black uppercase leading-[.96] tracking-[-.03em] text-[#f2f2ef]">
+                <h2 className="mt-4 font-sans text-[clamp(1.7rem,3.4vw,2.5rem)] font-extrabold leading-[1.04] tracking-[-.038em] text-[#f2f2ef]">
                   Questions,
                   <br />
                   answered.
@@ -710,10 +775,10 @@ export default function HomePage() {
                 </p>
                 <Link
                   href="/contact"
-                  className="group mt-6 inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf] transition-colors hover:border-[#5eead4] hover:text-[#5eead4]"
+                  className="group mt-6 inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf] transition-colors hover:border-[#a3ff12] hover:text-[#a3ff12]"
                 >
                   Still stuck? Talk to us
-                  <FiArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </Link>
               </div>
 
@@ -732,12 +797,12 @@ export default function HomePage() {
                             <span className="mt-0.5 shrink-0 font-mono text-[9px] font-bold tracking-[.1em] text-[#5f625d]">
                               {String(index + 1).padStart(2, "0")}
                             </span>
-                            <span className={`text-[13.5px] font-semibold leading-6 transition-colors ${open ? "text-[#5eead4]" : "text-[#f2f2ef] group-hover:text-[#5eead4]"}`}>
+                            <span className={`text-[13.5px] font-semibold leading-6 transition-colors ${open ? "text-[#a3ff12]" : "text-[#f2f2ef] group-hover:text-[#a3ff12]"}`}>
                               {faq.question}
                             </span>
                           </span>
-                          <FiChevronDown
-                            className={`mt-0.5 shrink-0 text-base text-[#8f918a] transition-transform duration-300 ${open ? "rotate-180 text-[#5eead4]" : ""}`}
+                          <ChevronDown
+                            className={`mt-0.5 shrink-0 text-base text-[#8f918a] transition-transform duration-300 ${open ? "rotate-180 text-[#a3ff12]" : ""}`}
                           />
                         </button>
                         <AnimatePresence initial={false}>
@@ -768,15 +833,18 @@ export default function HomePage() {
         <section className="border-t border-white/[.07] bg-[#0a0a0f]">
           <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
             <Reveal>
-              <div className="relative overflow-hidden border border-[#5eead4]/25 px-6 py-10 sm:px-10 sm:py-12">
-                <span className="absolute -left-px -top-px h-5 w-5 border-l border-t border-[#5eead4]" />
-                <span className="absolute -bottom-px -right-px h-5 w-5 border-b border-r border-[#5eead4]" />
+              <div className="relative overflow-hidden border border-[#a3ff12]/25 px-6 py-10 sm:px-10 sm:py-12">
+                <span className="absolute -left-px -top-px h-5 w-5 border-l border-t border-[#a3ff12]" />
+                <span className="absolute -bottom-px -right-px h-5 w-5 border-b border-r border-[#a3ff12]" />
                 <div className="absolute inset-0 bg-[linear-gradient(110deg,rgba(200,255,61,.07),transparent_50%,rgba(53,230,208,.05))]" />
 
                 <div className="relative flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-end">
                   <div>
-                    <div className="section-mark">Standing By</div>
-                    <h2 className="mt-4 max-w-xl font-display text-[clamp(1.6rem,4vw,2.9rem)] font-black uppercase leading-[.94] tracking-[-.035em] text-[#f2f2ef]">
+                    <div className="wm-eyebrow">
+                      <span>{"//"}</span>
+                      Standing by
+                    </div>
+                    <h2 className="mt-4 max-w-xl font-sans text-[clamp(1.7rem,3.8vw,2.7rem)] font-extrabold leading-[1.02] tracking-[-.04em] text-[#f2f2ef]">
                       Have a product
                       <br />
                       in mind?
@@ -793,7 +861,7 @@ export default function HomePage() {
                       </a>
                     ) : (
                       <Link href="/contact" className="btn-primary">
-                        Contact Support <FiArrowRight className="text-sm" />
+                        Contact Support <ArrowRight className="text-sm" />
                       </Link>
                     )}
                     <Link href="/how-to-buy" className="btn-outline">

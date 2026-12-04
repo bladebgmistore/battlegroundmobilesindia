@@ -4,8 +4,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import { FaStar, FaWhatsapp } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
-import { FiCheckCircle, FiEdit3, FiLoader, FiX } from "react-icons/fi";
 import { useStoreSettings } from "@/lib/use-store-settings";
+
+import { CircleCheck, Loader, PenLine, X } from "lucide-react";
 
 type Feedback = {
   id?: string;
@@ -40,7 +41,7 @@ const cardVariants = {
 
 function Stars({ rating, size = "text-xs" }: { rating: number; size?: string }) {
   return (
-    <div className={`flex gap-1 text-[#f5b942] ${size}`}>
+    <div className={`flex gap-1 text-[#ffc93c] ${size}`}>
       {Array.from({ length: Math.max(1, Math.min(5, rating || 5)) }).map((_, index) => (
         <FaStar key={index} />
       ))}
@@ -149,7 +150,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-[11px] font-bold tracking-[.22em] text-[#5eead4]"
+            className="text-[11px] font-bold tracking-[.22em] text-[#a3ff12]"
           >
             PLAYER FEEDBACK
           </motion.p>
@@ -180,7 +181,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                 }}
                 className="btn-primary group w-fit"
               >
-                {formOpen ? "CLOSE" : "WRITE A REVIEW"} {formOpen ? <FiX /> : <FiEdit3 />}
+                {formOpen ? "CLOSE" : "WRITE A REVIEW"} {formOpen ? <X /> : <PenLine />}
               </button>
             ) : (
               <a href="/login?next=/%23feedback" className="btn-outline w-fit">
@@ -192,7 +193,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-bold tracking-[.1em] text-[#5eead4]"
+                className="inline-flex items-center gap-2 text-xs font-bold tracking-[.1em] text-[#a3ff12]"
               >
                 <FaWhatsapp className="text-base" /> SPEAK WITH SUPPORT
               </a>
@@ -209,7 +210,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                 className="mt-4 overflow-hidden"
               >
                 <p className="flex items-start gap-2 rounded-[2px] border border-[#34d399]/30 bg-[#34d399]/10 p-3 text-xs font-semibold leading-5 text-[#6ee7b7]">
-                  <FiCheckCircle className="mt-0.5 shrink-0 text-sm" />
+                  <CircleCheck className="mt-0.5 shrink-0 text-sm" />
                   Thanks! Your review has been sent for approval. It will appear here once our team accepts it.
                 </p>
               </motion.div>
@@ -234,7 +235,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={session.user.picture} alt="" className="h-9 w-9 rounded-[2px] object-cover" />
                     ) : (
-                      <span className="grid h-9 w-9 place-items-center rounded-[2px] bg-[#5eead4]/[.08] text-[11px] font-black text-[#5eead4]">
+                      <span className="grid h-9 w-9 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-[11px] font-black text-[#a3ff12]">
                         {initials(session.user?.name ?? "You")}
                       </span>
                     )}
@@ -257,7 +258,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                           aria-label={`${value} star`}
                           className="text-base transition-transform hover:scale-125"
                         >
-                          <FaStar className={(hoverRating || rating) >= value ? "text-[#f5b942]" : "text-[#e2e8f0]"} />
+                          <FaStar className={(hoverRating || rating) >= value ? "text-[#ffc93c]" : "text-[#e2e8f0]"} />
                         </button>
                       ))}
                     </div>
@@ -269,7 +270,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                     rows={4}
                     maxLength={1000}
                     placeholder="How was your buying experience? (min 10 characters)"
-                    className="w-full rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-3 text-sm text-[#f2f2ef] outline-none focus:border-[#5eead4]/40"
+                    className="w-full rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-3 text-sm text-[#f2f2ef] outline-none focus:border-[#a3ff12]/40"
                   />
 
                   {error && <p className="text-[11px] font-bold text-red-400">{error}</p>}
@@ -277,7 +278,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-[10px] font-semibold text-slate-500">{review.trim().length}/1000</span>
                     <button type="submit" disabled={sending} className="btn-primary w-fit disabled:opacity-60">
-                      {sending ? <FiLoader className="animate-spin" /> : <FiCheckCircle />}
+                      {sending ? <Loader className="animate-spin" /> : <CircleCheck />}
                       {sending ? "SENDING" : "SUBMIT REVIEW"}
                     </button>
                   </div>
@@ -323,7 +324,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={item.avatar} alt="" className="h-8 w-8 rounded-[2px] object-cover" />
                   ) : (
-                    <span className="grid h-8 w-8 place-items-center rounded-[2px] bg-[#5eead4]/[.08] text-[10px] font-black text-[#5eead4]">
+                    <span className="grid h-8 w-8 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-[10px] font-black text-[#a3ff12]">
                       {initials(item.name)}
                     </span>
                   )}

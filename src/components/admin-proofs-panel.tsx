@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { FiCheckCircle, FiEdit3, FiPlus, FiRefreshCw, FiShuffle, FiTrash2, FiEye, FiEyeOff } from "react-icons/fi";
 import { ImageInput } from "@/components/image-input";
 import { formatINR } from "@/lib/store-data";
 import { generateOrderCode, PLACEHOLDER_PROOF_IMAGE, type Proof } from "@/lib/proof-shared";
+
+import { CircleCheck, Eye, EyeOff, PenLine, Plus, RefreshCw, Shuffle, Trash2 } from "lucide-react";
 
 type ProofForm = {
   customerName: string;
@@ -42,10 +43,10 @@ const deliveredLabel = (iso: string | null) => {
   return date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 };
 
-function PanelHeader({ icon: Icon, title, copy }: { icon: typeof FiPlus; title: string; copy: string }) {
+function PanelHeader({ icon: Icon, title, copy }: { icon: typeof Plus; title: string; copy: string }) {
   return (
     <div>
-      <div className="flex items-center gap-2 text-[#5eead4]">
+      <div className="flex items-center gap-2 text-[#a3ff12]">
         <Icon />
         <p className="text-[10px] font-black tracking-[.14em]">MANAGEMENT</p>
       </div>
@@ -55,7 +56,7 @@ function PanelHeader({ icon: Icon, title, copy }: { icon: typeof FiPlus; title: 
   );
 }
 
-function Action({ onClick, label, icon: Icon, danger = false }: { onClick: () => void; label: string; icon: typeof FiPlus; danger?: boolean }) {
+function Action({ onClick, label, icon: Icon, danger = false }: { onClick: () => void; label: string; icon: typeof Plus; danger?: boolean }) {
   return (
     <button
       type="button"
@@ -65,7 +66,7 @@ function Action({ onClick, label, icon: Icon, danger = false }: { onClick: () =>
       className={`grid h-8 w-8 place-items-center rounded-[2px] border text-sm transition ${
         danger
           ? "border-red-500/30 text-red-400 hover:bg-red-500/10"
-          : "border-white/[.1] text-slate-400 hover:border-[#5eead4]/40 hover:text-[#5eead4]"
+          : "border-white/[.1] text-slate-400 hover:border-[#a3ff12]/40 hover:text-[#a3ff12]"
       }`}
     >
       <Icon />
@@ -218,7 +219,7 @@ export default function AdminProofsPanel() {
       {/* Add / edit form */}
       <section className="h-fit rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-5">
         <PanelHeader
-          icon={editingId ? FiEdit3 : FiPlus}
+          icon={editingId ? PenLine : Plus}
           title={editingId ? "Edit Customer Proof" : "Add Customer Proof"}
           copy="Publishes a verified delivery to /proofs immediately. Leave the Order ID blank to auto-generate a random #ORD-xxxx."
         />
@@ -244,9 +245,9 @@ export default function AdminProofsPanel() {
               <button
                 type="button"
                 onClick={() => setForm({ ...form, orderCode: generateOrderCode() })}
-                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/[.1] bg-[#0d0e13] px-3 text-[10px] font-black text-[#5eead4] hover:bg-[#12131a]"
+                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/[.1] bg-[#0d0e13] px-3 text-[10px] font-black text-[#a3ff12] hover:bg-[#12131a]"
               >
-                <FiShuffle /> RANDOM
+                <Shuffle /> RANDOM
               </button>
             </div>
           </label>
@@ -299,7 +300,7 @@ export default function AdminProofsPanel() {
           </label>
           <div className="flex items-center gap-3">
             <button onClick={submit} disabled={saving} className="admin-primary disabled:opacity-60">
-              {saving ? <FiRefreshCw className="animate-spin" /> : editingId ? <FiEdit3 /> : <FiPlus />}
+              {saving ? <RefreshCw className="animate-spin" /> : editingId ? <PenLine /> : <Plus />}
               {saving ? "SAVING…" : editingId ? "SAVE CHANGES" : "PUBLISH PROOF"}
             </button>
             {editingId && (
@@ -321,9 +322,9 @@ export default function AdminProofsPanel() {
           <button
             type="button"
             onClick={load}
-            className="inline-flex items-center gap-2 rounded-[2px] border border-white/[.1] px-3 py-2 text-[10px] font-black text-[#5eead4] transition hover:bg-[#12131a]"
+            className="inline-flex items-center gap-2 rounded-[2px] border border-white/[.1] px-3 py-2 text-[10px] font-black text-[#a3ff12] transition hover:bg-[#12131a]"
           >
-            <FiRefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
+            <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
           </button>
         </div>
 
@@ -350,24 +351,24 @@ export default function AdminProofsPanel() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-black text-[#f1f5f9]">{proof.customerName}</p>
-                    <span className="rounded bg-[#5eead4]/[.08] px-1.5 py-0.5 font-mono text-[9px] font-black text-[#5eead4]">{proof.orderCode}</span>
+                    <span className="rounded bg-[#a3ff12]/[.08] px-1.5 py-0.5 font-mono text-[9px] font-black text-[#a3ff12]">{proof.orderCode}</span>
                     {proof.isActive ? (
                       <span className="inline-flex items-center gap-1 rounded-[2px] border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[9px] font-black uppercase text-emerald-400">
-                        <FiCheckCircle /> Visible
+                        <CircleCheck /> Visible
                       </span>
                     ) : (
                       <span className="rounded-[2px] border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[9px] font-black uppercase text-amber-400">Hidden</span>
                     )}
                   </div>
                   <p className="mt-1 truncate text-xs font-medium text-slate-400">{proof.productTitle}</p>
-                  <p className="mt-1 text-[11px] font-bold text-[#5eead4]">
+                  <p className="mt-1 text-[11px] font-bold text-[#a3ff12]">
                     {formatINR(proof.amount)} · {deliveredLabel(proof.deliveredAt)}
                   </p>
                 </div>
                 <div className="flex gap-2">
-                  <Action onClick={() => startEdit(proof)} label="Edit" icon={FiEdit3} />
-                  <Action onClick={() => toggleActive(proof)} label={proof.isActive ? "Hide from website" : "Show on website"} icon={proof.isActive ? FiEyeOff : FiEye} />
-                  <Action onClick={() => remove(proof.id)} label="Delete" icon={FiTrash2} danger />
+                  <Action onClick={() => startEdit(proof)} label="Edit" icon={PenLine} />
+                  <Action onClick={() => toggleActive(proof)} label={proof.isActive ? "Hide from website" : "Show on website"} icon={proof.isActive ? EyeOff : Eye} />
+                  <Action onClick={() => remove(proof.id)} label="Delete" icon={Trash2} danger />
                 </div>
               </div>
             ))

@@ -1,8 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { FiShoppingCart } from "react-icons/fi";
 import { useCart } from "@/components/cart-provider";
+
+import { ShoppingCart } from "lucide-react";
 
 /**
  * Navbar cart control — live badge with the number of units in the cart.
@@ -22,7 +23,7 @@ export function CartButton({ className = "" }: { className?: string }) {
       onClick={toggleCart}
       aria-label={label}
       aria-expanded={isOpen}
-      className={`relative grid h-9 w-9 place-items-center rounded-[2px] border border-white/[.1] bg-[#0d0e13] text-[#cbd5e1] transition hover:border-[#5eead4]/40 hover:text-[#5eead4] ${className}`}
+      className={`relative grid h-9 w-9 place-items-center rounded-[2px] border border-white/[.1] bg-[#0d0e13] text-[#cbd5e1] transition hover:border-[#a3ff12]/40 hover:text-[#a3ff12] ${className}`}
     >
       {/* Small nudge when something is added — pure CSS, no layout shift. */}
       <motion.span
@@ -30,7 +31,7 @@ export function CartButton({ className = "" }: { className?: string }) {
         transition={{ duration: 0.42 }}
         className="grid place-items-center text-base"
       >
-        <FiShoppingCart />
+        <ShoppingCart />
       </motion.span>
 
       <AnimatePresence>

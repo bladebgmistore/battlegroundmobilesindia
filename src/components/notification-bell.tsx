@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FiBell, FiCheck, FiCheckCircle, FiMessageSquare, FiPackage, FiRadio } from "react-icons/fi";
+
+import { Bell, Check, CircleCheck, MessageSquare, Package, Radio } from "lucide-react";
 
 export type UserNotification = {
   id: string;
@@ -18,10 +19,10 @@ export type UserNotification = {
   isRead: boolean;
 };
 
-const TYPE_META: Record<string, { label: string; className: string; icon: typeof FiBell }> = {
-  order_update: { label: "ORDER", className: "bg-[#5eead4]/[.08] text-[#5eead4]", icon: FiPackage },
-  support_reply: { label: "SUPPORT", className: "bg-[#0c231b] text-[#3ddc97]", icon: FiMessageSquare },
-  announcement: { label: "NEWS", className: "bg-[#2a1f08] text-[#fbbf24]", icon: FiRadio },
+const TYPE_META: Record<string, { label: string; className: string; icon: typeof Bell }> = {
+  order_update: { label: "ORDER", className: "bg-[#a3ff12]/[.08] text-[#a3ff12]", icon: Package },
+  support_reply: { label: "SUPPORT", className: "bg-[#0c231b] text-[#3ddc97]", icon: MessageSquare },
+  announcement: { label: "NEWS", className: "bg-[#2a1f08] text-[#fbbf24]", icon: Radio },
 };
 
 const BADGE_META: Record<string, string> = {
@@ -160,7 +161,7 @@ export function NotificationBell() {
   if (signedIn === null) {
     return (
       <span className="grid h-9 w-9 place-items-center rounded-[2px] border border-white/[.1] text-[#e2e8f0]" aria-hidden>
-        <FiBell />
+        <Bell />
       </span>
     );
   }
@@ -171,9 +172,9 @@ export function NotificationBell() {
         type="button"
         onClick={toggle}
         aria-label="Notifications"
-        className="relative grid h-9 w-9 place-items-center rounded-[2px] border border-white/[.1] bg-[#0d0e13] text-[#cbd5e1] transition hover:border-[#5eead4]/40 hover:text-[#5eead4]"
+        className="relative grid h-9 w-9 place-items-center rounded-[2px] border border-white/[.1] bg-[#0d0e13] text-[#cbd5e1] transition hover:border-[#a3ff12]/40 hover:text-[#a3ff12]"
       >
-        <FiBell />
+        <Bell />
         {unreadCount > 0 && (
           <span className="absolute -right-1.5 -top-1.5 grid min-w-[17px] h-[17px] place-items-center rounded-[2px] bg-[#ff5b5b] px-1 text-[9px] font-black text-white shadow-sm">
             {unreadCount > 99 ? "99+" : unreadCount}
@@ -186,8 +187,8 @@ export function NotificationBell() {
           <div className="flex items-center justify-between border-b border-[#0f1626] px-4 py-3">
             <p className="text-sm font-extrabold text-[#f2f2ef]">Notifications</p>
             {unreadCount > 0 ? (
-              <button type="button" onClick={() => void markAllRead()} className="inline-flex items-center gap-1 text-[10px] font-black tracking-[.08em] text-[#5eead4] hover:underline">
-                <FiCheckCircle /> MARK ALL AS READ
+              <button type="button" onClick={() => void markAllRead()} className="inline-flex items-center gap-1 text-[10px] font-black tracking-[.08em] text-[#a3ff12] hover:underline">
+                <CircleCheck /> MARK ALL AS READ
               </button>
             ) : (
               <span className="text-[10px] font-bold text-slate-500">ALL CAUGHT UP</span>
@@ -199,19 +200,19 @@ export function NotificationBell() {
               <p className="p-6 text-center text-xs font-bold text-slate-500">Loading…</p>
             ) : notifications.length === 0 ? (
               <div className="p-8 text-center">
-                <FiBell className="mx-auto text-2xl text-[#e2e8f0]" />
+                <Bell className="mx-auto text-2xl text-[#e2e8f0]" />
                 <p className="mt-2 text-xs font-bold text-slate-400">No notifications yet</p>
                 <p className="mt-1 text-[10px] text-slate-500">Order updates, support replies and announcements appear here.</p>
               </div>
             ) : (
               notifications.map((n) => {
-                const meta = TYPE_META[n.type] ?? { label: "INFO", className: "bg-[#12131a] text-slate-400", icon: FiBell };
+                const meta = TYPE_META[n.type] ?? { label: "INFO", className: "bg-[#12131a] text-slate-400", icon: Bell };
                 const Icon = meta.icon;
                 const chip = n.type === "announcement" && n.badge ? BADGE_META[n.badge] ?? BADGE_META.General : meta.className;
                 const label = n.type === "announcement" && n.badge ? n.badge.toUpperCase() : meta.label;
                 const inner = (
                   <div className={`flex gap-3 px-4 py-3 transition hover:bg-[#12131a] ${n.isRead ? "" : "bg-[#12131a]"}`}>
-                    <span className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-[2px] ${meta.className.replace(/bg-\[[^\]]+\]\s*/, "bg-[#12131a] ")} text-[#5eead4]`}>
+                    <span className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-[2px] ${meta.className.replace(/bg-\[[^\]]+\]\s*/, "bg-[#12131a] ")} text-[#a3ff12]`}>
                       <Icon className="text-sm" />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -238,8 +239,8 @@ export function NotificationBell() {
             <span className="text-[10px] font-bold text-slate-500">
               {unreadCount > 0 ? `${unreadCount} unread` : "Inbox zero ✨"}
             </span>
-            <Link href="/account" onClick={() => setOpen(false)} className="inline-flex items-center gap-1 text-[10px] font-black tracking-[.08em] text-[#5eead4] hover:underline">
-              <FiCheck /> MY ORDERS
+            <Link href="/account" onClick={() => setOpen(false)} className="inline-flex items-center gap-1 text-[10px] font-black tracking-[.08em] text-[#a3ff12] hover:underline">
+              <Check /> MY ORDERS
             </Link>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { FiCheckCircle, FiClock, FiXCircle } from "react-icons/fi";
+import { CircleCheck, CircleX, Clock } from "lucide-react";
 
 /** Points with thousands separators and an explicit sign, e.g. "+1,250" / "−2,000". */
 export function formatSignedPoints(points: number): string {
@@ -18,17 +18,17 @@ export function formatDateTime(value: string | null | undefined): string {
   return date.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
 }
 
-const STATUS_STYLE: Record<string, { label: string; className: string; icon: typeof FiClock }> = {
-  credited: { label: "CREDITED", className: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30", icon: FiCheckCircle },
-  reversed: { label: "REVERSED", className: "bg-red-500/10 text-red-400 border-red-500/30", icon: FiXCircle },
-  pending: { label: "PENDING", className: "bg-amber-500/10 text-amber-400 border-amber-500/30", icon: FiClock },
-  completed: { label: "COMPLETED", className: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30", icon: FiCheckCircle },
-  rejected: { label: "REFUNDED", className: "bg-red-500/10 text-red-400 border-red-500/30", icon: FiXCircle },
+const STATUS_STYLE: Record<string, { label: string; className: string; icon: typeof Clock }> = {
+  credited: { label: "CREDITED", className: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30", icon: CircleCheck },
+  reversed: { label: "REVERSED", className: "bg-red-500/10 text-red-400 border-red-500/30", icon: CircleX },
+  pending: { label: "PENDING", className: "bg-amber-500/10 text-amber-400 border-amber-500/30", icon: Clock },
+  completed: { label: "COMPLETED", className: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30", icon: CircleCheck },
+  rejected: { label: "REFUNDED", className: "bg-red-500/10 text-red-400 border-red-500/30", icon: CircleX },
 };
 
 /** Coloured status pill used by the dashboard, the points store and the admin panel. */
 export function StatusChip({ status }: { status: string }) {
-  const style = STATUS_STYLE[status] ?? { label: status.toUpperCase(), className: "bg-[#12131a] text-slate-400 border-white/[.1]", icon: FiClock };
+  const style = STATUS_STYLE[status] ?? { label: status.toUpperCase(), className: "bg-[#12131a] text-slate-400 border-white/[.1]", icon: Clock };
   const Icon = style.icon;
   return (
     <span className={`inline-flex items-center gap-1 rounded-[2px] border px-2 py-1 text-[9px] font-black tracking-[.12em] ${style.className}`}>

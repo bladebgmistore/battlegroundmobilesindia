@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { FaBolt, FaWhatsapp } from "react-icons/fa";
-import { FiArrowLeft, FiArrowRight, FiRefreshCw, FiShield, FiZap } from "react-icons/fi";
 import { isVisible } from "@/lib/catalog";
 import { PriceTag } from "@/components/price-tag";
 import { AddToCartButton } from "@/components/add-to-cart-button";
@@ -13,6 +12,8 @@ import { useStoreCatalog } from "@/lib/use-store-catalog";
 import { useStoreSettings } from "@/lib/use-store-settings";
 import { addToCart } from "@/lib/fpixel";
 import { navigateToCheckout } from "@/lib/checkout-auth";
+
+import { ArrowLeft, ArrowRight, RefreshCw, ShieldCheck, Zap } from "lucide-react";
 
 export default function UcPage() {
   const router = useRouter();
@@ -48,8 +49,8 @@ export default function UcPage() {
           <div className="grid grid-cols-2 border border-white/[.1] bg-[#0d0e13] lg:grid-cols-4">
             {[
               { icon: FaBolt, label: "Instant Route", value: "Admin verified" },
-              { icon: FiShield, label: "Handover", value: "Guided by team" },
-              { icon: FiZap, label: "Bundles Live", value: String(packs.length).padStart(2, "0") },
+              { icon: ShieldCheck, label: "Handover", value: "Guided by team" },
+              { icon: Zap, label: "Bundles Live", value: String(packs.length).padStart(2, "0") },
               { icon: FaWhatsapp, label: "Support", value: whatsappEnabled ? "WhatsApp" : "Order desk" },
             ].map(({ icon: Icon, label, value }, i) => (
               <div
@@ -60,7 +61,7 @@ export default function UcPage() {
                   i === 2 ? "lg:border-l lg:border-white/[.09]" : ""
                 }`}
               >
-                <Icon className="mt-0.5 shrink-0 text-[12px] text-[#5eead4]" />
+                <Icon className="mt-0.5 shrink-0 text-[12px] text-[#a3ff12]" />
                 <div className="min-w-0">
                   <p className="font-mono text-[7.5px] uppercase tracking-[.18em] text-[#5f625d]">{label}</p>
                   <p className="mt-0.5 truncate font-mono text-[10px] font-bold uppercase tracking-[.06em] text-[#c3c4bf]">
@@ -89,7 +90,7 @@ export default function UcPage() {
                 UC packages could not be loaded. This is usually a temporary database connection issue.
               </p>
               <button onClick={() => void refresh()} className="btn-outline mt-4">
-                <FiRefreshCw /> Retry
+                <RefreshCw /> Retry
               </button>
             </div>
           ) : unavailable ? (
@@ -99,7 +100,7 @@ export default function UcPage() {
               </p>
               <p className="mt-2 text-[12px] text-[#5f625d]">Please check back soon or contact the support desk.</p>
               <Link href="/" className="btn-primary mt-6">
-                <FiArrowLeft /> Back to Store
+                <ArrowLeft /> Back to Store
               </Link>
             </div>
           ) : packs.length === 0 ? (
@@ -122,10 +123,10 @@ export default function UcPage() {
                   className="premium-card gaming-card group relative flex flex-col overflow-hidden p-5"
                 >
                   {/* gold hairline accent for UC */}
-                  <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#f5b942] via-[#f5b942]/40 to-transparent" />
+                  <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#ffc93c] via-[#ffc93c]/40 to-transparent" />
 
                   <div className="flex items-start justify-between gap-3">
-                    <span className="font-mono text-[8px] font-bold uppercase tracking-[.18em] text-[#f5b942]">
+                    <span className="font-mono text-[8px] font-bold uppercase tracking-[.18em] text-[#ffc93c]">
                       {pack.bonusLabel ?? "UC Bundle"}
                     </span>
                     <span className="font-mono text-[8px] uppercase tracking-[.14em] text-[#5f625d]">
@@ -136,7 +137,7 @@ export default function UcPage() {
                   <div className="mt-5">
                     <p className="font-display text-[clamp(1.75rem,3.4vw,2.4rem)] font-black leading-none tracking-[-.04em] text-[#f2f2ef]">
                       {pack.ucAmount.toLocaleString("en-IN")}
-                      <span className="ml-1.5 font-mono text-[11px] font-bold tracking-[.12em] text-[#f5b942]">UC</span>
+                      <span className="ml-1.5 font-mono text-[11px] font-bold tracking-[.12em] text-[#ffc93c]">UC</span>
                     </p>
                     <p className="mt-1.5 font-mono text-[8px] uppercase tracking-[.2em] text-[#5f625d]">
                       Unknown Cash
@@ -162,7 +163,7 @@ export default function UcPage() {
                       />
                       <button onClick={() => checkout(pack)} className="btn-gold group !px-2.5">
                         Checkout
-                        <FiArrowRight className="text-[10px] transition-transform group-hover:translate-x-0.5" />
+                        <ArrowRight className="text-[10px] transition-transform group-hover:translate-x-0.5" />
                       </button>
                     </div>
                   </div>
@@ -183,7 +184,7 @@ export default function UcPage() {
                 ["03", "Complete Payment", "Pay, upload proof, and track approval in your dashboard."],
               ].map(([no, title, copy]) => (
                 <div key={no} className="p-4">
-                  <p className="font-display text-[24px] font-black leading-none tracking-[-.04em] text-[#5eead4]/25">{no}</p>
+                  <p className="font-display text-[24px] font-black leading-none tracking-[-.04em] text-[#a3ff12]/25">{no}</p>
                   <p className="mt-2 font-mono text-[9px] font-bold uppercase tracking-[.16em] text-[#f2f2ef]">{title}</p>
                   <p className="mt-1.5 text-[12px] leading-5 text-[#8f918a]">{copy}</p>
                 </div>

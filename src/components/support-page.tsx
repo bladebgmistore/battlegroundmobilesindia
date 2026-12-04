@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { FiArrowLeft, FiClock, FiPackage, FiRefreshCw } from "react-icons/fi";
 import { GridBackdrop, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { SupportChat } from "@/components/support-chat";
 import { statusInfo } from "@/components/account-page";
 import { formatINR } from "@/lib/store-data";
+
+import { ArrowLeft, Clock, Package, RefreshCw } from "lucide-react";
 
 type Ticket = {
   id: string;
@@ -123,13 +124,13 @@ export default function SupportPage() {
           href="/account"
           className="inline-flex w-fit items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[.1em] text-[#5f625d] transition-colors hover:text-[#f2f2ef]"
         >
-          <FiArrowLeft /> Back to my orders
+          <ArrowLeft /> Back to my orders
         </Link>
 
         {loading ? (
           <div className="grid flex-1 place-items-center py-24">
             <div className="flex items-center gap-2.5 border border-white/[.1] bg-[#0d0e13] px-4 py-3">
-              <FiRefreshCw className="animate-spin text-[#5eead4]" />
+              <RefreshCw className="animate-spin text-[#a3ff12]" />
               <span className="text-[10.5px] font-semibold uppercase tracking-[.1em] text-[#8f918a]">
                 Opening your support ticket…
               </span>
@@ -149,11 +150,11 @@ export default function SupportPage() {
             <header className="border-b border-white/[.09]">
               <div className="flex flex-wrap items-start justify-between gap-3 px-4 py-3.5 sm:px-5">
                 <div className="min-w-0">
-                  <p className="text-[10px] font-semibold uppercase tracking-[.12em] text-[#5eead4]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[.12em] text-[#a3ff12]">
                     Support Ticket · {ticket.orderCode}
                   </p>
-                  <h1 className="mt-1.5 flex items-center gap-2 font-display text-[17px] font-black uppercase leading-tight tracking-[-.02em] text-[#f2f2ef]">
-                    <FiPackage className="shrink-0 text-[14px] text-[#8f918a]" />
+                  <h1 className="mt-1.5 flex items-center gap-2 font-sans text-[17px] font-bold leading-[1.15] tracking-[-.026em] text-[#f2f2ef]">
+                    <Package className="shrink-0 text-[14px] text-[#8f918a]" />
                     <span className="line-clamp-1">{order?.productName ?? ticket.productName}</span>
                   </h1>
                 </div>
@@ -164,7 +165,7 @@ export default function SupportPage() {
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/[.09] px-4 py-2 sm:px-5">
                 <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[.1em] text-[#5f625d]">
-                  <FiClock className="text-[10px]" />
+                  <Clock className="text-[10px]" />
                   {new Date(ticket.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                 </span>
                 {order && (

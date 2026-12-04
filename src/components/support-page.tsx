@@ -119,37 +119,37 @@ export default function SupportPage() {
       <GridBackdrop />
       <SiteHeader />
       <main className="mx-auto flex min-h-[70vh] max-w-4xl flex-col px-5 py-10 lg:px-8 lg:py-14">
-        <Link href="/account" className="inline-flex w-fit items-center gap-2 text-[10px] font-bold tracking-[.12em] text-[#64748b] hover:text-[#0f172a]">
+        <Link href="/account" className="inline-flex w-fit items-center gap-2 text-[10px] font-bold tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">
           <FiArrowLeft /> BACK TO MY ORDERS
         </Link>
 
         {loading ? (
           <div className="grid flex-1 place-items-center py-24">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#64748b]"><FiRefreshCw className="animate-spin" /> Opening your support ticket…</div>
+            <div className="flex items-center gap-2 text-sm font-bold text-slate-400"><FiRefreshCw className="animate-spin" /> Opening your support ticket…</div>
           </div>
         ) : error ? (
-          <div className="mt-8 rounded-2xl border border-dashed border-[#dbe2ec] bg-white/60 p-10 text-center">
-            <p className="text-sm font-bold text-[#334155]">{error}</p>
+          <div className="mt-8 rounded-2xl border border-dashed border-[#1c2536] bg-[#0b101d]/60 p-10 text-center">
+            <p className="text-sm font-bold text-[#cbd5e1]">{error}</p>
             <Link href="/account" className="btn-primary mt-5 inline-flex items-center gap-2 px-5 py-2.5 text-xs font-black tracking-[.12em]">GO TO MY ORDERS</Link>
           </div>
         ) : ticket ? (
-          <section className="mt-6 flex min-h-[60vh] flex-col overflow-hidden rounded-2xl border border-[#e5e8ef] bg-white shadow-sm">
+          <section className="mt-6 flex min-h-[60vh] flex-col overflow-hidden rounded-2xl border border-[#1c2536] bg-[#0b101d] shadow-sm">
             {/* Chat header: Order ID · Purchased item · Order status */}
-            <header className="border-b border-[#e5e8ef] p-5">
+            <header className="border-b border-[#1c2536] p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-[10px] font-black tracking-[.16em] text-[#0f4c81]">SUPPORT TICKET · {ticket.orderCode}</p>
-                  <h1 className="mt-1.5 flex items-center gap-2 text-lg font-black tracking-[-.02em] text-[#0f172a]">
-                    <FiPackage className="shrink-0 text-[#0f4c81]" /> {order?.productName ?? ticket.productName}
+                  <p className="text-[10px] font-black tracking-[.16em] text-[#65a30d]">SUPPORT TICKET · {ticket.orderCode}</p>
+                  <h1 className="mt-1.5 flex items-center gap-2 text-lg font-black tracking-[-.02em] text-[#f1f5f9]">
+                    <FiPackage className="shrink-0 text-[#65a30d]" /> {order?.productName ?? ticket.productName}
                   </h1>
-                  <div className="mt-2 flex flex-wrap gap-3 text-xs text-[#64748b]">
+                  <div className="mt-2 flex flex-wrap gap-3 text-xs text-slate-400">
                     <span className="inline-flex items-center gap-1"><FiClock /> {new Date(ticket.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
-                    {order && <span>Amount: <b className="text-[#0f172a]">{formatINR(order.amount)}</b></span>}
+                    {order && <span>Amount: <b className="text-[#f1f5f9]">{formatINR(order.amount)}</b></span>}
                   </div>
                 </div>
                 <span className={`inline-block h-fit rounded-full px-3 py-1.5 text-[10px] font-bold ${st.className}`}>{st.label}</span>
               </div>
-              <p className="mt-3 text-[11px] leading-5 text-[#64748b]">
+              <p className="mt-3 text-[11px] leading-5 text-slate-400">
                 Chat directly with the store team about this order. Attach payment proofs or error screenshots if needed.
               </p>
             </header>

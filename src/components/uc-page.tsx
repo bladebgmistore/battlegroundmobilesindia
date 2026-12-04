@@ -34,46 +34,46 @@ export default function UcPage() {
           copy={category?.description || "Live UC packages are loaded from your admin database."}
         />
         <section className="mx-auto max-w-7xl px-5 pb-20 lg:px-8">
-          <div className="relative mb-8 overflow-hidden rounded-2xl border border-[#dbe2ec] bg-white shadow-sm">
+          <div className="relative mb-8 overflow-hidden rounded-2xl border border-[#1c2536] bg-[#0b101d] shadow-sm">
             {category?.image ? (
               <img src={category.image} alt={category.name} className="absolute inset-0 h-full w-full object-cover opacity-10" />
             ) : (
-              <div className="absolute inset-0 bg-gradient-to-br from-[#e0f2fe] via-white to-[#eef1f6]" />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#0c2230] via-[#0b101d] to-[#0f1626]" />
             )}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#eef4fb] via-white to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#eef4fb] via-[#0b101d] to-transparent" />
             <div className="relative flex flex-col justify-between gap-6 p-7 sm:flex-row sm:items-center">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#e0eefb] px-3 py-1.5 text-[9px] font-bold tracking-[.14em] text-[#0f4c81]"><FaBolt /> INSTANT SUPPORT ROUTE</div>
-                <h2 className="mt-4 text-2xl font-black tracking-[-.04em] text-[#0f172a]">{category?.name ?? "UC"} packages.</h2>
-                <p className="mt-2 max-w-xl text-sm leading-6 text-[#64748b]">{category?.description ?? "Only live database packages are shown."}</p>
+                <div className="inline-flex items-center gap-2 rounded-full bg-[#16240f] px-3 py-1.5 text-[9px] font-bold tracking-[.14em] text-[#65a30d]"><FaBolt /> INSTANT SUPPORT ROUTE</div>
+                <h2 className="mt-4 text-2xl font-black tracking-[-.04em] text-[#f1f5f9]">{category?.name ?? "UC"} packages.</h2>
+                <p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">{category?.description ?? "Only live database packages are shown."}</p>
               </div>
-              <div className="flex items-center gap-3 rounded-xl border border-[#dbe2ec] bg-white px-4 py-3 text-xs font-bold text-[#334155]"><FiShield className="text-lg text-[#0f4c81]" /> Verified support path</div>
+              <div className="flex items-center gap-3 rounded-xl border border-[#1c2536] bg-[#0b101d] px-4 py-3 text-xs font-bold text-[#cbd5e1]"><FiShield className="text-lg text-[#65a30d]" /> Verified support path</div>
             </div>
           </div>
 
           {!catalogLoaded ? (
-            <div className="rounded-2xl border border-dashed border-[#c7d2e0] bg-white/60 py-20 text-center" data-aos="fade-up">
-              <p className="text-lg font-black text-[#0f172a]">Loading live UC packages…</p>
-              <p className="mt-2 text-sm text-[#64748b]">Only database packages are shown here.</p>
+            <div className="rounded-2xl border border-dashed border-[#2a3648] bg-[#0b101d]/60 py-20 text-center" data-aos="fade-up">
+              <p className="text-lg font-black text-[#f1f5f9]">Loading live UC packages…</p>
+              <p className="mt-2 text-sm text-slate-400">Only database packages are shown here.</p>
             </div>
           ) : error ? (
-            <div className="rounded-2xl border border-dashed border-[#c7d2e0] bg-white/60 py-20 text-center">
-              <p className="text-lg font-black text-[#0f172a]">UC packages could not be loaded.</p>
-              <p className="mt-2 text-sm text-[#64748b]">This is usually a temporary database connection issue.</p>
+            <div className="rounded-2xl border border-dashed border-[#2a3648] bg-[#0b101d]/60 py-20 text-center">
+              <p className="text-lg font-black text-[#f1f5f9]">UC packages could not be loaded.</p>
+              <p className="mt-2 text-sm text-slate-400">This is usually a temporary database connection issue.</p>
               <button onClick={() => void refresh()} className="btn-outline mt-6 inline-flex items-center gap-2">
                 <FiRefreshCw /> RETRY
               </button>
             </div>
           ) : unavailable ? (
-            <div className="rounded-2xl border border-dashed border-[#c7d2e0] bg-white/60 py-20 text-center">
-              <p className="text-lg font-black text-[#0f172a]">UC Purchase is temporarily unavailable.</p>
-              <p className="mt-2 text-sm text-[#64748b]">Please check back soon or contact the official support desk.</p>
+            <div className="rounded-2xl border border-dashed border-[#2a3648] bg-[#0b101d]/60 py-20 text-center">
+              <p className="text-lg font-black text-[#f1f5f9]">UC Purchase is temporarily unavailable.</p>
+              <p className="mt-2 text-sm text-slate-400">Please check back soon or contact the official support desk.</p>
               <Link href="/" className="btn-primary mt-6 inline-flex items-center gap-2"><FiArrowLeft /> BACK TO STORE</Link>
             </div>
           ) : packs.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#c7d2e0] bg-white/60 py-20 text-center" data-aos="fade-up">
-              <p className="text-lg font-black text-[#0f172a]">No UC packages are live right now.</p>
-              <p className="mt-2 text-sm text-[#64748b]">Add active UC packages in admin to show them here.</p>
+            <div className="rounded-2xl border border-dashed border-[#2a3648] bg-[#0b101d]/60 py-20 text-center" data-aos="fade-up">
+              <p className="text-lg font-black text-[#f1f5f9]">No UC packages are live right now.</p>
+              <p className="mt-2 text-sm text-slate-400">Add active UC packages in admin to show them here.</p>
             </div>
           ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -85,15 +85,15 @@ export default function UcPage() {
                 className="premium-card gaming-card group p-6"
               >
                 <div className="flex items-start justify-between">
-                  <span className="rounded bg-[#e0eefb] px-2 py-1 text-[9px] font-bold tracking-[.12em] text-[#0f4c81]">{pack.bonusLabel ?? "UC BUNDLE"}</span>
+                  <span className="rounded bg-[#16240f] px-2 py-1 text-[9px] font-bold tracking-[.12em] text-[#65a30d]">{pack.bonusLabel ?? "UC BUNDLE"}</span>
                   <FaBolt className="text-2xl text-[#f4b400]" />
                 </div>
                 <div className="mt-6">
-                  <p className="text-4xl font-black tracking-[-.06em] text-[#0f172a]">{pack.ucAmount.toLocaleString("en-IN")} <span className="text-lg text-[#0f4c81]">UC</span></p>
-                  <p className="mt-1 text-xs font-bold text-[#64748b]">UNKNOWN CASH</p>
+                  <p className="text-4xl font-black tracking-[-.06em] text-[#f1f5f9]">{pack.ucAmount.toLocaleString("en-IN")} <span className="text-lg text-[#65a30d]">UC</span></p>
+                  <p className="mt-1 text-xs font-bold text-slate-400">UNKNOWN CASH</p>
                 </div>
-                <div className="relative mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#e5e8ef] pt-5">
-                  <PriceTag price={pack.price} align="start" priceClass="text-xl font-black text-[#0f172a]" />
+                <div className="relative mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#1c2536] pt-5">
+                  <PriceTag price={pack.price} align="start" priceClass="text-xl font-black text-[#f1f5f9]" />
                   <div className="flex items-center gap-2">
                     <AddToCartButton
                       item={{
@@ -123,17 +123,17 @@ export default function UcPage() {
           </div>
           )}
 
-          <div className="mt-14 grid gap-4 rounded-2xl border border-[#dbe2ec] bg-white p-6 md:grid-cols-3 shadow-sm">
+          <div className="mt-14 grid gap-4 rounded-2xl border border-[#1c2536] bg-[#0b101d] p-6 md:grid-cols-3 shadow-sm">
             {[["01", "SELECT PACKAGE"], ["02", "TAP CHECKOUT"], ["03", "COMPLETE PAYMENT"]].map(([no, text]) => (
               <div className="flex items-center gap-3" key={no}>
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-[#e0eefb] text-xs font-bold text-[#0f4c81]">{no}</span>
-                <span className="text-[10px] font-bold tracking-[.12em] text-[#64748b]">{text}</span>
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-[#16240f] text-xs font-bold text-[#65a30d]">{no}</span>
+                <span className="text-[10px] font-bold tracking-[.12em] text-slate-400">{text}</span>
               </div>
             ))}
           </div>
 
-          <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-xl border border-[#dbe2ec] bg-white p-5 text-center sm:flex-row sm:text-left shadow-sm">
-            <p className="text-sm text-[#64748b]">Need help choosing a UC quantity? Speak to the official support desk.</p>
+          <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-xl border border-[#1c2536] bg-[#0b101d] p-5 text-center sm:flex-row sm:text-left shadow-sm">
+            <p className="text-sm text-slate-400">Need help choosing a UC quantity? Speak to the official support desk.</p>
             {whatsappEnabled && whatsapp ? (
               <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn-outline !py-2.5 !px-4 text-xs"><FaWhatsapp className="text-sm" /> WHATSAPP SUPPORT</a>
             ) : (

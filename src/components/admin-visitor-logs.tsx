@@ -148,33 +148,33 @@ export default function VisitorLogsPanel() {
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-3">
         {cards.map(({ label, value, icon: Icon }) => (
-          <div key={label} className="rounded-xl border border-[#e5e8ef] bg-white p-5">
-            <div className="flex items-center gap-2 text-[#0f4c81]">
+          <div key={label} className="rounded-xl border border-[#1c2536] bg-[#0b101d] p-5">
+            <div className="flex items-center gap-2 text-[#65a30d]">
               <Icon />
               <p className="text-[10px] font-black tracking-[.14em]">{label.toUpperCase()}</p>
             </div>
-            <p className="mt-3 text-3xl font-black text-[#0f172a]">{value.toLocaleString("en-IN")}</p>
+            <p className="mt-3 text-3xl font-black text-[#f1f5f9]">{value.toLocaleString("en-IN")}</p>
           </div>
         ))}
       </div>
 
       {stats?.topPages?.length ? (
-        <div className="rounded-xl border border-[#e5e8ef] bg-white p-5">
-          <p className="text-[10px] font-black tracking-[.14em] text-[#0f4c81]">MOST VISITED PAGES</p>
+        <div className="rounded-xl border border-[#1c2536] bg-[#0b101d] p-5">
+          <p className="text-[10px] font-black tracking-[.14em] text-[#65a30d]">MOST VISITED PAGES</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {stats.topPages.map((item) => (
-              <span key={item.pageUrl} className="rounded-lg bg-[#f1f5fb] px-3 py-1.5 text-xs font-bold text-[#334155]">
-                {item.pageUrl} <span className="text-[#0f4c81]">· {item.views}</span>
+              <span key={item.pageUrl} className="rounded-lg bg-[#0f1626] px-3 py-1.5 text-xs font-bold text-[#cbd5e1]">
+                {item.pageUrl} <span className="text-[#65a30d]">· {item.views}</span>
               </span>
             ))}
           </div>
         </div>
       ) : null}
 
-      <div className="overflow-hidden rounded-xl border border-[#e5e8ef] bg-white">
-        <div className="flex flex-wrap items-center gap-3 border-b border-[#e5e8ef] p-4">
-          <div className="flex items-center gap-2 rounded-lg border border-[#dbe2ec] px-3 py-2">
-            <FiSearch className="text-[#94a3b8]" />
+      <div className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]">
+        <div className="flex flex-wrap items-center gap-3 border-b border-[#1c2536] p-4">
+          <div className="flex items-center gap-2 rounded-lg border border-[#1c2536] px-3 py-2">
+            <FiSearch className="text-slate-500" />
             <input
               value={emailFilter}
               onChange={(event) => {
@@ -185,8 +185,8 @@ export default function VisitorLogsPanel() {
               className="w-40 text-xs outline-none"
             />
           </div>
-          <div className="flex items-center gap-2 rounded-lg border border-[#dbe2ec] px-3 py-2">
-            <FiSearch className="text-[#94a3b8]" />
+          <div className="flex items-center gap-2 rounded-lg border border-[#1c2536] px-3 py-2">
+            <FiSearch className="text-slate-500" />
             <input
               value={pathFilter}
               onChange={(event) => {
@@ -197,33 +197,33 @@ export default function VisitorLogsPanel() {
               className="w-40 text-xs outline-none"
             />
           </div>
-          <label className="flex items-center gap-2 text-xs font-bold text-[#64748b]">
+          <label className="flex items-center gap-2 text-xs font-bold text-slate-400">
             <input type="checkbox" checked={autoRefresh} onChange={(event) => setAutoRefresh(event.target.checked)} />
             Auto refresh (15s)
           </label>
           <div className="ml-auto flex items-center gap-2">
-            <button onClick={load} className="inline-flex items-center gap-1 rounded border border-[#dbe2ec] px-3 py-2 text-[10px] font-black text-[#64748b]">
+            <button onClick={load} className="inline-flex items-center gap-1 rounded border border-[#1c2536] px-3 py-2 text-[10px] font-black text-slate-400">
               <FiRefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
             </button>
-            <button onClick={exportCsv} className="inline-flex items-center gap-1 rounded border border-[#dbe2ec] px-3 py-2 text-[10px] font-black text-[#64748b]">
+            <button onClick={exportCsv} className="inline-flex items-center gap-1 rounded border border-[#1c2536] px-3 py-2 text-[10px] font-black text-slate-400">
               <FiDownload /> CSV
             </button>
-            <button onClick={purge} className="inline-flex items-center gap-1 rounded border border-red-200 px-3 py-2 text-[10px] font-black text-red-600">
+            <button onClick={purge} className="inline-flex items-center gap-1 rounded border border-red-500/30 px-3 py-2 text-[10px] font-black text-red-400">
               <FiTrash2 /> PURGE 30d+
             </button>
           </div>
         </div>
 
         {error ? (
-          <p className="p-9 text-center text-sm font-bold text-red-600">{error}</p>
+          <p className="p-9 text-center text-sm font-bold text-red-400">{error}</p>
         ) : logs.length === 0 ? (
-          <p className="p-9 text-center text-sm text-[#64748b]">
+          <p className="p-9 text-center text-sm text-slate-400">
             {loading ? "Loading visitor logs…" : "No page views logged yet."}
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-left text-sm">
-              <thead className="bg-[#f8fafc] text-[10px] font-black uppercase tracking-[.1em] text-[#64748b]">
+              <thead className="bg-[#0f1626] text-[10px] font-black uppercase tracking-[.1em] text-slate-400">
                 <tr>
                   <th className="px-4 py-3">#</th>
                   <th className="px-4 py-3">User</th>
@@ -234,18 +234,18 @@ export default function VisitorLogsPanel() {
                   <th className="px-4 py-3">Timestamp</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#eef1f6]">
+              <tbody className="divide-y divide-[#0f1626]">
                 {logs.map((log, index) => (
-                  <tr key={log.id} className="hover:bg-[#f8fafc]">
-                    <td className="px-4 py-3 text-xs text-[#94a3b8]">{page * PAGE_SIZE + index + 1}</td>
-                    <td className="px-4 py-3 font-bold text-[#0f172a]">{log.userName ?? "Guest"}</td>
-                    <td className="px-4 py-3 text-xs text-[#334155]">
-                      {log.userEmail ?? <span className="rounded bg-[#f1f5fb] px-2 py-1 text-[10px] font-black text-[#94a3b8]">NOT SIGNED IN</span>}
+                  <tr key={log.id} className="hover:bg-[#0f1626]">
+                    <td className="px-4 py-3 text-xs text-slate-500">{page * PAGE_SIZE + index + 1}</td>
+                    <td className="px-4 py-3 font-bold text-[#f1f5f9]">{log.userName ?? "Guest"}</td>
+                    <td className="px-4 py-3 text-xs text-[#cbd5e1]">
+                      {log.userEmail ?? <span className="rounded bg-[#0f1626] px-2 py-1 text-[10px] font-black text-slate-500">NOT SIGNED IN</span>}
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs text-[#334155]">{log.ipAddress ?? "—"}</td>
-                    <td className="px-4 py-3 text-xs font-semibold text-[#0f4c81]">{log.pageUrl}</td>
-                    <td className="px-4 py-3 text-xs text-[#64748b]">{deviceOf(log.userAgent)}</td>
-                    <td className="px-4 py-3 whitespace-nowrap text-xs text-[#64748b]">{formatWhen(log.createdAt)}</td>
+                    <td className="px-4 py-3 font-mono text-xs text-[#cbd5e1]">{log.ipAddress ?? "—"}</td>
+                    <td className="px-4 py-3 text-xs font-semibold text-[#65a30d]">{log.pageUrl}</td>
+                    <td className="px-4 py-3 text-xs text-slate-400">{deviceOf(log.userAgent)}</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-xs text-slate-400">{formatWhen(log.createdAt)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -253,7 +253,7 @@ export default function VisitorLogsPanel() {
           </div>
         )}
 
-        <div className="flex items-center justify-between border-t border-[#e5e8ef] p-4 text-xs font-bold text-[#64748b]">
+        <div className="flex items-center justify-between border-t border-[#1c2536] p-4 text-xs font-bold text-slate-400">
           <span>
             {total.toLocaleString("en-IN")} total rows · page {page + 1} of {pages}
           </span>
@@ -261,14 +261,14 @@ export default function VisitorLogsPanel() {
             <button
               disabled={page === 0}
               onClick={() => setPage((value) => Math.max(0, value - 1))}
-              className="rounded border border-[#dbe2ec] px-3 py-1.5 disabled:opacity-40"
+              className="rounded border border-[#1c2536] px-3 py-1.5 disabled:opacity-40"
             >
               PREV
             </button>
             <button
               disabled={page + 1 >= pages}
               onClick={() => setPage((value) => value + 1)}
-              className="rounded border border-[#dbe2ec] px-3 py-1.5 disabled:opacity-40"
+              className="rounded border border-[#1c2536] px-3 py-1.5 disabled:opacity-40"
             >
               NEXT
             </button>

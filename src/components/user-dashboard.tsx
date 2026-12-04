@@ -50,34 +50,34 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-5 py-12 lg:px-8 lg:py-16">
         {forbidden && (
-          <p className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-bold text-amber-800">
+          <p className="mb-6 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-400">
             That area is restricted to the store owner.
           </p>
         )}
 
         {/* ── Profile card ─────────────────────────────────────────── */}
-        <section className="premium-card flex flex-wrap items-center gap-6 rounded-2xl border border-[#e3e9f2] bg-white p-7">
+        <section className="premium-card flex flex-wrap items-center gap-6 rounded-2xl border border-[#1c2536] bg-[#0b101d] p-7">
           {user.picture ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={user.picture}
               alt={user.name}
               referrerPolicy="no-referrer"
-              className="h-20 w-20 rounded-full border-2 border-[#e0eefb] object-cover"
+              className="h-20 w-20 rounded-full border-2 border-[#16240f] object-cover"
             />
           ) : (
-            <span className="grid h-20 w-20 place-items-center rounded-full bg-[#e0eefb] text-2xl font-black text-[#0f4c81]">
+            <span className="grid h-20 w-20 place-items-center rounded-full bg-[#16240f] text-2xl font-black text-[#65a30d]">
               {user.name?.[0]?.toUpperCase() ?? "U"}
             </span>
           )}
 
           <div className="min-w-[200px] flex-1">
-            <p className="text-[11px] font-bold tracking-[.22em] text-[#0f4c81]">MY DASHBOARD</p>
-            <h1 className="mt-2 text-3xl font-black tracking-[-.04em] text-[#0f172a]">{user.name}</h1>
-            <p className="mt-1 flex items-center gap-2 text-sm text-[#64748b]">
-              <FiMail className="text-[#0f4c81]" /> {user.email || "—"}
+            <p className="text-[11px] font-bold tracking-[.22em] text-[#65a30d]">MY DASHBOARD</p>
+            <h1 className="mt-2 text-3xl font-black tracking-[-.04em] text-[#f1f5f9]">{user.name}</h1>
+            <p className="mt-1 flex items-center gap-2 text-sm text-slate-400">
+              <FiMail className="text-[#65a30d]" /> {user.email || "—"}
             </p>
-            <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#ecfdf5] px-3 py-1.5 text-[11px] font-black text-emerald-700">
+            <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#34d399]/10 px-3 py-1.5 text-[11px] font-black text-emerald-400">
               <FiCheckCircle /> SIGNED IN WITH GOOGLE · {user.role.toUpperCase()}
             </p>
           </div>
@@ -102,7 +102,7 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
 
         {/* ── Staff banner (owner / admin / manager / moderator) ──── */}
         {(user.adminAccess ?? user.isOwner) && (
-          <section className="mt-6 rounded-2xl border border-[#0f4c81]/20 bg-[#0f4c81] p-6 text-white">
+          <section className="mt-6 rounded-2xl border border-[#65a30d]/20 bg-[#65a30d] p-6 text-white">
             <p className="text-[10px] font-black tracking-[.2em] text-white/70">
               {user.role === "owner" ? "OWNER ACCESS" : `STAFF ACCESS · ${user.role.toUpperCase()}`}
             </p>
@@ -115,7 +115,7 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
             </p>
             <Link
               href="/admin"
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-black tracking-[.12em] text-[#0f4c81]"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#0b101d] px-5 py-3 text-xs font-black tracking-[.12em] text-[#65a30d]"
             >
               GO TO ADMIN <FiArrowRight />
             </Link>
@@ -128,12 +128,12 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
             <Link
               key={href}
               href={href}
-              className="group rounded-2xl border border-[#e3e9f2] bg-white p-5 transition hover:border-[#0f4c81] hover:shadow-lg"
+              className="group rounded-2xl border border-[#1c2536] bg-[#0b101d] p-5 transition hover:border-[#65a30d] hover:shadow-lg"
             >
-              <Icon className="text-xl text-[#0f4c81]" />
-              <p className="mt-3 text-sm font-black text-[#0f172a]">{label}</p>
-              <p className="mt-1 text-xs leading-5 text-[#64748b]">{copy}</p>
-              <span className="mt-3 inline-flex items-center gap-1 text-[10px] font-black tracking-[.12em] text-[#0f4c81]">
+              <Icon className="text-xl text-[#65a30d]" />
+              <p className="mt-3 text-sm font-black text-[#f1f5f9]">{label}</p>
+              <p className="mt-1 text-xs leading-5 text-slate-400">{copy}</p>
+              <span className="mt-3 inline-flex items-center gap-1 text-[10px] font-black tracking-[.12em] text-[#65a30d]">
                 OPEN <FiArrowRight className="transition group-hover:translate-x-0.5" />
               </span>
             </Link>
@@ -141,32 +141,32 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
         </section>
 
         {/* ── Recent orders ────────────────────────────────────────── */}
-        <section className="mt-8 overflow-hidden rounded-2xl border border-[#e3e9f2] bg-white">
-          <div className="flex items-center justify-between border-b border-[#eef1f6] p-5">
-            <h2 className="flex items-center gap-2 font-black text-[#0f172a]">
-              <FiUser className="text-[#0f4c81]" /> Recent orders
+        <section className="mt-8 overflow-hidden rounded-2xl border border-[#1c2536] bg-[#0b101d]">
+          <div className="flex items-center justify-between border-b border-[#0f1626] p-5">
+            <h2 className="flex items-center gap-2 font-black text-[#f1f5f9]">
+              <FiUser className="text-[#65a30d]" /> Recent orders
             </h2>
-            <Link href="/account" className="text-[10px] font-black tracking-[.12em] text-[#0f4c81]">
+            <Link href="/account" className="text-[10px] font-black tracking-[.12em] text-[#65a30d]">
               VIEW ALL
             </Link>
           </div>
           {orders.length === 0 ? (
-            <p className="p-8 text-center text-sm text-[#64748b]">
+            <p className="p-8 text-center text-sm text-slate-400">
               No orders yet — browse the store to place your first order.
             </p>
           ) : (
-            <div className="divide-y divide-[#eef1f6]">
+            <div className="divide-y divide-[#0f1626]">
               {orders.map((order) => (
                 <div key={order.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
                   <div>
-                    <p className="text-sm font-bold text-[#0f172a]">{order.productName}</p>
-                    <p className="mt-0.5 text-xs text-[#64748b]">
+                    <p className="text-sm font-bold text-[#f1f5f9]">{order.productName}</p>
+                    <p className="mt-0.5 text-xs text-slate-400">
                       #{order.orderCode} · {new Date(order.createdAt).toLocaleDateString("en-IN")}
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-black text-[#0f172a]">₹{order.amount}</p>
-                    <p className="text-[10px] font-black tracking-[.1em] text-[#0f4c81]">
+                    <p className="text-sm font-black text-[#f1f5f9]">₹{order.amount}</p>
+                    <p className="text-[10px] font-black tracking-[.1em] text-[#65a30d]">
                       {order.status.replace(/_/g, " ").toUpperCase()}
                     </p>
                   </div>

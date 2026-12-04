@@ -31,7 +31,7 @@ const MAX_FILE_BYTES = 1.5 * 1024 * 1024;
 function SeenTicks({ seen }: { seen: boolean }) {
   return (
     <span
-      className={`ml-1.5 inline-flex items-center align-middle ${seen ? "text-[#1d9bf0]" : "text-[#94a3b8]"}`}
+      className={`ml-1.5 inline-flex items-center align-middle ${seen ? "text-[#1d9bf0]" : "text-slate-500"}`}
       title={seen ? "Seen by admin" : "Delivered — not seen yet"}
       aria-label={seen ? "Seen by admin" : "Not seen yet"}
     >
@@ -174,9 +174,9 @@ export function SupportChat({
     return (
       <div className="grid flex-1 place-items-center p-8 text-center">
         <div>
-          <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#dcf5e8] text-2xl text-[#0e9f6e]"><FiCheckCircle /></span>
-          <p className="mt-4 text-sm font-black text-[#0f172a]">This ticket has been resolved and closed.</p>
-          <p className="mt-1 text-xs text-[#64748b]">The conversation history was cleared by the admin.</p>
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#0c231b] text-2xl text-[#0e9f6e]"><FiCheckCircle /></span>
+          <p className="mt-4 text-sm font-black text-[#f1f5f9]">This ticket has been resolved and closed.</p>
+          <p className="mt-1 text-xs text-slate-400">The conversation history was cleared by the admin.</p>
         </div>
       </div>
     );
@@ -185,20 +185,20 @@ export function SupportChat({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {/* Messages */}
-      <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-[#f8fafc] p-4">
+      <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-[#0f1626] p-4">
         {!loaded ? (
-          <p className="py-10 text-center text-xs font-bold text-[#94a3b8]">Loading conversation…</p>
+          <p className="py-10 text-center text-xs font-bold text-slate-500">Loading conversation…</p>
         ) : messages.length === 0 ? (
-          <p className="py-10 text-center text-xs font-bold text-[#94a3b8]">{emptyHint ?? "No messages yet — say hello!"}</p>
+          <p className="py-10 text-center text-xs font-bold text-slate-500">{emptyHint ?? "No messages yet — say hello!"}</p>
         ) : (
           messages.map((m) => {
             const mine = m.sender === viewer;
             const isImage = Boolean(m.attachment && /^data:image\//.test(m.attachment));
             return (
               <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-                <div className={`max-w-[78%] rounded-2xl px-4 py-3 text-sm shadow-sm ${mine ? "rounded-br-sm bg-[#0f4c81] text-white" : "rounded-bl-sm border border-[#e5e8ef] bg-white text-[#0f172a]"}`}>
+                <div className={`max-w-[78%] rounded-2xl px-4 py-3 text-sm shadow-sm ${mine ? "rounded-br-sm bg-[#65a30d] text-white" : "rounded-bl-sm border border-[#1c2536] bg-[#0b101d] text-[#f1f5f9]"}`}>
                   {!mine && m.senderName && (
-                    <p className="mb-1 text-[9px] font-black tracking-[.12em] uppercase text-[#0f4c81]">{m.senderName}</p>
+                    <p className="mb-1 text-[9px] font-black tracking-[.12em] uppercase text-[#65a30d]">{m.senderName}</p>
                   )}
                   {m.attachment && (
                     <div className="mb-2">
@@ -206,14 +206,14 @@ export function SupportChat({
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={m.attachment} alt={m.attachmentName ?? "Attachment"} className="max-h-64 rounded-lg border border-white/20 object-contain" />
                       ) : (
-                        <a href={m.attachment ?? "#"} download={m.attachmentName ?? "attachment"} className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold ${mine ? "bg-white/15 text-white" : "bg-[#f1f5fb] text-[#0f4c81]"}`}>
+                        <a href={m.attachment ?? "#"} download={m.attachmentName ?? "attachment"} className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-bold ${mine ? "bg-[#0b101d]/15 text-white" : "bg-[#0f1626] text-[#65a30d]"}`}>
                           <FiDownload /> {m.attachmentName ?? "Download file"}
                         </a>
                       )}
                     </div>
                   )}
                   {m.message && <p className="whitespace-pre-wrap leading-6">{m.message}</p>}
-                  <p className={`mt-1.5 flex items-center justify-end text-[9px] font-bold ${mine ? "text-white/60" : "text-[#94a3b8]"}`}>
+                  <p className={`mt-1.5 flex items-center justify-end text-[9px] font-bold ${mine ? "text-white/60" : "text-slate-500"}`}>
                     {new Date(m.createdAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
                     {viewer === "admin" && !mine && <SeenTicks seen={m.isRead} />}
                   </p>
@@ -225,23 +225,23 @@ export function SupportChat({
       </div>
 
       {/* Composer */}
-      <div className="border-t border-[#e5e8ef] bg-white p-3">
+      <div className="border-t border-[#1c2536] bg-[#0b101d] p-3">
         {attachment && (
-          <div className="mb-2 flex items-center gap-3 rounded-lg border border-[#e5e8ef] bg-[#f8fafc] p-2">
+          <div className="mb-2 flex items-center gap-3 rounded-lg border border-[#1c2536] bg-[#0f1626] p-2">
             {/^data:image\//.test(attachment.dataUrl) ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={attachment.dataUrl} alt="Preview" className="h-12 w-12 rounded-md border border-[#e5e8ef] object-cover" />
+              <img src={attachment.dataUrl} alt="Preview" className="h-12 w-12 rounded-md border border-[#1c2536] object-cover" />
             ) : (
-              <span className="grid h-12 w-12 place-items-center rounded-md border border-[#e5e8ef] bg-white text-[#0f4c81]"><FiImage /></span>
+              <span className="grid h-12 w-12 place-items-center rounded-md border border-[#1c2536] bg-[#0b101d] text-[#65a30d]"><FiImage /></span>
             )}
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-bold text-[#0f172a]">{attachment.name}</p>
-              <p className="text-[10px] text-[#94a3b8]">{formatBytes(attachment.size)}</p>
+              <p className="truncate text-xs font-bold text-[#f1f5f9]">{attachment.name}</p>
+              <p className="text-[10px] text-slate-500">{formatBytes(attachment.size)}</p>
             </div>
-            <button type="button" onClick={() => setAttachment(null)} className="text-[10px] font-black text-red-600 hover:underline">REMOVE</button>
+            <button type="button" onClick={() => setAttachment(null)} className="text-[10px] font-black text-red-400 hover:underline">REMOVE</button>
           </div>
         )}
-        {error && <p className="mb-2 rounded-lg bg-red-50 px-3 py-2 text-[11px] font-bold text-red-600">{error}</p>}
+        {error && <p className="mb-2 rounded-lg bg-red-500/10 px-3 py-2 text-[11px] font-bold text-red-400">{error}</p>}
         <div className="flex items-end gap-2">
           <input
             ref={fileInputRef}
@@ -255,7 +255,7 @@ export function SupportChat({
             onClick={() => fileInputRef.current?.click()}
             disabled={attaching}
             title="Attach a screenshot or file"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#dbe2ec] text-[#64748b] transition hover:border-[#0f4c81] hover:text-[#0f4c81] disabled:opacity-50"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#1c2536] text-slate-400 transition hover:border-[#65a30d] hover:text-[#65a30d] disabled:opacity-50"
           >
             <FiPaperclip className={attaching ? "animate-pulse" : ""} />
           </button>
@@ -270,13 +270,13 @@ export function SupportChat({
             }}
             rows={1}
             placeholder="Type your message…"
-            className="max-h-32 min-h-[44px] flex-1 resize-none rounded-xl border border-[#dbe2ec] px-4 py-2.5 text-sm outline-none focus:border-[#0f4c81]"
+            className="max-h-32 min-h-[44px] flex-1 resize-none rounded-xl border border-[#1c2536] px-4 py-2.5 text-sm outline-none focus:border-[#65a30d]"
           />
           <button
             type="button"
             onClick={() => void send()}
             disabled={sending || (!draft.trim() && !attachment)}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#0f4c81] text-white shadow-sm transition hover:bg-[#0a3557] disabled:opacity-50"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#65a30d] text-white shadow-sm transition hover:bg-[#4d7c0f] disabled:opacity-50"
             title="Send message"
           >
             <FiSend />

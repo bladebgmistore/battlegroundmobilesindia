@@ -6,7 +6,7 @@ export const metadata = { title: "UPI Payment | Battleground Mobile India Store"
 
 export default function Page() {
   return (
-    <Suspense fallback={<main className="grid min-h-screen place-items-center bg-[#eef1f6] text-xs font-black tracking-[.15em] text-[#0f4c81]">LOADING PAYMENT...</main>}>
+    <Suspense fallback={<main className="grid min-h-screen place-items-center bg-[#0f1626] text-xs font-black tracking-[.15em] text-[#65a30d]">LOADING PAYMENT...</main>}>
       <PaymentPage />
     </Suspense>
   );

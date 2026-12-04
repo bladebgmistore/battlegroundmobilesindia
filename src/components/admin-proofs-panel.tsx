@@ -45,12 +45,12 @@ const deliveredLabel = (iso: string | null) => {
 function PanelHeader({ icon: Icon, title, copy }: { icon: typeof FiPlus; title: string; copy: string }) {
   return (
     <div>
-      <div className="flex items-center gap-2 text-[#0f4c81]">
+      <div className="flex items-center gap-2 text-[#65a30d]">
         <Icon />
         <p className="text-[10px] font-black tracking-[.14em]">MANAGEMENT</p>
       </div>
-      <h2 className="mt-3 text-xl font-black text-[#0f172a]">{title}</h2>
-      <p className="mt-2 text-xs leading-5 text-[#64748b]">{copy}</p>
+      <h2 className="mt-3 text-xl font-black text-[#f1f5f9]">{title}</h2>
+      <p className="mt-2 text-xs leading-5 text-slate-400">{copy}</p>
     </div>
   );
 }
@@ -64,8 +64,8 @@ function Action({ onClick, label, icon: Icon, danger = false }: { onClick: () =>
       aria-label={label}
       className={`grid h-8 w-8 place-items-center rounded-lg border text-sm transition ${
         danger
-          ? "border-red-200 text-red-600 hover:bg-red-50"
-          : "border-[#dbe2ec] text-[#64748b] hover:border-[#0f4c81] hover:text-[#0f4c81]"
+          ? "border-red-500/30 text-red-400 hover:bg-red-500/10"
+          : "border-[#1c2536] text-slate-400 hover:border-[#65a30d] hover:text-[#65a30d]"
       }`}
     >
       <Icon />
@@ -216,14 +216,14 @@ export default function AdminProofsPanel() {
   return (
     <div className="grid gap-5 xl:grid-cols-[.8fr_1.2fr]">
       {/* Add / edit form */}
-      <section className="h-fit rounded-xl border border-[#e5e8ef] bg-white p-5">
+      <section className="h-fit rounded-xl border border-[#1c2536] bg-[#0b101d] p-5">
         <PanelHeader
           icon={editingId ? FiEdit3 : FiPlus}
           title={editingId ? "Edit Customer Proof" : "Add Customer Proof"}
           copy="Publishes a verified delivery to /proofs immediately. Leave the Order ID blank to auto-generate a random #ORD-xxxx."
         />
         <div className="mt-5 grid gap-3">
-          <label className="grid gap-2 text-[10px] font-black tracking-wide text-[#64748b]">
+          <label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">
             CUSTOMER NAME
             <input
               value={form.customerName}
@@ -232,8 +232,8 @@ export default function AdminProofsPanel() {
               className="admin-input"
             />
           </label>
-          <label className="grid gap-2 text-[10px] font-black tracking-wide text-[#64748b]">
-            ORDER ID <span className="font-normal normal-case tracking-normal text-[#94a3b8]">(blank = auto #ORD-xxxx)</span>
+          <label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">
+            ORDER ID <span className="font-normal normal-case tracking-normal text-slate-500">(blank = auto #ORD-xxxx)</span>
             <div className="grid grid-cols-[1fr_auto] gap-2">
               <input
                 value={form.orderCode}
@@ -244,13 +244,13 @@ export default function AdminProofsPanel() {
               <button
                 type="button"
                 onClick={() => setForm({ ...form, orderCode: generateOrderCode() })}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#dbe2ec] bg-white px-3 text-[10px] font-black text-[#0f4c81] hover:bg-[#f1f5fb]"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#1c2536] bg-[#0b101d] px-3 text-[10px] font-black text-[#65a30d] hover:bg-[#0f1626]"
               >
                 <FiShuffle /> RANDOM
               </button>
             </div>
           </label>
-          <label className="grid gap-2 text-[10px] font-black tracking-wide text-[#64748b]">
+          <label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">
             PRODUCT TITLE
             <input
               value={form.productTitle}
@@ -260,7 +260,7 @@ export default function AdminProofsPanel() {
             />
           </label>
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="grid gap-2 text-[10px] font-black tracking-wide text-[#64748b]">
+            <label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">
               AMOUNT (₹)
               <input
                 value={form.amount}
@@ -271,7 +271,7 @@ export default function AdminProofsPanel() {
                 className="admin-input"
               />
             </label>
-            <label className="grid gap-2 text-[10px] font-black tracking-wide text-[#64748b]">
+            <label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">
               DELIVERED ON
               <input
                 value={form.deliveredAt}
@@ -288,12 +288,12 @@ export default function AdminProofsPanel() {
             placeholder="Paste image URL or upload the invoice / payment screenshot"
             maxDimension={1280}
           />
-          <label className="inline-flex items-center gap-2 text-[10px] font-black tracking-wide text-[#64748b]">
+          <label className="inline-flex items-center gap-2 text-[10px] font-black tracking-wide text-slate-400">
             <input
               type="checkbox"
               checked={form.isActive}
               onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
-              className="h-4 w-4 accent-[#0f4c81]"
+              className="h-4 w-4 accent-[#65a30d]"
             />
             VISIBLE ON /proofs (uncheck to hide without deleting)
           </label>
@@ -303,7 +303,7 @@ export default function AdminProofsPanel() {
               {saving ? "SAVING…" : editingId ? "SAVE CHANGES" : "PUBLISH PROOF"}
             </button>
             {editingId && (
-              <button onClick={resetForm} className="text-[10px] font-black tracking-[.12em] text-[#64748b] hover:text-[#0f172a]">
+              <button onClick={resetForm} className="text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">
                 CANCEL EDITING
               </button>
             )}
@@ -312,55 +312,55 @@ export default function AdminProofsPanel() {
       </section>
 
       {/* Proofs list */}
-      <section className="overflow-hidden rounded-xl border border-[#e5e8ef] bg-white">
-        <div className="flex items-center justify-between border-b border-[#e5e8ef] px-5 py-4">
+      <section className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]">
+        <div className="flex items-center justify-between border-b border-[#1c2536] px-5 py-4">
           <div>
-            <h2 className="font-black text-[#0f172a]">Published proofs</h2>
-            <p className="mt-1 text-xs text-[#64748b]">{proofs.length} total · {proofs.filter((p) => p.isActive).length} visible on the website</p>
+            <h2 className="font-black text-[#f1f5f9]">Published proofs</h2>
+            <p className="mt-1 text-xs text-slate-400">{proofs.length} total · {proofs.filter((p) => p.isActive).length} visible on the website</p>
           </div>
           <button
             type="button"
             onClick={load}
-            className="inline-flex items-center gap-2 rounded-lg border border-[#dbe2ec] px-3 py-2 text-[10px] font-black text-[#0f4c81] transition hover:bg-[#f1f5fb]"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#1c2536] px-3 py-2 text-[10px] font-black text-[#65a30d] transition hover:bg-[#0f1626]"
           >
             <FiRefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
           </button>
         </div>
 
         {notice && (
-          <div className={`border-b px-5 py-3 text-xs font-bold ${notice.kind === "ok" ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-red-200 bg-red-50 text-red-700"}`}>
+          <div className={`border-b px-5 py-3 text-xs font-bold ${notice.kind === "ok" ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-red-500/30 bg-red-500/10 text-red-400"}`}>
             {notice.text}
           </div>
         )}
 
-        <div className="divide-y divide-[#e5e8ef]">
+        <div className="divide-y divide-[#1c2536]">
           {loading && proofs.length === 0 ? (
-            <div className="p-8 text-center text-xs font-bold text-[#64748b]">Loading proofs…</div>
+            <div className="p-8 text-center text-xs font-bold text-slate-400">Loading proofs…</div>
           ) : proofs.length === 0 ? (
-            <div className="p-8 text-center text-xs font-bold text-[#64748b]">No proofs yet — publish the first verified delivery on the left.</div>
+            <div className="p-8 text-center text-xs font-bold text-slate-400">No proofs yet — publish the first verified delivery on the left.</div>
           ) : (
             proofs.map((proof) => (
-              <div key={proof.id} className={`flex flex-wrap items-center gap-4 p-4 ${proof.isActive ? "" : "bg-[#f8fafc] opacity-75"}`}>
+              <div key={proof.id} className={`flex flex-wrap items-center gap-4 p-4 ${proof.isActive ? "" : "bg-[#0f1626] opacity-75"}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={proof.proofImage || PLACEHOLDER_PROOF_IMAGE}
                   alt={`Proof ${proof.orderCode}`}
-                  className="h-16 w-20 shrink-0 rounded-lg border border-[#e5e8ef] object-cover"
+                  className="h-16 w-20 shrink-0 rounded-lg border border-[#1c2536] object-cover"
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-black text-[#0f172a]">{proof.customerName}</p>
-                    <span className="rounded bg-[#e0eefb] px-1.5 py-0.5 font-mono text-[9px] font-black text-[#0f4c81]">{proof.orderCode}</span>
+                    <p className="text-sm font-black text-[#f1f5f9]">{proof.customerName}</p>
+                    <span className="rounded bg-[#16240f] px-1.5 py-0.5 font-mono text-[9px] font-black text-[#65a30d]">{proof.orderCode}</span>
                     {proof.isActive ? (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[9px] font-black uppercase text-emerald-700">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[9px] font-black uppercase text-emerald-400">
                         <FiCheckCircle /> Visible
                       </span>
                     ) : (
-                      <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[9px] font-black uppercase text-amber-700">Hidden</span>
+                      <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[9px] font-black uppercase text-amber-400">Hidden</span>
                     )}
                   </div>
-                  <p className="mt-1 truncate text-xs font-medium text-[#64748b]">{proof.productTitle}</p>
-                  <p className="mt-1 text-[11px] font-bold text-[#0f4c81]">
+                  <p className="mt-1 truncate text-xs font-medium text-slate-400">{proof.productTitle}</p>
+                  <p className="mt-1 text-[11px] font-bold text-[#65a30d]">
                     {formatINR(proof.amount)} · {deliveredLabel(proof.deliveredAt)}
                   </p>
                 </div>

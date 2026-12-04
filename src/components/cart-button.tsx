@@ -22,7 +22,7 @@ export function CartButton({ className = "" }: { className?: string }) {
       onClick={toggleCart}
       aria-label={label}
       aria-expanded={isOpen}
-      className={`relative grid h-9 w-9 place-items-center rounded-lg border border-[#dbe2ec] bg-white text-[#334155] transition hover:border-[#0f4c81] hover:text-[#0f4c81] ${className}`}
+      className={`relative grid h-9 w-9 place-items-center rounded-lg border border-[#1c2536] bg-[#0b101d] text-[#cbd5e1] transition hover:border-[#65a30d] hover:text-[#65a30d] ${className}`}
     >
       {/* Small nudge when something is added — pure CSS, no layout shift. */}
       <motion.span

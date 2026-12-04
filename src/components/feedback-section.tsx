@@ -149,7 +149,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-[11px] font-bold tracking-[.22em] text-[#0f4c81]"
+            className="text-[11px] font-bold tracking-[.22em] text-[#65a30d]"
           >
             PLAYER FEEDBACK
           </motion.p>
@@ -158,13 +158,13 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.05 }}
-            className="mt-3 text-4xl font-black tracking-[-.05em] text-[#0f172a]"
+            className="mt-3 text-4xl font-black tracking-[-.05em] text-[#f1f5f9]"
           >
             Earned in the
             <br />
             community.
           </motion.h2>
-          <p className="mt-5 max-w-sm text-sm leading-7 text-[#64748b]">
+          <p className="mt-5 max-w-sm text-sm leading-7 text-slate-400">
             Trusted by thousands of community members for a straightforward buying journey and responsive
             communication. Bought from us? Share your experience — every review is checked by our team before it
             goes live.
@@ -192,7 +192,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-bold tracking-[.1em] text-[#0f4c81]"
+                className="inline-flex items-center gap-2 text-xs font-bold tracking-[.1em] text-[#65a30d]"
               >
                 <FaWhatsapp className="text-base" /> SPEAK WITH SUPPORT
               </a>
@@ -208,7 +208,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                 exit={{ opacity: 0, y: -8, height: 0 }}
                 className="mt-4 overflow-hidden"
               >
-                <p className="flex items-start gap-2 rounded-xl border border-[#bbf7d0] bg-[#f0fdf4] p-3 text-xs font-semibold leading-5 text-[#166534]">
+                <p className="flex items-start gap-2 rounded-xl border border-[#34d399]/30 bg-[#34d399]/10 p-3 text-xs font-semibold leading-5 text-[#6ee7b7]">
                   <FiCheckCircle className="mt-0.5 shrink-0 text-sm" />
                   Thanks! Your review has been sent for approval. It will appear here once our team accepts it.
                 </p>
@@ -234,18 +234,18 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={session.user.picture} alt="" className="h-9 w-9 rounded-full object-cover" />
                     ) : (
-                      <span className="grid h-9 w-9 place-items-center rounded-full bg-[#e0eefb] text-[11px] font-black text-[#0f4c81]">
+                      <span className="grid h-9 w-9 place-items-center rounded-full bg-[#16240f] text-[11px] font-black text-[#65a30d]">
                         {initials(session.user?.name ?? "You")}
                       </span>
                     )}
                     <div>
-                      <p className="text-xs font-bold text-[#0f172a]">{session.user?.name ?? "You"}</p>
-                      <p className="text-[10px] font-semibold text-[#64748b]">{session.user?.email}</p>
+                      <p className="text-xs font-bold text-[#f1f5f9]">{session.user?.name ?? "You"}</p>
+                      <p className="text-[10px] font-semibold text-slate-400">{session.user?.email}</p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold tracking-[.12em] text-[#64748b]">YOUR RATING</span>
+                    <span className="text-[10px] font-bold tracking-[.12em] text-slate-400">YOUR RATING</span>
                     <div className="flex gap-1">
                       {[1, 2, 3, 4, 5].map((value) => (
                         <button
@@ -257,7 +257,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                           aria-label={`${value} star`}
                           className="text-base transition-transform hover:scale-125"
                         >
-                          <FaStar className={(hoverRating || rating) >= value ? "text-[#f4b400]" : "text-[#cbd5e1]"} />
+                          <FaStar className={(hoverRating || rating) >= value ? "text-[#f4b400]" : "text-[#e2e8f0]"} />
                         </button>
                       ))}
                     </div>
@@ -269,13 +269,13 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                     rows={4}
                     maxLength={1000}
                     placeholder="How was your buying experience? (min 10 characters)"
-                    className="w-full rounded-lg border border-[#dbe2ec] bg-white p-3 text-sm text-[#0f172a] outline-none focus:border-[#0f4c81]"
+                    className="w-full rounded-lg border border-[#1c2536] bg-[#0b101d] p-3 text-sm text-[#f1f5f9] outline-none focus:border-[#65a30d]"
                   />
 
-                  {error && <p className="text-[11px] font-bold text-red-600">{error}</p>}
+                  {error && <p className="text-[11px] font-bold text-red-400">{error}</p>}
 
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-[10px] font-semibold text-[#94a3b8]">{review.trim().length}/1000</span>
+                    <span className="text-[10px] font-semibold text-slate-500">{review.trim().length}/1000</span>
                     <button type="submit" disabled={sending} className="btn-primary w-fit disabled:opacity-60">
                       {sending ? <FiLoader className="animate-spin" /> : <FiCheckCircle />}
                       {sending ? "SENDING" : "SUBMIT REVIEW"}
@@ -298,8 +298,8 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
         >
           {movingFeedbacks.length === 0 ? (
             <div className="premium-card md:col-span-3 p-8 text-center" data-aos="fade-up">
-              <p className="text-sm font-black text-[#0f172a]">No approved feedback is live yet.</p>
-              <p className="mt-2 text-xs text-[#64748b]">Approved database reviews will move here automatically.</p>
+              <p className="text-sm font-black text-[#f1f5f9]">No approved feedback is live yet.</p>
+              <p className="mt-2 text-xs text-slate-400">Approved database reviews will move here automatically.</p>
             </div>
           ) : null}
           <AnimatePresence initial={false} mode="popLayout">
@@ -317,18 +317,18 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                 className="premium-card gaming-card p-5"
               >
                 <Stars rating={item.rating ?? 5} />
-                <p className="mt-4 text-sm leading-6 text-[#334155]">“{item.review || item.body}”</p>
-                <div className="mt-6 flex items-center gap-3 border-t border-[#e5e8ef] pt-4">
+                <p className="mt-4 text-sm leading-6 text-[#cbd5e1]">“{item.review || item.body}”</p>
+                <div className="mt-6 flex items-center gap-3 border-t border-[#1c2536] pt-4">
                   {item.avatar ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={item.avatar} alt="" className="h-8 w-8 rounded-full object-cover" />
                   ) : (
-                    <span className="grid h-8 w-8 place-items-center rounded-full bg-[#e0eefb] text-[10px] font-black text-[#0f4c81]">
+                    <span className="grid h-8 w-8 place-items-center rounded-full bg-[#16240f] text-[10px] font-black text-[#65a30d]">
                       {initials(item.name)}
                     </span>
                   )}
                   <div>
-                    <p className="text-xs font-bold text-[#0f172a]">{item.name}</p>
+                    <p className="text-xs font-bold text-[#f1f5f9]">{item.name}</p>
                     <p className="mt-1 text-[9px] font-bold tracking-[.12em] text-[#0e9f6e]">VERIFIED BUYER</p>
                   </div>
                 </div>

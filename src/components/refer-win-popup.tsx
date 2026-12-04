@@ -52,18 +52,18 @@ export default function ReferWinPopup() {
         aria-modal="true"
         aria-labelledby="refer-win-title"
         onClick={(event) => event.stopPropagation()}
-        className="modal-card w-full max-w-md overflow-hidden rounded-2xl border border-[#dbe2ec] bg-white shadow-[0_30px_80px_rgba(15,40,70,.3)]"
+        className="modal-card w-full max-w-md overflow-hidden rounded-2xl border border-[#1c2536] bg-[#0b101d] shadow-[0_30px_80px_rgba(0,0,0,.3)]"
       >
-        <div className="relative bg-gradient-to-br from-[#0f4c81] to-[#1b6fb0] p-6 text-white">
+        <div className="relative bg-gradient-to-br from-[#65a30d] to-[#84cc16] p-6 text-white">
           <button
             type="button"
             onClick={close}
             aria-label="Close"
-            className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/25"
+            className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-[#0b101d]/15 text-white transition hover:bg-[#0b101d]/25"
           >
             <FiX />
           </button>
-          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/15 text-2xl">
+          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#0b101d]/15 text-2xl">
             <FiGift />
           </span>
           <p className="mt-4 text-[10px] font-black tracking-[.22em] text-[#ffd76a]">REFER &amp; WIN</p>
@@ -77,7 +77,7 @@ export default function ReferWinPopup() {
 
         <div className="space-y-4 p-6">
           <div>
-            <p className="mb-2 text-[10px] font-black tracking-[.16em] text-[#64748b]">YOUR REFERRAL LINK</p>
+            <p className="mb-2 text-[10px] font-black tracking-[.16em] text-slate-400">YOUR REFERRAL LINK</p>
             <ReferralLinkBox code={code} />
           </div>
 

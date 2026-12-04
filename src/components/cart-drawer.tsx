@@ -70,17 +70,17 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 32, stiffness: 320 }}
-            className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-[#dbe2ec] bg-white shadow-2xl"
+            className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-[#1c2536] bg-[#0b101d] shadow-2xl"
           >
             {/* Header */}
-            <header className="flex items-center justify-between gap-3 border-b border-[#e5e8ef] px-5 py-4">
+            <header className="flex items-center justify-between gap-3 border-b border-[#1c2536] px-5 py-4">
               <div className="flex items-center gap-2.5">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#e0eefb] text-lg text-[#0f4c81]">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#16240f] text-lg text-[#65a30d]">
                   <FiShoppingBag />
                 </span>
                 <div>
-                  <p className="text-[10px] font-bold tracking-[.18em] text-[#0f4c81]">YOUR CART</p>
-                  <p className="text-sm font-black tracking-[-.02em] text-[#0f172a]">
+                  <p className="text-[10px] font-bold tracking-[.18em] text-[#65a30d]">YOUR CART</p>
+                  <p className="text-sm font-black tracking-[-.02em] text-[#f1f5f9]">
                     {count === 0 ? "No items yet" : `${count} item${count === 1 ? "" : "s"}`}
                   </p>
                 </div>
@@ -89,7 +89,7 @@ export function CartDrawer() {
                 type="button"
                 onClick={closeCart}
                 aria-label="Close cart"
-                className="grid h-9 w-9 place-items-center rounded-lg border border-[#dbe2ec] text-lg text-[#334155] transition hover:border-[#0f4c81] hover:text-[#0f4c81]"
+                className="grid h-9 w-9 place-items-center rounded-lg border border-[#1c2536] text-lg text-[#cbd5e1] transition hover:border-[#65a30d] hover:text-[#65a30d]"
               >
                 <FiX />
               </button>
@@ -98,14 +98,14 @@ export function CartDrawer() {
             {/* Items */}
             <div className="grow overflow-y-auto px-5 py-4">
               {!isReady ? (
-                <p className="py-16 text-center text-xs font-bold tracking-[.14em] text-[#94a3b8]">LOADING CART…</p>
+                <p className="py-16 text-center text-xs font-bold tracking-[.14em] text-slate-500">LOADING CART…</p>
               ) : items.length === 0 ? (
                 <div className="grid place-items-center gap-3 py-16 text-center">
-                  <span className="grid h-16 w-16 place-items-center rounded-2xl border border-[#dbe2ec] bg-[#f6f9fd] text-2xl text-[#0f4c81]">
+                  <span className="grid h-16 w-16 place-items-center rounded-2xl border border-[#1c2536] bg-white/[.04] text-2xl text-[#65a30d]">
                     <FiShoppingBag />
                   </span>
-                  <p className="text-base font-black text-[#0f172a]">Your cart is empty</p>
-                  <p className="max-w-[16rem] text-xs leading-5 text-[#64748b]">
+                  <p className="text-base font-black text-[#f1f5f9]">Your cart is empty</p>
+                  <p className="max-w-[16rem] text-xs leading-5 text-slate-400">
                     Browse the live catalog and tap <span className="font-bold">ADD TO CART</span> on any listing.
                   </p>
                   <div className="mt-2 flex flex-col gap-2 sm:flex-row">
@@ -122,14 +122,14 @@ export function CartDrawer() {
                   {items.map((item) => (
                     <li
                       key={item.id}
-                      className="fade-in flex gap-3 rounded-xl border border-[#e5e8ef] bg-white p-3 shadow-sm"
+                      className="fade-in flex gap-3 rounded-xl border border-[#1c2536] bg-[#0b101d] p-3 shadow-sm"
                     >
-                      <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-[#eef1f6] bg-[#eef1f6]">
+                      <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-[#0f1626] bg-[#0f1626]">
                         {item.image ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={item.image} alt="" className="h-full w-full object-cover" />
                         ) : (
-                          <span className="grid h-full w-full place-items-center text-[#94a3b8]">
+                          <span className="grid h-full w-full place-items-center text-slate-500">
                             <FiShoppingBag />
                           </span>
                         )}
@@ -137,19 +137,19 @@ export function CartDrawer() {
 
                       <div className="min-w-0 grow">
                         <div className="flex items-start justify-between gap-2">
-                          <p className="line-clamp-2 text-[12px] font-bold leading-4 text-[#0f172a]">{item.title}</p>
+                          <p className="line-clamp-2 text-[12px] font-bold leading-4 text-[#f1f5f9]">{item.title}</p>
                           <button
                             type="button"
                             onClick={() => removeItem(item.id)}
                             aria-label={`Remove ${item.title}`}
-                            className="shrink-0 rounded-md p-1.5 text-[#94a3b8] transition hover:bg-red-50 hover:text-[#c62828]"
+                            className="shrink-0 rounded-md p-1.5 text-slate-500 transition hover:bg-red-500/10 hover:text-[#f87171]"
                           >
                             <FiTrash2 />
                           </button>
                         </div>
 
                         {item.categorySlug ? (
-                          <p className="mt-1 text-[9px] font-bold tracking-[.14em] text-[#0f4c81]">
+                          <p className="mt-1 text-[9px] font-bold tracking-[.14em] text-[#65a30d]">
                             {item.categorySlug.replace(/-/g, " ").toUpperCase()}
                           </p>
                         ) : null}
@@ -160,26 +160,26 @@ export function CartDrawer() {
                               type="button"
                               onClick={() => decrement(item.id)}
                               aria-label="Decrease quantity"
-                              className="grid h-7 w-7 place-items-center rounded-lg border border-[#dbe2ec] text-sm text-[#334155] transition hover:border-[#0f4c81] hover:text-[#0f4c81]"
+                              className="grid h-7 w-7 place-items-center rounded-lg border border-[#1c2536] text-sm text-[#cbd5e1] transition hover:border-[#65a30d] hover:text-[#65a30d]"
                             >
                               <FiMinus />
                             </button>
-                            <span className="min-w-[2rem] text-center text-xs font-black text-[#0f172a]">
+                            <span className="min-w-[2rem] text-center text-xs font-black text-[#f1f5f9]">
                               {item.quantity}
                             </span>
                             <button
                               type="button"
                               onClick={() => increment(item.id)}
                               aria-label="Increase quantity"
-                              className="grid h-7 w-7 place-items-center rounded-lg border border-[#dbe2ec] text-sm text-[#334155] transition hover:border-[#0f4c81] hover:text-[#0f4c81]"
+                              className="grid h-7 w-7 place-items-center rounded-lg border border-[#1c2536] text-sm text-[#cbd5e1] transition hover:border-[#65a30d] hover:text-[#65a30d]"
                             >
                               <FiPlus />
                             </button>
                           </div>
                           <div className="text-right">
-                            <p className="text-sm font-black text-[#0f172a]">{formatINR(item.price * item.quantity)}</p>
+                            <p className="text-sm font-black text-[#f1f5f9]">{formatINR(item.price * item.quantity)}</p>
                             {item.quantity > 1 ? (
-                              <p className="text-[10px] font-semibold text-[#94a3b8]">{formatINR(item.price)} each</p>
+                              <p className="text-[10px] font-semibold text-slate-500">{formatINR(item.price)} each</p>
                             ) : null}
                           </div>
                         </div>
@@ -192,11 +192,11 @@ export function CartDrawer() {
 
             {/* Footer / totals */}
             {isReady && items.length > 0 ? (
-              <footer className="border-t border-[#e5e8ef] bg-[#f8fafc] px-5 py-4">
+              <footer className="border-t border-[#1c2536] bg-[#0f1626] px-5 py-4">
                 <div className="grid gap-1.5">
-                  <div className="flex items-center justify-between text-xs text-[#64748b]">
+                  <div className="flex items-center justify-between text-xs text-slate-400">
                     <span>Subtotal ({count} item{count === 1 ? "" : "s"})</span>
-                    <strong className="text-sm text-[#0f172a]">{formatINR(subtotal)}</strong>
+                    <strong className="text-sm text-[#f1f5f9]">{formatINR(subtotal)}</strong>
                   </div>
                   {savings > 0 ? (
                     <div className="flex items-center justify-between text-xs text-[#0e9f6e]">
@@ -204,14 +204,14 @@ export function CartDrawer() {
                       <strong className="text-sm">{formatINR(savings)}</strong>
                     </div>
                   ) : null}
-                  <div className="mt-1 flex items-center justify-between border-t border-[#e5e8ef] pt-2.5">
-                    <span className="text-xs font-bold tracking-[.1em] text-[#334155]">TOTAL PAYABLE</span>
-                    <strong className="text-xl font-black tracking-[-.03em] text-[#0f172a]">{formatINR(subtotal)}</strong>
+                  <div className="mt-1 flex items-center justify-between border-t border-[#1c2536] pt-2.5">
+                    <span className="text-xs font-bold tracking-[.1em] text-[#cbd5e1]">TOTAL PAYABLE</span>
+                    <strong className="text-xl font-black tracking-[-.03em] text-[#f1f5f9]">{formatINR(subtotal)}</strong>
                   </div>
                 </div>
 
                 {requiresUid ? (
-                  <p className="mt-3 rounded-lg border border-[#d9e4f0] bg-[#f3f8fe] px-3 py-2 text-[10px] font-bold leading-4 tracking-wide text-[#0f4c81]">
+                  <p className="mt-3 rounded-lg border border-[#1c2536] bg-[#0f1626] px-3 py-2 text-[10px] font-bold leading-4 tracking-wide text-[#65a30d]">
                     A BGMI PLAYER UID IS REQUIRED FOR ONE OR MORE ITEMS — YOU’LL ADD IT AT CHECKOUT.
                   </p>
                 ) : null}
@@ -223,19 +223,19 @@ export function CartDrawer() {
                   <button
                     type="button"
                     onClick={closeCart}
-                    className="text-[10px] font-bold tracking-[.12em] text-[#64748b] transition hover:text-[#0f172a]"
+                    className="text-[10px] font-bold tracking-[.12em] text-slate-400 transition hover:text-[#f1f5f9]"
                   >
                     CONTINUE SHOPPING
                   </button>
                   <button
                     type="button"
                     onClick={clear}
-                    className="text-[10px] font-bold tracking-[.12em] text-[#c62828] transition hover:text-[#8f2020]"
+                    className="text-[10px] font-bold tracking-[.12em] text-[#f87171] transition hover:text-[#8f2020]"
                   >
                     CLEAR CART
                   </button>
                 </div>
-                <p className="mt-3 flex items-center justify-center gap-1.5 text-[10px] font-medium tracking-wide text-[#94a3b8]">
+                <p className="mt-3 flex items-center justify-center gap-1.5 text-[10px] font-medium tracking-wide text-slate-500">
                   <FiLock /> Coupons can still be applied on the checkout page.
                 </p>
               </footer>

@@ -112,44 +112,44 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
   return (
     <div className="grid gap-5 lg:grid-cols-[340px_1fr]">
       {/* Ticket list */}
-      <section className={`overflow-hidden rounded-xl border border-[#e5e8ef] bg-white ${active ? "hidden lg:block" : ""}`}>
-        <div className="flex items-center justify-between border-b border-[#e5e8ef] p-5">
+      <section className={`overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d] ${active ? "hidden lg:block" : ""}`}>
+        <div className="flex items-center justify-between border-b border-[#1c2536] p-5">
           <div>
-            <h2 className="font-black text-[#0f172a]">Support Tickets</h2>
-            <p className="mt-1 text-xs text-[#64748b]">Live order-based customer chats</p>
+            <h2 className="font-black text-[#f1f5f9]">Support Tickets</h2>
+            <p className="mt-1 text-xs text-slate-400">Live order-based customer chats</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="rounded bg-[#f1f5fb] px-2 py-1 text-[10px] font-bold text-[#64748b]">{tickets.length} OPEN</span>
-            <button onClick={() => void load()} className="grid h-8 w-8 place-items-center rounded-lg border border-[#dbe2ec] text-[#64748b] transition hover:text-[#0f4c81]" title="Refresh">
+            <span className="rounded bg-[#0f1626] px-2 py-1 text-[10px] font-bold text-slate-400">{tickets.length} OPEN</span>
+            <button onClick={() => void load()} className="grid h-8 w-8 place-items-center rounded-lg border border-[#1c2536] text-slate-400 transition hover:text-[#65a30d]" title="Refresh">
               <FiRefreshCw className={loading ? "animate-spin" : ""} />
             </button>
           </div>
         </div>
-        <div className="max-h-[70vh] divide-y divide-[#e5e8ef] overflow-y-auto">
+        <div className="max-h-[70vh] divide-y divide-[#1c2536] overflow-y-auto">
           {tickets.length ? tickets.map((t) => (
             <button
               key={t.id}
               onClick={() => setActiveId(t.id)}
-              className={`block w-full p-4 text-left transition ${activeId === t.id ? "bg-[#e0eefb]" : "hover:bg-[#f8fafc]"} ${t.unreadCount > 0 ? "bg-[#f3f8fe]" : ""}`}
+              className={`block w-full p-4 text-left transition ${activeId === t.id ? "bg-[#16240f]" : "hover:bg-[#0f1626]"} ${t.unreadCount > 0 ? "bg-[#0f1626]" : ""}`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="font-mono text-xs font-black text-[#0f4c81]">{t.orderCode}</p>
-                  <p className="mt-0.5 truncate text-sm font-bold text-[#0f172a]">{t.customerName || "Customer"}</p>
-                  <p className="truncate text-[11px] text-[#64748b]">{t.customerEmail ?? ""}</p>
+                  <p className="font-mono text-xs font-black text-[#65a30d]">{t.orderCode}</p>
+                  <p className="mt-0.5 truncate text-sm font-bold text-[#f1f5f9]">{t.customerName || "Customer"}</p>
+                  <p className="truncate text-[11px] text-slate-400">{t.customerEmail ?? ""}</p>
                 </div>
                 {t.unreadCount > 0 && (
                   <span className="shrink-0 rounded-full bg-[#e11d48] px-2 py-0.5 text-[9px] font-black text-white">{t.unreadCount} NEW</span>
                 )}
               </div>
-              <p className="mt-1.5 truncate text-[11px] text-[#64748b]"><FiPackage className="inline" /> {t.productName}</p>
-              <div className="mt-1.5 flex items-center justify-between text-[10px] text-[#94a3b8]">
+              <p className="mt-1.5 truncate text-[11px] text-slate-400"><FiPackage className="inline" /> {t.productName}</p>
+              <div className="mt-1.5 flex items-center justify-between text-[10px] text-slate-500">
                 <span className="truncate">{t.lastMessage ?? "No messages yet"}</span>
                 <span className="ml-2 shrink-0 inline-flex items-center gap-1"><FiClock /> {when(t.lastMessageAt ?? t.createdAt)}</span>
               </div>
             </button>
           )) : (
-            <p className="p-9 text-center text-sm text-[#64748b]">
+            <p className="p-9 text-center text-sm text-slate-400">
               {loading ? "Loading tickets…" : "No open support tickets. New &quot;Chat with Admin&quot; tickets appear here live."}
             </p>
           )}
@@ -157,27 +157,27 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
       </section>
 
       {/* Chat pane */}
-      <section className={`flex min-h-[60vh] flex-col overflow-hidden rounded-xl border border-[#e5e8ef] bg-white ${active ? "" : "hidden lg:flex lg:items-center lg:justify-center"}`}>
+      <section className={`flex min-h-[60vh] flex-col overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d] ${active ? "" : "hidden lg:flex lg:items-center lg:justify-center"}`}>
         {active ? (
           <>
-            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e5e8ef] p-4">
+            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1c2536] p-4">
               <div className="min-w-0">
-                <p className="text-[10px] font-black tracking-[.14em] text-[#0f4c81]">TICKET · {active.orderCode}</p>
-                <p className="mt-0.5 truncate text-sm font-black text-[#0f172a]">
+                <p className="text-[10px] font-black tracking-[.14em] text-[#65a30d]">TICKET · {active.orderCode}</p>
+                <p className="mt-0.5 truncate text-sm font-black text-[#f1f5f9]">
                   {active.productName} — {active.customerName || "Customer"}
-                  {active.customerEmail ? <span className="font-medium text-[#64748b]"> ({active.customerEmail})</span> : null}
+                  {active.customerEmail ? <span className="font-medium text-slate-400"> ({active.customerEmail})</span> : null}
                 </p>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => resolve(active)}
                   disabled={resolving}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[10px] font-black text-red-600 transition hover:bg-red-600 hover:text-white disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-[10px] font-black text-red-400 transition hover:bg-red-600 hover:text-white disabled:opacity-50"
                   title="Mark resolved and permanently delete the ticket + chat history"
                 >
                   <FiXCircle /> {resolving ? "RESOLVING…" : "CLOSE & RESOLVE TICKET"}
                 </button>
-                <button onClick={() => setActiveId(null)} className="grid h-9 w-9 place-items-center rounded-lg border border-[#dbe2ec] text-[#64748b] hover:text-[#0f172a] lg:hidden" aria-label="Back to tickets">
+                <button onClick={() => setActiveId(null)} className="grid h-9 w-9 place-items-center rounded-lg border border-[#1c2536] text-slate-400 hover:text-[#f1f5f9] lg:hidden" aria-label="Back to tickets">
                   <FiArrowLeft />
                 </button>
               </div>
@@ -196,10 +196,10 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
           </>
         ) : (
           <div className="p-10 text-center">
-            <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#e0eefb] text-2xl text-[#0f4c81]"><FiMessageSquare /></span>
-            <p className="mt-4 text-sm font-black text-[#0f172a]">Select a ticket to open the chat</p>
-            <p className="mt-1 text-xs text-[#64748b]">Customer tickets from &quot;Chat with Admin&quot; appear here in real time.</p>
-            <p className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[#dcf5e8] bg-[#f3fbf7] px-3 py-1.5 text-[10px] font-bold text-[#0e9f6e]">
+            <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#16240f] text-2xl text-[#65a30d]"><FiMessageSquare /></span>
+            <p className="mt-4 text-sm font-black text-[#f1f5f9]">Select a ticket to open the chat</p>
+            <p className="mt-1 text-xs text-slate-400">Customer tickets from &quot;Chat with Admin&quot; appear here in real time.</p>
+            <p className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-[#34d399]/25 bg-[#34d399]/10 px-3 py-1.5 text-[10px] font-bold text-[#0e9f6e]">
               <FiCheckCircle /> Resolved tickets are permanently deleted from both dashboards
             </p>
           </div>

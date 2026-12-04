@@ -126,11 +126,11 @@ const MENU: MenuSection[] = [
 ];
 
 const ORDER_STATUS_STYLE: Record<string, string> = {
-  awaiting_contact: "bg-amber-50 text-amber-700 border-amber-200",
-  payment_review: "bg-sky-50 text-sky-700 border-sky-200",
+  awaiting_contact: "bg-amber-500/10 text-amber-400 border-amber-500/30",
+  payment_review: "bg-sky-500/10 text-sky-400 border-sky-500/30",
   payment_confirmed: "bg-violet-50 text-violet-700 border-violet-200",
-  delivered: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  cancelled: "bg-red-50 text-red-600 border-red-200",
+  delivered: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
+  cancelled: "bg-red-500/10 text-red-400 border-red-500/30",
 };
 
 export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
@@ -432,12 +432,12 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
     return days;
   }, [nowTimestamp, orders]);
 
-  if (loading) return <main className="grid min-h-screen place-items-center bg-[#eef1f6]"><div className="flex items-center gap-3 text-sm font-bold text-[#0f4c81]"><span className="h-3 w-3 animate-ping rounded-full bg-[#d9f657]" /> LOADING CONTROL CENTRE</div></main>;
+  if (loading) return <main className="grid min-h-screen place-items-center bg-[#0f1626]"><div className="flex items-center gap-3 text-sm font-bold text-[#65a30d]"><span className="h-3 w-3 animate-ping rounded-full bg-[#d9f657]" /> LOADING CONTROL CENTRE</div></main>;
 
   const side = <>
-    <div className="flex h-[86px] shrink-0 items-center gap-3 border-b border-[#e5e8ef] bg-gradient-to-r from-[#0f4c81] to-[#1b6fb0] px-5">
+    <div className="flex h-[86px] shrink-0 items-center gap-3 border-b border-[#1c2536] bg-gradient-to-r from-[#65a30d] to-[#84cc16] px-5">
       {/* Website logo — managed from Site Controls */}
-      <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl border border-white/30 bg-white shadow-sm">
+      <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl border border-white/30 bg-[#0b101d] shadow-sm">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={logoSrc} alt="Store logo" className="h-full w-full object-contain p-1" />
       </span>
@@ -452,7 +452,7 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
     <nav className="flex-1 space-y-5 overflow-y-auto p-3">
       {visibleMenu.map((section) => (
         <div key={section.name}>
-          <p className="px-3 pb-2 text-[9px] font-black tracking-[.22em] text-[#94a3b8]">{section.name.toUpperCase()}</p>
+          <p className="px-3 pb-2 text-[9px] font-black tracking-[.22em] text-slate-500">{section.name.toUpperCase()}</p>
           <div className="space-y-1">
             {section.items.map(({ view: itemView, label, icon: Icon }) => {
               const active = view === itemView;
@@ -463,16 +463,16 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
                   onClick={() => { setView(itemView); setDrawer(false); }}
                   className={`group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-bold transition ${
                     active
-                      ? "bg-gradient-to-r from-[#e0eefb] to-[#f3f8fe] text-[#0f4c81] shadow-[inset_3px_0_0_0_#0f4c81]"
-                      : "text-[#475569] hover:bg-[#f4f7fb] hover:text-[#0f172a]"
+                      ? "bg-gradient-to-r from-[#16240f] to-[#0f1626] text-[#65a30d] shadow-[inset_3px_0_0_0_#65a30d]"
+                      : "text-slate-400 hover:bg-white/[.05] hover:text-[#f1f5f9]"
                   }`}
                 >
-                  <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg transition ${active ? "bg-[#0f4c81] text-white" : "bg-[#f1f5fb] text-[#64748b] group-hover:text-[#0f4c81]"}`}>
+                  <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg transition ${active ? "bg-[#65a30d] text-white" : "bg-[#0f1626] text-slate-400 group-hover:text-[#65a30d]"}`}>
                     <Icon className="text-sm" />
                   </span>
                   <span className="truncate">{label}</span>
                   {badge > 0 && (
-                    <span className={`ml-auto rounded-full px-2 py-0.5 text-[9px] font-black text-white ${itemView === "feedbacks" ? "bg-[#f59e0b]" : itemView === "orders" ? "bg-[#0e9f6e]" : "bg-[#0f4c81]"}`}>{badge}</span>
+                    <span className={`ml-auto rounded-full px-2 py-0.5 text-[9px] font-black text-white ${itemView === "feedbacks" ? "bg-[#f59e0b]" : itemView === "orders" ? "bg-[#0e9f6e]" : "bg-[#65a30d]"}`}>{badge}</span>
                   )}
                 </button>
               );
@@ -483,48 +483,48 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
     </nav>
 
     {/* Signed-in identity + sign out */}
-    <div className="shrink-0 border-t border-[#e5e8ef] p-3">
-      <div className="mb-2 flex items-center gap-3 rounded-xl border border-[#eef1f6] bg-[#f8fafc] p-3">
+    <div className="shrink-0 border-t border-[#1c2536] p-3">
+      <div className="mb-2 flex items-center gap-3 rounded-xl border border-[#0f1626] bg-[#0f1626] p-3">
         {session?.picture ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={session.picture} alt="" referrerPolicy="no-referrer" className="h-9 w-9 shrink-0 rounded-full border border-white" />
         ) : (
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#0f4c81] text-xs font-black text-white">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#65a30d] text-xs font-black text-white">
             {(session?.name ?? "U")[0]}
           </span>
         )}
         <div className="min-w-0">
-          <p className="truncate text-xs font-black text-[#0f172a]">{session?.name ?? "User"}</p>
+          <p className="truncate text-xs font-black text-[#f1f5f9]">{session?.name ?? "User"}</p>
           <span className={`mt-1 inline-block rounded px-1.5 py-0.5 text-[8px] font-black tracking-[.1em] ${roleMeta.badge}`}>
             {roleLabel(role).toUpperCase()}
           </span>
         </div>
       </div>
-      <button onClick={signout} className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-bold text-red-600/80 transition hover:bg-red-50">
+      <button onClick={signout} className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-bold text-red-400/80 transition hover:bg-red-500/10">
         <FiLogOut /> Sign out
       </button>
     </div>
   </>;
 
-  return <main className="min-h-screen bg-[#eef1f6] text-[#0f172a]">
-    <div className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-[#e5e8ef] bg-white shadow-[2px_0_24px_-18px_rgba(15,76,129,.6)] lg:flex lg:flex-col">{side}</div>
-    <div className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-[#e5e8ef] bg-white transition-transform lg:hidden ${drawer ? "translate-x-0" : "-translate-x-full"}`}>{side}</div>
+  return <main className="min-h-screen bg-[#0f1626] text-[#f1f5f9]">
+    <div className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-[#1c2536] bg-[#0b101d] shadow-[2px_0_24px_-18px_rgba(101,163,13,.6)] lg:flex lg:flex-col">{side}</div>
+    <div className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-[#1c2536] bg-[#0b101d] transition-transform lg:hidden ${drawer ? "translate-x-0" : "-translate-x-full"}`}>{side}</div>
     {drawer && <div className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={() => setDrawer(false)} />}
     <div className="lg:pl-64">
-      <header className="sticky top-0 z-30 flex h-[86px] items-center justify-between border-b border-[#e5e8ef] bg-white/85 px-5 backdrop-blur-xl lg:px-8">
+      <header className="sticky top-0 z-30 flex h-[86px] items-center justify-between border-b border-[#1c2536] bg-[#0b101d]/85 px-5 backdrop-blur-xl lg:px-8">
         <div className="flex items-center gap-3">
-          <button onClick={() => setDrawer(true)} className="grid h-10 w-10 place-items-center rounded-lg border border-[#e5e8ef] text-[#0f172a] lg:hidden"><FiMenu /></button>
+          <button onClick={() => setDrawer(true)} className="grid h-10 w-10 place-items-center rounded-lg border border-[#1c2536] text-[#f1f5f9] lg:hidden"><FiMenu /></button>
           {/* Website logo at the top of the dashboard (mobile) */}
-          <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-[#e3e9f2] bg-white shadow-sm lg:hidden">
+          <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d] shadow-sm lg:hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={logoSrc} alt="Store logo" className="h-full w-full object-contain p-1" />
           </span>
           <div>
             {/* Breadcrumb: section / current workspace */}
-            <p className="flex items-center gap-1.5 text-[10px] font-black tracking-[.16em] text-[#94a3b8]">
+            <p className="flex items-center gap-1.5 text-[10px] font-black tracking-[.16em] text-slate-500">
               {(activeSection?.name ?? "MAIN").toUpperCase()}
               <FiChevronRight className="text-[9px]" />
-              <span className="text-[#0f4c81]">{(activeItem?.label ?? "Overview").toUpperCase()}</span>
+              <span className="text-[#65a30d]">{(activeItem?.label ?? "Overview").toUpperCase()}</span>
             </p>
             <h1 className="mt-0.5 flex items-center gap-2 text-lg font-black">
               {activeItem?.label ?? "Overview"}
@@ -535,29 +535,29 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <a href="/" target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 rounded-lg border border-[#dbe2ec] px-3 py-2 text-[10px] font-black text-[#0f4c81] transition hover:bg-[#f1f5fb] md:inline-flex">
+          <a href="/" target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 rounded-lg border border-[#1c2536] px-3 py-2 text-[10px] font-black text-[#65a30d] transition hover:bg-[#0f1626] md:inline-flex">
             <FiEye /> VIEW SITE
           </a>
-          <button onClick={signout} title="Sign out" className="grid h-9 w-9 place-items-center rounded-lg border border-[#dbe2ec] text-[#64748b] transition hover:bg-red-50 hover:text-red-600">
+          <button onClick={signout} title="Sign out" className="grid h-9 w-9 place-items-center rounded-lg border border-[#1c2536] text-slate-400 transition hover:bg-red-500/10 hover:text-red-400">
             <FiLogOut />
           </button>
         </div>
       </header>
       <div className="p-5 lg:p-8">
-        {notice && <div className="fixed right-5 top-24 z-[60] rounded-lg border border-[#cfe3f7] bg-white px-4 py-3 text-xs font-bold text-[#0f4c81] shadow-xl">{notice}</div>}
+        {notice && <div className="fixed right-5 top-24 z-[60] rounded-lg border border-[#16240f] bg-[#0b101d] px-4 py-3 text-xs font-bold text-[#65a30d] shadow-xl">{notice}</div>}
         {databaseError && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm font-bold text-red-700">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm font-bold text-red-400">
             <span>{databaseError}</span>
             <button
               onClick={() => { void load(); }}
-              className="inline-flex items-center gap-1 rounded-lg border border-red-300 bg-white px-3 py-1.5 text-[10px] font-black text-red-700"
+              className="inline-flex items-center gap-1 rounded-lg border border-red-300 bg-[#0b101d] px-3 py-1.5 text-[10px] font-black text-red-400"
             >
               <FiRefreshCw /> RETRY
             </button>
           </div>
         )}
         {role !== "owner" && (
-          <div className="mb-5 flex items-center gap-2 rounded-xl border border-[#cfe3f7] bg-[#f3f8fe] px-4 py-3 text-xs font-bold text-[#0f4c81]">
+          <div className="mb-5 flex items-center gap-2 rounded-xl border border-[#16240f] bg-[#0f1626] px-4 py-3 text-xs font-bold text-[#65a30d]">
             <FiShield className="shrink-0" /> You are signed in as {roleLabel(role)} — your workspace shows only the sections your role can manage.
           </div>
         )}
@@ -628,14 +628,14 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
 
   const stats: { label: string; value: string | number; sub: string; icon: typeof FiBox; tint: string }[] = [
     { label: "Delivered revenue", value: formatINR(totalRevenue), sub: `${deliveredCount} orders delivered`, icon: FiBarChart2, tint: "from-[#0e9f6e] to-[#34d399]" },
-    { label: "Total orders", value: orders.length, sub: `${todayCount} today`, icon: FiArchive, tint: "from-[#0f4c81] to-[#1b6fb0]" },
+    { label: "Total orders", value: orders.length, sub: `${todayCount} today`, icon: FiArchive, tint: "from-[#65a30d] to-[#84cc16]" },
     { label: "Live products", value: productsCount + packsCount, sub: `${productsCount} products · ${packsCount} UC packs`, icon: FiBox, tint: "from-[#7c3aed] to-[#a855f7]" },
     { label: "Needs attention", value: pendingOrders + unreadMessages + pendingFeedbacks, sub: "orders · messages · reviews", icon: FiAlertCircle, tint: "from-[#f59e0b] to-[#fbbf24]" },
   ];
 
   const attention: { label: string; count: number; copy: string; view: View; scope: AdminScope; tint: string }[] = [
     { label: "Pending orders", count: pendingOrders, copy: "Awaiting contact / payment review", view: "orders", scope: "orders", tint: "border-[#0e9f6e]/30 text-[#0e9f6e]" },
-    { label: "Unread messages", count: unreadMessages, copy: "Customer inbox replies", view: "messages", scope: "messages", tint: "border-[#0f4c81]/30 text-[#0f4c81]" },
+    { label: "Unread messages", count: unreadMessages, copy: "Customer inbox replies", view: "messages", scope: "messages", tint: "border-[#65a30d]/30 text-[#65a30d]" },
     { label: "Reviews to approve", count: pendingFeedbacks, copy: "Player feedbacks waiting", view: "feedbacks", scope: "feedbacks", tint: "border-[#f59e0b]/30 text-[#f59e0b]" },
     { label: "UC redemptions", count: pendingRedemptions, copy: "Points → UC requests to deliver", view: "referrals", scope: "referrals", tint: "border-[#7c3aed]/30 text-[#7c3aed]" },
   ];
@@ -657,13 +657,13 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
       {/* KPI row */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map(({ label, value, sub, icon: IconComp, tint }) => (
-          <article className="group relative overflow-hidden rounded-2xl border border-[#e5e8ef] bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-26px_rgba(15,76,129,.7)]" key={label}>
+          <article className="group relative overflow-hidden rounded-2xl border border-[#1c2536] bg-[#0b101d] p-5 transition hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-26px_rgba(101,163,13,.7)]" key={label}>
             <div className="flex items-start justify-between">
-              <p className="text-xs font-bold text-[#64748b]">{label}</p>
+              <p className="text-xs font-bold text-slate-400">{label}</p>
               <span className={`grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br ${tint} text-white shadow-sm`}><IconComp /></span>
             </div>
-            <p className="mt-5 text-3xl font-black tracking-[-.05em] text-[#0f172a]">{value}</p>
-            <p className="mt-1 flex items-center gap-1.5 text-[9px] font-black tracking-[.11em] text-[#0f4c81]"><span className="h-1.5 w-1.5 rounded-full bg-[#0e9f6e]" /> {sub.toUpperCase()}</p>
+            <p className="mt-5 text-3xl font-black tracking-[-.05em] text-[#f1f5f9]">{value}</p>
+            <p className="mt-1 flex items-center gap-1.5 text-[9px] font-black tracking-[.11em] text-[#65a30d]"><span className="h-1.5 w-1.5 rounded-full bg-[#0e9f6e]" /> {sub.toUpperCase()}</p>
           </article>
         ))}
       </div>
@@ -672,11 +672,11 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
       {visibleAttention.length > 0 && (
         <div className="grid gap-3 sm:grid-cols-3">
           {visibleAttention.map(({ label, count, copy, view, tint }) => (
-            <button key={label} onClick={() => go(view)} className={`flex items-center gap-3 rounded-xl border bg-white p-4 text-left transition hover:-translate-y-0.5 hover:shadow-md ${tint}`}>
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#f8fafc] text-lg font-black">{count}</span>
+            <button key={label} onClick={() => go(view)} className={`flex items-center gap-3 rounded-xl border bg-[#0b101d] p-4 text-left transition hover:-translate-y-0.5 hover:shadow-md ${tint}`}>
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#0f1626] text-lg font-black">{count}</span>
               <span className="min-w-0">
-                <span className="block text-xs font-black text-[#0f172a]">{label}</span>
-                <span className="mt-0.5 block truncate text-[10px] font-bold text-[#64748b]">{copy}</span>
+                <span className="block text-xs font-black text-[#f1f5f9]">{label}</span>
+                <span className="mt-0.5 block truncate text-[10px] font-bold text-slate-400">{copy}</span>
               </span>
               <FiChevronRight className="ml-auto shrink-0" />
             </button>
@@ -685,54 +685,54 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
       )}
 
       <div className="grid gap-5 xl:grid-cols-[1.3fr_.7fr]">
-        <section className="rounded-xl border border-[#e5e8ef] bg-white p-5">
+        <section className="rounded-xl border border-[#1c2536] bg-[#0b101d] p-5">
           <div className="flex items-center justify-between">
             <div>
               <h2 className="font-black">Checkout requests</h2>
-              <p className="mt-1 text-xs text-[#64748b]">Last seven days</p>
+              <p className="mt-1 text-xs text-slate-400">Last seven days</p>
             </div>
-            <FiBarChart2 className="text-[#0f4c81]" />
+            <FiBarChart2 className="text-[#65a30d]" />
           </div>
           <div className="mt-6 h-64">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={charts}><XAxis dataKey="day" stroke="#94a3b8" tickLine={false} axisLine={false} fontSize={11} /><YAxis allowDecimals={false} stroke="#94a3b8" tickLine={false} axisLine={false} fontSize={11} /><Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #dbe2ec", borderRadius: 10 }} cursor={{ fill: "#0f4c8114" }} /><Bar dataKey="requests" fill="#0f4c81" radius={[5, 5, 0, 0]} /></BarChart>
+              <BarChart data={charts}><XAxis dataKey="day" stroke="#7d8aa3" tickLine={false} axisLine={false} fontSize={11} /><YAxis allowDecimals={false} stroke="#7d8aa3" tickLine={false} axisLine={false} fontSize={11} /><Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #1c2536", borderRadius: 10 }} cursor={{ fill: "#65a30d14" }} /><Bar dataKey="requests" fill="#65a30d" radius={[5, 5, 0, 0]} /></BarChart>
             </ResponsiveContainer>
           </div>
         </section>
 
-        <section className="overflow-hidden rounded-xl border border-[#e5e8ef] bg-white">
-          <div className="flex items-center justify-between border-b border-[#e5e8ef] p-5">
+        <section className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]">
+          <div className="flex items-center justify-between border-b border-[#1c2536] p-5">
             <div>
               <h2 className="font-black">Latest orders</h2>
-              <p className="mt-1 text-xs text-[#64748b]">Newest checkout requests</p>
+              <p className="mt-1 text-xs text-slate-400">Newest checkout requests</p>
             </div>
             {can("orders") && (
-              <button onClick={() => go("orders")} className="inline-flex items-center gap-1 text-[10px] font-black tracking-[.1em] text-[#0f4c81] hover:text-[#1b6fb0]">
+              <button onClick={() => go("orders")} className="inline-flex items-center gap-1 text-[10px] font-black tracking-[.1em] text-[#65a30d] hover:text-[#84cc16]">
                 VIEW ALL <FiChevronRight />
               </button>
             )}
           </div>
           {can("orders") ? (
-            <div className="divide-y divide-[#eef1f6]">
+            <div className="divide-y divide-[#0f1626]">
               {recent.length ? recent.map((o) => (
                 <div key={o.id} className="flex items-center gap-3 px-5 py-3">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#f1f5fb] text-[#0f4c81]"><FiClock className="text-sm" /></span>
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#0f1626] text-[#65a30d]"><FiClock className="text-sm" /></span>
                   <div className="min-w-0 grow">
-                    <p className="truncate text-xs font-black text-[#0f172a]">{o.customerName} <span className="font-mono font-bold text-[#0f4c81]">· {o.orderCode}</span></p>
-                    <p className="mt-0.5 truncate text-[10px] text-[#64748b]">{o.productName}</p>
+                    <p className="truncate text-xs font-black text-[#f1f5f9]">{o.customerName} <span className="font-mono font-bold text-[#65a30d]">· {o.orderCode}</span></p>
+                    <p className="mt-0.5 truncate text-[10px] text-slate-400">{o.productName}</p>
                   </div>
                   <div className="shrink-0 text-right">
-                    <p className="text-xs font-black text-[#0f172a]">{formatINR(o.amount)}</p>
-                    <span className={`mt-0.5 inline-block rounded-full border px-1.5 py-px text-[8px] font-black ${ORDER_STATUS_STYLE[o.status] ?? "bg-[#f1f5fb] text-[#64748b] border-[#dbe2ec]"}`}>{o.status.replaceAll("_", " ").toUpperCase()}</span>
+                    <p className="text-xs font-black text-[#f1f5f9]">{formatINR(o.amount)}</p>
+                    <span className={`mt-0.5 inline-block rounded-full border px-1.5 py-px text-[8px] font-black ${ORDER_STATUS_STYLE[o.status] ?? "bg-[#0f1626] text-slate-400 border-[#1c2536]"}`}>{o.status.replaceAll("_", " ").toUpperCase()}</span>
                   </div>
                 </div>
-              )) : <p className="p-9 text-center text-sm text-[#64748b]">No orders yet.</p>}
+              )) : <p className="p-9 text-center text-sm text-slate-400">No orders yet.</p>}
             </div>
           ) : (
             <div className="p-6">
-              <p className="text-[10px] font-black tracking-[.15em] text-[#0f4c81]">OPERATIONS</p>
+              <p className="text-[10px] font-black tracking-[.15em] text-[#65a30d]">OPERATIONS</p>
               <h3 className="mt-3 text-lg font-black">Storefront status</h3>
-              <div className="mt-5 space-y-4">{[["Catalog API", "Operational"], ["Admin session", "Protected"], ["Support channel", "Online"]].map(([a, b]) => <div className="flex items-center justify-between border-b border-[#e5e8ef] pb-3 text-xs" key={a}><span className="text-[#64748b]">{a}</span><span className="font-bold text-[#0f4c81]">{b}</span></div>)}</div>
+              <div className="mt-5 space-y-4">{[["Catalog API", "Operational"], ["Admin session", "Protected"], ["Support channel", "Online"]].map(([a, b]) => <div className="flex items-center justify-between border-b border-[#1c2536] pb-3 text-xs" key={a}><span className="text-slate-400">{a}</span><span className="font-bold text-[#65a30d]">{b}</span></div>)}</div>
             </div>
           )}
         </section>
@@ -741,13 +741,13 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
       {/* Quick actions */}
       {visibleQuickActions.length > 0 && (
         <section>
-          <p className="mb-3 text-[10px] font-black tracking-[.18em] text-[#94a3b8]">QUICK ACTIONS</p>
+          <p className="mb-3 text-[10px] font-black tracking-[.18em] text-slate-500">QUICK ACTIONS</p>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
             {visibleQuickActions.map(({ label, copy, view, icon: Icon }) => (
-              <button key={label} onClick={() => go(view)} className="group rounded-xl border border-[#e5e8ef] bg-white p-4 text-left transition hover:-translate-y-0.5 hover:border-[#0f4c81]/40 hover:shadow-md">
-                <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#e0eefb] text-[#0f4c81] transition group-hover:bg-[#0f4c81] group-hover:text-white"><Icon /></span>
-                <span className="mt-3 block text-xs font-black text-[#0f172a]">{label}</span>
-                <span className="mt-0.5 block text-[10px] leading-4 text-[#64748b]">{copy}</span>
+              <button key={label} onClick={() => go(view)} className="group rounded-xl border border-[#1c2536] bg-[#0b101d] p-4 text-left transition hover:-translate-y-0.5 hover:border-[#65a30d]/40 hover:shadow-md">
+                <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#16240f] text-[#65a30d] transition group-hover:bg-[#65a30d] group-hover:text-white"><Icon /></span>
+                <span className="mt-3 block text-xs font-black text-[#f1f5f9]">{label}</span>
+                <span className="mt-0.5 block text-[10px] leading-4 text-slate-400">{copy}</span>
               </button>
             ))}
           </div>
@@ -825,7 +825,7 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
   return (
     <div className="space-y-6">
       <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
-        <section className="h-fit rounded-xl border border-[#e5e8ef] bg-white p-5">
+        <section className="h-fit rounded-xl border border-[#1c2536] bg-[#0b101d] p-5">
           <PanelTitle icon={editingId ? FiEdit3 : FiPlus} title={editingId ? "Edit Category" : "Add New Category"} copy="Categories become public pages at /category/<slug> and appear in the store navigation automatically." />
           <div className="mt-5 grid gap-3">
             <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value, slug: editingId ? form.slug : normalizeSlug(e.target.value) })} placeholder="Category Name" className="admin-input" />
@@ -833,37 +833,37 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
             <ImageInput value={form.image} onChange={(image) => setForm({ ...form, image })} label="CATEGORY IMAGE / BANNER" />
             <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Public section description" rows={3} className="admin-input resize-none py-3" style={{ height: "auto" }} />
             <input value={form.sortOrder} onChange={(e) => setForm({ ...form, sortOrder: e.target.value })} type="number" placeholder="Catalog order (10, 20, 30...)" className="admin-input" />
-            <label className="flex items-center gap-2 rounded-lg border border-[#dbe2ec] bg-[#f8fafc] px-3 py-2 text-xs font-bold text-[#334155]">
-              <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#0f4c81]" />
+            <label className="flex items-center gap-2 rounded-lg border border-[#1c2536] bg-[#0f1626] px-3 py-2 text-xs font-bold text-[#cbd5e1]">
+              <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#65a30d]" />
               Publish this category on the storefront
             </label>
             <button onClick={submit} disabled={!form.name.trim()} className="admin-primary disabled:opacity-50">{editingId ? <FiEdit3 /> : <FiPlus />} {editingId ? "SAVE CATEGORY" : "CREATE CATEGORY"}</button>
-            {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-black tracking-[.12em] text-[#64748b] hover:text-[#0f172a]">CANCEL EDITING</button>}
+            {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
           </div>
         </section>
 
-        <section className="overflow-hidden rounded-xl border border-[#e5e8ef] bg-white">
+        <section className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]">
           <ListHeader title="Public Categories" count={categories.length} />
-          <div className="divide-y divide-[#e5e8ef]">
+          <div className="divide-y divide-[#1c2536]">
             {categories.length ? categories.map((c) => {
               const published = c.isPublished ?? c.isActive !== false;
               return (
-                <div className={`flex gap-3 p-4 ${canonicalCategorySlug(selectedSlug) === canonicalCategorySlug(c.slug) ? "bg-[#f1f5fb]" : ""}`} key={c.id}>
+                <div className={`flex gap-3 p-4 ${canonicalCategorySlug(selectedSlug) === canonicalCategorySlug(c.slug) ? "bg-[#0f1626]" : ""}`} key={c.id}>
                   <img src={c.image || images.logo} alt={c.name} className="h-14 w-14 shrink-0 rounded-lg object-cover" />
                   <div className="min-w-0 grow">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-sm font-black text-[#0f172a]">{c.name}</p>
-                      <span className="rounded bg-[#f1f5fb] px-2 py-0.5 text-[9px] text-[#64748b]">ORDER {c.sortOrder ?? 100}</span>
-                      <span className={`rounded-full border px-2 py-0.5 text-[9px] font-black ${published ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-[#dbe2ec] bg-[#f8fafc] text-[#64748b]"}`}>{published ? "LIVE" : "HIDDEN"}</span>
+                      <p className="text-sm font-black text-[#f1f5f9]">{c.name}</p>
+                      <span className="rounded bg-[#0f1626] px-2 py-0.5 text-[9px] text-slate-400">ORDER {c.sortOrder ?? 100}</span>
+                      <span className={`rounded-full border px-2 py-0.5 text-[9px] font-black ${published ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-[#1c2536] bg-[#0f1626] text-slate-400"}`}>{published ? "LIVE" : "HIDDEN"}</span>
                     </div>
-                    <p className="mt-1 font-mono text-xs text-[#0f4c81]">{categoryHref(c.slug)}</p>
-                    <p className="mt-1 truncate text-xs text-[#64748b]">{c.description}</p>
+                    <p className="mt-1 font-mono text-xs text-[#65a30d]">{categoryHref(c.slug)}</p>
+                    <p className="mt-1 truncate text-xs text-slate-400">{c.description}</p>
                     <div className="mt-2 flex flex-wrap gap-2">
                       <Action onClick={() => { setSelectedSlugState(c.slug); startEdit(c); }} label="Edit" icon={FiEdit3} />
                       <Action onClick={() => manageProducts(c.slug)} label="Manage Products" icon={FiBox} />
                       <Action onClick={() => void togglePublish(c)} label={published ? "Unpublish" : "Publish"} icon={FiSettings} />
                       <Action onClick={() => remove("category", c.id)} label="Delete" icon={FiTrash2} danger />
-                      <a href={categoryHref(c.slug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#dbe2ec] px-2 py-1 text-[9px] font-black text-[#0f4c81]">
+                      <a href={categoryHref(c.slug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#1c2536] px-2 py-1 text-[9px] font-black text-[#65a30d]">
                         <FiExternalLink /> VIEW
                       </a>
                     </div>
@@ -878,8 +878,8 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
       <div ref={productsPanelRef} className="scroll-mt-28">
         {selectedCategory ? (
           selectedCategory.slug === "uc" ? (
-            <div className="rounded-xl border border-[#cfe3f7] bg-[#f3f8fe] p-5 text-sm text-[#64748b]">
-              UC products are managed in the dedicated <strong className="text-[#0f4c81]">UC Packages</strong> tab. Category name, image, URL and description are edited above.
+            <div className="rounded-xl border border-[#16240f] bg-[#0f1626] p-5 text-sm text-slate-400">
+              UC products are managed in the dedicated <strong className="text-[#65a30d]">UC Packages</strong> tab. Category name, image, URL and description are edited above.
             </div>
           ) : (
             <ProductsManager
@@ -896,8 +896,8 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
             />
           )
         ) : (
-          <div className="rounded-xl border border-dashed border-[#c7d2e0] bg-white/60 p-10 text-center text-sm text-[#64748b]">
-            Create a category first, then use <strong className="text-[#0f172a]">Manage Products</strong> to publish listings into it.
+          <div className="rounded-xl border border-dashed border-[#2a3648] bg-[#0b101d]/60 p-10 text-center text-sm text-slate-400">
+            Create a category first, then use <strong className="text-[#f1f5f9]">Manage Products</strong> to publish listings into it.
           </div>
         )}
       </div>
@@ -964,7 +964,7 @@ function ProductsManager({ heading, fixedCategorySlug, products, categories, cre
 
   return (
     <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
-      <section className="h-fit rounded-xl border border-[#e5e8ef] bg-white p-5">
+      <section className="h-fit rounded-xl border border-[#1c2536] bg-[#0b101d] p-5">
         <PanelTitle icon={editingId ? FiEdit3 : FiPlus} title={editingId ? `Edit ${heading} Product` : `Add ${heading} Product`} copy="Published products are returned by /api/store immediately and render on the category page and homepage shelf." />
         <div className="mt-5 grid gap-3">
           {!fixedCategorySlug && (
@@ -973,46 +973,46 @@ function ProductsManager({ heading, fixedCategorySlug, products, categories, cre
               {categories.filter((c) => c.slug !== "uc").map((c) => <option key={c.id} value={c.slug}>{c.name}</option>)}
             </select>
           )}
-          {fixedCategorySlug && <div className="rounded-lg border border-[#cfe3f7] bg-[#f3f8fe] px-3 py-2 text-xs font-bold text-[#0f4c81]">Category: {heading} · {categoryHref(fixedCategorySlug)}</div>}
+          {fixedCategorySlug && <div className="rounded-lg border border-[#16240f] bg-[#0f1626] px-3 py-2 text-xs font-bold text-[#65a30d]">Category: {heading} · {categoryHref(fixedCategorySlug)}</div>}
           <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Product / Deal Title" className="admin-input" />
           <input value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} type="number" placeholder="Price in INR" className="admin-input" />
           <ImageInput value={form.image} onChange={(image) => setForm({ ...form, image })} label="PRODUCT IMAGE" />
           <input value={form.badge} onChange={(e) => setForm({ ...form, badge: e.target.value })} placeholder="Badge Label (example: HOT DEAL)" className="admin-input" />
           <input value={form.sortOrder} onChange={(e) => setForm({ ...form, sortOrder: e.target.value })} type="number" placeholder="Product order" className="admin-input" />
           <textarea value={form.features} onChange={(e) => setForm({ ...form, features: e.target.value })} placeholder="Features — one per line" rows={5} className="admin-input resize-none py-3" style={{ height: "auto" }} />
-          <label className="flex items-center gap-2 rounded-lg border border-[#dbe2ec] bg-[#f8fafc] px-3 py-2 text-xs font-bold text-[#334155]">
-            <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#0f4c81]" />
+          <label className="flex items-center gap-2 rounded-lg border border-[#1c2536] bg-[#0f1626] px-3 py-2 text-xs font-bold text-[#cbd5e1]">
+            <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#65a30d]" />
             Publish on the live storefront
           </label>
           <button onClick={submit} disabled={!form.title.trim()} className="admin-primary disabled:opacity-50">
             {editingId ? <FiEdit3 /> : <FiPlus />}
             {editingId ? (form.isPublished ? "SAVE PRODUCT" : "SAVE AS DRAFT") : (form.isPublished ? "PUBLISH PRODUCT" : "SAVE DRAFT")}
           </button>
-          {editingId && <button onClick={() => { setEditingId(null); setForm(makeEmpty()); }} className="text-[10px] font-black tracking-[.12em] text-[#64748b] hover:text-[#0f172a]">CANCEL EDITING</button>}
+          {editingId && <button onClick={() => { setEditingId(null); setForm(makeEmpty()); }} className="text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-xl border border-[#e5e8ef] bg-white">
+      <section className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]">
         <ListHeader title={`${heading} Deals`} count={products.length} />
-        <div className="divide-y divide-[#e5e8ef]">
+        <div className="divide-y divide-[#1c2536]">
           {products.length ? products.map((p) => {
             const published = p.isPublished ?? p.isActive !== false;
             return (
-              <div className={`flex gap-3 p-4 ${published ? "" : "bg-[#f8fafc]"}`} key={p.id}>
+              <div className={`flex gap-3 p-4 ${published ? "" : "bg-[#0f1626]"}`} key={p.id}>
                 <img src={p.image || images.logo} alt={p.title} className="h-16 w-16 shrink-0 rounded-lg object-cover" />
                 <div className="min-w-0 grow">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate text-sm font-black text-[#0f172a]">{p.title}</p>
-                    {p.badge && <span className="rounded bg-[#e0eefb] px-2 py-0.5 text-[9px] font-black text-[#0f4c81]">{p.badge}</span>}
-                    <span className={`rounded-full border px-2 py-0.5 text-[9px] font-black ${published ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-amber-200 bg-amber-50 text-amber-700"}`}>{published ? "LIVE" : "DRAFT"}</span>
+                    <p className="truncate text-sm font-black text-[#f1f5f9]">{p.title}</p>
+                    {p.badge && <span className="rounded bg-[#16240f] px-2 py-0.5 text-[9px] font-black text-[#65a30d]">{p.badge}</span>}
+                    <span className={`rounded-full border px-2 py-0.5 text-[9px] font-black ${published ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-amber-500/30 bg-amber-500/10 text-amber-400"}`}>{published ? "LIVE" : "DRAFT"}</span>
                   </div>
-                  <p className="mt-1 text-sm font-black text-[#0f4c81]">{formatINR(p.price)}</p>
-                  <p className="mt-1 text-[10px] text-[#64748b]">{p.features.length} features · Category {p.categorySlug} · Order {p.sortOrder ?? 0}</p>
+                  <p className="mt-1 text-sm font-black text-[#65a30d]">{formatINR(p.price)}</p>
+                  <p className="mt-1 text-[10px] text-slate-400">{p.features.length} features · Category {p.categorySlug} · Order {p.sortOrder ?? 0}</p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     <Action onClick={() => startEdit(p)} label="Edit" icon={FiEdit3} />
                     <Action onClick={() => void togglePublish(p)} label={published ? "Unpublish" : "Publish"} icon={FiSettings} />
                     <Action onClick={() => remove("product", p.id)} label="Delete" icon={FiTrash2} danger />
-                    <a href={categoryHref(p.categorySlug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#dbe2ec] px-2 py-1 text-[9px] font-black text-[#0f4c81]">
+                    <a href={categoryHref(p.categorySlug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#1c2536] px-2 py-1 text-[9px] font-black text-[#65a30d]">
                       <FiExternalLink /> VIEW
                     </a>
                   </div>
@@ -1077,48 +1077,48 @@ function PagesManager({ pages, create, update, remove }: { pages: StorePage[]; c
 
   return (
     <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
-      <section className="h-fit rounded-xl border border-[#e5e8ef] bg-white p-5">
+      <section className="h-fit rounded-xl border border-[#1c2536] bg-[#0b101d] p-5">
         <PanelTitle icon={editingId ? FiEdit3 : FiPlus} title={editingId ? "Edit Page" : "Create Page"} copy="Pages get their own clean route at /pages/<slug>. They never appear as a product category." />
         <div className="mt-5 grid gap-3">
           <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value, slug: editingId ? form.slug : normalizeSlug(e.target.value) })} placeholder="Page title (example: Delivery Policy)" className="admin-input" />
           <input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="URL slug (example: delivery-policy)" className="admin-input" />
-          <div className="rounded-lg border border-[#cfe3f7] bg-[#f3f8fe] px-3 py-2 font-mono text-[11px] font-bold text-[#0f4c81]">/pages/{normalizeSlug(form.slug || form.title) || "page-slug"}</div>
+          <div className="rounded-lg border border-[#16240f] bg-[#0f1626] px-3 py-2 font-mono text-[11px] font-bold text-[#65a30d]">/pages/{normalizeSlug(form.slug || form.title) || "page-slug"}</div>
           <ImageInput value={form.image} onChange={(image) => setForm({ ...form, image })} label="PAGE HEADER IMAGE (OPTIONAL)" />
           <textarea value={form.content} onChange={(e) => setForm({ ...form, content: e.target.value })} placeholder="Page content — separate paragraphs with a blank line" rows={8} className="admin-input resize-none py-3" style={{ height: "auto" }} />
           <input value={form.sortOrder} onChange={(e) => setForm({ ...form, sortOrder: e.target.value })} type="number" placeholder="Navigation order" className="admin-input" />
-          <label className="flex items-center gap-2 rounded-lg border border-[#dbe2ec] bg-[#f8fafc] px-3 py-2 text-xs font-bold text-[#334155]">
-            <input type="checkbox" checked={form.showInNav} onChange={(e) => setForm({ ...form, showInNav: e.target.checked })} className="accent-[#0f4c81]" />
+          <label className="flex items-center gap-2 rounded-lg border border-[#1c2536] bg-[#0f1626] px-3 py-2 text-xs font-bold text-[#cbd5e1]">
+            <input type="checkbox" checked={form.showInNav} onChange={(e) => setForm({ ...form, showInNav: e.target.checked })} className="accent-[#65a30d]" />
             Show this page in the store header and footer
           </label>
-          <label className="flex items-center gap-2 rounded-lg border border-[#dbe2ec] bg-[#f8fafc] px-3 py-2 text-xs font-bold text-[#334155]">
-            <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#0f4c81]" />
+          <label className="flex items-center gap-2 rounded-lg border border-[#1c2536] bg-[#0f1626] px-3 py-2 text-xs font-bold text-[#cbd5e1]">
+            <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#65a30d]" />
             Publish this page
           </label>
           <button onClick={submit} disabled={!form.title.trim()} className="admin-primary disabled:opacity-50">{editingId ? <FiEdit3 /> : <FiPlus />} {editingId ? "SAVE PAGE" : "CREATE PAGE"}</button>
-          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-black tracking-[.12em] text-[#64748b] hover:text-[#0f172a]">CANCEL EDITING</button>}
+          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-xl border border-[#e5e8ef] bg-white">
+      <section className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]">
         <ListHeader title="Website Pages" count={pages.length} />
-        <div className="divide-y divide-[#e5e8ef]">
+        <div className="divide-y divide-[#1c2536]">
           {pages.length ? pages.map((page) => {
             const published = page.isPublished ?? page.isActive !== false;
             return (
-              <div className={`flex gap-3 p-4 ${published ? "" : "bg-[#f8fafc]"}`} key={page.id}>
+              <div className={`flex gap-3 p-4 ${published ? "" : "bg-[#0f1626]"}`} key={page.id}>
                 <div className="min-w-0 grow">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate text-sm font-black text-[#0f172a]">{page.title}</p>
-                    <span className={`rounded-full border px-2 py-0.5 text-[9px] font-black ${published ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-amber-200 bg-amber-50 text-amber-700"}`}>{published ? "LIVE" : "DRAFT"}</span>
-                    {page.showInNav && <span className="rounded-full border border-[#cfe3f7] bg-[#f3f8fe] px-2 py-0.5 text-[9px] font-black text-[#0f4c81]">IN NAV</span>}
+                    <p className="truncate text-sm font-black text-[#f1f5f9]">{page.title}</p>
+                    <span className={`rounded-full border px-2 py-0.5 text-[9px] font-black ${published ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-amber-500/30 bg-amber-500/10 text-amber-400"}`}>{published ? "LIVE" : "DRAFT"}</span>
+                    {page.showInNav && <span className="rounded-full border border-[#16240f] bg-[#0f1626] px-2 py-0.5 text-[9px] font-black text-[#65a30d]">IN NAV</span>}
                   </div>
-                  <p className="mt-1 font-mono text-xs text-[#0f4c81]">{pageHref(page.slug)}</p>
-                  <p className="mt-1 line-clamp-2 text-xs text-[#64748b]">{page.content || "No content yet."}</p>
+                  <p className="mt-1 font-mono text-xs text-[#65a30d]">{pageHref(page.slug)}</p>
+                  <p className="mt-1 line-clamp-2 text-xs text-slate-400">{page.content || "No content yet."}</p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     <Action onClick={() => startEdit(page)} label="Edit" icon={FiEdit3} />
                     <Action onClick={() => void togglePublish(page)} label={published ? "Unpublish" : "Publish"} icon={FiSettings} />
                     <Action onClick={() => remove("page", page.id)} label="Delete" icon={FiTrash2} danger />
-                    <a href={pageHref(page.slug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#dbe2ec] px-2 py-1 text-[9px] font-black text-[#0f4c81]">
+                    <a href={pageHref(page.slug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#1c2536] px-2 py-1 text-[9px] font-black text-[#65a30d]">
                       <FiExternalLink /> VIEW
                     </a>
                   </div>
@@ -1145,30 +1145,30 @@ function UcManager({ packs, create, update, remove }: { packs: UcPackageItem[]; 
 
   return (
     <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
-      <section className="h-fit rounded-xl border border-[#e5e8ef] bg-white p-5">
+      <section className="h-fit rounded-xl border border-[#1c2536] bg-[#0b101d] p-5">
         <PanelTitle icon={editingId ? FiEdit3 : FiPlus} title={editingId ? "Edit UC package" : "Add UC package"} copy="A published package becomes visible in the UC store immediately." />
         <div className="mt-5 grid gap-3">
           <input value={form.ucAmount} onChange={(e) => setForm({ ...form, ucAmount: e.target.value })} type="number" placeholder="UC quantity" className="admin-input" />
           <input value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} type="number" placeholder="Price in INR" className="admin-input" />
           <input value={form.bonusLabel} onChange={(e) => setForm({ ...form, bonusLabel: e.target.value })} placeholder="Badge label (e.g. BEST VALUE)" className="admin-input" />
-          <label className="flex items-center gap-2 rounded-lg border border-[#dbe2ec] bg-[#f8fafc] px-3 py-2 text-xs font-bold text-[#334155]">
-            <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#0f4c81]" />
+          <label className="flex items-center gap-2 rounded-lg border border-[#1c2536] bg-[#0f1626] px-3 py-2 text-xs font-bold text-[#cbd5e1]">
+            <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#65a30d]" />
             Publish on the live storefront
           </label>
           <button onClick={submit} className="admin-primary">{editingId ? <FiEdit3 /> : <FiPlus />} {editingId ? "SAVE CHANGES" : "ADD UC PACKAGE"}</button>
-          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-black tracking-[.12em] text-[#64748b] hover:text-[#0f172a]">CANCEL EDITING</button>}
+          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
         </div>
       </section>
-      <section className="overflow-hidden rounded-xl border border-[#e5e8ef] bg-white">
+      <section className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]">
         <ListHeader title="UC packages" count={packs.length} />
-        <div className="divide-y divide-[#e5e8ef]">
+        <div className="divide-y divide-[#1c2536]">
           {packs.length ? packs.map((p) => {
             const published = p.isPublished ?? p.isActive !== false;
             return (
-              <div className={`flex flex-wrap items-center justify-between gap-3 p-4 ${published ? "" : "bg-[#f8fafc]"}`} key={p.id}>
+              <div className={`flex flex-wrap items-center justify-between gap-3 p-4 ${published ? "" : "bg-[#0f1626]"}`} key={p.id}>
                 <div>
-                  <p className="text-sm font-black text-[#0f172a]">{p.ucAmount.toLocaleString("en-IN")} UC</p>
-                  <p className="mt-1 text-xs font-bold text-[#0f4c81]">{formatINR(p.price)} · {p.bonusLabel ?? "STANDARD"} · {published ? "LIVE" : "DRAFT"}</p>
+                  <p className="text-sm font-black text-[#f1f5f9]">{p.ucAmount.toLocaleString("en-IN")} UC</p>
+                  <p className="mt-1 text-xs font-bold text-[#65a30d]">{formatINR(p.price)} · {p.bonusLabel ?? "STANDARD"} · {published ? "LIVE" : "DRAFT"}</p>
                 </div>
                 <div className="flex gap-2">
                   <Action onClick={() => {
@@ -1194,7 +1194,7 @@ function CouponManager({ coupons, create, update, remove }: { coupons: Coupon[];
     const ok = await create("coupon", { ...form, discountValue: Number(form.discountValue), usageLimit: form.usageLimit ? Number(form.usageLimit) : null });
     if (ok) setForm(empty);
   };
-  return <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]"><section className="h-fit rounded-xl border border-[#e5e8ef] bg-white p-5"><PanelTitle icon={FiGift} title="Create coupon" copy="Users can apply coupon codes on the checkout page." /><div className="mt-5 grid gap-3"><input value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} placeholder="Coupon code" className="admin-input" /><div className="grid grid-cols-2 gap-3"><input value={form.discountValue} onChange={(e) => setForm({ ...form, discountValue: e.target.value })} type="number" placeholder="Discount" className="admin-input" /><select value={form.discountType} onChange={(e) => setForm({ ...form, discountType: e.target.value })} className="admin-input"><option value="percent">Percent %</option><option value="flat">Flat INR</option></select></div><input value={form.usageLimit} onChange={(e) => setForm({ ...form, usageLimit: e.target.value })} type="number" placeholder="Usage limit (optional)" className="admin-input" /><input value={form.expiresAt} onChange={(e) => setForm({ ...form, expiresAt: e.target.value })} type="date" className="admin-input" /><button onClick={add} className="admin-primary"><FiPlus /> CREATE COUPON</button></div></section><section className="overflow-hidden rounded-xl border border-[#e5e8ef] bg-white"><ListHeader title="Active coupons" count={coupons.length} /><div className="divide-y divide-[#e5e8ef]">{coupons.length ? coupons.map((c) => <div className="flex flex-wrap items-center justify-between gap-3 p-4" key={c.id}><div><p className="font-mono text-sm font-black text-[#0f4c81]">{c.code}</p><p className="mt-1 text-xs text-[#64748b]">{c.discountValue}{c.discountType === "percent" ? "%" : " INR"} off · {c.usageCount}/{c.usageLimit ?? "∞"} used · {c.expiresAt ? `expires ${new Date(c.expiresAt).toLocaleDateString("en-IN")}` : "no expiry"} · {c.isActive ? "Enabled" : "Disabled"}</p></div><div className="flex gap-2"><Action onClick={() => update("coupon", c.id, { discountType: c.discountType, discountValue: c.discountValue, usageLimit: c.usageLimit, expiresAt: c.expiresAt, isActive: !c.isActive })} label={c.isActive ? "Disable" : "Enable"} icon={FiSettings} /><Action onClick={() => remove("coupon", c.id)} label="Delete" icon={FiTrash2} danger /></div></div>) : <Empty text="No promotion coupons created." />}</div></section></div>;
+  return <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]"><section className="h-fit rounded-xl border border-[#1c2536] bg-[#0b101d] p-5"><PanelTitle icon={FiGift} title="Create coupon" copy="Users can apply coupon codes on the checkout page." /><div className="mt-5 grid gap-3"><input value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} placeholder="Coupon code" className="admin-input" /><div className="grid grid-cols-2 gap-3"><input value={form.discountValue} onChange={(e) => setForm({ ...form, discountValue: e.target.value })} type="number" placeholder="Discount" className="admin-input" /><select value={form.discountType} onChange={(e) => setForm({ ...form, discountType: e.target.value })} className="admin-input"><option value="percent">Percent %</option><option value="flat">Flat INR</option></select></div><input value={form.usageLimit} onChange={(e) => setForm({ ...form, usageLimit: e.target.value })} type="number" placeholder="Usage limit (optional)" className="admin-input" /><input value={form.expiresAt} onChange={(e) => setForm({ ...form, expiresAt: e.target.value })} type="date" className="admin-input" /><button onClick={add} className="admin-primary"><FiPlus /> CREATE COUPON</button></div></section><section className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]"><ListHeader title="Active coupons" count={coupons.length} /><div className="divide-y divide-[#1c2536]">{coupons.length ? coupons.map((c) => <div className="flex flex-wrap items-center justify-between gap-3 p-4" key={c.id}><div><p className="font-mono text-sm font-black text-[#65a30d]">{c.code}</p><p className="mt-1 text-xs text-slate-400">{c.discountValue}{c.discountType === "percent" ? "%" : " INR"} off · {c.usageCount}/{c.usageLimit ?? "∞"} used · {c.expiresAt ? `expires ${new Date(c.expiresAt).toLocaleDateString("en-IN")}` : "no expiry"} · {c.isActive ? "Enabled" : "Disabled"}</p></div><div className="flex gap-2"><Action onClick={() => update("coupon", c.id, { discountType: c.discountType, discountValue: c.discountValue, usageLimit: c.usageLimit, expiresAt: c.expiresAt, isActive: !c.isActive })} label={c.isActive ? "Disable" : "Enable"} icon={FiSettings} /><Action onClick={() => remove("coupon", c.id)} label="Delete" icon={FiTrash2} danger /></div></div>) : <Empty text="No promotion coupons created." />}</div></section></div>;
 }
 
 const ORDER_STATUSES = ["awaiting_contact", "payment_review", "payment_confirmed", "delivered", "cancelled"];
@@ -1235,18 +1235,18 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
 
   return (
     <>
-      <section className="overflow-hidden rounded-xl border border-[#e5e8ef] bg-white">
-        <div className="flex items-center justify-between border-b border-[#e5e8ef] p-5">
+      <section className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]">
+        <div className="flex items-center justify-between border-b border-[#1c2536] p-5">
           <div>
-            <h2 className="font-black text-[#0f172a]">Order requests</h2>
-            <p className="mt-1 text-xs text-[#64748b]">Full order details with player identity, buyer IP trace & payment proof.</p>
+            <h2 className="font-black text-[#f1f5f9]">Order requests</h2>
+            <p className="mt-1 text-xs text-slate-400">Full order details with player identity, buyer IP trace & payment proof.</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="rounded bg-[#f1f5fb] px-2 py-1 text-[10px] font-bold text-[#64748b]">{orders.length} ITEMS</span>
+            <span className="rounded bg-[#0f1626] px-2 py-1 text-[10px] font-bold text-slate-400">{orders.length} ITEMS</span>
             {canDelete ? (
-              <button disabled={!selected.length} onClick={deleteSelected} className="rounded border border-red-200 px-3 py-2 text-[10px] font-black text-red-600 transition-colors hover:bg-red-50 disabled:opacity-40">DELETE SELECTED ({selected.length})</button>
+              <button disabled={!selected.length} onClick={deleteSelected} className="rounded border border-red-500/30 px-3 py-2 text-[10px] font-black text-red-400 transition-colors hover:bg-red-500/10 disabled:opacity-40">DELETE SELECTED ({selected.length})</button>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded border border-[#dbe2ec] px-3 py-2 text-[9px] font-black text-[#94a3b8]" title="Only the owner can delete orders">
+              <span className="inline-flex items-center gap-1 rounded border border-[#1c2536] px-3 py-2 text-[9px] font-black text-slate-500" title="Only the owner can delete orders">
                 <FiLock /> DELETE: OWNER ONLY
               </span>
             )}
@@ -1255,7 +1255,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
         {orders.length ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1360px] text-left">
-              <thead className="bg-[#f8fafc] text-[9px] font-black tracking-[.13em] text-[#64748b]">
+              <thead className="bg-[#0f1626] text-[9px] font-black tracking-[.13em] text-slate-400">
                 <tr>
                   {canDelete && <th className="p-4"><input type="checkbox" checked={allSelected} onChange={toggleAll} /></th>}
                   <th className="p-4">REFERENCE</th>
@@ -1269,53 +1269,53 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
                   <th className="p-4">STATUS</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e5e8ef]">
+              <tbody className="divide-y divide-[#1c2536]">
                 {orders.map((o) => (
-                  <tr key={o.id} className={`text-xs transition-colors ${selected.includes(o.id) ? 'bg-[#e0eefb]' : 'hover:bg-[#f8fafc]'}`}>
+                  <tr key={o.id} className={`text-xs transition-colors ${selected.includes(o.id) ? 'bg-[#16240f]' : 'hover:bg-[#0f1626]'}`}>
                     {canDelete && <td className="p-4"><input type="checkbox" checked={selected.includes(o.id)} onChange={() => toggle(o.id)} /></td>}
-                    <td className="p-4 font-mono font-bold text-[#0f4c81]">{o.orderCode}</td>
-                    <td className="p-4 text-[#64748b]">
-                      <p className="font-bold text-[#0f172a]">{dateTime(o.createdAt)}</p>
+                    <td className="p-4 font-mono font-bold text-[#65a30d]">{o.orderCode}</td>
+                    <td className="p-4 text-slate-400">
+                      <p className="font-bold text-[#f1f5f9]">{dateTime(o.createdAt)}</p>
                       {o.paidAt && <p className="mt-1 text-[10px] text-[#0e9f6e]">Paid: {dateTime(o.paidAt)}</p>}
                     </td>
-                    <td className="p-4"><p className="font-bold text-[#0f172a]">{o.customerName}</p><p className="mt-1 text-[#64748b]">{o.customerWhatsapp}</p></td>
-                    <td className="max-w-[220px] p-4 text-[#64748b]">{o.productName}{o.couponCode && <p className="mt-1 text-[#0f4c81]">Coupon: {o.couponCode}</p>}</td>
+                    <td className="p-4"><p className="font-bold text-[#f1f5f9]">{o.customerName}</p><p className="mt-1 text-slate-400">{o.customerWhatsapp}</p></td>
+                    <td className="max-w-[220px] p-4 text-slate-400">{o.productName}{o.couponCode && <p className="mt-1 text-[#65a30d]">Coupon: {o.couponCode}</p>}</td>
                     <td className="p-4">
                       {o.playerUid ? (
                         <div>
-                          <span className="rounded bg-[#e0eefb] px-2 py-1 font-mono font-black text-[#0f4c81]">{o.playerUid}</span>
+                          <span className="rounded bg-[#16240f] px-2 py-1 font-mono font-black text-[#65a30d]">{o.playerUid}</span>
                           {o.playerName && <p className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-black text-[#0e9f6e]"><FiUser /> {o.playerName}</p>}
                         </div>
-                      ) : <span className="text-[#94a3b8]">—</span>}
+                      ) : <span className="text-slate-500">—</span>}
                     </td>
                     <td className="max-w-[190px] p-4">
                       {o.buyerIp ? (
                         <div>
-                          <p className="font-mono font-bold text-[#0f172a]">{o.buyerIp}</p>
-                          <p className="mt-1 inline-flex items-center gap-1 text-[10px] text-[#64748b]"><FiMapPin className="shrink-0 text-[#0f4c81]" /> {location(o) || "Location unavailable"}</p>
+                          <p className="font-mono font-bold text-[#f1f5f9]">{o.buyerIp}</p>
+                          <p className="mt-1 inline-flex items-center gap-1 text-[10px] text-slate-400"><FiMapPin className="shrink-0 text-[#65a30d]" /> {location(o) || "Location unavailable"}</p>
                         </div>
-                      ) : <span className="text-[#94a3b8]">—</span>}
+                      ) : <span className="text-slate-500">—</span>}
                     </td>
-                    <td className="p-4 text-[#0f172a]"><p>Original: {formatINR(o.originalAmount ?? o.amount)}</p><p className="text-[#0f4c81]">Discount: {formatINR(o.discountAmount ?? 0)}</p><p className="font-black">Final: {formatINR(o.amount)}</p></td>
+                    <td className="p-4 text-[#f1f5f9]"><p>Original: {formatINR(o.originalAmount ?? o.amount)}</p><p className="text-[#65a30d]">Discount: {formatINR(o.discountAmount ?? 0)}</p><p className="font-black">Final: {formatINR(o.amount)}</p></td>
                     <td className="p-4">
                       {o.paymentScreenshot ? (
-                        <button onClick={() => setPreview(o)} className="group relative block overflow-hidden rounded-lg border border-[#dbe2ec] transition-transform hover:scale-105" title="Click to preview full screenshot">
+                        <button onClick={() => setPreview(o)} className="group relative block overflow-hidden rounded-lg border border-[#1c2536] transition-transform hover:scale-105" title="Click to preview full screenshot">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={o.paymentScreenshot} alt={`Payment proof ${o.orderCode}`} className="h-14 w-14 object-cover" />
-                          <span className="absolute inset-0 grid place-items-center bg-[#0f172a]/0 text-white opacity-0 transition-all group-hover:bg-[#0f172a]/40 group-hover:opacity-100"><FiEye /></span>
+                          <span className="absolute inset-0 grid place-items-center bg-white/[.07]/0 text-white opacity-0 transition-all group-hover:bg-white/[.07]/40 group-hover:opacity-100"><FiEye /></span>
                         </button>
-                      ) : <span className="rounded bg-[#f1f5fb] px-2 py-1 text-[9px] font-black text-[#94a3b8]">NO PROOF</span>}
+                      ) : <span className="rounded bg-[#0f1626] px-2 py-1 text-[9px] font-black text-slate-500">NO PROOF</span>}
                     </td>
                     <td className="p-4">
                       <div className="flex flex-col gap-2">
                         <select value={o.status} onChange={(e) => setStatus(o.id, e.target.value)} className="admin-input !h-9 w-44 text-[10px]">{ORDER_STATUSES.map((s) => <option key={s} value={s}>{s.replaceAll("_", " ").toUpperCase()}</option>)}</select>
                         {o.categorySlug === "accounts" && (
-                          <button onClick={() => openCredModal(o)} className="inline-flex items-center justify-center gap-1 rounded border border-[#0f4c81]/30 px-2 py-1 text-[9px] font-black text-[#0f4c81] transition-colors hover:bg-[#0f4c81] hover:text-white">
+                          <button onClick={() => openCredModal(o)} className="inline-flex items-center justify-center gap-1 rounded border border-[#65a30d]/30 px-2 py-1 text-[9px] font-black text-[#65a30d] transition-colors hover:bg-[#65a30d] hover:text-white">
                             <FiKey /> {o.status === "delivered" || o.status === "payment_confirmed" ? "EDIT ID/PASSWORD / OTP" : "SET CREDENTIALS + CONFIRM"}
                           </button>
                         )}
                         {o.status === "delivered" && (
-                          <button onClick={() => downloadInvoice(o, { upiId, whatsappNumber, whatsappEnabled })} className="inline-flex items-center justify-center gap-1 rounded border border-[#0f4c81]/30 px-2 py-1 text-[9px] font-black text-[#0f4c81] transition-colors hover:bg-[#0f4c81] hover:text-white" title="Generate & download invoice for this delivered order">
+                          <button onClick={() => downloadInvoice(o, { upiId, whatsappNumber, whatsappEnabled })} className="inline-flex items-center justify-center gap-1 rounded border border-[#65a30d]/30 px-2 py-1 text-[9px] font-black text-[#65a30d] transition-colors hover:bg-[#65a30d] hover:text-white" title="Generate & download invoice for this delivered order">
                             <FiDownload /> INVOICE
                           </button>
                         )}
@@ -1323,7 +1323,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
                           <button onClick={() => setStatus(o.id, "payment_confirmed")} className="rounded border border-[#0e9f6e]/30 px-2 py-1 text-[9px] font-black text-[#0e9f6e] transition-colors hover:bg-[#0e9f6e] hover:text-white">MARK CONFIRMED</button>
                         )}
                         {canDelete && (
-                          <button onClick={async () => { if (!confirm('Delete this order permanently?')) return; const r = await fetch('/api/orders', { method: 'DELETE', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: o.id }) }); if (r.ok) window.location.reload(); }} className="rounded border border-red-200 px-2 py-1 text-[9px] font-black text-red-600 transition-colors hover:bg-red-50">DELETE ORDER</button>
+                          <button onClick={async () => { if (!confirm('Delete this order permanently?')) return; const r = await fetch('/api/orders', { method: 'DELETE', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: o.id }) }); if (r.ok) window.location.reload(); }} className="rounded border border-red-500/30 px-2 py-1 text-[9px] font-black text-red-400 transition-colors hover:bg-red-500/10">DELETE ORDER</button>
                         )}
                       </div>
                     </td>
@@ -1337,25 +1337,25 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
 
       {preview?.paymentScreenshot && (
         <div className="modal-overlay fixed inset-0 z-[80] grid place-items-center bg-black/70 p-4 backdrop-blur-sm" onClick={() => setPreview(null)}>
-          <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-2xl overflow-hidden rounded-2xl border border-[#dbe2ec] bg-white shadow-[0_30px_80px_rgba(15,40,70,.35)]">
-            <div className="flex items-center justify-between border-b border-[#e5e8ef] px-5 py-4">
+          <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-2xl overflow-hidden rounded-2xl border border-[#1c2536] bg-[#0b101d] shadow-[0_30px_80px_rgba(0,0,0,.35)]">
+            <div className="flex items-center justify-between border-b border-[#1c2536] px-5 py-4">
               <div>
-                <p className="text-[10px] font-black tracking-[.14em] text-[#0f4c81]">PAYMENT SCREENSHOT</p>
-                <p className="mt-0.5 font-mono text-sm font-black text-[#0f172a]">{preview.orderCode} · {formatINR(preview.amount)}</p>
+                <p className="text-[10px] font-black tracking-[.14em] text-[#65a30d]">PAYMENT SCREENSHOT</p>
+                <p className="mt-0.5 font-mono text-sm font-black text-[#f1f5f9]">{preview.orderCode} · {formatINR(preview.amount)}</p>
               </div>
               <div className="flex items-center gap-2">
-                <a href={preview.paymentScreenshot} download={`payment-${preview.orderCode}.jpg`} className="inline-flex items-center gap-1.5 rounded-lg border border-[#dbe2ec] px-3 py-2 text-[10px] font-black text-[#0f4c81] transition-colors hover:bg-[#f1f5fb]"><FiDownload /> DOWNLOAD</a>
-                <button onClick={() => setPreview(null)} aria-label="Close preview" className="grid h-9 w-9 place-items-center rounded-lg border border-[#dbe2ec] text-[#64748b] transition-colors hover:bg-[#f1f5fb] hover:text-[#0f172a]"><FiX /></button>
+                <a href={preview.paymentScreenshot} download={`payment-${preview.orderCode}.jpg`} className="inline-flex items-center gap-1.5 rounded-lg border border-[#1c2536] px-3 py-2 text-[10px] font-black text-[#65a30d] transition-colors hover:bg-[#0f1626]"><FiDownload /> DOWNLOAD</a>
+                <button onClick={() => setPreview(null)} aria-label="Close preview" className="grid h-9 w-9 place-items-center rounded-lg border border-[#1c2536] text-slate-400 transition-colors hover:bg-[#0f1626] hover:text-[#f1f5f9]"><FiX /></button>
               </div>
             </div>
-            <div className="max-h-[70vh] overflow-auto bg-[#f8fafc] p-4">
+            <div className="max-h-[70vh] overflow-auto bg-[#0f1626] p-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={preview.paymentScreenshot} alt={`Full payment proof for ${preview.orderCode}`} className="mx-auto max-h-[64vh] rounded-xl border border-[#e5e8ef] object-contain" />
+              <img src={preview.paymentScreenshot} alt={`Full payment proof for ${preview.orderCode}`} className="mx-auto max-h-[64vh] rounded-xl border border-[#1c2536] object-contain" />
             </div>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[#e5e8ef] px-5 py-3 text-[11px] text-[#64748b]">
-              <span><b className="text-[#0f172a]">{preview.customerName}</b> · {preview.customerWhatsapp}</span>
-              {preview.playerUid && <span>UID: <b className="font-mono text-[#0f4c81]">{preview.playerUid}</b>{preview.playerName ? ` (${preview.playerName})` : ""}</span>}
-              {preview.buyerIp && <span className="inline-flex items-center gap-1"><FiMapPin className="text-[#0f4c81]" /> {preview.buyerIp}{location(preview) ? ` · ${location(preview)}` : ""}</span>}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[#1c2536] px-5 py-3 text-[11px] text-slate-400">
+              <span><b className="text-[#f1f5f9]">{preview.customerName}</b> · {preview.customerWhatsapp}</span>
+              {preview.playerUid && <span>UID: <b className="font-mono text-[#65a30d]">{preview.playerUid}</b>{preview.playerName ? ` (${preview.playerName})` : ""}</span>}
+              {preview.buyerIp && <span className="inline-flex items-center gap-1"><FiMapPin className="text-[#65a30d]" /> {preview.buyerIp}{location(preview) ? ` · ${location(preview)}` : ""}</span>}
             </div>
           </div>
         </div>
@@ -1364,34 +1364,34 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
       {/* Deliver + set account credentials */}
       {credModal && (
         <div className="modal-overlay fixed inset-0 z-[90] grid place-items-center bg-black/60 p-4 backdrop-blur-sm" onClick={() => setCredModal(null)}>
-          <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-lg rounded-2xl border border-[#dbe2ec] bg-white p-6 shadow-[0_30px_80px_rgba(15,40,70,.3)]">
+          <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-lg rounded-2xl border border-[#1c2536] bg-[#0b101d] p-6 shadow-[0_30px_80px_rgba(0,0,0,.3)]">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-[10px] font-black tracking-[.14em] text-[#0f4c81]">ACCOUNT CREDENTIALS & OTP</p>
-                <p className="mt-1 font-mono text-sm font-black text-[#0f172a]">{credModal.orderCode}</p>
-                <p className="mt-1 text-xs text-[#64748b]">{credModal.productName}</p>
+                <p className="text-[10px] font-black tracking-[.14em] text-[#65a30d]">ACCOUNT CREDENTIALS & OTP</p>
+                <p className="mt-1 font-mono text-sm font-black text-[#f1f5f9]">{credModal.orderCode}</p>
+                <p className="mt-1 text-xs text-slate-400">{credModal.productName}</p>
               </div>
-              <button onClick={() => setCredModal(null)} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-lg border border-[#dbe2ec] text-[#64748b] transition-colors hover:bg-[#f1f5fb] hover:text-[#0f172a]"><FiX /></button>
+              <button onClick={() => setCredModal(null)} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-lg border border-[#1c2536] text-slate-400 transition-colors hover:bg-[#0f1626] hover:text-[#f1f5f9]"><FiX /></button>
             </div>
-            <p className="mt-4 rounded-lg border border-[#d9e4f0] bg-[#f3f8fe] px-3 py-2 text-[11px] leading-5 text-[#64748b]">
-              These credentials are revealed to the buyer together with their <b className="text-[#0f4c81]">automatically generated 6-digit OTP</b> once the order is marked <b className="text-[#0f4c81]">Payment Confirmed</b> or <b className="text-[#0f4c81]">Delivered</b>. You never need to type an OTP — confirming issues one, and approving a &quot;Get New OTP&quot; request in <b className="text-[#0f4c81]">Account Orders</b> issues a fresh one.
+            <p className="mt-4 rounded-lg border border-[#1c2536] bg-[#0f1626] px-3 py-2 text-[11px] leading-5 text-slate-400">
+              These credentials are revealed to the buyer together with their <b className="text-[#65a30d]">automatically generated 6-digit OTP</b> once the order is marked <b className="text-[#65a30d]">Payment Confirmed</b> or <b className="text-[#65a30d]">Delivered</b>. You never need to type an OTP — confirming issues one, and approving a &quot;Get New OTP&quot; request in <b className="text-[#65a30d]">Account Orders</b> issues a fresh one.
             </p>
             <div className="mt-5 grid gap-3">
-              <label className="grid gap-2 text-[10px] font-black tracking-[.12em] text-[#64748b]">ACCOUNT LOGIN TYPE
+              <label className="grid gap-2 text-[10px] font-black tracking-[.12em] text-slate-400">ACCOUNT LOGIN TYPE
                 <input value={credForm.accountLoginType} onChange={(e) => setCredForm({ ...credForm, accountLoginType: e.target.value })} placeholder="FACEBOOK / GOOGLE / PLAYER ID" className="admin-input" />
               </label>
-              <label className="grid gap-2 text-[10px] font-black tracking-[.12em] text-[#64748b]">MAIL
+              <label className="grid gap-2 text-[10px] font-black tracking-[.12em] text-slate-400">MAIL
                 <input value={credForm.accountEmail} onChange={(e) => setCredForm({ ...credForm, accountEmail: e.target.value })} placeholder="Account ID or email" className="admin-input" />
               </label>
-              <label className="grid gap-2 text-[10px] font-black tracking-[.12em] text-[#64748b]">PASSWORD
+              <label className="grid gap-2 text-[10px] font-black tracking-[.12em] text-slate-400">PASSWORD
                 <input value={credForm.accountPassword} onChange={(e) => setCredForm({ ...credForm, accountPassword: e.target.value })} placeholder="account password" className="admin-input" />
               </label>
-              <div className="rounded-lg border border-[#d9e4f0] bg-[#f3f8fe] p-3">
-                <p className="text-[10px] font-black tracking-[.12em] text-[#0f4c81]">CURRENT ACTIVE OTP (AUTO-GENERATED)</p>
-                <p className="mt-1 font-mono text-xl font-black tracking-[.24em] text-[#0f172a]">
+              <div className="rounded-lg border border-[#1c2536] bg-[#0f1626] p-3">
+                <p className="text-[10px] font-black tracking-[.12em] text-[#65a30d]">CURRENT ACTIVE OTP (AUTO-GENERATED)</p>
+                <p className="mt-1 font-mono text-xl font-black tracking-[.24em] text-[#f1f5f9]">
                   {credModal.otpCode ?? "—"}
                 </p>
-                <p className="mt-1 text-[10px] leading-4 text-[#64748b]">
+                <p className="mt-1 text-[10px] leading-4 text-slate-400">
                   {credModal.otpCode
                     ? "Issued by the server. Use Account Orders to approve a new-OTP request."
                     : "Saving as Payment Confirmed / Delivered issues a fresh 6-digit code automatically."}
@@ -1401,7 +1401,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
             <div className="mt-5 flex flex-wrap gap-2">
               <button onClick={() => { deliver(credModal.id, credForm); setCredModal(null); }} className="admin-primary flex-[1.2]"><FiKey /> CONFIRM & SAVE</button>
               <button onClick={() => { deliver(credModal.id, credForm, "delivered"); setCredModal(null); }} className="rounded-xl border border-[#0e9f6e]/40 px-4 py-3 text-[10px] font-black text-[#0e9f6e] transition-colors hover:bg-[#0e9f6e] hover:text-white">MARK DELIVERED</button>
-              <button onClick={() => { updateCreds(credModal.id, credForm); setCredModal(null); }} className="rounded-xl border border-[#dbe2ec] px-4 py-3 text-[10px] font-black text-[#64748b] transition-colors hover:bg-[#f1f5fb] hover:text-[#0f172a]">SAVE ONLY (no status)</button>
+              <button onClick={() => { updateCreds(credModal.id, credForm); setCredModal(null); }} className="rounded-xl border border-[#1c2536] px-4 py-3 text-[10px] font-black text-slate-400 transition-colors hover:bg-[#0f1626] hover:text-[#f1f5f9]">SAVE ONLY (no status)</button>
             </div>
           </div>
         </div>
@@ -1413,7 +1413,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
 function MessagePanel({ messages, refresh }: { messages: Message[]; refresh: () => void }) {
   const { whatsappEnabled } = useStoreSettings();
   const read = async (id: string) => { await fetch("/api/admin/management", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messageId: id, markRead: true }) }); refresh(); };
-  return <section className="overflow-hidden rounded-xl border border-[#e5e8ef] bg-white"><ListHeader title="Customer inbox" count={messages.length} /><div className="divide-y divide-[#e5e8ef]">{messages.length ? messages.map((m) => <article key={m.id} className={`p-5 ${!m.isRead ? "bg-[#f1f5fb]" : ""}`}><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-sm font-black text-[#0f172a]">{m.name} <span className="ml-2 text-xs font-medium text-[#64748b]">{m.whatsapp}</span></p><p className="mt-3 max-w-2xl text-sm leading-6 text-[#64748b]">{m.message}</p></div><div className="flex items-center gap-3">{whatsappEnabled && <a href={`https://wa.me/91${m.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="text-[#0f4c81]" title="Reply on WhatsApp"><FaWhatsapp /></a>}{!m.isRead && <button onClick={() => read(m.id)} className="rounded border border-[#dbe2ec] px-2 py-1 text-[9px] font-black text-[#64748b]">MARK READ</button>}</div></div></article>) : <Empty text="The customer inbox is clear." />}</div></section>;
+  return <section className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]"><ListHeader title="Customer inbox" count={messages.length} /><div className="divide-y divide-[#1c2536]">{messages.length ? messages.map((m) => <article key={m.id} className={`p-5 ${!m.isRead ? "bg-[#0f1626]" : ""}`}><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-sm font-black text-[#f1f5f9]">{m.name} <span className="ml-2 text-xs font-medium text-slate-400">{m.whatsapp}</span></p><p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">{m.message}</p></div><div className="flex items-center gap-3">{whatsappEnabled && <a href={`https://wa.me/91${m.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="text-[#65a30d]" title="Reply on WhatsApp"><FaWhatsapp /></a>}{!m.isRead && <button onClick={() => read(m.id)} className="rounded border border-[#1c2536] px-2 py-1 text-[9px] font-black text-slate-400">MARK READ</button>}</div></div></article>) : <Empty text="The customer inbox is clear." />}</div></section>;
 }
 
 function SitePanel({ settings, save }: { settings: SettingRow[]; save: (k: string, v: unknown) => void }) {
@@ -1437,61 +1437,61 @@ function SitePanel({ settings, save }: { settings: SettingRow[]; save: (k: strin
   const upiPreview = `upi://pay?pa=${encodeURIComponent(upiId || "battlegroundstore@upi")}&pn=${encodeURIComponent("Battleground Mobile India Store")}&am=100&cu=INR`;
   const qrPreview = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiPreview)}`;
   return <div className="grid gap-5 xl:grid-cols-2">
-    <section className="rounded-xl border border-[#e5e8ef] bg-white p-6"><PanelTitle icon={FiLayout} title="Homepage & contact" copy="Public headline, WhatsApp channel & socials. Change reflects instantly on site." />
+    <section className="rounded-xl border border-[#1c2536] bg-[#0b101d] p-6"><PanelTitle icon={FiLayout} title="Homepage & contact" copy="Public headline, WhatsApp channel & socials. Change reflects instantly on site." />
 <div className="mt-5 grid gap-3"><input value={hero} onChange={(e) => setHero(e.target.value)} className="admin-input" placeholder="Homepage headline" />
-<label className="flex items-center justify-between rounded-lg border border-[#e5e8ef] bg-[#f8fafc] p-4 cursor-pointer"><span><span className="block text-sm font-black text-[#0f172a]">WhatsApp contact channel</span><span className="mt-1 block text-xs text-[#64748b]">While OFF, every WhatsApp button, icon & link stays hidden site-wide (session / QR connection toggle).</span></span><input checked={whatsappEnabled} onChange={(e) => { setWhatsappEnabled(e.target.checked); save("whatsapp_enabled", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[#16a34a] cursor-pointer" /></label>
+<label className="flex items-center justify-between rounded-lg border border-[#1c2536] bg-[#0f1626] p-4 cursor-pointer"><span><span className="block text-sm font-black text-[#f1f5f9]">WhatsApp contact channel</span><span className="mt-1 block text-xs text-slate-400">While OFF, every WhatsApp button, icon & link stays hidden site-wide (session / QR connection toggle).</span></span><input checked={whatsappEnabled} onChange={(e) => { setWhatsappEnabled(e.target.checked); save("whatsapp_enabled", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[#16a34a] cursor-pointer" /></label>
 <input value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className="admin-input" placeholder="WhatsApp number (10-digit)" disabled={!whatsappEnabled} /><ImageInput value={logo} onChange={setLogo} label="SITE LOGO (header + footer) — PNG transparency supported" placeholder="Logo URL or upload a PNG/JPG logo" transparent square maxDimension={512} /><input value={instagram} onChange={(e) => setInstagram(e.target.value)} className="admin-input" placeholder="Instagram URL" /><input value={youtube} onChange={(e) => setYoutube(e.target.value)} className="admin-input" placeholder="YouTube URL" /><button onClick={() => { save("homepage_headline", hero); save("whatsapp_number", whatsapp); save("logo_url", logo); save("instagram_url", instagram); save("youtube_url", youtube); }} className="admin-primary"><FiSettings /> SAVE PUBLIC SETTINGS</button></div></section>
-    <section className="rounded-xl border border-[#e5e8ef] bg-white p-6">
+    <section className="rounded-xl border border-[#1c2536] bg-[#0b101d] p-6">
       <PanelTitle icon={FiStar} title="Browser favicon (separate from logo)" copy="Tab icon alag image se set hota hai — logo se independent. Square PNG (512x512 ya 256x256) best rehta hai, transparency bhi support hai." />
       <div className="mt-5 grid gap-3">
         <ImageInput value={favicon} onChange={setFavicon} label="FAVICON IMAGE (PNG / JPG / SVG)" placeholder="Favicon URL or upload a PNG" transparent square maxDimension={256} />
-        <div className="flex items-center gap-3 rounded-lg border border-[#e5e8ef] bg-[#f8fafc] p-3">
+        <div className="flex items-center gap-3 rounded-lg border border-[#1c2536] bg-[#0f1626] p-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={favicon || "/api/favicon"} alt="Favicon preview" className="h-8 w-8 rounded border border-[#e5e8ef] bg-white object-contain p-0.5" />
-          <p className="text-[11px] leading-4 text-[#64748b]">
+          <img src={favicon || "/api/favicon"} alt="Favicon preview" className="h-8 w-8 rounded border border-[#1c2536] bg-[#0b101d] object-contain p-0.5" />
+          <p className="text-[11px] leading-4 text-slate-400">
             {favicon ? "Yeh image browser tab me dikhegi." : "Abhi koi alag favicon set nahi hai — fallback me site logo use ho raha hai."}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button onClick={() => save("favicon_url", favicon)} className="admin-primary"><FiSettings /> SAVE FAVICON</button>
-          {favicon && <button onClick={() => { setFavicon(""); save("favicon_url", ""); }} className="rounded-lg border border-[#dbe2ec] px-4 py-3 text-[10px] font-black text-[#64748b] hover:text-[#0f172a]">RESET TO LOGO</button>}
+          {favicon && <button onClick={() => { setFavicon(""); save("favicon_url", ""); }} className="rounded-lg border border-[#1c2536] px-4 py-3 text-[10px] font-black text-slate-400 hover:text-[#f1f5f9]">RESET TO LOGO</button>}
         </div>
-        <p className="text-[10px] leading-4 text-[#94a3b8]">Tip: favicon update karne ke baad browser tab ko hard-refresh karein (Ctrl+Shift+R) — browsers icon 5 min cache karte hain.</p>
+        <p className="text-[10px] leading-4 text-slate-500">Tip: favicon update karne ke baad browser tab ko hard-refresh karein (Ctrl+Shift+R) — browsers icon 5 min cache karte hain.</p>
       </div>
     </section>
-    <section className="rounded-xl border border-[#e5e8ef] bg-white p-6"><PanelTitle icon={FiImage} title="Featured Drop (hero card)" copy="Homepage hero image ke upar wala badge — label, title aur image yahi se change hote hain." /><div className="mt-5 grid gap-3"><label className="grid gap-2 text-[10px] font-black tracking-wide text-[#64748b]">SMALL LABEL <span className="font-normal normal-case tracking-normal text-[#94a3b8]">(default: FEATURED DROP)</span><input value={featuredLabel} onChange={(e) => setFeaturedLabel(e.target.value)} className="admin-input" placeholder="FEATURED DROP" /></label><label className="grid gap-2 text-[10px] font-black tracking-wide text-[#64748b]">BIG TITLE <span className="font-normal normal-case tracking-normal text-[#94a3b8]">(default: ELITE INVENTORY)</span><input value={featuredTitle} onChange={(e) => setFeaturedTitle(e.target.value)} className="admin-input" placeholder="ELITE INVENTORY" /></label><ImageInput value={featuredImage} onChange={setFeaturedImage} label="HERO IMAGE (khaali chhoda to pehli category ki image dikhegi)" placeholder="Image URL or upload image" /><button onClick={() => { save("featured_drop_label", featuredLabel); save("featured_drop_title", featuredTitle); save("featured_drop_image", featuredImage); }} className="admin-primary"><FiSettings /> SAVE FEATURED DROP</button></div></section>
-    <section className="rounded-xl border border-[#cfe3f7] bg-gradient-to-br from-[#f3f8fe] to-white p-6">
+    <section className="rounded-xl border border-[#1c2536] bg-[#0b101d] p-6"><PanelTitle icon={FiImage} title="Featured Drop (hero card)" copy="Homepage hero image ke upar wala badge — label, title aur image yahi se change hote hain." /><div className="mt-5 grid gap-3"><label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">SMALL LABEL <span className="font-normal normal-case tracking-normal text-slate-500">(default: FEATURED DROP)</span><input value={featuredLabel} onChange={(e) => setFeaturedLabel(e.target.value)} className="admin-input" placeholder="FEATURED DROP" /></label><label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">BIG TITLE <span className="font-normal normal-case tracking-normal text-slate-500">(default: ELITE INVENTORY)</span><input value={featuredTitle} onChange={(e) => setFeaturedTitle(e.target.value)} className="admin-input" placeholder="ELITE INVENTORY" /></label><ImageInput value={featuredImage} onChange={setFeaturedImage} label="HERO IMAGE (khaali chhoda to pehli category ki image dikhegi)" placeholder="Image URL or upload image" /><button onClick={() => { save("featured_drop_label", featuredLabel); save("featured_drop_title", featuredTitle); save("featured_drop_image", featuredImage); }} className="admin-primary"><FiSettings /> SAVE FEATURED DROP</button></div></section>
+    <section className="rounded-xl border border-[#16240f] bg-gradient-to-br from-[#0f1626] to-[#0b101d] p-6">
       <PanelTitle icon={FiGift} title="Payment & Checkout Control" copy="Control Checkout button behaviour & UPI QR. Premium glassmorphism panel." />
       <div className="mt-5 grid gap-4">
-        <label className="grid gap-2 text-[10px] font-black tracking-wide text-[#64748b]">UPI ID <span className="font-normal normal-case tracking-normal text-[#94a3b8]">QR isi se generate hoga</span>
+        <label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">UPI ID <span className="font-normal normal-case tracking-normal text-slate-500">QR isi se generate hoga</span>
           <input value={upiId} onChange={(e) => setUpiId(e.target.value)} placeholder="yourname@upi" className="admin-input font-mono text-sm" />
         </label>
-        <label className="grid gap-2 text-[10px] font-black tracking-wide text-[#64748b]">CHECKOUT BUTTON ACTION
+        <label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">CHECKOUT BUTTON ACTION
           <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={() => setCheckoutMode("qr")} className={`rounded-xl border px-3 py-3 text-xs font-black transition ${checkoutMode === "qr" ? "border-[#0f4c81] bg-[#0f4c81] text-white shadow-[0_6px_18px_rgba(15,76,129,.25)]" : "border-[#dbe2ec] bg-white text-[#64748b] hover:text-[#0f172a]"}`}>💳 QR PAYMENT</button>
-            <button type="button" onClick={() => setCheckoutMode("whatsapp")} className={`rounded-xl border px-3 py-3 text-xs font-black transition ${checkoutMode === "whatsapp" ? "border-[#16a34a] bg-[#16a34a] text-white shadow-[0_6px_18px_rgba(22,163,74,.25)]" : "border-[#dbe2ec] bg-white text-[#64748b] hover:text-[#0f172a]"}`}>💬 WHATSAPP</button>
+            <button type="button" onClick={() => setCheckoutMode("qr")} className={`rounded-xl border px-3 py-3 text-xs font-black transition ${checkoutMode === "qr" ? "border-[#65a30d] bg-[#65a30d] text-white shadow-[0_6px_18px_rgba(101,163,13,.25)]" : "border-[#1c2536] bg-[#0b101d] text-slate-400 hover:text-[#f1f5f9]"}`}>💳 QR PAYMENT</button>
+            <button type="button" onClick={() => setCheckoutMode("whatsapp")} className={`rounded-xl border px-3 py-3 text-xs font-black transition ${checkoutMode === "whatsapp" ? "border-[#16a34a] bg-[#16a34a] text-white shadow-[0_6px_18px_rgba(22,163,74,.25)]" : "border-[#1c2536] bg-[#0b101d] text-slate-400 hover:text-[#f1f5f9]"}`}>💬 WHATSAPP</button>
           </div>
-          <p className="text-[10px] leading-4 text-[#64748b]">{checkoutMode === "qr" ? "✨ User details ke baad instant UPI QR generate hoga — exact payable amount ke saath. Order auto-save." : "↗️ User details ke baad direct WhatsApp redirect (old flow). QR nahi dikhega."}{!whatsappEnabled && checkoutMode === "whatsapp" ? " WhatsApp channel is currently OFF — checkout automatically uses the QR flow until it is enabled above." : ""}</p>
+          <p className="text-[10px] leading-4 text-slate-400">{checkoutMode === "qr" ? "✨ User details ke baad instant UPI QR generate hoga — exact payable amount ke saath. Order auto-save." : "↗️ User details ke baad direct WhatsApp redirect (old flow). QR nahi dikhega."}{!whatsappEnabled && checkoutMode === "whatsapp" ? " WhatsApp channel is currently OFF — checkout automatically uses the QR flow until it is enabled above." : ""}</p>
         </label>
-        <div className="flex gap-3 rounded-xl border border-[#e5e8ef] bg-[#f8fafc] p-4 items-center">
+        <div className="flex gap-3 rounded-xl border border-[#1c2536] bg-[#0f1626] p-4 items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={qrPreview} alt="UPI QR preview" width={80} height={80} className="h-20 w-20 rounded-lg bg-white p-1 shrink-0" />
+          <img src={qrPreview} alt="UPI QR preview" width={80} height={80} className="h-20 w-20 rounded-lg bg-[#0b101d] p-1 shrink-0" />
           <div className="min-w-0">
-            <p className="text-[10px] font-black tracking-widest text-[#0f4c81]">QR PREVIEW</p>
-            <p className="mt-1 truncate font-mono text-xs font-black text-[#0f172a]">{upiId || "—"}</p>
-            <p className="mt-1 text-[11px] leading-4 text-[#64748b]">Har order ka QR alag amount pe auto-banta hai. Coupon discount ke baad ka final amount.</p>
+            <p className="text-[10px] font-black tracking-widest text-[#65a30d]">QR PREVIEW</p>
+            <p className="mt-1 truncate font-mono text-xs font-black text-[#f1f5f9]">{upiId || "—"}</p>
+            <p className="mt-1 text-[11px] leading-4 text-slate-400">Har order ka QR alag amount pe auto-banta hai. Coupon discount ke baad ka final amount.</p>
           </div>
         </div>
         <button onClick={() => { save("upi_id", upiId); save("checkout_mode", checkoutMode); }} className="admin-primary w-full justify-center"><FiSettings /> SAVE PAYMENT SETTINGS</button>
       </div>
     </section>
-    <section className="rounded-xl border border-[#e5e8ef] bg-white p-6 xl:col-span-2"><PanelTitle icon={FiImage} title="Operations" copy="Maintenance & content areas." /><div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><label className="flex flex-1 items-center justify-between rounded-lg border border-[#e5e8ef] bg-[#f8fafc] p-4 cursor-pointer"><span><span className="block text-sm font-black text-[#0f172a]">Maintenance mode</span><span className="mt-1 block text-xs text-[#64748b]">Live notice banner across storefront.</span></span><input checked={maintenance} onChange={(e) => { setMaintenance(e.target.checked); save("maintenance_mode", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[#0f4c81] cursor-pointer" /></label><p className="text-xs text-[#94a3b8] hidden sm:block">Payment settings upar alag se save hote hain</p></div></section></div>;
+    <section className="rounded-xl border border-[#1c2536] bg-[#0b101d] p-6 xl:col-span-2"><PanelTitle icon={FiImage} title="Operations" copy="Maintenance & content areas." /><div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><label className="flex flex-1 items-center justify-between rounded-lg border border-[#1c2536] bg-[#0f1626] p-4 cursor-pointer"><span><span className="block text-sm font-black text-[#f1f5f9]">Maintenance mode</span><span className="mt-1 block text-xs text-slate-400">Live notice banner across storefront.</span></span><input checked={maintenance} onChange={(e) => { setMaintenance(e.target.checked); save("maintenance_mode", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[#65a30d] cursor-pointer" /></label><p className="text-xs text-slate-500 hidden sm:block">Payment settings upar alag se save hote hain</p></div></section></div>;
 }
 
-function PanelTitle({ icon: Icon, title, copy }: { icon: typeof FiPlus; title: string; copy: string }) { return <div><div className="flex items-center gap-2 text-[#0f4c81]"><Icon /><p className="text-[10px] font-black tracking-[.14em]">MANAGEMENT</p></div><h2 className="mt-3 text-xl font-black text-[#0f172a]">{title}</h2><p className="mt-2 text-xs leading-5 text-[#64748b]">{copy}</p></div>; }
-function ListHeader({ title, count }: { title: string; count: number }) { return <div className="flex items-center justify-between border-b border-[#e5e8ef] p-5"><h2 className="font-black text-[#0f172a]">{title}</h2><span className="rounded bg-[#f1f5fb] px-2 py-1 text-[10px] font-bold text-[#64748b]">{count} ITEMS</span></div>; }
-function Empty({ text }: { text: string }) { return <p className="p-9 text-center text-sm text-[#64748b]">{text}</p>; }
-function Action({ onClick, label, icon: Icon, danger }: { onClick: () => void; label: string; icon: typeof FiTrash2; danger?: boolean }) { return <button onClick={onClick} className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[9px] font-black ${danger ? "border-red-200 text-red-600" : "border-[#dbe2ec] text-[#64748b]"}`}><Icon />{label}</button>; }
+function PanelTitle({ icon: Icon, title, copy }: { icon: typeof FiPlus; title: string; copy: string }) { return <div><div className="flex items-center gap-2 text-[#65a30d]"><Icon /><p className="text-[10px] font-black tracking-[.14em]">MANAGEMENT</p></div><h2 className="mt-3 text-xl font-black text-[#f1f5f9]">{title}</h2><p className="mt-2 text-xs leading-5 text-slate-400">{copy}</p></div>; }
+function ListHeader({ title, count }: { title: string; count: number }) { return <div className="flex items-center justify-between border-b border-[#1c2536] p-5"><h2 className="font-black text-[#f1f5f9]">{title}</h2><span className="rounded bg-[#0f1626] px-2 py-1 text-[10px] font-bold text-slate-400">{count} ITEMS</span></div>; }
+function Empty({ text }: { text: string }) { return <p className="p-9 text-center text-sm text-slate-400">{text}</p>; }
+function Action({ onClick, label, icon: Icon, danger }: { onClick: () => void; label: string; icon: typeof FiTrash2; danger?: boolean }) { return <button onClick={onClick} className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[9px] font-black ${danger ? "border-red-500/30 text-red-400" : "border-[#1c2536] text-slate-400"}`}><Icon />{label}</button>; }
 
 function FeedbacksManager({ create, update, remove, onCountsChange }: { create: CatalogMutation; update: CatalogUpdate; remove: CatalogDelete; onCountsChange?: (pending: number) => void }) {
   type FeedbackItem = {
@@ -1584,14 +1584,14 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
   const visible = tab === "all" ? feedbacks : feedbacks.filter((f) => statusOf(f) === tab);
 
   const STATUS_STYLE: Record<string, string> = {
-    pending: "border-amber-200 bg-amber-50 text-amber-700",
-    approved: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    rejected: "border-red-200 bg-red-50 text-red-600",
+    pending: "border-amber-500/30 bg-amber-500/10 text-amber-400",
+    approved: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
+    rejected: "border-red-500/30 bg-red-500/10 text-red-400",
   };
 
   return (
     <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
-      <section className="h-fit rounded-xl border border-[#e5e8ef] bg-white p-5">
+      <section className="h-fit rounded-xl border border-[#1c2536] bg-[#0b101d] p-5">
         <PanelTitle icon={editingId ? FiEdit3 : FiPlus} title={editingId ? "Edit Feedback" : "Add Player Feedback"} copy="Yahan se khud review add karein (turant live). Players ke submit kiye reviews right side me approval ke liye aate hain." />
         <div className="mt-5 grid gap-3">
           <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Player name" className="admin-input" />
@@ -1601,33 +1601,33 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
             <ImageInput value={form.avatar} onChange={(avatar) => setForm({ ...form, avatar })} label="AVATAR IMAGE" />
           </div>
           <button onClick={submit} className="admin-primary">{editingId ? <FiEdit3 /> : <FiPlus />} {editingId ? "UPDATE FEEDBACK" : "ADD FEEDBACK"}</button>
-          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-black tracking-[.12em] text-[#64748b] hover:text-[#0f172a]">CANCEL</button>}
+          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL</button>}
         </div>
 
         {counts.pending > 0 && (
-          <div className="mt-5 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] font-bold leading-4 text-amber-700">
+          <div className="mt-5 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-[11px] font-bold leading-4 text-amber-400">
             <FiAlertCircle className="mt-0.5 shrink-0 text-sm" />
             {counts.pending} naya review approval ka wait kar raha hai. Accept karte hi website par live ho jayega.
           </div>
         )}
       </section>
 
-      <section className="overflow-hidden rounded-xl border border-[#e5e8ef] bg-white">
-        <div className="flex flex-wrap items-center gap-2 border-b border-[#e5e8ef] p-4">
-          <h2 className="mr-auto font-black text-[#0f172a]">Player Feedbacks</h2>
+      <section className="overflow-hidden rounded-xl border border-[#1c2536] bg-[#0b101d]">
+        <div className="flex flex-wrap items-center gap-2 border-b border-[#1c2536] p-4">
+          <h2 className="mr-auto font-black text-[#f1f5f9]">Player Feedbacks</h2>
           {([["pending", "Pending"], ["approved", "Live"], ["rejected", "Denied"], ["all", "All"]] as const).map(([key, label]) => (
             <button
               key={key}
               onClick={() => setTab(key)}
               className={`rounded-full border px-3 py-1.5 text-[10px] font-black transition ${
-                tab === key ? "border-[#0f4c81] bg-[#0f4c81] text-white" : "border-[#dbe2ec] bg-white text-[#64748b] hover:text-[#0f172a]"
+                tab === key ? "border-[#65a30d] bg-[#65a30d] text-white" : "border-[#1c2536] bg-[#0b101d] text-slate-400 hover:text-[#f1f5f9]"
               }`}
             >
               {label} ({counts[key]})
             </button>
           ))}
         </div>
-        <div className="divide-y divide-[#e5e8ef]">
+        <div className="divide-y divide-[#1c2536]">
           {visible.length ? visible.map((f) => {
             const status = statusOf(f);
             return (
@@ -1635,17 +1635,17 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
                 {f.avatar
                   // eslint-disable-next-line @next/next/no-img-element
                   ? <img src={f.avatar} alt={f.name} className="h-12 w-12 shrink-0 rounded-full object-cover" />
-                  : <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#e0eefb] text-sm font-black text-[#0f4c81]">{f.name?.[0]?.toUpperCase() ?? "?"}</span>}
+                  : <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#16240f] text-sm font-black text-[#65a30d]">{f.name?.[0]?.toUpperCase() ?? "?"}</span>}
                 <div className="min-w-0 grow">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-black text-[#0f172a]">{f.name}</p>
+                    <p className="text-sm font-black text-[#f1f5f9]">{f.name}</p>
                     <span className="text-[#f4b400]">{"★".repeat(Math.max(1, Math.min(5, f.rating || 5)))}</span>
                     <span className={`rounded-full border px-2 py-0.5 text-[9px] font-black uppercase ${STATUS_STYLE[status]}`}>{status}</span>
-                    {f.isActive === false && <span className="rounded-full border border-[#dbe2ec] px-2 py-0.5 text-[9px] font-black text-[#64748b]">HIDDEN</span>}
+                    {f.isActive === false && <span className="rounded-full border border-[#1c2536] px-2 py-0.5 text-[9px] font-black text-slate-400">HIDDEN</span>}
                   </div>
-                  <p className="mt-1 text-xs leading-5 text-[#64748b]">{f.review}</p>
+                  <p className="mt-1 text-xs leading-5 text-slate-400">{f.review}</p>
                   {(f.submittedByEmail || f.createdAt) && (
-                    <p className="mt-1 text-[10px] font-semibold text-[#94a3b8]">
+                    <p className="mt-1 text-[10px] font-semibold text-slate-500">
                       {f.submittedByEmail ? `Submitted by ${f.submittedByEmail}` : "Added by admin"}
                       {f.createdAt ? ` · ${new Date(f.createdAt).toLocaleString("en-IN")}` : ""}
                     </p>
@@ -1655,7 +1655,7 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
                       <button
                         disabled={busyId === f.id}
                         onClick={() => moderate(f.id, "approved")}
-                        className="inline-flex items-center gap-1 rounded border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[9px] font-black text-emerald-700 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 rounded border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[9px] font-black text-emerald-400 disabled:opacity-50"
                       >
                         <FiThumbsUp /> ACCEPT &amp; SHOW
                       </button>
@@ -1664,7 +1664,7 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
                       <button
                         disabled={busyId === f.id}
                         onClick={() => moderate(f.id, "rejected")}
-                        className="inline-flex items-center gap-1 rounded border border-red-200 bg-red-50 px-2.5 py-1 text-[9px] font-black text-red-600 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 rounded border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[9px] font-black text-red-400 disabled:opacity-50"
                       >
                         <FiThumbsDown /> DENY
                       </button>

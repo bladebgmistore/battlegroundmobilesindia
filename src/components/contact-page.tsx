@@ -47,11 +47,11 @@ export default function ContactPage() {
         <section className={`mx-auto grid max-w-6xl gap-5 px-5 pb-20 lg:px-8 ${whatsappEnabled ? "lg:grid-cols-[.75fr_1.25fr]" : ""}`}>
           <aside className="space-y-4">
             {whatsappEnabled && (
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="premium-card block p-6 transition hover:border-[#0f4c81]">
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="premium-card block p-6 transition hover:border-[#65a30d]">
               <FaWhatsapp className="text-3xl text-[#0e9f6e]" />
               <p className="mt-5 text-[10px] font-bold tracking-[.16em] text-[#0e9f6e]">FASTEST RESPONSE</p>
-              <h2 className="mt-2 text-xl font-black text-[#0f172a]">Official WhatsApp Admin</h2>
-              <p className="mt-2 text-sm text-[#64748b]">+91 {whatsappNumber}</p>
+              <h2 className="mt-2 text-xl font-black text-[#f1f5f9]">Official WhatsApp Admin</h2>
+              <p className="mt-2 text-sm text-slate-400">+91 {whatsappNumber}</p>
               <span className="mt-5 inline-flex text-[10px] font-bold tracking-[.12em] text-[#0e9f6e]">OPEN WHATSAPP →</span>
             </a>
             )}
@@ -60,10 +60,10 @@ export default function ContactPage() {
                 const IconComp = Icon as typeof FiClock;
                 return (
                   <div className="flex gap-3" key={h as string}>
-                    <IconComp className="mt-0.5 shrink-0 text-[#0f4c81]" />
+                    <IconComp className="mt-0.5 shrink-0 text-[#65a30d]" />
                     <div>
-                      <p className="text-xs font-bold text-[#0f172a]">{h as string}</p>
-                      <p className="mt-1 text-xs leading-5 text-[#64748b]">{b as string}</p>
+                      <p className="text-xs font-bold text-[#f1f5f9]">{h as string}</p>
+                      <p className="mt-1 text-xs leading-5 text-slate-400">{b as string}</p>
                     </div>
                   </div>
                 );
@@ -72,8 +72,8 @@ export default function ContactPage() {
           </aside>
 
           <section className="premium-card p-6 sm:p-8">
-            <p className="text-[10px] font-bold tracking-[.16em] text-[#0f4c81]">SEND A MESSAGE</p>
-            <h2 className="mt-3 text-2xl font-black text-[#0f172a]">What can we help with?</h2>
+            <p className="text-[10px] font-bold tracking-[.16em] text-[#65a30d]">SEND A MESSAGE</p>
+            <h2 className="mt-3 text-2xl font-black text-[#f1f5f9]">What can we help with?</h2>
             <form onSubmit={handleSubmit(submit)} className="mt-7 grid gap-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label="YOUR NAME" error={errors.name?.message}>
@@ -86,8 +86,8 @@ export default function ContactPage() {
               <Field label="YOUR MESSAGE" error={errors.message?.message}>
                 <textarea {...register("message", { required: "Tell us how we can help", minLength: { value: 10, message: "Please add a little more detail" } })} placeholder="Tell us about the account, UC pack or support you need..." rows={6} className="form-input resize-none py-3" />
               </Field>
-              {state === "success" && <div className="flex items-center gap-2 rounded-lg bg-[#e6f8ef] p-3 text-xs font-bold text-[#0e9f6e]"><FiCheckCircle /> Message sent to the support inbox.</div>}
-              {state === "error" && <div className="rounded-lg bg-red-50 p-3 text-xs font-bold text-red-600">We couldn&apos;t send this message. Please try again in a moment.</div>}
+              {state === "success" && <div className="flex items-center gap-2 rounded-lg bg-[#34d399]/10 p-3 text-xs font-bold text-[#0e9f6e]"><FiCheckCircle /> Message sent to the support inbox.</div>}
+              {state === "error" && <div className="rounded-lg bg-red-500/10 p-3 text-xs font-bold text-red-400">We couldn&apos;t send this message. Please try again in a moment.</div>}
               <button disabled={isSubmitting} className="btn-primary w-fit"><FiSend />{isSubmitting ? "SENDING..." : "SEND SUPPORT MESSAGE"}</button>
             </form>
           </section>
@@ -100,10 +100,10 @@ export default function ContactPage() {
 
 function Field({ label, error, children }: FieldProps) {
   return (
-    <label className="grid gap-2 text-[10px] font-bold tracking-[.12em] text-[#334155]">
+    <label className="grid gap-2 text-[10px] font-bold tracking-[.12em] text-[#cbd5e1]">
       {label}
       {children}
-      {error && <span className="normal-case tracking-normal text-red-600">{error}</span>}
+      {error && <span className="normal-case tracking-normal text-red-400">{error}</span>}
     </label>
   );
 }

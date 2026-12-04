@@ -48,7 +48,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
         <div className="mx-auto max-w-[1400px] px-5 pt-10 lg:px-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]"
+            className="inline-flex items-center gap-2 text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f2f2ef]"
           >
             <FiArrowLeft /> BACK TO STORE
           </Link>
@@ -62,21 +62,21 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
 
         <section className="mx-auto max-w-[1400px] px-5 pb-20 lg:px-8">
           {!catalogLoaded ? (
-            <div className="rounded-none border border-dashed border-[#2a3648] bg-[#0b101d]/60 py-20 text-center" data-aos="fade-up">
-              <p className="text-lg font-black text-[#f1f5f9]">Loading live products…</p>
+            <div className="rounded-[2px] border border-dashed border-white/[.12] bg-[#0d0e13]/60 py-20 text-center" data-aos="fade-up">
+              <p className="text-lg font-black text-[#f2f2ef]">Loading live products…</p>
               <p className="mt-2 text-sm text-slate-400">Only database products are shown here.</p>
             </div>
           ) : error ? (
-            <div className="rounded-none border border-dashed border-[#2a3648] bg-[#0b101d]/60 py-20 text-center">
-              <p className="text-lg font-black text-[#f1f5f9]">Live products could not be loaded.</p>
+            <div className="rounded-[2px] border border-dashed border-white/[.12] bg-[#0d0e13]/60 py-20 text-center">
+              <p className="text-lg font-black text-[#f2f2ef]">Live products could not be loaded.</p>
               <p className="mt-2 text-sm text-slate-400">This is usually a temporary database connection issue.</p>
               <button onClick={() => void refresh()} className="btn-outline mt-6 inline-flex items-center gap-2">
                 <FiRefreshCw /> RETRY
               </button>
             </div>
           ) : unavailable ? (
-            <div className="rounded-none border border-dashed border-[#2a3648] bg-[#0b101d]/60 py-20 text-center">
-              <p className="text-lg font-black text-[#f1f5f9]">This category is temporarily unavailable.</p>
+            <div className="rounded-[2px] border border-dashed border-white/[.12] bg-[#0d0e13]/60 py-20 text-center">
+              <p className="text-lg font-black text-[#f2f2ef]">This category is temporarily unavailable.</p>
               <p className="mt-2 text-sm text-slate-400">Please check back soon or contact the official support desk.</p>
               <Link href="/" className="btn-primary mt-6 inline-flex items-center gap-2"><FiArrowLeft /> BACK TO STORE</Link>
             </div>
@@ -87,9 +87,9 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                   key={item.id}
                   data-aos={index % 2 === 0 ? "fade-up" : "zoom-in"}
                   data-aos-delay={Math.min(index * 80, 360)}
-                  className="premium-card gaming-card group overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]"
+                  className="premium-card gaming-card group overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13]"
                 >
-                  <div className="relative aspect-[1.25] overflow-hidden bg-[#0f1626]">
+                  <div className="relative aspect-[1.25] overflow-hidden bg-[#12131a]">
                     <img
                       src={item.image}
                       alt={item.title}
@@ -97,23 +97,23 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
                     {item.badge && (
-                      <span className="absolute left-4 top-4 rounded-md bg-[#65a30d] px-2.5 py-1 text-[9px] font-bold tracking-[.14em] text-white">
+                      <span className="absolute left-4 top-4 rounded-[2px] bg-[#5eead4] px-2.5 py-1 text-[9px] font-bold tracking-[.14em] text-white">
                         {item.badge}
                       </span>
                     )}
-                    <span className="absolute bottom-4 right-4 rounded-sm bg-[#0b101d]/92 px-3 py-1.5 shadow-sm backdrop-blur">
-                      <PriceTag price={item.price} priceClass="text-sm font-black text-[#f1f5f9]" />
+                    <span className="absolute bottom-4 right-4 rounded-[2px] bg-[#0d0e13]/92 px-3 py-1.5 shadow-sm backdrop-blur">
+                      <PriceTag price={item.price} priceClass="text-sm font-black text-[#f2f2ef]" />
                     </span>
                   </div>
                   <div className="p-5">
-                    <h2 className="text-lg font-black tracking-[.02em] text-[#f1f5f9]">{item.title}</h2>
+                    <h2 className="text-lg font-black tracking-[.02em] text-[#f2f2ef]">{item.title}</h2>
                     <div className="mt-4 space-y-2">
                       {item.features.map((feature) => (
                         <div
                           key={feature}
                           className="flex items-center gap-2 text-[11px] font-semibold tracking-wide text-[#cbd5e1]"
                         >
-                          <FiCheck className="shrink-0 text-[#0e9f6e]" />
+                          <FiCheck className="shrink-0 text-[#3ddc97]" />
                           {feature}
                         </div>
                       ))}
@@ -143,13 +143,13 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
               ))}
             </div>
           ) : (
-            <div className="rounded-none border border-dashed border-[#2a3648] bg-[#0b101d]/60 py-20 text-center">
-              <p className="text-lg font-black text-[#f1f5f9]">No packages available right now.</p>
+            <div className="rounded-[2px] border border-dashed border-white/[.12] bg-[#0d0e13]/60 py-20 text-center">
+              <p className="text-lg font-black text-[#f2f2ef]">No packages available right now.</p>
               <p className="mt-2 text-sm text-slate-400">Please check back soon or contact support.</p>
             </div>
           )}
 
-          <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-none border border-[#1c2536] bg-[#0f1626] p-5 text-center sm:flex-row sm:text-left">
+          <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-[2px] border border-white/[.1] bg-[#12131a] p-5 text-center sm:flex-row sm:text-left">
             <p className="text-sm text-slate-400">
               Need help choosing a package? Talk to our official support desk.
             </p>

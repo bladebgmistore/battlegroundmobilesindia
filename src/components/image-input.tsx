@@ -57,17 +57,17 @@ export function ImageInput({
           placeholder={placeholder}
           className="admin-input"
         />
-        <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-sm border border-[#1c2536] bg-[#0b101d] px-4 py-3 text-[10px] font-black text-[#65a30d] hover:bg-[#0f1626]">
+        <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-white/[.1] bg-[#0d0e13] px-4 py-3 text-[10px] font-black text-[#5eead4] hover:bg-[#12131a]">
           <FiUpload /> {busy ? "UPLOADING" : "UPLOAD"}
           <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon,image/*" className="hidden" onChange={(e) => void upload(e.target.files?.[0])} />
         </label>
       </div>
       {error && <span className="text-[10px] font-bold normal-case tracking-normal text-red-400">{error}</span>}
       {value && (
-        <div className="mt-1 flex items-center gap-3 rounded-sm border border-[#1c2536] bg-[#0f1626] p-2">
+        <div className="mt-1 flex items-center gap-3 rounded-[2px] border border-white/[.1] bg-[#12131a] p-2">
           {/* Checkerboard so transparent PNGs are obvious */}
           <span
-            className={`grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-md border border-[#1c2536] ${square ? "bg-[#0b101d]" : ""}`}
+            className={`grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-[2px] border border-white/[.1] ${square ? "bg-[#0d0e13]" : ""}`}
             style={{
               backgroundImage:
                 "linear-gradient(45deg,#0f1626 25%,transparent 25%),linear-gradient(-45deg,#0f1626 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#0f1626 75%),linear-gradient(-45deg,transparent 75%,#0f1626 75%)",

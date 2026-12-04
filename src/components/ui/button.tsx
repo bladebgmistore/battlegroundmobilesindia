@@ -16,16 +16,16 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-[#c8ff3d] text-[#0a0f00] border border-[#c8ff3d] shadow-[4px_4px_0_0_rgba(0,0,0,.6)] hover:bg-[#d8ff6b]",
+    "bg-[#5eead4] text-[#03211d] border border-[#5eead4] shadow-[4px_4px_0_0_rgba(0,0,0,.6)] hover:bg-[#7ff2de]",
   gold:
-    "bg-[#ffc233] text-[#1a1200] border border-[#ffc233] shadow-[4px_4px_0_0_rgba(0,0,0,.6)] hover:bg-[#ffd05e]",
+    "bg-[#f5b942] text-[#241703] border border-[#f5b942] shadow-[4px_4px_0_0_rgba(0,0,0,.6)] hover:bg-[#ffc766]",
   outline:
-    "border border-white/22 bg-transparent text-[#c3c4bf] hover:border-[#c8ff3d] hover:bg-white/[.05] hover:text-[#f4f4f2]",
-  ghost: "text-[#8a8c85] hover:text-[#f4f4f2] hover:bg-white/[.05]",
+    "border border-white/22 bg-transparent text-[#c3c4bf] hover:border-[#5eead4] hover:bg-white/[.05] hover:text-[#f2f2ef]",
+  ghost: "text-[#8f918a] hover:text-[#f2f2ef] hover:bg-white/[.05]",
   whatsapp:
     "border border-[#3ddc97]/50 bg-transparent text-[#3ddc97] hover:border-[#3ddc97] hover:bg-[#3ddc97]/[.12]",
   proof:
-    "border border-[#35e6d0]/45 bg-transparent text-[#35e6d0] hover:border-[#35e6d0] hover:bg-[#35e6d0]/[.1]",
+    "border border-[#7dd3fc]/45 bg-transparent text-[#7dd3fc] hover:border-[#7dd3fc] hover:bg-[#7dd3fc]/[.1]",
 };
 
 const sizes: Record<Size, string> = {

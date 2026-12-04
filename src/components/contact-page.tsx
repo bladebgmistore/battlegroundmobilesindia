@@ -66,21 +66,21 @@ export default function ContactPage() {
                 <span className="absolute -left-px -top-px h-3 w-3 border-l border-t border-[#3ddc97]" />
                 <div className="flex items-start justify-between">
                   <FaWhatsapp className="text-[26px] text-[#3ddc97]" />
-                  <FiArrowUpRight className="text-[15px] text-[#5c5e58] transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#3ddc97]" />
+                  <FiArrowUpRight className="text-[15px] text-[#5f625d] transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#3ddc97]" />
                 </div>
                 <p className="mt-4 font-mono text-[8.5px] font-bold uppercase tracking-[.18em] text-[#3ddc97]">
                   Fastest response
                 </p>
-                <h2 className="mt-1.5 font-display text-[17px] font-black uppercase leading-tight tracking-[-.01em] text-[#f4f4f2]">
+                <h2 className="mt-1.5 font-display text-[17px] font-black uppercase leading-tight tracking-[-.01em] text-[#f2f2ef]">
                   Official WhatsApp Admin
                 </h2>
-                <p className="mt-1 font-mono text-[12px] tracking-[.04em] text-[#8a8c85]">+91 {whatsappNumber}</p>
+                <p className="mt-1 font-mono text-[12px] tracking-[.04em] text-[#8f918a]">+91 {whatsappNumber}</p>
               </a>
             )}
 
             <div className="border border-white/[.1] bg-[#0d0e13]">
               <div className="border-b border-white/[.09] px-4 py-2.5">
-                <span className="font-mono text-[9px] font-bold uppercase tracking-[.18em] text-[#8a8c85]">
+                <span className="text-[10px] font-semibold uppercase tracking-[.12em] text-[#8f918a]">
                   Service Details
                 </span>
               </div>
@@ -92,10 +92,10 @@ export default function ContactPage() {
                 const IconComp = Icon as typeof FiClock;
                 return (
                   <div key={h as string} className={`flex gap-3 px-4 py-3.5 ${i !== 0 ? "border-t border-white/[.09]" : ""}`}>
-                    <IconComp className="mt-0.5 shrink-0 text-[13px] text-[#c8ff3d]" />
+                    <IconComp className="mt-0.5 shrink-0 text-[13px] text-[#5eead4]" />
                     <div className="min-w-0">
-                      <p className="font-mono text-[9px] font-bold uppercase tracking-[.12em] text-[#f4f4f2]">{h as string}</p>
-                      <p className="mt-1 text-[11.5px] leading-5 text-[#8a8c85]">{b as string}</p>
+                      <p className="font-mono text-[9px] font-bold uppercase tracking-[.12em] text-[#f2f2ef]">{h as string}</p>
+                      <p className="mt-1 text-[11.5px] leading-5 text-[#8f918a]">{b as string}</p>
                     </div>
                   </div>
                 );
@@ -107,10 +107,10 @@ export default function ContactPage() {
           <section className="border border-white/[.1] bg-[#0d0e13]">
             <div className="border-b border-white/[.09] px-5 py-4 sm:px-6">
               <div className="section-mark">
-                <span className="text-[#5c5e58]">MSG</span>
+                <span className="text-[#5f625d]">MSG</span>
                 Send a message
               </div>
-              <h2 className="mt-3 font-display text-[22px] font-black uppercase leading-[1.05] tracking-[-.025em] text-[#f4f4f2]">
+              <h2 className="mt-3 font-display text-[22px] font-black uppercase leading-[1.05] tracking-[-.025em] text-[#f2f2ef]">
                 What can we help with?
               </h2>
             </div>
@@ -179,7 +179,7 @@ export default function ContactPage() {
 function Field({ label, error, children }: FieldProps) {
   return (
     <label className="grid gap-1.5">
-      <span className="font-mono text-[9px] font-bold uppercase tracking-[.14em] text-[#c3c4bf]">{label}</span>
+      <span className="text-[10px] font-semibold uppercase tracking-[.1em] text-[#c3c4bf]">{label}</span>
       {children}
       {error && <span className="font-mono text-[9px] uppercase tracking-[.06em] text-[#ff5b5b]">{error}</span>}
     </label>

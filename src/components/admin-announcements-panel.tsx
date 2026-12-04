@@ -20,7 +20,7 @@ type TargetUser = { id: string; email: string; name: string };
 const BADGES = ["General", "Offer", "Urgent Maintenance", "Update"] as const;
 
 const BADGE_STYLE: Record<string, string> = {
-  General: "border-[#1c2536] bg-[#0f1626] text-slate-400",
+  General: "border-white/[.1] bg-[#12131a] text-slate-400",
   Offer: "border-pink-200 bg-pink-50 text-pink-600",
   "Urgent Maintenance": "border-red-500/30 bg-red-500/10 text-red-400",
   Update: "border-indigo-200 bg-indigo-50 text-indigo-600",
@@ -130,8 +130,8 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
   return (
     <div className="grid gap-5 xl:grid-cols-[.8fr_1.2fr]">
       {/* Composer */}
-      <section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
-        <div className="flex items-center gap-2 text-[#65a30d]">
+      <section className="h-fit rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-5">
+        <div className="flex items-center gap-2 text-[#5eead4]">
           <FiRadio />
           <p className="text-[10px] font-black tracking-[.14em]">BROADCAST</p>
         </div>
@@ -154,7 +154,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
                   key={b}
                   type="button"
                   onClick={() => setBadge(b)}
-                  className={`rounded-none border px-3 py-2.5 text-[10px] font-black transition ${badge === b ? "border-[#65a30d] bg-[#65a30d] text-white shadow-[0_6px_18px_rgba(101,163,13,.25)]" : "border-[#1c2536] bg-[#0b101d] text-slate-400 hover:text-[#f1f5f9]"}`}
+                  className={`rounded-[2px] border px-3 py-2.5 text-[10px] font-black transition ${badge === b ? "border-[#5eead4]/40 bg-[#5eead4] text-white shadow-[0_6px_18px_rgba(101,163,13,.25)]" : "border-white/[.1] bg-[#0d0e13] text-slate-400 hover:text-[#f1f5f9]"}`}
                 >
                   {b.toUpperCase()}
                 </button>
@@ -166,14 +166,14 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
               <button
                 type="button"
                 onClick={() => setTarget("all")}
-                className={`inline-flex items-center justify-center gap-1.5 rounded-none border px-3 py-2.5 text-[10px] font-black transition ${target === "all" ? "border-[#65a30d] bg-[#65a30d] text-white" : "border-[#1c2536] bg-[#0b101d] text-slate-400 hover:text-[#f1f5f9]"}`}
+                className={`inline-flex items-center justify-center gap-1.5 rounded-[2px] border px-3 py-2.5 text-[10px] font-black transition ${target === "all" ? "border-[#5eead4]/40 bg-[#5eead4] text-white" : "border-white/[.1] bg-[#0d0e13] text-slate-400 hover:text-[#f1f5f9]"}`}
               >
                 <FiUsers /> ALL USERS
               </button>
               <button
                 type="button"
                 onClick={() => setTarget("user")}
-                className={`rounded-none border px-3 py-2.5 text-[10px] font-black transition ${target === "user" ? "border-[#65a30d] bg-[#65a30d] text-white" : "border-[#1c2536] bg-[#0b101d] text-slate-400 hover:text-[#f1f5f9]"}`}
+                className={`rounded-[2px] border px-3 py-2.5 text-[10px] font-black transition ${target === "user" ? "border-[#5eead4]/40 bg-[#5eead4] text-white" : "border-white/[.1] bg-[#0d0e13] text-slate-400 hover:text-[#f1f5f9]"}`}
               >
                 SPECIFIC USER
               </button>
@@ -187,7 +187,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
               </select>
             </label>
           )}
-          {error && <p className="rounded-sm bg-red-500/10 px-3 py-2 text-[11px] font-bold text-red-400">{error}</p>}
+          {error && <p className="rounded-[2px] bg-red-500/10 px-3 py-2 text-[11px] font-bold text-red-400">{error}</p>}
           <button onClick={() => void publish()} disabled={publishing} className="admin-primary">
             {publishing ? <FiRefreshCw className="animate-spin" /> : <FiPlus />} {publishing ? "PUBLISHING…" : "PUBLISH ANNOUNCEMENT"}
           </button>
@@ -195,13 +195,13 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
       </section>
 
       {/* Broadcast log */}
-      <section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
-        <div className="flex items-center justify-between border-b border-[#1c2536] p-5">
+      <section className="overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13]">
+        <div className="flex items-center justify-between border-b border-white/[.1] p-5">
           <div>
             <h2 className="font-black text-[#f1f5f9]">Announcement Log</h2>
             <p className="mt-1 text-xs text-slate-400">Everything published so far</p>
           </div>
-          <span className="rounded bg-[#0f1626] px-2 py-1 text-[10px] font-bold text-slate-400">{announcements.length} TOTAL</span>
+          <span className="rounded bg-[#12131a] px-2 py-1 text-[10px] font-bold text-slate-400">{announcements.length} TOTAL</span>
         </div>
         <div className="max-h-[70vh] divide-y divide-[#1c2536] overflow-y-auto">
           {announcements.length ? announcements.map((a) => (
@@ -209,10 +209,10 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="grid h-8 w-8 place-items-center rounded-sm bg-[#16240f] text-[#65a30d]"><FiBell /></span>
+                    <span className="grid h-8 w-8 place-items-center rounded-[2px] bg-[#5eead4]/[.08] text-[#5eead4]"><FiBell /></span>
                     <p className="text-sm font-black text-[#f1f5f9]">{a.title}</p>
-                    <span className={`rounded-full border px-2 py-0.5 text-[9px] font-black uppercase ${BADGE_STYLE[a.badge] ?? BADGE_STYLE.General}`}>{a.badge}</span>
-                    <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[9px] font-black ${a.target === "all" ? "border-[#65a30d]/30 bg-[#16240f] text-[#65a30d]" : "border-[#1c2536] bg-[#0f1626] text-slate-400"}`}>
+                    <span className={`rounded-[2px] border px-2 py-0.5 text-[9px] font-black uppercase ${BADGE_STYLE[a.badge] ?? BADGE_STYLE.General}`}>{a.badge}</span>
+                    <span className={`inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5 text-[9px] font-black ${a.target === "all" ? "border-[#5eead4]/40/30 bg-[#5eead4]/[.08] text-[#5eead4]" : "border-white/[.1] bg-[#12131a] text-slate-400"}`}>
                       <FiUsers /> {a.target === "all" ? "ALL USERS" : a.targetEmail ?? "SPECIFIC USER"}
                     </span>
                   </div>

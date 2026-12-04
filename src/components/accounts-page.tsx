@@ -86,11 +86,11 @@ export default function AccountsPage() {
           {/* ── Filter rail ────────────────────────────────────── */}
           <div className="border border-white/[.1] bg-[#0d0e13]">
             <div className="flex items-center justify-between border-b border-white/[.09] px-3 py-2">
-              <div className="flex items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[.18em] text-[#8a8c85]">
-                <FiSliders className="text-[11px] text-[#c8ff3d]" />
+              <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.12em] text-[#8f918a]">
+                <FiSliders className="text-[11px] text-[#5eead4]" />
                 Filters
                 {activeFilters > 0 && (
-                  <span className="bg-[#c8ff3d] px-1.5 py-0.5 text-[8px] font-bold text-[#0a0f00]">
+                  <span className="bg-[#5eead4] px-1.5 py-0.5 text-[8px] font-bold text-[#03211d]">
                     {activeFilters}
                   </span>
                 )}
@@ -100,7 +100,7 @@ export default function AccountsPage() {
                   setQuery("");
                   setMaxPrice(100000);
                 }}
-                className="font-mono text-[9px] font-bold uppercase tracking-[.14em] text-[#5c5e58] transition-colors hover:text-[#c8ff3d]"
+                className="text-[10px] font-semibold uppercase tracking-[.1em] text-[#5f625d] transition-colors hover:text-[#5eead4]"
               >
                 Reset
               </button>
@@ -109,18 +109,18 @@ export default function AccountsPage() {
             <div className="flex flex-col gap-px bg-white/[.07] md:flex-row">
               {/* search */}
               <div className="relative flex-1 bg-[#0d0e13]">
-                <FiSearch className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[13px] text-[#5c5e58]" />
+                <FiSearch className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[13px] text-[#5f625d]" />
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search XSUIT, mythic, supercar…"
-                  className="h-12 w-full border-0 bg-transparent pl-10 pr-3 font-mono text-[12px] text-[#f4f4f2] outline-none placeholder:text-[#5c5e58]"
+                  className="h-12 w-full border-0 bg-transparent pl-10 pr-3 font-mono text-[12px] text-[#f2f2ef] outline-none placeholder:text-[#5f625d]"
                 />
               </div>
 
               {/* price */}
               <div className="flex items-center gap-3 bg-[#0d0e13] px-3.5 md:w-[300px]">
-                <span className="shrink-0 font-mono text-[9px] font-bold uppercase tracking-[.14em] text-[#5c5e58]">
+                <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[.1em] text-[#5f625d]">
                   Max
                 </span>
                 <input
@@ -131,9 +131,9 @@ export default function AccountsPage() {
                   max="100000"
                   step="1000"
                   aria-label="Maximum price"
-                  className="h-1 flex-1 cursor-pointer appearance-none bg-white/15 accent-[#c8ff3d] outline-none"
+                  className="h-1 flex-1 cursor-pointer appearance-none bg-white/15 accent-[#5eead4] outline-none"
                 />
-                <span className="w-[74px] shrink-0 text-right font-mono text-[11px] font-bold text-[#c8ff3d]">
+                <span className="w-[74px] shrink-0 text-right font-mono text-[11px] font-bold text-[#5eead4]">
                   {formatINR(maxPrice)}
                 </span>
               </div>
@@ -142,10 +142,10 @@ export default function AccountsPage() {
 
           {/* ── Result strip ───────────────────────────────────── */}
           <div className="flex items-center justify-between border-x border-b border-white/[.1] px-3 py-2">
-            <p className="font-mono text-[9px] uppercase tracking-[.16em] text-[#5c5e58]">
-              <span className="text-[#c8ff3d]">{String(shown.length).padStart(2, "0")}</span> / {items.length} listings
+            <p className="font-mono text-[9px] uppercase tracking-[.16em] text-[#5f625d]">
+              <span className="text-[#5eead4]">{String(shown.length).padStart(2, "0")}</span> / {items.length} listings
             </p>
-            <p className="hidden font-mono text-[9px] uppercase tracking-[.16em] text-[#5c5e58] sm:block">
+            <p className="hidden font-mono text-[9px] uppercase tracking-[.16em] text-[#5f625d] sm:block">
               Accounts · No UID Required
             </p>
           </div>
@@ -166,7 +166,7 @@ export default function AccountsPage() {
             </div>
           ) : error ? (
             <div className="mt-8 border border-[#ff5b5b]/30 bg-[#ff5b5b]/[.04] p-6">
-              <p className="font-mono text-[9px] font-bold uppercase tracking-[.18em] text-[#ff5b5b]">
+              <p className="text-[10px] font-semibold uppercase tracking-[.12em] text-[#ff5b5b]">
                 Listings Offline
               </p>
               <p className="mt-2 text-[13px] leading-6 text-[#c3c4bf]">
@@ -181,7 +181,7 @@ export default function AccountsPage() {
               <p className="font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf]">
                 Store temporarily unavailable
               </p>
-              <p className="mt-2 text-[12px] text-[#5c5e58]">
+              <p className="mt-2 text-[12px] text-[#5f625d]">
                 Please check back soon or contact the official support desk.
               </p>
               <Link href="/" className="btn-primary mt-6">
@@ -211,11 +211,11 @@ export default function AccountsPage() {
 
                       {/* top strip */}
                       <div className="absolute inset-x-0 top-0 flex items-start justify-between p-2.5">
-                        <span className="border border-white/15 bg-[#07070a]/80 px-1.5 py-0.5 font-mono text-[8px] font-bold tracking-[.14em] text-[#8a8c85] backdrop-blur">
+                        <span className="border border-white/15 bg-[#07070a]/80 px-1.5 py-0.5 font-mono text-[8px] font-bold tracking-[.14em] text-[#8f918a] backdrop-blur">
                           {item.id.slice(0, 5).toUpperCase()}
                         </span>
                         {item.badge && (
-                          <span className="bg-[#c8ff3d] px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[.14em] text-[#0a0f00]">
+                          <span className="bg-[#5eead4] px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[.14em] text-[#03211d]">
                             {item.badge}
                           </span>
                         )}
@@ -228,7 +228,7 @@ export default function AccountsPage() {
                           className={`grid h-7 w-7 place-items-center border backdrop-blur transition-colors ${
                             liked
                               ? "border-[#ff5b5b]/50 bg-[#ff5b5b]/15 text-[#ff5b5b]"
-                              : "border-white/15 bg-[#07070a]/80 text-[#8a8c85] hover:border-[#ff5b5b]/40 hover:text-[#ff5b5b]"
+                              : "border-white/15 bg-[#07070a]/80 text-[#8f918a] hover:border-[#ff5b5b]/40 hover:text-[#ff5b5b]"
                           }`}
                           aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
                         >
@@ -238,18 +238,18 @@ export default function AccountsPage() {
 
                       <button
                         onClick={() => setSelected(item)}
-                        className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 border border-white/15 bg-[#07070a]/85 px-2 py-1.5 font-mono text-[8px] font-bold uppercase tracking-[.14em] text-[#c3c4bf] backdrop-blur transition-colors hover:border-[#c8ff3d]/50 hover:text-[#c8ff3d]"
+                        className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 border border-white/15 bg-[#07070a]/85 px-2 py-1.5 font-mono text-[8px] font-bold uppercase tracking-[.14em] text-[#c3c4bf] backdrop-blur transition-colors hover:border-[#5eead4]/50 hover:text-[#5eead4]"
                       >
                         <FiMaximize2 className="text-[10px]" /> Quick View
                       </button>
 
                       <div className="absolute bottom-0 right-0 border-l border-t border-white/15 bg-[#07070a]/92 px-2.5 py-1.5 backdrop-blur">
-                        <PriceTag price={item.price} align="start" priceClass="font-mono text-[14px] font-bold text-[#c8ff3d]" />
+                        <PriceTag price={item.price} align="start" priceClass="font-mono text-[14px] font-bold text-[#5eead4]" />
                       </div>
                     </div>
 
                     <div className="flex flex-1 flex-col p-3.5">
-                      <h2 className="line-clamp-2 min-h-[36px] text-[13px] font-bold leading-[1.35] text-[#f4f4f2]">
+                      <h2 className="line-clamp-2 min-h-[36px] text-[13px] font-bold leading-[1.35] text-[#f2f2ef]">
                         {item.title}
                       </h2>
 
@@ -257,7 +257,7 @@ export default function AccountsPage() {
                         {item.features.slice(0, 3).map((x) => (
                           <span
                             key={x}
-                            className="line-clamp-1 max-w-full border border-white/[.09] px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[.06em] text-[#8a8c85]"
+                            className="line-clamp-1 max-w-full border border-white/[.09] px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[.06em] text-[#8f918a]"
                           >
                             {x}
                           </span>
@@ -291,7 +291,7 @@ export default function AccountsPage() {
               <p className="font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf]">
                 No listings match
               </p>
-              <p className="mt-2 text-[12px] text-[#5c5e58]">
+              <p className="mt-2 text-[12px] text-[#5f625d]">
                 Try widening the price filter or searching another collection.
               </p>
               <button
@@ -327,8 +327,8 @@ export default function AccountsPage() {
               onMouseDown={(e) => e.stopPropagation()}
               className="relative my-auto w-full max-w-5xl border border-white/[.14] bg-[#0d0e13]"
             >
-              <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#c8ff3d]" />
-              <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#c8ff3d]" />
+              <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#5eead4]" />
+              <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#5eead4]" />
 
               <button
                 onClick={() => setSelected(null)}
@@ -343,17 +343,17 @@ export default function AccountsPage() {
                   <img src={selected.image} alt={selected.title} className="absolute inset-0 h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0d0e13] via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-3 border border-white/15 bg-[#07070a]/90 px-3 py-2 backdrop-blur">
-                    <p className="font-mono text-[7.5px] uppercase tracking-[.2em] text-[#5c5e58]">Price</p>
-                    <PriceTag price={selected.price} align="start" priceClass="mt-0.5 font-display text-[20px] font-black text-[#c8ff3d]" />
+                    <p className="font-mono text-[7.5px] uppercase tracking-[.2em] text-[#5f625d]">Price</p>
+                    <PriceTag price={selected.price} align="start" priceClass="mt-0.5 font-display text-[20px] font-black text-[#5eead4]" />
                   </div>
                 </div>
 
                 <div className="p-5 sm:p-6">
-                  <div className="flex items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[.18em] text-[#c8ff3d]">
-                    <span className="h-px w-5 bg-[#c8ff3d]" />
+                  <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.12em] text-[#5eead4]">
+                    <span className="h-px w-5 bg-[#5eead4]" />
                     Account Inventory
                   </div>
-                  <h2 className="mt-3 font-display text-[20px] font-black uppercase leading-[1.05] tracking-[-.02em] text-[#f4f4f2]">
+                  <h2 className="mt-3 font-display text-[20px] font-black uppercase leading-[1.05] tracking-[-.02em] text-[#f2f2ef]">
                     {selected.title}
                   </h2>
 

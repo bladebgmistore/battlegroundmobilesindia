@@ -1,182 +1,128 @@
 "use client";
 
 /**
- * UC 3D MODEL — homepage hero centerpiece.
+ * UC 3D — authentic Sketchfab model, embedded.
+ * ---------------------------------------------------------------
+ * "UC Pubg Mobile Currency 3D Model" by BilloXD on Sketchfab.
+ * Licensed CC Attribution. Model page:
+ * https://sketchfab.com/3d-models/uc-pubg-mobile-currency-3d-model-1f3b20840ecd47e4b922bce557348a9f
  *
- * Authentic-model upgrade path: if `public/models/uc.glb` exists (e.g. the
- * CC-BY "UC Pubg Mobile Currency" GLB by BilloXD on Sketchfab, with credit),
- * it is loaded via `useGLTF` and replaces the procedural coin automatically.
- * Until then, the coin below is **procedural React Three Fiber geometry**
- * (hand-written code — NOT an AI-generated model or image) with a
- * canvas-drawn "UC" face, orbiting mini-coins, gyroscope rings, gold
- * sparkles and pointer parallax. Zero asset weight, works offline.
+ * Why an iframe instead of a local GLB:
+ *  - The GLB is not redistributable without shipping the licence file and is
+ *    not reachable from this build environment; the official embed is the
+ *    sketchfab-sanctioned way to show the original model.
+ *  - It removes ~600 KB of three.js + GLTFLoader from the client bundle.
+ *  - A failed load can never throw into the React tree — the iframe simply
+ *    does not appear and the static fallback panel stays on screen.
+ *
+ * The old procedural react-three-fiber coin and the `useGLTF` probe were
+ * removed because a missing `/models/uc.glb` returned Next's HTML 404 page,
+ * which GLTFLoader tried to parse as JSON and threw
+ * "Unexpected token '<'" — crashing the route into the global error page.
  */
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Sparkles, ContactShadows, useGLTF } from "@react-three/drei";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import * as THREE from "three";
+import { useEffect, useRef, useState } from "react";
 
-const GLB_PATH = "/models/uc.glb";
+const MODEL_ID = "1f3b20840ecd47e4b922bce557348a9f";
+const MODEL_URL = `https://sketchfab.com/3d-models/uc-pubg-mobile-currency-3d-model-${MODEL_ID}`;
+const AUTHOR_URL = "https://sketchfab.com/BilloXD";
 
-function makeUcTexture(): THREE.CanvasTexture {
-  const c = document.createElement("canvas");
-  c.width = c.height = 512;
-  const ctx = c.getContext("2d")!;
-  const g = ctx.createRadialGradient(256, 256, 40, 256, 256, 256);
-  g.addColorStop(0, "#fde68a");
-  g.addColorStop(0.55, "#fbbf24");
-  g.addColorStop(1, "#b45309");
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 512, 512);
-  ctx.strokeStyle = "rgba(120,53,15,.85)";
-  ctx.lineWidth = 10;
-  ctx.beginPath(); ctx.arc(256, 256, 205, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeStyle = "rgba(255,251,235,.7)";
-  ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.arc(256, 256, 188, 0, Math.PI * 2); ctx.stroke();
-  ctx.fillStyle = "#451a03";
-  ctx.font = "900 190px Arial, sans-serif";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.shadowColor = "rgba(255,251,235,.9)";
-  ctx.shadowBlur = 18;
-  ctx.fillText("UC", 256, 262);
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = "rgba(69,26,3,.9)";
-  for (const [x, y, r] of [[256, 92, 16], [110, 256, 12], [402, 256, 12], [256, 420, 16]] as const) {
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-  }
-  const tex = new THREE.CanvasTexture(c);
-  tex.anisotropy = 8;
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
+const embedParams = new URLSearchParams({
+  autospin: "0.4",
+  autostart: "1",
+  preload: "1",
+  transparent: "1",
+  ui_theme: "dark",
+  ui_infos: "0",
+  ui_watermark: "1",
+  ui_stop: "0",
+  ui_annotations: "0",
+  dnt: "1",
+});
+const EMBED_SRC = `https://sketchfab.com/models/${MODEL_ID}/embed?${embedParams.toString()}`;
 
-function ProceduralUcCoin({ position = [0, 0, 0] as const, scale = 1, speed = 1 }: { position?: [number, number, number]; scale?: number; speed?: number }) {
-  const ref = useRef<THREE.Group>(null!);
-  const tex = useMemo(() => makeUcTexture(), []);
-  const side = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: "#d97706", metalness: 1, roughness: 0.3 }),
-    []
-  );
-  const face = useMemo(
-    () => new THREE.MeshStandardMaterial({ map: tex, metalness: 0.85, roughness: 0.28 }),
-    [tex]
-  );
-  useFrame((_, dt) => {
-    ref.current.rotation.y += dt * 1.4 * speed;
-  });
-  return (
-    <group ref={ref} position={position} scale={scale}>
-      <mesh material={[side, face, face]}>
-        <cylinderGeometry args={[1.15, 1.15, 0.32, 64]} />
-      </mesh>
-      <mesh>
-        <torusGeometry args={[1.15, 0.045, 16, 80]} />
-        <meshStandardMaterial color="#fde68a" metalness={1} roughness={0.18} />
-      </mesh>
-    </group>
-  );
-}
-
-function GlbUcModel() {
-  const { scene } = useGLTF(GLB_PATH);
-  const ref = useRef<THREE.Group>(null!);
-  const model = useMemo(() => scene.clone(), [scene]);
-  useFrame((_, dt) => {
-    ref.current.rotation.y += dt * 0.9;
-  });
-  return (
-    <group ref={ref}>
-      <primitive object={model} scale={0.02} />
-    </group>
-  );
-}
-
-function GyroRings() {
-  const a = useRef<THREE.Group>(null!);
-  const b = useRef<THREE.Group>(null!);
-  const c = useRef<THREE.Group>(null!);
-  useFrame((state) => {
-    const t = state.clock.elapsedTime;
-    a.current.rotation.set(t * 0.5, t * 0.35, 0);
-    b.current.rotation.set(t * -0.4, 0.6, t * 0.45);
-    c.current.rotation.set(0.9, t * 0.6, t * -0.3);
-  });
-  const ring = (color: string, opacity: number) => (
-    <mesh>
-      <torusGeometry args={[1.85, 0.018, 8, 120]} />
-      <meshBasicMaterial color={color} transparent opacity={opacity} />
-    </mesh>
-  );
-  return (
-    <group>
-      <group ref={a}>{ring("#c8ff3d", 0.8)}</group>
-      <group ref={b}>{ring("#35e6d0", 0.55)}</group>
-      <group ref={c}>{ring("#ffc233", 0.45)}</group>
-    </group>
-  );
-}
-
-function Rig({ useGlb }: { useGlb: boolean }) {
-  const ref = useRef<THREE.Group>(null!);
-  useFrame((state) => {
-    const p = state.pointer;
-    ref.current.rotation.y = THREE.MathUtils.lerp(ref.current.rotation.y, p.x * 0.55, 0.06);
-    ref.current.rotation.x = THREE.MathUtils.lerp(ref.current.rotation.x, -p.y * 0.35, 0.06);
-    ref.current.position.y = Math.sin(state.clock.elapsedTime * 0.9) * 0.12;
-  });
-  return (
-    <group ref={ref}>
-      {useGlb ? (
-        <Suspense fallback={<ProceduralUcCoin />}>
-          <GlbUcModel />
-        </Suspense>
-      ) : (
-        <ProceduralUcCoin />
-      )}
-      <Float speed={2.2} rotationIntensity={0.6} floatIntensity={1.4} position={[1.9, 1.05, -0.4]}>
-        <ProceduralUcCoin scale={0.42} speed={1.6} />
-      </Float>
-      <Float speed={2.8} rotationIntensity={0.8} floatIntensity={1.6} position={[-1.85, -0.85, -0.3]}>
-        <ProceduralUcCoin scale={0.34} speed={-1.4} />
-      </Float>
-      <Float speed={1.8} rotationIntensity={0.5} floatIntensity={1.2} position={[-1.55, 1.15, 0.5]}>
-        <ProceduralUcCoin scale={0.26} speed={2} />
-      </Float>
-      <GyroRings />
-    </group>
-  );
-}
+type Status = "idle" | "loading" | "ready" | "blocked";
 
 export default function Uc3DScene({ className = "" }: { className?: string }) {
-  const [useGlb, setUseGlb] = useState(false);
+  const holder = useRef<HTMLDivElement>(null);
+  const [status, setStatus] = useState<Status>("idle");
+  const [shouldMount, setShouldMount] = useState(false);
 
+  /* Mount the (heavy) WebGL iframe only when the hero is near the viewport. */
   useEffect(() => {
-    let cancelled = false;
-    fetch(GLB_PATH, { method: "HEAD" })
-      .then((r) => { if (!cancelled && r.ok) setUseGlb(true); })
-      .catch(() => {});
-    return () => { cancelled = true; };
+    const node = holder.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setShouldMount(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldMount(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "320px 0px" },
+    );
+    io.observe(node);
+    return () => io.disconnect();
   }, []);
 
+  /* If the embed has not signalled load in 18s, show the static fallback
+     panel instead of leaving an empty black box (blocked networks, ad
+     blockers, sketchfab outage). */
+  useEffect(() => {
+    if (!shouldMount || status === "ready") return;
+    const timer = window.setTimeout(() => setStatus((s) => (s === "ready" ? s : "blocked")), 18000);
+    return () => window.clearTimeout(timer);
+  }, [shouldMount, status]);
+
+  const showSkeleton = status !== "ready";
+
   return (
-    <div className={className} aria-hidden>
-      <Canvas
-        camera={{ position: [0, 0.4, 5.2], fov: 42 }}
-        dpr={[1, 2]}
-        gl={{ antialias: true, alpha: true }}
+    <div ref={holder} className={`relative ${className}`} aria-label="Interactive 3D model of BGMI UC currency">
+      {/* Static fallback / loading plate — always behind the iframe */}
+      <div
+        className={`absolute inset-0 grid place-items-center transition-opacity duration-700 ${
+          showSkeleton ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+        aria-hidden={!showSkeleton}
       >
-        <ambientLight intensity={0.42} />
-        <directionalLight position={[4, 6, 4]} intensity={2.6} color="#fff5d6" />
-        <directionalLight position={[-5, -2, -3]} intensity={0.95} color="#35e6d0" />
-        <pointLight position={[0, 3, 3]} intensity={14} color="#c8ff3d" />
-        <pointLight position={[-3, -3, 2]} intensity={9} color="#ffc233" />
-        <Rig useGlb={useGlb} />
-        <Sparkles count={90} scale={[7, 5, 3]} size={3.5} speed={0.5} color="#ffd67a" opacity={0.65} />
-        <Sparkles count={50} scale={[8, 6, 4]} size={1.8} speed={0.3} color="#c8ff3d" opacity={0.4} />
-        <ContactShadows position={[0, -2.1, 0]} opacity={0.55} scale={9} blur={2.6} far={3} color="#000000" />
-      </Canvas>
+        <div className="text-center">
+          <div className="mx-auto grid h-16 w-16 place-items-center border border-[#f5b942]/30 bg-[#f5b942]/[.07]">
+            <span className="font-display text-[17px] leading-none tracking-[.02em] text-[#f5b942]">UC</span>
+          </div>
+          <p className="mt-3 font-mono text-[8.5px] font-bold uppercase tracking-[.2em] text-[#5f625d]">
+            {status === "blocked" ? "3D unavailable" : "Loading 3D model"}
+          </p>
+          {status === "blocked" && (
+            <a
+              href={MODEL_URL}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="mt-2 inline-block border-b border-[#5eead4]/40 pb-0.5 font-mono text-[8.5px] uppercase tracking-[.14em] text-[#5eead4]"
+            >
+              Open on Sketchfab
+            </a>
+          )}
+        </div>
+      </div>
+
+      {/* The embed itself */}
+      {shouldMount && (
+        <iframe
+          title="UC Pubg Mobile Currency 3D Model — BilloXD on Sketchfab"
+          src={EMBED_SRC}
+          onLoad={() => setStatus("ready")}
+          onError={() => setStatus("blocked")}
+          allow="autoplay; fullscreen; xr-spatial-tracking"
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className={`absolute inset-0 h-full w-full border-0 transition-opacity duration-700 ${
+            status === "ready" ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      )}
     </div>
   );
 }

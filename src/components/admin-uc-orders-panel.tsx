@@ -136,18 +136,18 @@ export default function AdminUcOrdersPanel({
           { label: "Delivered", value: stats.delivered, copy: "UC credited", tint: "from-[#0e9f6e] to-[#34d399]" },
           { label: "Delivered value", value: formatINR(stats.revenue), copy: "Confirmed revenue", tint: "from-[#7c3aed] to-[#a855f7]" },
         ].map((card) => (
-          <article key={card.label} className="rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
+          <article key={card.label} className="rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-5">
             <p className="text-xs font-bold text-slate-400">{card.label}</p>
             <p className="mt-3 text-2xl font-black tracking-[-.04em] text-[#f1f5f9]">{card.value}</p>
-            <p className="mt-1 flex items-center gap-1.5 text-[9px] font-black tracking-[.11em] text-[#65a30d]">
-              <span className={`h-1.5 w-1.5 rounded-full bg-gradient-to-br ${card.tint}`} /> {card.copy.toUpperCase()}
+            <p className="mt-1 flex items-center gap-1.5 text-[9px] font-black tracking-[.11em] text-[#5eead4]">
+              <span className={`h-1.5 w-1.5 rounded-[2px] bg-gradient-to-br ${card.tint}`} /> {card.copy.toUpperCase()}
             </p>
           </article>
         ))}
       </div>
 
-      <section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1c2536] p-5">
+      <section className="overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[.1] p-5">
           <div>
             <h2 className="font-black text-[#f1f5f9]">UC Orders</h2>
             <p className="mt-1 text-xs text-slate-400">
@@ -174,8 +174,8 @@ export default function AdminUcOrdersPanel({
                 <option key={status} value={status}>{label(status)}</option>
               ))}
             </select>
-            <span className="rounded bg-[#0f1626] px-2 py-1 text-[10px] font-bold text-slate-400">{filtered.length} ORDERS</span>
-            <button onClick={() => void load()} className="grid h-9 w-9 place-items-center rounded-sm border border-[#1c2536] text-slate-400 transition hover:text-[#65a30d]" title="Refresh">
+            <span className="rounded bg-[#12131a] px-2 py-1 text-[10px] font-bold text-slate-400">{filtered.length} ORDERS</span>
+            <button onClick={() => void load()} className="grid h-9 w-9 place-items-center rounded-[2px] border border-white/[.1] text-slate-400 transition hover:text-[#5eead4]" title="Refresh">
               <FiRefreshCw className={loading ? "animate-spin" : ""} />
             </button>
           </div>
@@ -184,7 +184,7 @@ export default function AdminUcOrdersPanel({
         {filtered.length ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1150px] text-left">
-              <thead className="bg-[#0f1626] text-[9px] font-black tracking-[.13em] text-slate-400">
+              <thead className="bg-[#12131a] text-[9px] font-black tracking-[.13em] text-slate-400">
                 <tr>
                   <th className="p-4">REFERENCE</th>
                   <th className="p-4">BUYER</th>
@@ -197,18 +197,18 @@ export default function AdminUcOrdersPanel({
               </thead>
               <tbody className="divide-y divide-[#1c2536]">
                 {filtered.map((order) => (
-                  <tr key={order.id} className="align-top text-xs transition hover:bg-[#0f1626]">
+                  <tr key={order.id} className="align-top text-xs transition hover:bg-[#12131a]">
                     <td className="p-4">
-                      <p className="font-mono font-black text-[#65a30d]">{order.orderCode}</p>
+                      <p className="font-mono font-black text-[#5eead4]">{order.orderCode}</p>
                       <p className="mt-1 inline-flex items-center gap-1 text-[10px] text-slate-400"><FiClock /> {when(order.createdAt)}</p>
-                      {order.paidAt && <p className="mt-1 text-[10px] font-bold text-[#0e9f6e]">Paid: {when(order.paidAt)}</p>}
+                      {order.paidAt && <p className="mt-1 text-[10px] font-bold text-[#3ddc97]">Paid: {when(order.paidAt)}</p>}
                     </td>
                     <td className="p-4">
                       <p className="font-bold text-[#f1f5f9]">{order.customerName}</p>
                       <p className="mt-1 font-mono text-[11px] text-slate-400">{order.customerWhatsapp}</p>
                       {order.buyerIp && (
                         <p className="mt-1 inline-flex items-center gap-1 text-[10px] text-slate-500">
-                          <FiMapPin className="text-[#65a30d]" />
+                          <FiMapPin className="text-[#5eead4]" />
                           {[order.buyerCity, order.buyerRegion, order.buyerCountry].filter(Boolean).join(", ") || order.buyerIp}
                         </p>
                       )}
@@ -216,8 +216,8 @@ export default function AdminUcOrdersPanel({
                     <td className="p-4">
                       {order.playerUid ? (
                         <>
-                          <span className="rounded bg-[#16240f] px-2 py-1 font-mono font-black text-[#65a30d]">{order.playerUid}</span>
-                          <p className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-black text-[#0e9f6e]">
+                          <span className="rounded bg-[#5eead4]/[.08] px-2 py-1 font-mono font-black text-[#5eead4]">{order.playerUid}</span>
+                          <p className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-black text-[#3ddc97]">
                             <FiUser /> {order.playerName || "Character name unavailable"}
                           </p>
                         </>
@@ -235,7 +235,7 @@ export default function AdminUcOrdersPanel({
                       {order.paymentScreenshot ? (
                         <button
                           onClick={() => setPreview(order)}
-                          className="group relative mt-2 inline-flex items-center gap-1.5 rounded-sm border border-[#1c2536] px-2 py-1 text-[9px] font-black text-[#65a30d] transition hover:bg-[#0f1626]"
+                          className="group relative mt-2 inline-flex items-center gap-1.5 rounded-[2px] border border-white/[.1] px-2 py-1 text-[9px] font-black text-[#5eead4] transition hover:bg-[#12131a]"
                         >
                           <FiEye /> VIEW RECEIPT
                         </button>
@@ -245,10 +245,10 @@ export default function AdminUcOrdersPanel({
                     </td>
                     <td className="p-4">
                       <p className="font-black text-[#f1f5f9]">{formatINR(order.amount)}</p>
-                      {order.couponCode && <p className="mt-1 text-[10px] text-[#65a30d]">Coupon {order.couponCode}</p>}
+                      {order.couponCode && <p className="mt-1 text-[10px] text-[#5eead4]">Coupon {order.couponCode}</p>}
                     </td>
                     <td className="p-4">
-                      <span className={`inline-block rounded-full border px-2.5 py-1 text-[9px] font-black ${STATUS_STYLE[order.status] ?? "border-[#1c2536] bg-[#0f1626] text-slate-400"}`}>
+                      <span className={`inline-block rounded-[2px] border px-2.5 py-1 text-[9px] font-black ${STATUS_STYLE[order.status] ?? "border-white/[.1] bg-[#12131a] text-slate-400"}`}>
                         {label(order.status)}
                       </span>
                       <select
@@ -265,7 +265,7 @@ export default function AdminUcOrdersPanel({
                         <button
                           onClick={() => void setStatus(order, "delivered")}
                           disabled={busyId === order.id}
-                          className="mt-2 inline-flex w-full items-center justify-center gap-1 rounded border border-[#0e9f6e]/40 px-2 py-1 text-[9px] font-black text-[#0e9f6e] transition hover:bg-[#0e9f6e] hover:text-white disabled:opacity-50"
+                          className="mt-2 inline-flex w-full items-center justify-center gap-1 rounded border border-[#3ddc97]/40 px-2 py-1 text-[9px] font-black text-[#3ddc97] transition hover:bg-[#3ddc97] hover:text-white disabled:opacity-50"
                         >
                           <FiZap /> MARK UC DELIVERED
                         </button>
@@ -278,7 +278,7 @@ export default function AdminUcOrdersPanel({
           </div>
         ) : (
           <div className="p-12 text-center">
-            <span className="mx-auto grid h-14 w-14 place-items-center rounded-none bg-[#16240f] text-2xl text-[#65a30d]"><FiPackage /></span>
+            <span className="mx-auto grid h-14 w-14 place-items-center rounded-[2px] bg-[#5eead4]/[.08] text-2xl text-[#5eead4]"><FiPackage /></span>
             <p className="mt-4 text-sm font-black text-[#f1f5f9]">
               {loading ? "Loading UC orders…" : rows.length ? "No UC orders match this filter." : "No UC orders yet."}
             </p>
@@ -289,30 +289,30 @@ export default function AdminUcOrdersPanel({
 
       {preview?.paymentScreenshot && (
         <div className="modal-overlay fixed inset-0 z-[80] grid place-items-center bg-black/70 p-4 backdrop-blur-sm" onClick={() => setPreview(null)}>
-          <div onClick={(event) => event.stopPropagation()} className="modal-card w-full max-w-2xl overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d] shadow-[0_30px_80px_rgba(0,0,0,.35)]">
-            <div className="flex items-center justify-between border-b border-[#1c2536] px-5 py-4">
+          <div onClick={(event) => event.stopPropagation()} className="modal-card w-full max-w-2xl overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13] shadow-[0_30px_80px_rgba(0,0,0,.35)]">
+            <div className="flex items-center justify-between border-b border-white/[.1] px-5 py-4">
               <div>
-                <p className="text-[10px] font-black tracking-[.14em] text-[#65a30d]">UC PAYMENT RECEIPT</p>
+                <p className="text-[10px] font-black tracking-[.14em] text-[#5eead4]">UC PAYMENT RECEIPT</p>
                 <p className="mt-0.5 font-mono text-sm font-black text-[#f1f5f9]">{preview.orderCode} · {formatINR(preview.amount)}</p>
               </div>
               <div className="flex items-center gap-2">
-                <a href={preview.paymentScreenshot} download={`uc-payment-${preview.orderCode}.jpg`} className="inline-flex items-center gap-1.5 rounded-sm border border-[#1c2536] px-3 py-2 text-[10px] font-black text-[#65a30d] transition hover:bg-[#0f1626]">
+                <a href={preview.paymentScreenshot} download={`uc-payment-${preview.orderCode}.jpg`} className="inline-flex items-center gap-1.5 rounded-[2px] border border-white/[.1] px-3 py-2 text-[10px] font-black text-[#5eead4] transition hover:bg-[#12131a]">
                   <FiDownload /> DOWNLOAD
                 </a>
-                <button onClick={() => setPreview(null)} aria-label="Close preview" className="grid h-9 w-9 place-items-center rounded-sm border border-[#1c2536] text-slate-400 transition hover:bg-[#0f1626] hover:text-[#f1f5f9]">
+                <button onClick={() => setPreview(null)} aria-label="Close preview" className="grid h-9 w-9 place-items-center rounded-[2px] border border-white/[.1] text-slate-400 transition hover:bg-[#12131a] hover:text-[#f1f5f9]">
                   <FiX />
                 </button>
               </div>
             </div>
-            <div className="max-h-[70vh] overflow-auto bg-[#0f1626] p-4">
+            <div className="max-h-[70vh] overflow-auto bg-[#12131a] p-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={preview.paymentScreenshot} alt={`UC payment proof ${preview.orderCode}`} className="mx-auto max-h-[64vh] rounded-none border border-[#1c2536] object-contain" />
+              <img src={preview.paymentScreenshot} alt={`UC payment proof ${preview.orderCode}`} className="mx-auto max-h-[64vh] rounded-[2px] border border-white/[.1] object-contain" />
             </div>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[#1c2536] px-5 py-3 text-[11px] text-slate-400">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-white/[.1] px-5 py-3 text-[11px] text-slate-400">
               <span><b className="text-[#f1f5f9]">{preview.customerName}</b> · {preview.customerWhatsapp}</span>
-              {preview.playerUid && <span>UID: <b className="font-mono text-[#65a30d]">{preview.playerUid}</b>{preview.playerName ? ` (${preview.playerName})` : ""}</span>}
+              {preview.playerUid && <span>UID: <b className="font-mono text-[#5eead4]">{preview.playerUid}</b>{preview.playerName ? ` (${preview.playerName})` : ""}</span>}
               {preview.transactionRef && <span>UTR: <b className="font-mono text-[#f1f5f9]">{preview.transactionRef}</b></span>}
-              <span className="inline-flex items-center gap-1 text-[#0e9f6e]"><FiCheckCircle /> {label(preview.status)}</span>
+              <span className="inline-flex items-center gap-1 text-[#3ddc97]"><FiCheckCircle /> {label(preview.status)}</span>
             </div>
           </div>
         </div>

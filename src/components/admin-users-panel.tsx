@@ -53,8 +53,8 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
 
   return (
     <div className="space-y-5">
-      <div className="rounded-none border border-[#1c2536] bg-[#0b101d] p-6">
-        <div className="flex items-center gap-2 text-[#65a30d]">
+      <div className="rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-6">
+        <div className="flex items-center gap-2 text-[#5eead4]">
           <FiShield />
           <p className="text-[10px] font-black tracking-[.14em]">ACCESS CONTROL</p>
         </div>
@@ -62,20 +62,20 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
         <p className="mt-2 max-w-2xl text-xs leading-5 text-slate-400">
           Password logins have been removed — every visitor signs in with Google. The owner below can add{" "}
           <b>admins, managers and moderators</b> anytime from the <b>Team &amp; Roles</b> section (no redeploy needed).
-          The owner role itself comes from the <code className="rounded bg-[#0f1626] px-1">OWNER_EMAIL</code>{" "}
+          The owner role itself comes from the <code className="rounded bg-[#12131a] px-1">OWNER_EMAIL</code>{" "}
           environment variable and can never be edited from the UI.
         </p>
-        <p className="mt-4 inline-flex items-center gap-2 rounded-sm bg-[#16240f] px-3 py-2 text-xs font-black text-[#65a30d]">
+        <p className="mt-4 inline-flex items-center gap-2 rounded-[2px] bg-[#5eead4]/[.08] px-3 py-2 text-xs font-black text-[#5eead4]">
           OWNER: {ownerEmail}
         </p>
       </div>
 
-      <div className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
-        <div className="flex items-center justify-between border-b border-[#1c2536] p-5">
+      <div className="overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13]">
+        <div className="flex items-center justify-between border-b border-white/[.1] p-5">
           <h2 className="flex items-center gap-2 font-black text-[#f1f5f9]">
-            <FiUsers className="text-[#65a30d]" /> Signed-in users
+            <FiUsers className="text-[#5eead4]" /> Signed-in users
           </h2>
-          <button onClick={load} className="inline-flex items-center gap-1 rounded border border-[#1c2536] px-3 py-2 text-[10px] font-black text-slate-400">
+          <button onClick={load} className="inline-flex items-center gap-1 rounded border border-white/[.1] px-3 py-2 text-[10px] font-black text-slate-400">
             <FiRefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
           </button>
         </div>
@@ -85,7 +85,7 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="bg-[#0f1626] text-[10px] font-black uppercase tracking-[.1em] text-slate-400">
+              <thead className="bg-[#12131a] text-[10px] font-black uppercase tracking-[.1em] text-slate-400">
                 <tr>
                   <th className="px-4 py-3">User</th>
                   <th className="px-4 py-3">Email</th>
@@ -96,13 +96,13 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
               </thead>
               <tbody className="divide-y divide-[#0f1626]">
                 {users.map((user) => (
-                  <tr key={user.id} className="hover:bg-[#0f1626]">
+                  <tr key={user.id} className="hover:bg-[#12131a]">
                     <td className="flex items-center gap-3 px-4 py-3">
                       {user.avatarUrl ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={user.avatarUrl} alt="" className="h-8 w-8 rounded-full" referrerPolicy="no-referrer" />
+                        <img src={user.avatarUrl} alt="" className="h-8 w-8 rounded-[2px]" referrerPolicy="no-referrer" />
                       ) : (
-                        <span className="grid h-8 w-8 place-items-center rounded-full bg-[#0f1626] text-xs font-black text-[#65a30d]">
+                        <span className="grid h-8 w-8 place-items-center rounded-[2px] bg-[#12131a] text-xs font-black text-[#5eead4]">
                           {user.name?.[0]?.toUpperCase() ?? "U"}
                         </span>
                       )}
@@ -112,7 +112,7 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
                     <td className="px-4 py-3">
                       <span
                         className={`rounded px-2 py-1 text-[10px] font-black ${
-                          ROLE_META[user.role]?.badge ?? "bg-[#0f1626] text-slate-400"
+                          ROLE_META[user.role]?.badge ?? "bg-[#12131a] text-slate-400"
                         }`}
                       >
                         {(ROLE_META[user.role]?.label ?? user.role).toUpperCase()}

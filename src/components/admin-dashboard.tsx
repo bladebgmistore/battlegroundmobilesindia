@@ -432,28 +432,42 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
     return days;
   }, [nowTimestamp, orders]);
 
-  if (loading) return <main className="grid min-h-screen place-items-center bg-[#0f1626]"><div className="flex items-center gap-3 text-sm font-bold text-[#65a30d]"><span className="h-3 w-3 animate-ping rounded-full bg-[#d9f657]" /> LOADING CONTROL CENTRE</div></main>;
+  if (loading)
+    return (
+      <main className="grid min-h-screen place-items-center bg-[#07070a]">
+        <div className="flex items-center gap-3 border border-white/[.1] bg-[#0d0e13] px-5 py-4">
+          <span className="h-1.5 w-1.5 animate-pulse bg-[#5eead4]" />
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[.18em] text-[#8f918a]">
+            Loading control centre
+          </span>
+        </div>
+      </main>
+    );
 
   const side = <>
-    <div className="flex h-[86px] shrink-0 items-center gap-3 border-b border-[#1c2536] bg-gradient-to-r from-[#65a30d] to-[#84cc16] px-5">
+    <div className="flex h-[76px] shrink-0 items-center gap-3 border-b border-white/[.09] px-4">
       {/* Website logo — managed from Site Controls */}
-      <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-none border border-white/30 bg-[#0b101d] shadow-sm">
+      <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden border border-white/15 bg-[#12131a]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={logoSrc} alt="Store logo" className="h-full w-full object-contain p-1" />
       </span>
       <div className="min-w-0">
-        <p className="truncate text-[10px] font-black tracking-[.15em] text-white/70">BATTLEGROUNDS MOBILE</p>
-        <p className="truncate text-sm font-black text-white">INDIA STORE</p>
-        <p className="mt-0.5 text-[8px] font-black tracking-[.2em] text-[#ffd76a]">ADMIN CONTROL CENTRE</p>
+        <p className="truncate font-mono text-[8px] uppercase tracking-[.24em] text-[#5f625d]">Battlegrounds Mobile</p>
+        <p className="truncate font-display text-[11px] font-black uppercase tracking-[.06em] text-[#f2f2ef]">India Store</p>
+        <p className="mt-0.5 truncate font-mono text-[7.5px] uppercase tracking-[.2em] text-[#5eead4]">Admin Control Centre</p>
       </div>
-      <button onClick={() => setDrawer(false)} className="ml-auto text-white/80 lg:hidden"><FiX /></button>
+      <button onClick={() => setDrawer(false)} className="ml-auto text-[#8f918a] lg:hidden" aria-label="Close menu">
+        <FiX />
+      </button>
     </div>
 
-    <nav className="flex-1 space-y-5 overflow-y-auto p-3">
+    <nav className="flex-1 space-y-4 overflow-y-auto px-2 py-4">
       {visibleMenu.map((section) => (
         <div key={section.name}>
-          <p className="px-3 pb-2 text-[9px] font-black tracking-[.22em] text-slate-500">{section.name.toUpperCase()}</p>
-          <div className="space-y-1">
+          <p className="px-2.5 pb-1.5 font-mono text-[8px] font-bold uppercase tracking-[.22em] text-[#5f625d]">
+            {section.name}
+          </p>
+          <div className="space-y-px">
             {section.items.map(({ view: itemView, label, icon: Icon }) => {
               const active = view === itemView;
               const badge = badgeFor(itemView);
@@ -461,18 +475,21 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
                 <button
                   key={itemView}
                   onClick={() => { setView(itemView); setDrawer(false); }}
-                  className={`group flex w-full items-center gap-3 rounded-none px-3 py-2.5 text-left text-sm font-bold transition ${
+                  className={`group flex w-full items-center gap-2.5 px-2.5 py-2 text-left text-[12.5px] font-medium transition-colors ${
                     active
-                      ? "bg-gradient-to-r from-[#16240f] to-[#0f1626] text-[#65a30d] shadow-[inset_3px_0_0_0_#65a30d]"
-                      : "text-slate-400 hover:bg-white/[.05] hover:text-[#f1f5f9]"
+                      ? "border-l-2 border-[#5eead4] bg-[#5eead4]/[.07] text-[#5eead4]"
+                      : "border-l-2 border-transparent text-[#8f918a] hover:bg-white/[.04] hover:text-[#f2f2ef]"
                   }`}
                 >
-                  <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-sm transition ${active ? "bg-[#65a30d] text-white" : "bg-[#0f1626] text-slate-400 group-hover:text-[#65a30d]"}`}>
-                    <Icon className="text-sm" />
-                  </span>
+                  <Icon className={`shrink-0 text-[13px] ${active ? "text-[#5eead4]" : "text-[#5f625d] group-hover:text-[#8f918a]"}`} />
                   <span className="truncate">{label}</span>
                   {badge > 0 && (
-                    <span className={`ml-auto rounded-full px-2 py-0.5 text-[9px] font-black text-white ${itemView === "feedbacks" ? "bg-[#f59e0b]" : itemView === "orders" ? "bg-[#0e9f6e]" : "bg-[#65a30d]"}`}>{badge}</span>
+                    <span className={`ml-auto shrink-0 px-1.5 py-0.5 font-mono text-[8px] font-bold ${
+                      itemView === "feedbacks" ? "bg-[#ffab3d] text-[#241703]" :
+                      itemView === "orders" ? "bg-[#3ddc97] text-[#04150a]" : "bg-[#5eead4] text-[#03211d]"
+                    }`}>
+                      {badge}
+                    </span>
                   )}
                 </button>
               );
@@ -483,82 +500,85 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
     </nav>
 
     {/* Signed-in identity + sign out */}
-    <div className="shrink-0 border-t border-[#1c2536] p-3">
-      <div className="mb-2 flex items-center gap-3 rounded-none border border-[#0f1626] bg-[#0f1626] p-3">
+    <div className="shrink-0 border-t border-white/[.09] p-2.5">
+      <div className="mb-1.5 flex items-center gap-2.5 border border-white/[.09] bg-[#12131a] p-2.5">
         {session?.picture ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={session.picture} alt="" referrerPolicy="no-referrer" className="h-9 w-9 shrink-0 rounded-full border border-white" />
+          <img src={session.picture} alt="" referrerPolicy="no-referrer" className="h-8 w-8 shrink-0 border border-white/20 object-cover" />
         ) : (
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#65a30d] text-xs font-black text-white">
+          <span className="grid h-8 w-8 shrink-0 place-items-center bg-[#5eead4] font-mono text-[11px] font-bold text-[#03211d]">
             {(session?.name ?? "U")[0]}
           </span>
         )}
         <div className="min-w-0">
-          <p className="truncate text-xs font-black text-[#f1f5f9]">{session?.name ?? "User"}</p>
-          <span className={`mt-1 inline-block rounded px-1.5 py-0.5 text-[8px] font-black tracking-[.1em] ${roleMeta.badge}`}>
-            {roleLabel(role).toUpperCase()}
+          <p className="truncate text-[11.5px] font-semibold text-[#f2f2ef]">{session?.name ?? "User"}</p>
+          <span className="mt-0.5 inline-block font-mono text-[7.5px] font-bold uppercase tracking-[.16em] text-[#5eead4]">
+            {roleLabel(role)}
           </span>
         </div>
       </div>
-      <button onClick={signout} className="flex w-full items-center gap-3 rounded-sm px-3 py-2.5 text-sm font-bold text-red-400/80 transition hover:bg-red-500/10">
-        <FiLogOut /> Sign out
+      <button onClick={signout} className="flex w-full items-center gap-2.5 border-l-2 border-transparent px-2.5 py-2 font-mono text-[9.5px] font-bold uppercase tracking-[.12em] text-[#8f918a] transition-colors hover:border-[#ff5b5b] hover:text-[#ff5b5b]">
+        <FiLogOut className="text-[12px]" /> Sign out
       </button>
     </div>
   </>;
 
-  return <main className="min-h-screen bg-[#0f1626] text-[#f1f5f9]">
-    <div className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-[#1c2536] bg-[#0b101d] shadow-[2px_0_24px_-18px_rgba(101,163,13,.6)] lg:flex lg:flex-col">{side}</div>
-    <div className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-[#1c2536] bg-[#0b101d] transition-transform lg:hidden ${drawer ? "translate-x-0" : "-translate-x-full"}`}>{side}</div>
-    {drawer && <div className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={() => setDrawer(false)} />}
+  return <main className="min-h-screen bg-[#07070a] text-[#f2f2ef]">
+    <div className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-white/[.09] bg-[#0a0a0f] lg:flex lg:flex-col">{side}</div>
+    <div className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-white/[.09] bg-[#0a0a0f] transition-transform duration-300 lg:hidden ${drawer ? "translate-x-0" : "-translate-x-full"}`}>{side}</div>
+    {drawer && <div className="fixed inset-0 z-40 bg-[#07070a]/80 backdrop-blur-sm lg:hidden" onClick={() => setDrawer(false)} />}
     <div className="lg:pl-64">
-      <header className="sticky top-0 z-30 flex h-[86px] items-center justify-between border-b border-[#1c2536] bg-[#0b101d]/85 px-5 backdrop-blur-xl lg:px-8">
+      <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-white/[.09] bg-[#07070a]/92 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
-          <button onClick={() => setDrawer(true)} className="grid h-10 w-10 place-items-center rounded-sm border border-[#1c2536] text-[#f1f5f9] lg:hidden"><FiMenu /></button>
+          <button onClick={() => setDrawer(true)} className="grid h-9 w-9 place-items-center border border-white/15 text-[#c3c4bf] lg:hidden" aria-label="Open menu"><FiMenu /></button>
           {/* Website logo at the top of the dashboard (mobile) */}
-          <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d] shadow-sm lg:hidden">
+          <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden border border-white/15 bg-[#12131a] lg:hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={logoSrc} alt="Store logo" className="h-full w-full object-contain p-1" />
           </span>
           <div>
             {/* Breadcrumb: section / current workspace */}
-            <p className="flex items-center gap-1.5 text-[10px] font-black tracking-[.16em] text-slate-500">
-              {(activeSection?.name ?? "MAIN").toUpperCase()}
-              <FiChevronRight className="text-[9px]" />
-              <span className="text-[#65a30d]">{(activeItem?.label ?? "Overview").toUpperCase()}</span>
+            <p className="flex items-center gap-1.5 font-mono text-[8.5px] font-bold uppercase tracking-[.18em] text-[#5f625d]">
+              {activeSection?.name ?? "Main"}
+              <FiChevronRight className="text-[8px]" />
+              <span className="text-[#5eead4]">{activeItem?.label ?? "Overview"}</span>
             </p>
-            <h1 className="mt-0.5 flex items-center gap-2 text-lg font-black">
+            <h1 className="mt-0.5 flex items-center gap-2 font-display text-[15px] font-black uppercase tracking-[-.01em] text-[#f2f2ef]">
               {activeItem?.label ?? "Overview"}
-              <span className={`hidden rounded-md px-2 py-0.5 text-[9px] font-black tracking-[.08em] sm:inline-block ${roleMeta.badge}`}>
-                {roleLabel(role).toUpperCase()} ACCESS
+              <span className="hidden border border-[#5eead4]/35 px-1.5 py-0.5 font-mono text-[7.5px] font-bold uppercase tracking-[.14em] text-[#5eead4] sm:inline-block">
+                {roleLabel(role)}
               </span>
             </h1>
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <a href="/" target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 rounded-sm border border-[#1c2536] px-3 py-2 text-[10px] font-black text-[#65a30d] transition hover:bg-[#0f1626] md:inline-flex">
-            <FiEye /> VIEW SITE
+          <a href="/" target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1.5 border border-white/15 px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[.1em] text-[#c3c4bf] transition-colors hover:border-[#5eead4] hover:text-[#5eead4] md:inline-flex">
+            <FiEye className="text-[11px]" /> View site
           </a>
-          <button onClick={signout} title="Sign out" className="grid h-9 w-9 place-items-center rounded-sm border border-[#1c2536] text-slate-400 transition hover:bg-red-500/10 hover:text-red-400">
-            <FiLogOut />
+          <button onClick={signout} title="Sign out" className="grid h-8 w-8 place-items-center border border-white/12 text-[#8f918a] transition-colors hover:border-[#ff5b5b]/50 hover:text-[#ff5b5b]">
+            <FiLogOut className="text-[13px]" />
           </button>
         </div>
       </header>
-      <div className="p-5 lg:p-8">
-        {notice && <div className="fixed right-5 top-24 z-[60] rounded-sm border border-[#16240f] bg-[#0b101d] px-4 py-3 text-xs font-bold text-[#65a30d] shadow-xl">{notice}</div>}
+      <div className="p-4 sm:p-6 lg:p-8">
+        {notice && <div className="fixed right-4 top-20 z-[60] border-l-2 border-[#5eead4] bg-[#0d0e13] px-3.5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[.1em] text-[#5eead4] shadow-[4px_4px_0_0_rgba(0,0,0,.6)]">{notice}</div>}
         {databaseError && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-none border border-red-500/30 bg-red-500/10 p-4 text-sm font-bold text-red-400">
-            <span>{databaseError}</span>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border border-[#ff5b5b]/30 bg-[#ff5b5b]/[.05] p-3.5">
+            <span className="text-[12.5px] text-[#ff5b5b]">{databaseError}</span>
             <button
               onClick={() => { void load(); }}
-              className="inline-flex items-center gap-1 rounded-sm border border-red-300 bg-[#0b101d] px-3 py-1.5 text-[10px] font-black text-red-400"
+              className="inline-flex items-center gap-1.5 border border-[#ff5b5b]/40 px-2.5 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[.12em] text-[#ff5b5b]"
             >
-              <FiRefreshCw /> RETRY
+              <FiRefreshCw className="text-[10px]" /> Retry
             </button>
           </div>
         )}
         {role !== "owner" && (
-          <div className="mb-5 flex items-center gap-2 rounded-none border border-[#16240f] bg-[#0f1626] px-4 py-3 text-xs font-bold text-[#65a30d]">
-            <FiShield className="shrink-0" /> You are signed in as {roleLabel(role)} — your workspace shows only the sections your role can manage.
+          <div className="mb-4 flex items-center gap-2.5 border-l-2 border-[#5eead4] bg-[#5eead4]/[.05] px-3.5 py-2.5">
+            <FiShield className="shrink-0 text-[13px] text-[#5eead4]" />
+            <p className="text-[11.5px] text-[#c3c4bf]">
+              Signed in as <strong className="text-[#5eead4]">{roleLabel(role)}</strong> — your workspace shows only the sections your role can manage.
+            </p>
           </div>
         )}
         {view === "overview" && (
@@ -657,13 +677,16 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
       {/* KPI row */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map(({ label, value, sub, icon: IconComp, tint }) => (
-          <article className="group relative overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d] p-5 transition hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-26px_rgba(101,163,13,.7)]" key={label}>
+          <article className="group relative border border-white/[.1] bg-[#0d0e13] p-4 transition-colors hover:border-[#5eead4]/35" key={label}>
+            <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#5eead4]/50 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
             <div className="flex items-start justify-between">
-              <p className="text-xs font-bold text-slate-400">{label}</p>
-              <span className={`grid h-9 w-9 place-items-center rounded-none bg-gradient-to-br ${tint} text-white shadow-sm`}><IconComp /></span>
+              <p className="font-mono text-[8.5px] font-bold uppercase tracking-[.16em] text-[#8f918a]">{label}</p>
+              <IconComp className="text-[13px] text-[#5f625d]" />
             </div>
-            <p className="mt-5 text-3xl font-black tracking-[-.05em] text-[#f1f5f9]">{value}</p>
-            <p className="mt-1 flex items-center gap-1.5 text-[9px] font-black tracking-[.11em] text-[#65a30d]"><span className="h-1.5 w-1.5 rounded-full bg-[#0e9f6e]" /> {sub.toUpperCase()}</p>
+            <p className="mt-4 font-display text-[clamp(1.4rem,2.4vw,1.85rem)] font-black leading-none tracking-[-.035em] text-[#f2f2ef]">{value}</p>
+            <p className="mt-2 flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[.1em] text-[#5f625d]">
+              <span className="h-1 w-1 bg-[#3ddc97]" /> {sub}
+            </p>
           </article>
         ))}
       </div>
@@ -672,61 +695,71 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
       {visibleAttention.length > 0 && (
         <div className="grid gap-3 sm:grid-cols-3">
           {visibleAttention.map(({ label, count, copy, view, tint }) => (
-            <button key={label} onClick={() => go(view)} className={`flex items-center gap-3 rounded-none border bg-[#0b101d] p-4 text-left transition hover:-translate-y-0.5 hover:shadow-md ${tint}`}>
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-sm bg-[#0f1626] text-lg font-black">{count}</span>
+            <button key={label} onClick={() => go(view)} className="group flex items-center gap-3 border border-white/[.1] border-l-2 border-l-[#ffab3d] bg-[#0d0e13] p-3.5 text-left transition-colors hover:bg-[#12131a]">
+              <span className="grid h-9 w-9 shrink-0 place-items-center bg-[#ffab3d]/[.12] font-mono text-[13px] font-bold text-[#ffab3d]">{count}</span>
               <span className="min-w-0">
-                <span className="block text-xs font-black text-[#f1f5f9]">{label}</span>
-                <span className="mt-0.5 block truncate text-[10px] font-bold text-slate-400">{copy}</span>
+                <span className="block text-[12px] font-semibold text-[#f2f2ef]">{label}</span>
+                <span className="mt-0.5 block truncate font-mono text-[9px] uppercase tracking-[.06em] text-[#5f625d]">{copy}</span>
               </span>
-              <FiChevronRight className="ml-auto shrink-0" />
+              <FiChevronRight className="ml-auto shrink-0 text-[#5f625d] transition-transform group-hover:translate-x-0.5" />
             </button>
           ))}
         </div>
       )}
 
       <div className="grid gap-5 xl:grid-cols-[1.3fr_.7fr]">
-        <section className="rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
-          <div className="flex items-center justify-between">
+        <section className="border border-white/[.1] bg-[#0d0e13]">
+          <div className="flex items-center justify-between border-b border-white/[.09] px-4 py-3">
             <div>
-              <h2 className="font-black">Checkout requests</h2>
-              <p className="mt-1 text-xs text-slate-400">Last seven days</p>
+              <h2 className="font-display text-[13px] font-black uppercase tracking-[-.01em] text-[#f2f2ef]">Checkout requests</h2>
+              <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[.16em] text-[#5f625d]">Last seven days</p>
             </div>
-            <FiBarChart2 className="text-[#65a30d]" />
+            <FiBarChart2 className="text-[13px] text-[#5eead4]" />
           </div>
-          <div className="mt-6 h-64">
+          <div className="h-60 px-2 py-4">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={charts}><XAxis dataKey="day" stroke="#7d8aa3" tickLine={false} axisLine={false} fontSize={11} /><YAxis allowDecimals={false} stroke="#7d8aa3" tickLine={false} axisLine={false} fontSize={11} /><Tooltip contentStyle={{ background: "#ffffff", border: "1px solid #1c2536", borderRadius: 10 }} cursor={{ fill: "#65a30d14" }} /><Bar dataKey="requests" fill="#65a30d" radius={[5, 5, 0, 0]} /></BarChart>
+              <BarChart data={charts}>
+                <XAxis dataKey="day" stroke="#5f625d" tickLine={false} axisLine={false} fontSize={10} />
+                <YAxis allowDecimals={false} stroke="#5f625d" tickLine={false} axisLine={false} fontSize={10} />
+                <Tooltip
+                  contentStyle={{ background: "#12131a", border: "1px solid rgba(244,244,242,.14)", borderRadius: 2, fontFamily: "monospace", fontSize: 11, color: "#f2f2ef" }}
+                  cursor={{ fill: "rgba(200,255,61,.07)" }}
+                />
+                <Bar dataKey="requests" fill="#5eead4" radius={[0, 0, 0, 0]} />
+              </BarChart>
             </ResponsiveContainer>
           </div>
         </section>
 
-        <section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
-          <div className="flex items-center justify-between border-b border-[#1c2536] p-5">
+        <section className="overflow-hidden border border-white/[.1] bg-[#0d0e13]">
+          <div className="flex items-center justify-between border-b border-white/[.09] px-4 py-3">
             <div>
-              <h2 className="font-black">Latest orders</h2>
-              <p className="mt-1 text-xs text-slate-400">Newest checkout requests</p>
+              <h2 className="font-display text-[13px] font-black uppercase tracking-[-.01em] text-[#f2f2ef]">Latest orders</h2>
+              <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[.16em] text-[#5f625d]">Newest checkout requests</p>
             </div>
             {can("orders") && (
-              <button onClick={() => go("orders")} className="inline-flex items-center gap-1 text-[10px] font-black tracking-[.1em] text-[#65a30d] hover:text-[#84cc16]">
-                VIEW ALL <FiChevronRight />
+              <button onClick={() => go("orders")} className="group inline-flex items-center gap-1 font-mono text-[9px] font-bold uppercase tracking-[.12em] text-[#5eead4]">
+                View all <FiChevronRight className="text-[10px] transition-transform group-hover:translate-x-0.5" />
               </button>
             )}
           </div>
           {can("orders") ? (
-            <div className="divide-y divide-[#0f1626]">
+            <div className="divide-y divide-white/[.07]">
               {recent.length ? recent.map((o) => (
-                <div key={o.id} className="flex items-center gap-3 px-5 py-3">
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-sm bg-[#0f1626] text-[#65a30d]"><FiClock className="text-sm" /></span>
+                <div key={o.id} className="flex items-center gap-2.5 px-4 py-2.5">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center border border-white/[.09] text-[#5f625d]"><FiClock className="text-[11px]" /></span>
                   <div className="min-w-0 grow">
-                    <p className="truncate text-xs font-black text-[#f1f5f9]">{o.customerName} <span className="font-mono font-bold text-[#65a30d]">· {o.orderCode}</span></p>
-                    <p className="mt-0.5 truncate text-[10px] text-slate-400">{o.productName}</p>
+                    <p className="truncate text-[11.5px] font-semibold text-[#f2f2ef]">
+                      {o.customerName} <span className="font-mono text-[10px] font-normal text-[#5eead4]">· {o.orderCode}</span>
+                    </p>
+                    <p className="mt-0.5 truncate font-mono text-[9px] text-[#5f625d]">{o.productName}</p>
                   </div>
                   <div className="shrink-0 text-right">
-                    <p className="text-xs font-black text-[#f1f5f9]">{formatINR(o.amount)}</p>
-                    <span className={`mt-0.5 inline-block rounded-full border px-1.5 py-px text-[8px] font-black ${ORDER_STATUS_STYLE[o.status] ?? "bg-[#0f1626] text-slate-400 border-[#1c2536]"}`}>{o.status.replaceAll("_", " ").toUpperCase()}</span>
+                    <p className="font-mono text-[11px] font-bold text-[#f2f2ef]">{formatINR(o.amount)}</p>
+                    <span className={`mt-0.5 inline-block border px-1.5 py-px font-mono text-[7.5px] font-bold uppercase tracking-[.06em] ${ORDER_STATUS_STYLE[o.status] ?? "border-white/12 bg-white/[.05] text-[#8f918a]"}`}>{o.status.replaceAll("_", " ")}</span>
                   </div>
                 </div>
-              )) : <p className="p-9 text-center text-sm text-slate-400">No orders yet.</p>}
+              )) : <p className="p-8 text-center font-mono text-[10px] uppercase tracking-[.14em] text-[#5f625d]">No orders yet</p>}
             </div>
           ) : (
             <div className="p-6">
@@ -741,13 +774,16 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
       {/* Quick actions */}
       {visibleQuickActions.length > 0 && (
         <section>
-          <p className="mb-3 text-[10px] font-black tracking-[.18em] text-slate-500">QUICK ACTIONS</p>
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+          <div className="section-mark mb-3">
+            <span className="text-[#5f625d]">Q</span>
+            Quick actions
+          </div>
+          <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-5">
             {visibleQuickActions.map(({ label, copy, view, icon: Icon }) => (
-              <button key={label} onClick={() => go(view)} className="group rounded-none border border-[#1c2536] bg-[#0b101d] p-4 text-left transition hover:-translate-y-0.5 hover:border-[#65a30d]/40 hover:shadow-md">
-                <span className="grid h-9 w-9 place-items-center rounded-sm bg-[#16240f] text-[#65a30d] transition group-hover:bg-[#65a30d] group-hover:text-white"><Icon /></span>
-                <span className="mt-3 block text-xs font-black text-[#f1f5f9]">{label}</span>
-                <span className="mt-0.5 block text-[10px] leading-4 text-slate-400">{copy}</span>
+              <button key={label} onClick={() => go(view)} className="group border border-white/[.1] bg-[#0d0e13] p-3.5 text-left transition-colors hover:border-[#5eead4]/40 hover:bg-[#12131a]">
+                <span className="grid h-8 w-8 place-items-center border border-white/[.1] text-[#8f918a] transition-colors group-hover:border-[#5eead4]/50 group-hover:text-[#5eead4]"><Icon className="text-[13px]" /></span>
+                <span className="mt-2.5 block text-[12px] font-semibold text-[#f2f2ef]">{label}</span>
+                <span className="mt-0.5 block font-mono text-[9px] leading-4 text-[#5f625d]">{copy}</span>
               </button>
             ))}
           </div>

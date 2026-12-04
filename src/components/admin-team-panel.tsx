@@ -165,8 +165,8 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
     <div className="space-y-5">
       {/* ── Add member + role guide ─────────────────────────────── */}
       <div className="grid gap-5 xl:grid-cols-[.85fr_1.15fr]">
-        <section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-6">
-          <div className="flex items-center gap-2 text-[#65a30d]">
+        <section className="h-fit rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-6">
+          <div className="flex items-center gap-2 text-[#5eead4]">
             <FiUserPlus />
             <p className="text-[10px] font-black tracking-[.14em]">TEAM MANAGEMENT</p>
           </div>
@@ -200,13 +200,13 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                     key={r}
                     type="button"
                     onClick={() => setRole(r)}
-                    className={`flex items-start gap-3 rounded-none border p-3 text-left transition ${
+                    className={`flex items-start gap-3 rounded-[2px] border p-3 text-left transition ${
                       role === r
-                        ? "border-[#65a30d] bg-[#0f1626] shadow-[0_6px_18px_rgba(101,163,13,.12)]"
-                        : "border-[#1c2536] bg-[#0b101d] hover:border-[#b9c6d8]"
+                        ? "border-[#5eead4]/40 bg-[#12131a] shadow-[0_6px_18px_rgba(101,163,13,.12)]"
+                        : "border-white/[.1] bg-[#0d0e13] hover:border-white/[.14]"
                     }`}
                   >
-                    <span className={`mt-0.5 rounded-md px-2 py-1 text-[9px] font-black ${ROLE_META[r].badge}`}>
+                    <span className={`mt-0.5 rounded-[2px] px-2 py-1 text-[9px] font-black ${ROLE_META[r].badge}`}>
                       {ROLE_META[r].label.toUpperCase()}
                     </span>
                     <span className="text-[11px] leading-4 text-slate-400">{ROLE_META[r].tagline}</span>
@@ -220,18 +220,18 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
             </button>
           </div>
 
-          <div className="mt-5 flex items-start gap-2 rounded-none border border-[#16240f] bg-[#0f1626] p-3 text-[11px] leading-4 text-slate-400">
-            <FiInfo className="mt-0.5 shrink-0 text-[#65a30d]" />
+          <div className="mt-5 flex items-start gap-2 rounded-[2px] border border-[#16240f] bg-[#12131a] p-3 text-[11px] leading-4 text-slate-400">
+            <FiInfo className="mt-0.5 shrink-0 text-[#5eead4]" />
             <span>
-              <b className="text-[#65a30d]">Owner</b> role sirf <code className="rounded bg-[#0b101d] px-1">OWNER_EMAIL</code>{" "}
+              <b className="text-[#5eead4]">Owner</b> role sirf <code className="rounded bg-[#0d0e13] px-1">OWNER_EMAIL</code>{" "}
               env variable se aata hai ({ownerEmail}) — yahan se change nahi ho sakta, taaki site kabhi lock na ho.
             </span>
           </div>
         </section>
 
         {/* ── Role permission guide ─────────────────────────────── */}
-        <section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-6">
-          <div className="flex items-center gap-2 text-[#65a30d]">
+        <section className="h-fit rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-6">
+          <div className="flex items-center gap-2 text-[#5eead4]">
             <FiShield />
             <p className="text-[10px] font-black tracking-[.14em]">PERMISSION GUIDE</p>
           </div>
@@ -241,21 +241,21 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
           </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
             {STAFF_ROLES.map((r) => (
-              <article key={r} className="rounded-none border border-[#1c2536] bg-[#0f1626] p-4">
-                <span className={`inline-flex rounded-md px-2 py-1 text-[9px] font-black ${ROLE_META[r].badge}`}>
+              <article key={r} className="rounded-[2px] border border-white/[.1] bg-[#12131a] p-4">
+                <span className={`inline-flex rounded-[2px] px-2 py-1 text-[9px] font-black ${ROLE_META[r].badge}`}>
                   {ROLE_META[r].label.toUpperCase()}
                 </span>
                 <ul className="mt-3 space-y-1.5">
                   {ROLE_SCOPES[r].map((scope) => (
                     <li key={scope} className="flex items-center gap-1.5 text-[11px] font-bold text-[#cbd5e1]">
-                      <FiCheckCircle className="shrink-0 text-[#0e9f6e]" /> {SCOPE_LABEL[scope]}
+                      <FiCheckCircle className="shrink-0 text-[#3ddc97]" /> {SCOPE_LABEL[scope]}
                     </li>
                   ))}
                 </ul>
               </article>
             ))}
           </div>
-          <p className="mt-4 rounded-sm border border-[#1c2536] bg-[#0f1626] px-3 py-2 text-[11px] leading-4 text-slate-400">
+          <p className="mt-4 rounded-[2px] border border-white/[.1] bg-[#12131a] px-3 py-2 text-[11px] leading-4 text-slate-400">
             <b className="text-[#f1f5f9]">Owner</b> sab kuch kar sakta hai — Team & Roles manager aur <b>order delete</b>{" "}
             bhi sirf owner ke paas hai. Role badalte ya suspend karte hi change <b>turant</b> lagoo hota hai; member ko
             dobara login karne ki zaroorat nahi.
@@ -264,18 +264,18 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
       </div>
 
       {/* ── Members table ───────────────────────────────────────── */}
-      <section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
-        <div className="flex items-center justify-between border-b border-[#1c2536] p-5">
+      <section className="overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13]">
+        <div className="flex items-center justify-between border-b border-white/[.1] p-5">
           <h2 className="flex items-center gap-2 font-black text-[#f1f5f9]">
-            <FiUsers className="text-[#65a30d]" /> Team members
+            <FiUsers className="text-[#5eead4]" /> Team members
           </h2>
           <div className="flex items-center gap-2">
-            <span className="rounded bg-[#0f1626] px-2 py-1 text-[10px] font-bold text-slate-400">
+            <span className="rounded bg-[#12131a] px-2 py-1 text-[10px] font-bold text-slate-400">
               {members.length} MEMBERS
             </span>
             <button
               onClick={load}
-              className="inline-flex items-center gap-1 rounded border border-[#1c2536] px-3 py-2 text-[10px] font-black text-slate-400 transition hover:text-[#f1f5f9]"
+              className="inline-flex items-center gap-1 rounded border border-white/[.1] px-3 py-2 text-[10px] font-black text-slate-400 transition hover:text-[#f1f5f9]"
             >
               <FiRefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
             </button>
@@ -284,7 +284,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
 
         {notice && (
           <p
-            className={`mx-5 mt-4 rounded-sm border px-3 py-2 text-xs font-bold ${
+            className={`mx-5 mt-4 rounded-[2px] border px-3 py-2 text-xs font-bold ${
               notice.kind === "ok"
                 ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
                 : "border-red-500/30 bg-red-500/10 text-red-400"
@@ -296,18 +296,18 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
 
         {/* Owner row (from env — not editable) */}
         <div className="divide-y divide-[#0f1626]">
-          <div className="flex flex-wrap items-center gap-3 bg-[#0f1626] p-4">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-[#65a30d] text-sm font-black text-white">
+          <div className="flex flex-wrap items-center gap-3 bg-[#12131a] p-4">
+            <span className="grid h-10 w-10 place-items-center rounded-[2px] bg-[#5eead4] text-sm font-black text-white">
               {ownerEmail?.[0]?.toUpperCase() ?? "O"}
             </span>
             <div className="min-w-0 grow">
               <p className="flex flex-wrap items-center gap-2 text-sm font-black text-[#f1f5f9]">
                 Site Owner
-                <span className={`rounded-md px-2 py-0.5 text-[9px] font-black ${ROLE_META.owner.badge}`}>OWNER</span>
-                <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 text-[9px] font-black text-emerald-400">ALWAYS ACTIVE</span>
+                <span className={`rounded-[2px] px-2 py-0.5 text-[9px] font-black ${ROLE_META.owner.badge}`}>OWNER</span>
+                <span className="rounded-[2px] bg-emerald-500/10 px-2 py-0.5 text-[9px] font-black text-emerald-400">ALWAYS ACTIVE</span>
               </p>
               <p className="mt-1 flex items-center gap-1.5 truncate text-xs text-slate-400">
-                <FiMail className="shrink-0 text-[#65a30d]" /> {ownerEmail}{" "}
+                <FiMail className="shrink-0 text-[#5eead4]" /> {ownerEmail}{" "}
                 <span className="text-slate-500">· OWNER_EMAIL env se — yahan se edit nahi hota</span>
               </p>
             </div>
@@ -322,14 +322,14 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
 
           {members.map((m) => (
             <div key={m.id} className={`flex flex-wrap items-center gap-3 p-4 ${m.isActive ? "" : "opacity-60"}`}>
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-[#16240f] text-sm font-black text-[#65a30d]">
+              <span className="grid h-10 w-10 place-items-center rounded-[2px] bg-[#5eead4]/[.08] text-sm font-black text-[#5eead4]">
                 {(m.name || m.email)?.[0]?.toUpperCase() ?? "M"}
               </span>
               <div className="min-w-0 grow">
                 <p className="flex flex-wrap items-center gap-2 text-sm font-black text-[#f1f5f9]">
                   {m.name || m.email.split("@")[0]}
                   <span
-                    className={`rounded-md px-2 py-0.5 text-[9px] font-black ${
+                    className={`rounded-[2px] px-2 py-0.5 text-[9px] font-black ${
                       m.isActive ? "bg-emerald-500/10 text-emerald-400" : "bg-red-500/10 text-red-400"
                     }`}
                   >
@@ -338,7 +338,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                 </p>
                 <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 truncate text-xs text-slate-400">
                   <span className="inline-flex items-center gap-1.5">
-                    <FiMail className="shrink-0 text-[#65a30d]" /> {m.email}
+                    <FiMail className="shrink-0 text-[#5eead4]" /> {m.email}
                   </span>
                   <span className="text-slate-500">
                     Added {when(m.createdAt)}{m.addedBy ? ` · by ${m.addedBy}` : ""}
@@ -351,11 +351,11 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                   value={isStaffRole(m.role) ? m.role : "moderator"}
                   disabled={busyId === m.id}
                   onChange={(e) => patch(m.id, { role: e.target.value }, `Role updated to ${roleLabel(e.target.value)}.`)}
-                  className={`h-9 cursor-pointer rounded-sm border-0 px-2 text-[10px] font-black ${ROLE_META[m.role]?.badge ?? ROLE_META.customer.badge} disabled:opacity-50`}
+                  className={`h-9 cursor-pointer rounded-[2px] border-0 px-2 text-[10px] font-black ${ROLE_META[m.role]?.badge ?? ROLE_META.customer.badge} disabled:opacity-50`}
                   title="Change role"
                 >
                   {STAFF_ROLES.map((r) => (
-                    <option key={r} value={r} className="bg-[#0b101d] text-[#f1f5f9]">
+                    <option key={r} value={r} className="bg-[#0d0e13] text-[#f1f5f9]">
                       {ROLE_META[r].label.toUpperCase()}
                     </option>
                   ))}

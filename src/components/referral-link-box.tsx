@@ -31,19 +31,19 @@ export function ReferralLinkBox({ code, variant = "light" }: { code: string; var
 
   return (
     <div className="space-y-3">
-      <div className={`flex flex-col gap-2 rounded-none border p-2 sm:flex-row ${dark ? "border-white/25 bg-[#0b101d]/10" : "border-[#1c2536] bg-[#0b101d]"}`}>
+      <div className={`flex flex-col gap-2 rounded-[2px] border p-2 sm:flex-row ${dark ? "border-white/25 bg-[#0d0e13]/10" : "border-white/[.1] bg-[#0d0e13]"}`}>
         <input
           readOnly
           aria-label="Your referral link"
           value={link}
           onFocus={(event) => event.currentTarget.select()}
-          className={`min-w-0 flex-1 rounded-sm bg-transparent px-3 py-2.5 text-sm font-semibold outline-none ${dark ? "text-white placeholder:text-white/60" : "text-[#f1f5f9]"}`}
+          className={`min-w-0 flex-1 rounded-[2px] bg-transparent px-3 py-2.5 text-sm font-semibold outline-none ${dark ? "text-white placeholder:text-white/60" : "text-[#f2f2ef]"}`}
         />
         <button
           type="button"
           onClick={copy}
-          className={`flex items-center justify-center gap-2 rounded-sm px-5 py-2.5 text-xs font-black tracking-[.12em] transition ${
-            dark ? "bg-[#0b101d] text-[#65a30d] hover:bg-[#16240f]" : "btn-primary !py-2.5"
+          className={`flex items-center justify-center gap-2 rounded-[2px] px-5 py-2.5 text-xs font-black tracking-[.12em] transition ${
+            dark ? "bg-[#0d0e13] text-[#5eead4] hover:bg-[#5eead4]/[.08]" : "btn-primary !py-2.5"
           }`}
         >
           {copied ? <FiCheck /> : <FiCopy />} {copied ? "COPIED" : "COPY LINK"}

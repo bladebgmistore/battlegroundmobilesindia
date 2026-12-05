@@ -2,11 +2,11 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
-import { FaStar, FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
 import { useStoreSettings } from "@/lib/use-store-settings";
 
-import { CircleCheck, Loader, PenLine, X } from "lucide-react";
+import { CircleCheck, Loader, PenLine, X, Star } from "lucide-react";
 
 type Feedback = {
   id?: string;
@@ -43,7 +43,7 @@ function Stars({ rating, size = "text-xs" }: { rating: number; size?: string }) 
   return (
     <div className={`flex gap-1 text-[#ffc93c] ${size}`}>
       {Array.from({ length: Math.max(1, Math.min(5, rating || 5)) }).map((_, index) => (
-        <FaStar key={index} />
+        <Star key={index} />
       ))}
     </div>
   );
@@ -258,7 +258,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                           aria-label={`${value} star`}
                           className="text-base transition-transform hover:scale-125"
                         >
-                          <FaStar className={(hoverRating || rating) >= value ? "text-[#ffc93c]" : "text-[#e2e8f0]"} />
+                          <Star className={(hoverRating || rating) >= value ? "text-[#ffc93c]" : "text-[#e2e8f0]"} />
                         </button>
                       ))}
                     </div>

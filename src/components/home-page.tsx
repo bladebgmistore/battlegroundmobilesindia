@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState, useMemo } from "react";
-import { FaBolt, FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa";
 import { faqs, formatINR, Product, Category } from "@/lib/store-data";
 import { categoryHref, categoryLabel, isVisible } from "@/lib/catalog";
 import { GridBackdrop, SiteFooter, SiteHeader } from "@/components/site-chrome";
@@ -393,7 +393,7 @@ export default function HomePage() {
                   className="inline-flex items-center justify-center gap-2 border border-white/12 px-7 py-3.5 font-mono text-[12px] font-bold text-[#f2f2ef] transition-[color,background-color,border-color,opacity,transform] hover:bg-white/[.06] active:scale-[.97]"
                 >
                   {heroLinks[1]?.label ?? "Buy UC"}
-                  <FaBolt className="h-3.5 w-3.5 text-[#ffc93c]" />
+                  <Zap className="h-3.5 w-3.5 text-[#ffc93c]" />
                 </Link>
               </motion.div>
 
@@ -718,7 +718,7 @@ export default function HomePage() {
                               UC
                             </span>
                           </p>
-                          <FaBolt className="shrink-0 text-[13px] text-[#ffc93c]/60" />
+                          <Zap className="shrink-0 text-[13px] text-[#ffc93c]/60" />
                         </div>
                         <p className="mt-1 font-mono text-[10px] text-[#5f625d]">
                           {pack.bonusLabel ?? "UC Bundle"}

@@ -89,7 +89,7 @@ export default function ReferEarnPage() {
               </Link>
             </div>
 
-            <div className="rounded-[2px] border border-white/20 bg-[#161719]/10 p-5 backdrop-blur">
+            <div className="rounded-[2px] border border-white/20 bg-[#161719] p-5">
               <p className="text-[11px] font-semibold tracking-[.18em] text-white/70">YOUR REFERRAL LINK</p>
               {data?.referralCode ? (
                 <div className="mt-3 space-y-4">

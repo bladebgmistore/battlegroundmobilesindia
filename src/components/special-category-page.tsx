@@ -102,7 +102,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                         {item.badge}
                       </span>
                     )}
-                    <span className="absolute bottom-4 right-4 rounded-[2px] bg-[#161719]/92 px-3 py-1.5 shadow-sm backdrop-blur">
+                    <span className="absolute bottom-4 right-4 rounded-[2px] bg-[#161719]/95 px-3 py-1.5">
                       <PriceTag price={item.price} priceClass="text-sm font-semibold text-[#f2f2ef]" />
                     </span>
                   </div>

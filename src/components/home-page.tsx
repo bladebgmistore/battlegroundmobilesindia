@@ -119,7 +119,7 @@ function ProductTile({ item, category }: { item: Product; category: Category }) 
 
         {/* index + badge data strip */}
         <div className="absolute inset-x-0 top-0 flex items-start justify-between p-3">
-          <span className="border border-white/15 bg-[#0c0c0c]/80 px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-[.14em] text-[#8f918a] backdrop-blur">
+          <span className="border border-white/15 bg-[#0c0c0c]/92 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#8f918a]">
             {categoryLabel(category).slice(0, 3).toUpperCase()} · {item.id.slice(0, 4).toUpperCase()}
           </span>
           {item.badge && (
@@ -130,7 +130,7 @@ function ProductTile({ item, category }: { item: Product; category: Category }) 
         </div>
 
         {/* price plate */}
-        <div className="absolute bottom-0 right-0 border-l border-t border-white/15 bg-[#0c0c0c]/92 px-3 py-1.5 backdrop-blur">
+        <div className="absolute bottom-0 right-0 border-l border-t border-white/15 bg-[#0c0c0c]/95 px-3 py-1.5">
           <PriceTag price={item.price} align="start" priceClass="font-mono text-[15px] font-bold text-[#a3ff12]" />
         </div>
       </div>
@@ -671,7 +671,7 @@ export default function HomePage() {
                   <div className="relative h-full min-h-[260px] overflow-hidden border border-[#ffc93c]/25 bg-[#161719]">
                     <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#ffc93c]" />
                     <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#ffc93c]" />
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(255,201,60,.12),transparent_64%)]" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(255,201,60,.045),transparent_70%)]" />
 
                     {/* UC denomination ladder — the real product, no render */}
                     <div className="relative flex h-full min-h-[260px] flex-col justify-center gap-1.5 p-6">
@@ -692,7 +692,7 @@ export default function HomePage() {
                       </div>
                     </div>
 
-                    <div className="relative flex items-end justify-between border-t border-[#ffc93c]/20 bg-[#0c0c0c]/70 px-4 py-3 backdrop-blur">
+                    <div className="relative flex items-end justify-between border-t border-[#ffc93c]/20 bg-[#0c0c0c] px-4 py-3">
                       <div>
                         <p className="font-mono text-[10px] text-[#5f625d]">Currency</p>
                         <p className="mt-0.5 font-mono text-[13px] font-bold text-[#ffc93c]">
@@ -714,7 +714,7 @@ export default function HomePage() {
                         <div className="flex items-start justify-between gap-2">
                           <p className="font-display text-[22px] font-semibold leading-none tracking-[-.03em] text-[#f2f2ef]">
                             {pack.ucAmount.toLocaleString("en-IN")}
-                            <span className="ml-1 font-mono text-[11px] font-bold tracking-[.1em] text-[#ffc93c]">
+                            <span className="ml-1 font-mono text-[11px] font-medium text-[#ffc93c]">
                               UC
                             </span>
                           </p>

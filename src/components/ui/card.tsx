@@ -33,7 +33,7 @@ export function SpotlightCard({
     <div
       ref={ref}
       onMouseMove={onMove}
-      className={`group relative overflow-hidden rounded-[20px] border border-white/10 bg-white/[.03] backdrop-blur transition-colors duration-300 hover:border-lime-400/35 ${className}`}
+      className={`group relative overflow-hidden rounded-[2px] border border-white/[.08] bg-[#0c0c0c] transition-colors duration-300 hover:border-white/[.16] ${className}`}
     >
       <motion.div
         aria-hidden

@@ -224,7 +224,7 @@ export default function InteractiveBento({ onNotify }: { onNotify?: (email: stri
           {/* accent stat card */}
           <motion.div
             variants={itemVariants}
-            className="group relative hidden h-full w-full border border-primary/20 bg-primary/5 backdrop-blur-sm lg:col-span-1 lg:block"
+            className="group relative hidden h-full w-full border border-primary/25 bg-[#0c0c0c] lg:col-span-1 lg:block"
           >
             <div className="absolute left-0 top-0 h-2 w-2 border-l border-t border-primary" />
             <div className="absolute right-0 top-0 h-2 w-2 border-r border-t border-primary" />

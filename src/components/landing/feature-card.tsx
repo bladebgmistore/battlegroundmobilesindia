@@ -30,7 +30,7 @@ export function FeatureCard({
     <motion.div
       variants={variants}
       className={cn(
-        "group relative h-full w-full border bg-black/40 backdrop-blur-md transition-colors duration-300",
+        "group relative h-full w-full border bg-[#0c0c0c] transition-colors duration-300",
         accent ? "border-primary/20 bg-primary/5 hover:bg-primary/[.08]" : "border-white/10 hover:bg-white/[.02]",
         className,
       )}

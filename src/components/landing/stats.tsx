@@ -132,7 +132,7 @@ export default function Stats({
             <motion.div
               key={stat.id}
               variants={itemVariants}
-              className="group relative border border-white/10 bg-neutral-950 backdrop-blur-md transition-colors duration-300 hover:bg-white/[.02]"
+              className="group relative border border-white/[.08] bg-[#0c0c0c] transition-colors duration-300 hover:border-white/[.16]"
             >
               <div className="absolute left-0 top-0 h-2 w-2 border-l border-t border-white/40" />
               <div className="absolute right-0 top-0 h-2 w-2 border-r border-t border-white/40" />

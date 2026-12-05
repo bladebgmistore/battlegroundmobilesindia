@@ -179,7 +179,7 @@ export default function ProofsPage() {
                     <span className="absolute right-3 top-3 rounded-[2px] bg-[#161719]/95 px-2 py-1 font-mono text-[11px] font-semibold tracking-[.06em] text-[#a3ff12] shadow">
                       {proof.orderCode}
                     </span>
-                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-[2px] bg-black/55 px-2 py-1 text-[10px] font-bold tracking-[.1em] text-white backdrop-blur">
+                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-[2px] bg-black/80 px-2 py-1 text-[10px] font-medium text-white">
                       <Eye /> VIEW PROOF
                     </span>
                   </button>

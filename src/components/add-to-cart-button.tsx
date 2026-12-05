@@ -48,7 +48,7 @@ export function AddToCartButton({
   const skins: Record<string, string> = {
     outline: "btn-outline",
     primary: "btn-primary",
-    ghost: "inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/[.1] bg-[#0d0e13] font-bold text-[#a3ff12]",
+    ghost: "inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/[.1] bg-[#161719] font-bold text-[#a3ff12]",
   };
 
   return (
@@ -61,7 +61,7 @@ export function AddToCartButton({
         addItem(item, { open: openDrawer });
       }}
       aria-label={added ? `${item.title} added to cart` : `Add ${item.title} to cart`}
-      className={`${skins[variant]} group inline-flex items-center justify-center gap-2 font-black transition ${base} ${
+      className={`${skins[variant]} group inline-flex items-center justify-center gap-2 font-semibold transition ${base} ${
         added ? "!border-[#0e9f6e] !bg-[#0c231b] !text-[#3ddc97]" : ""
       } ${className}`}
     >

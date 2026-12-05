@@ -71,7 +71,7 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 32, stiffness: 320 }}
-            className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-white/[.1] bg-[#0d0e13] shadow-2xl"
+            className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-white/[.1] bg-[#161719] shadow-2xl"
           >
             {/* Header */}
             <header className="flex items-center justify-between gap-3 border-b border-white/[.1] px-5 py-4">
@@ -81,7 +81,7 @@ export function CartDrawer() {
                 </span>
                 <div>
                   <p className="text-[10px] font-bold tracking-[.18em] text-[#a3ff12]">YOUR CART</p>
-                  <p className="text-sm font-black tracking-[-.02em] text-[#f2f2ef]">
+                  <p className="text-sm font-semibold tracking-[-.02em] text-[#f2f2ef]">
                     {count === 0 ? "No items yet" : `${count} item${count === 1 ? "" : "s"}`}
                   </p>
                 </div>
@@ -105,7 +105,7 @@ export function CartDrawer() {
                   <span className="grid h-16 w-16 place-items-center rounded-[2px] border border-white/[.1] bg-white/[.04] text-2xl text-[#a3ff12]">
                     <ShoppingBag />
                   </span>
-                  <p className="text-base font-black text-[#f2f2ef]">Your cart is empty</p>
+                  <p className="text-base font-semibold text-[#f2f2ef]">Your cart is empty</p>
                   <p className="max-w-[16rem] text-xs leading-5 text-slate-400">
                     Browse the live catalog and tap <span className="font-bold">ADD TO CART</span> on any listing.
                   </p>
@@ -123,9 +123,9 @@ export function CartDrawer() {
                   {items.map((item) => (
                     <li
                       key={item.id}
-                      className="fade-in flex gap-3 rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-3 shadow-sm"
+                      className="fade-in flex gap-3 rounded-[2px] border border-white/[.1] bg-[#161719] p-3 shadow-sm"
                     >
-                      <div className="h-16 w-16 shrink-0 overflow-hidden rounded-[2px] border border-[#161719] bg-[#12131a]">
+                      <div className="h-16 w-16 shrink-0 overflow-hidden rounded-[2px] border border-[#161719] bg-[#1c1c1e]">
                         {item.image ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={item.image} alt="" className="h-full w-full object-cover" />
@@ -165,7 +165,7 @@ export function CartDrawer() {
                             >
                               <Minus />
                             </button>
-                            <span className="min-w-[2rem] text-center text-xs font-black text-[#f2f2ef]">
+                            <span className="min-w-[2rem] text-center text-xs font-semibold text-[#f2f2ef]">
                               {item.quantity}
                             </span>
                             <button
@@ -178,7 +178,7 @@ export function CartDrawer() {
                             </button>
                           </div>
                           <div className="text-right">
-                            <p className="text-sm font-black text-[#f2f2ef]">{formatINR(item.price * item.quantity)}</p>
+                            <p className="text-sm font-semibold text-[#f2f2ef]">{formatINR(item.price * item.quantity)}</p>
                             {item.quantity > 1 ? (
                               <p className="text-[10px] font-semibold text-slate-500">{formatINR(item.price)} each</p>
                             ) : null}
@@ -193,7 +193,7 @@ export function CartDrawer() {
 
             {/* Footer / totals */}
             {isReady && items.length > 0 ? (
-              <footer className="border-t border-white/[.1] bg-[#12131a] px-5 py-4">
+              <footer className="border-t border-white/[.1] bg-[#1c1c1e] px-5 py-4">
                 <div className="grid gap-1.5">
                   <div className="flex items-center justify-between text-xs text-slate-400">
                     <span>Subtotal ({count} item{count === 1 ? "" : "s"})</span>
@@ -207,12 +207,12 @@ export function CartDrawer() {
                   ) : null}
                   <div className="mt-1 flex items-center justify-between border-t border-white/[.1] pt-2.5">
                     <span className="text-xs font-bold tracking-[.1em] text-[#cbd5e1]">TOTAL PAYABLE</span>
-                    <strong className="text-xl font-black tracking-[-.03em] text-[#f2f2ef]">{formatINR(subtotal)}</strong>
+                    <strong className="text-xl font-semibold tracking-[-.03em] text-[#f2f2ef]">{formatINR(subtotal)}</strong>
                   </div>
                 </div>
 
                 {requiresUid ? (
-                  <p className="mt-3 rounded-[2px] border border-white/[.1] bg-[#12131a] px-3 py-2 text-[10px] font-bold leading-4 tracking-wide text-[#a3ff12]">
+                  <p className="mt-3 rounded-[2px] border border-white/[.1] bg-[#1c1c1e] px-3 py-2 text-[10px] font-bold leading-4 tracking-wide text-[#a3ff12]">
                     A BGMI PLAYER UID IS REQUIRED FOR ONE OR MORE ITEMS — YOU’LL ADD IT AT CHECKOUT.
                   </p>
                 ) : null}

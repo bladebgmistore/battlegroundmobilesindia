@@ -63,7 +63,7 @@ export function GridBackdrop() {
   const bleedY = useTransform(scrollY, [0, 1400], [0, 60]);
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#07070a]">
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0c0c0c]">
       {/* fine technical grid */}
       <motion.div
         className="absolute inset-[-14%] bg-[linear-gradient(rgba(244,244,242,.028)_1px,transparent_1px),linear-gradient(90deg,rgba(244,244,242,.028)_1px,transparent_1px)] bg-[size:46px_46px]"
@@ -137,7 +137,7 @@ export function SiteHeader() {
   return (
     <>
       {maintenance && (
-        <div className="relative z-50 flex items-center justify-center gap-2.5 border-b border-amber-500/30 bg-amber-500/[.09] px-4 py-2 text-[10.5px] font-semibold uppercase tracking-[.1em] text-amber-300">
+        <div className="relative z-50 flex items-center justify-center gap-2.5 border-b border-amber-500/30 bg-amber-500/[.09] px-4 py-2 text-[10.5px] font-semibold text-amber-300">
           <TriangleAlert className="shrink-0 text-sm" />
           {whatsappEnabled
             ? "Payment gateway under maintenance — use official WhatsApp for orders"
@@ -151,18 +151,18 @@ export function SiteHeader() {
         transition={{ duration: 0.5, ease: [0.2, 0.7, 0.3, 1] }}
         className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
           scrolled
-            ? "border-white/[.09] bg-[#07070a]/92 backdrop-blur-xl"
-            : "border-transparent bg-[#07070a]/60 backdrop-blur-md"
+            ? "border-white/[.09] bg-[#0c0c0c]/92 backdrop-blur-xl"
+            : "border-transparent bg-[#0c0c0c]/60 backdrop-blur-md"
         }`}
       >
         <div className="mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
           {/* ── Wordmark ── */}
           <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label="Battleground Mobile India Store home">
-            <span className="relative grid h-9 w-9 place-items-center overflow-hidden border border-white/15 bg-[#0d0e13]">
+            <span className="relative grid h-9 w-9 place-items-center overflow-hidden border border-white/15 bg-[#161719]">
               <img src={logoUrl || images.logo} alt="" className="h-full w-full object-cover" />
               <span className="absolute inset-0 border border-lime-300/0 transition-colors group-hover:border-lime-300/50" />
             </span>
-            <span className="hidden font-mono text-[13px] font-bold uppercase tracking-[.18em] text-[#f2f2ef] transition-colors group-hover:text-[#a3ff12] sm:block">
+            <span className="hidden font-mono text-[13px] font-bold text-[#f2f2ef] transition-colors group-hover:text-[#a3ff12] sm:block">
               BGMI Store
             </span>
           </Link>
@@ -175,7 +175,7 @@ export function SiteHeader() {
                 <Link
                   key={href}
                   href={href}
-                  className={`relative px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[.13em] transition-colors ${
+                  className={`relative px-3 py-2 font-mono text-[10px] font-bold transition-colors ${
                     active ? "text-[#a3ff12]" : "text-[#8f918a] hover:text-[#f2f2ef]"
                   }`}
                 >
@@ -221,7 +221,7 @@ export function SiteHeader() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.28, ease: [0.2, 0.7, 0.3, 1] }}
-              className="overflow-hidden border-t border-white/[.09] bg-[#07070a] lg:hidden"
+              className="overflow-hidden border-t border-white/[.09] bg-[#0c0c0c] lg:hidden"
             >
               <div className="px-4 py-4 sm:px-6">
                 <div className="mb-3 flex justify-end sm:hidden">
@@ -233,7 +233,7 @@ export function SiteHeader() {
                       onClick={() => setIsOpen(false)}
                       key={href}
                       href={href}
-                      className={`group flex items-center justify-between border-b border-white/[.06] py-3.5 font-mono text-[11px] font-bold uppercase tracking-[.13em] transition-colors ${
+                      className={`group flex items-center justify-between border-b border-white/[.06] py-3.5 font-mono text-[11px] font-bold transition-colors ${
                         pathname === href ? "text-[#a3ff12]" : "text-[#c3c4bf]"
                       }`}
                     >
@@ -291,7 +291,7 @@ export function SiteFooter() {
             <div className="mb-6 flex items-center gap-2 font-mono text-xs tracking-widest text-[#a3ff12]">
               <span className="opacity-70">{"//"}</span> BGMI STORE
             </div>
-            <h3 className="mb-6 text-balance font-sans text-3xl font-extrabold tracking-[-.035em] text-[#f2f2ef] md:text-[44px] md:leading-[1.05]">
+            <h3 className="mb-6 text-balance font-sans text-3xl font-semibold tracking-[-.035em] text-[#f2f2ef] md:text-[44px] md:leading-[1.05]">
               Play the game,
               <br className="hidden lg:block" /> skip the grind
             </h3>
@@ -427,7 +427,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[.14em] text-white/30">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] text-white/30">
             <span>© {new Date().getFullYear()} BGMI Store</span>
             <span className="hidden sm:inline">·</span>
             <span className="hidden sm:inline">Community marketplace</span>
@@ -471,7 +471,7 @@ export function PageTitle({
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.07, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-5 max-w-4xl text-balance font-sans text-[clamp(2.1rem,5vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-.04em] text-[#f2f2ef]"
+        className="mt-5 max-w-4xl text-balance font-sans text-[clamp(2.1rem,5vw,3.6rem)] font-semibold leading-[1.02] tracking-[-.04em] text-[#f2f2ef]"
       >
         {title}
       </motion.h1>

@@ -81,12 +81,12 @@ function HowContent() {
               className="group relative grid gap-3 border-b border-white/[.09] py-6 sm:grid-cols-[auto_1fr] sm:gap-6"
             >
               <div className="flex items-start gap-3">
-                <span className="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-black leading-none tracking-[-.05em] text-[#a3ff12]/25 transition-colors group-hover:text-[#a3ff12]/50">
+                <span className="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-semibold leading-none tracking-[-.05em] text-[#a3ff12]/25 transition-colors group-hover:text-[#a3ff12]/50">
                   {number}
                 </span>
               </div>
               <div>
-                <p className="font-mono text-[8.5px] font-bold uppercase tracking-[.2em] text-[#5f625d]">
+                <p className="font-mono text-[8.5px] font-bold text-[#5f625d]">
                   Step {i + 1}
                 </p>
                 <h2 className="mt-1.5 font-sans text-[17px] font-bold leading-[1.15] tracking-[-.028em] text-[#f2f2ef]">
@@ -156,14 +156,14 @@ function TermsContent() {
 function RefundContent() {
   return (
     <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
-      <div className="relative overflow-hidden border border-[#ff5b5b]/25 bg-[#0d0e13] p-6 sm:p-8">
+      <div className="relative overflow-hidden border border-[#ff5b5b]/25 bg-[#161719] p-6 sm:p-8">
         <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#ff5b5b]" />
         <span className="absolute inset-0 bg-[linear-gradient(115deg,rgba(255,91,91,.06),transparent_55%)]" />
         <div className="relative">
-          <p className="font-mono text-[9px] font-bold uppercase tracking-[.2em] text-[#ff5b5b]">
+          <p className="font-mono text-[9px] font-bold text-[#ff5b5b]">
             Digital goods policy
           </p>
-          <h2 className="mt-3 max-w-2xl font-sans text-[clamp(1.5rem,3.4vw,2.3rem)] font-extrabold leading-[1.04] tracking-[-.038em] text-[#f2f2ef]">
+          <h2 className="mt-3 max-w-2xl font-sans text-[clamp(1.5rem,3.4vw,2.3rem)] font-semibold leading-[1.04] tracking-[-.038em] text-[#f2f2ef]">
             No refund after successful delivery.
           </h2>
           <p className="mt-3 max-w-2xl text-[13px] leading-6 text-[#8f918a]">
@@ -179,8 +179,8 @@ function RefundContent() {
           ["Before delivery", "If a confirmed item becomes unavailable before delivery, our support team will offer an alternative option or discuss the appropriate resolution."],
           ["Record the process", "We strongly recommend a continuous screen recording during account handover. It provides useful evidence for all parties."],
         ].map(([h, b], i) => (
-          <article key={h} className="border border-white/[.1] bg-[#0d0e13] p-5">
-            <p className="font-mono text-[8.5px] font-bold uppercase tracking-[.2em] text-[#5f625d]">
+          <article key={h} className="border border-white/[.1] bg-[#161719] p-5">
+            <p className="font-mono text-[8.5px] font-bold text-[#5f625d]">
               {String(i + 1).padStart(2, "0")}
             </p>
             <h2 className="mt-2 font-sans text-[15px] font-bold tracking-[-.024em] text-[#f2f2ef]">
@@ -201,7 +201,7 @@ function Rules() {
   const { whatsapp, whatsappEnabled } = useStoreSettings();
 
   return (
-    <div className="mt-12 border border-white/[.1] bg-[#0d0e13]">
+    <div className="mt-12 border border-white/[.1] bg-[#161719]">
       <div className="border-b border-white/[.09] px-5 py-2.5">
         <div className="wm-eyebrow">
           <span>{"//"}</span>
@@ -228,7 +228,7 @@ function Rules() {
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[.1em] text-[#a3ff12] transition-colors hover:text-[#f2f2ef]"
+            className="group inline-flex items-center gap-2 text-[10.5px] font-semibold text-[#a3ff12] transition-colors hover:text-[#f2f2ef]"
           >
             <FaWhatsapp className="text-[13px]" /> Ask support a question
             <ArrowUpRight className="text-[11px] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

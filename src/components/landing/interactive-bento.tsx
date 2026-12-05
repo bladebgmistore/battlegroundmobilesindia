@@ -66,7 +66,7 @@ function MorphingNotify({ onSubmit }: { onSubmit?: (email: string) => void }) {
           layout
           onClick={() => (email ? (onSubmit?.(email), setExpanded(false), setEmail("")) : setExpanded(true))}
           transition={spring}
-          className={`flex items-center justify-center gap-2 whitespace-nowrap font-mono text-[11px] font-bold uppercase tracking-[.14em] transition-colors ${
+          className={`flex items-center justify-center gap-2 whitespace-nowrap font-mono text-[11px] font-bold transition-colors ${
             expanded ? "bg-white px-4 py-2.5 text-black hover:bg-white/90" : "bg-[#1c1c1e] px-5 py-3 text-white hover:bg-[#252529]"
           }`}
         >
@@ -123,7 +123,7 @@ function UcPicker() {
               {TIERS[index].toLocaleString("en-IN")}
             </motion.p>
           </AnimatePresence>
-          <p className="font-mono text-[9px] uppercase tracking-[.2em] text-white/35">UC</p>
+          <p className="font-mono text-[9px] text-white/35">UC</p>
         </div>
       </div>
 
@@ -244,10 +244,10 @@ export default function InteractiveBento({ onNotify }: { onNotify?: (email: stri
 
           <FeatureCard title="[ COMPLETE ORDER ]" variants={itemVariants} innerClassName="mt-6">
             <div className="flex flex-col items-center gap-4 px-6">
-              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[.16em] text-white/40">
+              <div className="flex items-center gap-2 font-mono text-[10px] text-white/40">
                 <Coins className="h-3.5 w-3.5 text-primary" /> 3 steps
               </div>
-              <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[.1em] text-white/55">
+              <div className="flex items-center gap-3 font-mono text-[11px] text-white/55">
                 <span>Pick</span>
                 <ArrowRight className="h-3 w-3 text-white/25" />
                 <span>Pay</span>

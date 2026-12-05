@@ -64,7 +64,7 @@ export function UserNav() {
       <div className="hidden items-center gap-2 sm:flex">
         <Link
           href="/login?next=/dashboard"
-          className="flex items-center gap-1.5 rounded-[2px] border border-white/[.1] bg-[#0d0e13] px-3.5 py-2 text-xs font-black tracking-[.08em] text-[#f2f2ef] shadow-sm transition hover:border-[#a3ff12]/40 hover:shadow-md"
+          className="flex items-center gap-1.5 rounded-[2px] border border-white/[.1] bg-[#161719] px-3.5 py-2 text-xs font-semibold tracking-[.08em] text-[#f2f2ef] shadow-sm transition hover:border-[#a3ff12]/40 hover:shadow-md"
         >
           <FcGoogle className="text-base" /> LOGIN
         </Link>
@@ -79,13 +79,13 @@ export function UserNav() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-[2px] border border-white/[.1] bg-[#0d0e13] px-3 py-2 text-xs font-bold text-[#cbd5e1] transition hover:border-[#a3ff12]/40 hover:text-[#a3ff12]"
+        className="flex items-center gap-2 rounded-[2px] border border-white/[.1] bg-[#161719] px-3 py-2 text-xs font-bold text-[#cbd5e1] transition hover:border-[#a3ff12]/40 hover:text-[#a3ff12]"
       >
         {user.picture ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={user.picture} alt="" referrerPolicy="no-referrer" className="h-6 w-6 rounded-[2px]" />
         ) : (
-          <span className="grid h-6 w-6 place-items-center rounded-[2px] bg-[#a3ff12] text-[10px] font-black text-white">{initial}</span>
+          <span className="grid h-6 w-6 place-items-center rounded-[2px] bg-[#a3ff12] text-[10px] font-semibold text-white">{initial}</span>
         )}
         <span className="max-w-[10rem] truncate">{user.name.split(" ")[0]}</span>
         <ChevronDown />
@@ -94,25 +94,25 @@ export function UserNav() {
       {open && (
         <>
           <div className="fixed inset-0 z-30" onClick={close} />
-          <div className="absolute right-0 z-40 mt-2 w-60 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13] shadow-xl">
+          <div className="absolute right-0 z-40 mt-2 w-60 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#161719] shadow-xl">
             <div className="border-b border-[#161719] px-4 py-3">
-              <p className="text-sm font-extrabold text-[#f2f2ef]">{user.name}</p>
+              <p className="text-sm font-semibold text-[#f2f2ef]">{user.name}</p>
               <p className="mt-0.5 truncate text-xs text-slate-400">{user.email}</p>
             </div>
-            <Link href="/dashboard" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#cbd5e1] hover:bg-[#12131a]">
+            <Link href="/dashboard" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#cbd5e1] hover:bg-[#1c1c1e]">
               <LayoutGrid className="text-[#a3ff12]" /> My Dashboard
             </Link>
-            <Link href="/account" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#cbd5e1] hover:bg-[#12131a]">
+            <Link href="/account" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#cbd5e1] hover:bg-[#1c1c1e]">
               <Package className="text-[#a3ff12]" /> My Orders
             </Link>
-            <Link href="/refer-earn" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#cbd5e1] hover:bg-[#12131a]">
+            <Link href="/refer-earn" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#cbd5e1] hover:bg-[#1c1c1e]">
               <Gift className="text-[#a3ff12]" /> Refer &amp; Earn
             </Link>
-            <Link href="/rewards" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#cbd5e1] hover:bg-[#12131a]">
+            <Link href="/rewards" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#cbd5e1] hover:bg-[#1c1c1e]">
               <Award className="text-[#a3ff12]" /> Points Store
             </Link>
             {(user.adminAccess ?? user.isOwner) && (
-              <Link href="/admin" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm font-bold text-[#a3ff12] hover:bg-[#12131a]">
+              <Link href="/admin" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm font-bold text-[#a3ff12] hover:bg-[#1c1c1e]">
                 <ShieldCheck /> Admin Panel
               </Link>
             )}
@@ -152,7 +152,7 @@ export function UserMobileAuth() {
   if (!user) {
     return (
       <div className="mt-3 grid gap-2 border-t border-white/[.1] pt-4 lg:hidden">
-        <Link href="/login?next=/dashboard" className="btn-primary flex items-center justify-center gap-2 py-3 text-xs font-black tracking-[.12em]">
+        <Link href="/login?next=/dashboard" className="btn-primary flex items-center justify-center gap-2 py-3 text-xs font-semibold tracking-[.12em]">
           <FcGoogle className="text-base" /> SIGN IN TO ACCOUNT
         </Link>
       </div>
@@ -161,14 +161,14 @@ export function UserMobileAuth() {
 
   return (
     <div className="mt-3 grid gap-2 border-t border-white/[.1] pt-4 lg:hidden">
-      <Link href="/dashboard" className="btn-primary flex items-center justify-center gap-2 py-3 text-xs font-black tracking-[.12em]">MY DASHBOARD</Link>
-      <Link href="/account" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-black tracking-[.12em]">MY ORDERS</Link>
-      <Link href="/refer-earn" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-black tracking-[.12em]">REFER &amp; EARN</Link>
-      <Link href="/rewards" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-black tracking-[.12em]">POINTS STORE</Link>
+      <Link href="/dashboard" className="btn-primary flex items-center justify-center gap-2 py-3 text-xs font-semibold tracking-[.12em]">MY DASHBOARD</Link>
+      <Link href="/account" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold tracking-[.12em]">MY ORDERS</Link>
+      <Link href="/refer-earn" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold tracking-[.12em]">REFER &amp; EARN</Link>
+      <Link href="/rewards" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold tracking-[.12em]">POINTS STORE</Link>
       {(user.adminAccess ?? user.isOwner) && (
-        <Link href="/admin" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-black tracking-[.12em]">ADMIN PANEL</Link>
+        <Link href="/admin" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold tracking-[.12em]">ADMIN PANEL</Link>
       )}
-      <a href="/auth/logout" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-black tracking-[.12em] !text-[#f87171]">SIGN OUT</a>
+      <a href="/auth/logout" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold tracking-[.12em] !text-[#f87171]">SIGN OUT</a>
     </div>
   );
 }

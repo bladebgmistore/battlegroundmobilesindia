@@ -16,7 +16,7 @@ import { navigateToCheckout } from "@/lib/checkout-auth";
 
 import { ArrowLeft, Check, Clock, Copy, Fingerprint, Maximize2, RefreshCw, Search, ShieldCheck, SlidersHorizontal, X } from "lucide-react";
 import FeaturesBlock, { type Feature } from "@/components/landing/features";
-import { RadarVisual, HandoverVisual, StatusGridVisual, PipelineVisual } from "@/components/landing/feature-visuals";
+import { VaultFigure, LockersFigure, RelayFigure, FormatFigure } from "@/components/hairline/figures";
 
 /**
  * Account-buying pillars — the Watermelon features bento, scoped to the
@@ -28,28 +28,28 @@ const ACCOUNT_FEATURES: Feature[] = [
     body: "Level, rank, mythic sets, gun skins and linked socials are read off the account and published as-is. No marketing rewrite.",
     icon: ShieldCheck,
     span: "lg:col-span-3",
-    visual: RadarVisual,
+    visual: VaultFigure,
   },
   {
     title: "Ownership handed over clean",
     body: "Email, recovery and linked-login changes happen with the team on the call, step by step, before the order is closed.",
     icon: Fingerprint,
     span: "lg:col-span-2",
-    visual: HandoverVisual,
+    visual: LockersFigure,
   },
   {
     title: "One buyer per account",
     body: "An account is locked to a single order the moment payment is confirmed, so the same inventory cannot be resold.",
     icon: Clock,
     span: "lg:col-span-2",
-    visual: PipelineVisual,
+    visual: RelayFigure,
   },
   {
     title: "Full record kept",
     body: "Handover notes, screenshots and the delivery log stay attached to the order and remain readable from your dashboard.",
     icon: Check,
     span: "lg:col-span-3",
-    visual: StatusGridVisual,
+    visual: FormatFigure,
   },
 ];
 
@@ -122,9 +122,9 @@ export default function AccountsPage() {
 
         <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
           {/* ── Filter rail ────────────────────────────────────── */}
-          <div className="border border-white/[.1] bg-[#0d0e13]">
+          <div className="border border-white/[.1] bg-[#161719]">
             <div className="flex items-center justify-between border-b border-white/[.09] px-3 py-2">
-              <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.12em] text-[#8f918a]">
+              <div className="flex items-center gap-2 text-[10px] font-semibold text-[#8f918a]">
                 <SlidersHorizontal className="text-[11px] text-[#a3ff12]" />
                 Filters
                 {activeFilters > 0 && (
@@ -138,7 +138,7 @@ export default function AccountsPage() {
                   setQuery("");
                   setMaxPrice(100000);
                 }}
-                className="text-[10px] font-semibold uppercase tracking-[.1em] text-[#5f625d] transition-colors hover:text-[#a3ff12]"
+                className="text-[10px] font-semibold text-[#5f625d] transition-colors hover:text-[#a3ff12]"
               >
                 Reset
               </button>
@@ -146,7 +146,7 @@ export default function AccountsPage() {
 
             <div className="flex flex-col gap-px bg-white/[.07] md:flex-row">
               {/* search */}
-              <div className="relative flex-1 bg-[#0d0e13]">
+              <div className="relative flex-1 bg-[#161719]">
                 <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[13px] text-[#5f625d]" />
                 <input
                   value={query}
@@ -157,8 +157,8 @@ export default function AccountsPage() {
               </div>
 
               {/* price */}
-              <div className="flex items-center gap-3 bg-[#0d0e13] px-3.5 md:w-[300px]">
-                <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[.1em] text-[#5f625d]">
+              <div className="flex items-center gap-3 bg-[#161719] px-3.5 md:w-[300px]">
+                <span className="shrink-0 text-[10px] font-semibold text-[#5f625d]">
                   Max
                 </span>
                 <input
@@ -180,10 +180,10 @@ export default function AccountsPage() {
 
           {/* ── Result strip ───────────────────────────────────── */}
           <div className="flex items-center justify-between border-x border-b border-white/[.1] px-3 py-2">
-            <p className="font-mono text-[9px] uppercase tracking-[.16em] text-[#5f625d]">
+            <p className="font-mono text-[9px] text-[#5f625d]">
               <span className="text-[#a3ff12]">{String(shown.length).padStart(2, "0")}</span> / {items.length} listings
             </p>
-            <p className="hidden font-mono text-[9px] uppercase tracking-[.16em] text-[#5f625d] sm:block">
+            <p className="hidden font-mono text-[9px] text-[#5f625d] sm:block">
               Accounts · No UID Required
             </p>
           </div>
@@ -192,7 +192,7 @@ export default function AccountsPage() {
           {!catalogLoaded ? (
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {Array.from({ length: 8 }).map((_, i) => (
-                <div key={i} className="border border-white/[.09] bg-[#0d0e13]">
+                <div key={i} className="border border-white/[.09] bg-[#161719]">
                   <div className="aspect-[4/3] animate-pulse bg-white/[.04]" />
                   <div className="space-y-2 p-3.5">
                     <div className="h-3 w-4/5 animate-pulse bg-white/[.05]" />
@@ -204,7 +204,7 @@ export default function AccountsPage() {
             </div>
           ) : error ? (
             <div className="mt-8 border border-[#ff5b5b]/30 bg-[#ff5b5b]/[.04] p-6">
-              <p className="text-[10px] font-semibold uppercase tracking-[.12em] text-[#ff5b5b]">
+              <p className="text-[10px] font-semibold text-[#ff5b5b]">
                 Listings Offline
               </p>
               <p className="mt-2 text-[13px] leading-6 text-[#c3c4bf]">
@@ -216,7 +216,7 @@ export default function AccountsPage() {
             </div>
           ) : unavailable ? (
             <div className="mt-8 border border-dashed border-white/15 px-6 py-16 text-center">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf]">
+              <p className="font-mono text-[10px] font-bold text-[#c3c4bf]">
                 Store temporarily unavailable
               </p>
               <p className="mt-2 text-[12px] text-[#5f625d]">
@@ -238,22 +238,22 @@ export default function AccountsPage() {
                     transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.3), ease: [0.2, 0.7, 0.3, 1] }}
                     className="premium-card gaming-card group flex flex-col overflow-hidden"
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden bg-[#12131a]">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-[#1c1c1e]">
                       <img
                         src={item.image}
                         alt={item.title}
                         loading="lazy"
                         className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/20 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0c0c0c] via-[#0c0c0c]/20 to-transparent" />
 
                       {/* top strip */}
                       <div className="absolute inset-x-0 top-0 flex items-start justify-between p-2.5">
-                        <span className="border border-white/15 bg-[#07070a]/80 px-1.5 py-0.5 font-mono text-[8px] font-bold tracking-[.14em] text-[#8f918a] backdrop-blur">
+                        <span className="border border-white/15 bg-[#0c0c0c]/80 px-1.5 py-0.5 font-mono text-[8px] font-bold tracking-[.14em] text-[#8f918a] backdrop-blur">
                           {item.id.slice(0, 5).toUpperCase()}
                         </span>
                         {item.badge && (
-                          <span className="bg-[#a3ff12] px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[.14em] text-[#0b1400]">
+                          <span className="bg-[#a3ff12] px-1.5 py-0.5 font-mono text-[8px] font-bold text-[#0b1400]">
                             {item.badge}
                           </span>
                         )}
@@ -266,7 +266,7 @@ export default function AccountsPage() {
                           className={`grid h-7 w-7 place-items-center border backdrop-blur transition-colors ${
                             liked
                               ? "border-[#ff5b5b]/50 bg-[#ff5b5b]/15 text-[#ff5b5b]"
-                              : "border-white/15 bg-[#07070a]/80 text-[#8f918a] hover:border-[#ff5b5b]/40 hover:text-[#ff5b5b]"
+                              : "border-white/15 bg-[#0c0c0c]/80 text-[#8f918a] hover:border-[#ff5b5b]/40 hover:text-[#ff5b5b]"
                           }`}
                           aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
                         >
@@ -276,12 +276,12 @@ export default function AccountsPage() {
 
                       <button
                         onClick={() => setSelected(item)}
-                        className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 border border-white/15 bg-[#07070a]/85 px-2 py-1.5 font-mono text-[8px] font-bold uppercase tracking-[.14em] text-[#c3c4bf] backdrop-blur transition-colors hover:border-[#a3ff12]/50 hover:text-[#a3ff12]"
+                        className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 border border-white/15 bg-[#0c0c0c]/85 px-2 py-1.5 font-mono text-[8px] font-bold text-[#c3c4bf] backdrop-blur transition-colors hover:border-[#a3ff12]/50 hover:text-[#a3ff12]"
                       >
                         <Maximize2 className="text-[10px]" /> Quick View
                       </button>
 
-                      <div className="absolute bottom-0 right-0 border-l border-t border-white/15 bg-[#07070a]/92 px-2.5 py-1.5 backdrop-blur">
+                      <div className="absolute bottom-0 right-0 border-l border-t border-white/15 bg-[#0c0c0c]/92 px-2.5 py-1.5 backdrop-blur">
                         <PriceTag price={item.price} align="start" priceClass="font-mono text-[14px] font-bold text-[#a3ff12]" />
                       </div>
                     </div>
@@ -295,7 +295,7 @@ export default function AccountsPage() {
                         {item.features.slice(0, 3).map((x) => (
                           <span
                             key={x}
-                            className="line-clamp-1 max-w-full border border-white/[.09] px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[.06em] text-[#8f918a]"
+                            className="line-clamp-1 max-w-full border border-white/[.09] px-1.5 py-0.5 font-mono text-[8px] text-[#8f918a]"
                           >
                             {x}
                           </span>
@@ -326,7 +326,7 @@ export default function AccountsPage() {
             </div>
           ) : (
             <div className="mt-8 border border-dashed border-white/15 px-6 py-16 text-center">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf]">
+              <p className="font-mono text-[10px] font-bold text-[#c3c4bf]">
                 No listings match
               </p>
               <p className="mt-2 text-[12px] text-[#5f625d]">
@@ -344,17 +344,18 @@ export default function AccountsPage() {
             </div>
           )}
 
-          {/* ── Trust bento (Watermelon features block) ─────────── */}
-          <FeaturesBlock
-            eyebrow="Before you buy"
-            heading={
-              <>
-                An account is a <span className="text-primary">handover</span>, not a download
-              </>
-            }
-            items={ACCOUNT_FEATURES}
-          />
         </section>
+
+        {/* ── Trust bento (Watermelon features block) ─────────── */}
+        <FeaturesBlock
+          eyebrow="Before you buy"
+          heading={
+            <>
+              An account is a <span className="text-primary">handover</span>, not a download
+            </>
+          }
+          items={ACCOUNT_FEATURES}
+        />
       </main>
       <SiteFooter />
 
@@ -365,7 +366,7 @@ export default function AccountsPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-[#07070a]/85 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-[#0c0c0c]/85 p-4 backdrop-blur-md"
             onMouseDown={() => setSelected(null)}
           >
             <motion.div
@@ -374,14 +375,14 @@ export default function AccountsPage() {
               exit={{ scale: 0.985, y: 12 }}
               transition={{ duration: 0.28, ease: [0.2, 0.7, 0.3, 1] }}
               onMouseDown={(e) => e.stopPropagation()}
-              className="relative my-auto w-full max-w-5xl border border-white/[.14] bg-[#0d0e13]"
+              className="relative my-auto w-full max-w-5xl border border-white/[.14] bg-[#161719]"
             >
               <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#a3ff12]" />
               <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#a3ff12]" />
 
               <button
                 onClick={() => setSelected(null)}
-                className="absolute right-3 top-3 z-10 grid h-8 w-8 place-items-center border border-white/15 bg-[#07070a]/85 text-[#c3c4bf] backdrop-blur transition-colors hover:border-[#ff5b5b]/50 hover:text-[#ff5b5b]"
+                className="absolute right-3 top-3 z-10 grid h-8 w-8 place-items-center border border-white/15 bg-[#0c0c0c]/85 text-[#c3c4bf] backdrop-blur transition-colors hover:border-[#ff5b5b]/50 hover:text-[#ff5b5b]"
                 aria-label="Close"
               >
                 <X />
@@ -390,19 +391,19 @@ export default function AccountsPage() {
               <div className="grid md:grid-cols-[1.05fr_.95fr]">
                 <div className="relative aspect-[4/3] overflow-hidden border-b border-white/[.09] md:aspect-auto md:border-b-0 md:border-r">
                   <img src={selected.image} alt={selected.title} className="absolute inset-0 h-full w-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0d0e13] via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3 border border-white/15 bg-[#07070a]/90 px-3 py-2 backdrop-blur">
-                    <p className="font-mono text-[7.5px] uppercase tracking-[.2em] text-[#5f625d]">Price</p>
-                    <PriceTag price={selected.price} align="start" priceClass="mt-0.5 font-display text-[20px] font-black text-[#a3ff12]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#161719] via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-3 border border-white/15 bg-[#0c0c0c]/90 px-3 py-2 backdrop-blur">
+                    <p className="font-mono text-[7.5px] text-[#5f625d]">Price</p>
+                    <PriceTag price={selected.price} align="start" priceClass="mt-0.5 font-display text-[20px] font-semibold text-[#a3ff12]" />
                   </div>
                 </div>
 
                 <div className="p-5 sm:p-6">
-                  <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.12em] text-[#a3ff12]">
+                  <div className="flex items-center gap-2 text-[10px] font-semibold text-[#a3ff12]">
                     <span className="h-px w-5 bg-[#a3ff12]" />
                     Account Inventory
                   </div>
-                  <h2 className="mt-3 font-sans text-[20px] font-extrabold leading-[1.08] tracking-[-.034em] text-[#f2f2ef]">
+                  <h2 className="mt-3 font-sans text-[20px] font-semibold leading-[1.08] tracking-[-.034em] text-[#f2f2ef]">
                     {selected.title}
                   </h2>
 

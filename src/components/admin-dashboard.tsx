@@ -435,10 +435,10 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
 
   if (loading)
     return (
-      <main className="grid min-h-screen place-items-center bg-[#07070a]">
-        <div className="flex items-center gap-3 border border-white/[.1] bg-[#0d0e13] px-5 py-4">
+      <main className="grid min-h-screen place-items-center bg-[#0c0c0c]">
+        <div className="flex items-center gap-3 border border-white/[.1] bg-[#161719] px-5 py-4">
           <span className="h-1.5 w-1.5 animate-pulse bg-[#a3ff12]" />
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[.18em] text-[#8f918a]">
+          <span className="font-mono text-[10px] font-bold text-[#8f918a]">
             Loading control centre
           </span>
         </div>
@@ -448,14 +448,14 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
   const side = <>
     <div className="flex h-[76px] shrink-0 items-center gap-3 border-b border-white/[.09] px-4">
       {/* Website logo — managed from Site Controls */}
-      <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden border border-white/15 bg-[#12131a]">
+      <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden border border-white/15 bg-[#1c1c1e]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={logoSrc} alt="Store logo" className="h-full w-full object-contain p-1" />
       </span>
       <div className="min-w-0">
-        <p className="truncate font-mono text-[8px] uppercase tracking-[.24em] text-[#5f625d]">Battlegrounds Mobile</p>
-        <p className="truncate font-mono text-[11px] font-bold uppercase tracking-[.1em] text-[#f2f2ef]">India Store</p>
-        <p className="mt-0.5 truncate font-mono text-[7.5px] uppercase tracking-[.2em] text-[#a3ff12]">Admin Control Centre</p>
+        <p className="truncate font-mono text-[8px] text-[#5f625d]">Battlegrounds Mobile</p>
+        <p className="truncate font-mono text-[11px] font-bold text-[#f2f2ef]">India Store</p>
+        <p className="mt-0.5 truncate font-mono text-[7.5px] text-[#a3ff12]">Admin Control Centre</p>
       </div>
       <button onClick={() => setDrawer(false)} className="ml-auto text-[#8f918a] lg:hidden" aria-label="Close menu">
         <X />
@@ -465,7 +465,7 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
     <nav className="flex-1 space-y-4 overflow-y-auto px-2 py-4">
       {visibleMenu.map((section) => (
         <div key={section.name}>
-          <p className="px-2.5 pb-1.5 font-mono text-[8px] font-bold uppercase tracking-[.22em] text-[#5f625d]">
+          <p className="px-2.5 pb-1.5 font-mono text-[8px] font-bold text-[#5f625d]">
             {section.name}
           </p>
           <div className="space-y-px">
@@ -502,7 +502,7 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
 
     {/* Signed-in identity + sign out */}
     <div className="shrink-0 border-t border-white/[.09] p-2.5">
-      <div className="mb-1.5 flex items-center gap-2.5 border border-white/[.09] bg-[#12131a] p-2.5">
+      <div className="mb-1.5 flex items-center gap-2.5 border border-white/[.09] bg-[#1c1c1e] p-2.5">
         {session?.picture ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={session.picture} alt="" referrerPolicy="no-referrer" className="h-8 w-8 shrink-0 border border-white/20 object-cover" />
@@ -513,47 +513,47 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
         )}
         <div className="min-w-0">
           <p className="truncate text-[11.5px] font-semibold text-[#f2f2ef]">{session?.name ?? "User"}</p>
-          <span className="mt-0.5 inline-block font-mono text-[7.5px] font-bold uppercase tracking-[.16em] text-[#a3ff12]">
+          <span className="mt-0.5 inline-block font-mono text-[7.5px] font-bold text-[#a3ff12]">
             {roleLabel(role)}
           </span>
         </div>
       </div>
-      <button onClick={signout} className="flex w-full items-center gap-2.5 border-l-2 border-transparent px-2.5 py-2 font-mono text-[9.5px] font-bold uppercase tracking-[.12em] text-[#8f918a] transition-colors hover:border-[#ff5b5b] hover:text-[#ff5b5b]">
+      <button onClick={signout} className="flex w-full items-center gap-2.5 border-l-2 border-transparent px-2.5 py-2 font-mono text-[9.5px] font-bold text-[#8f918a] transition-colors hover:border-[#ff5b5b] hover:text-[#ff5b5b]">
         <LogOut className="text-[12px]" /> Sign out
       </button>
     </div>
   </>;
 
-  return <main className="min-h-screen bg-[#07070a] text-[#f2f2ef]">
-    <div className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-white/[.09] bg-[#0a0a0f] lg:flex lg:flex-col">{side}</div>
-    <div className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-white/[.09] bg-[#0a0a0f] transition-transform duration-300 lg:hidden ${drawer ? "translate-x-0" : "-translate-x-full"}`}>{side}</div>
-    {drawer && <div className="fixed inset-0 z-40 bg-[#07070a]/80 backdrop-blur-sm lg:hidden" onClick={() => setDrawer(false)} />}
+  return <main className="min-h-screen bg-[#0c0c0c] text-[#f2f2ef]">
+    <div className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-white/[.09] bg-[#101010] lg:flex lg:flex-col">{side}</div>
+    <div className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-white/[.09] bg-[#101010] transition-transform duration-300 lg:hidden ${drawer ? "translate-x-0" : "-translate-x-full"}`}>{side}</div>
+    {drawer && <div className="fixed inset-0 z-40 bg-[#0c0c0c]/80 backdrop-blur-sm lg:hidden" onClick={() => setDrawer(false)} />}
     <div className="lg:pl-64">
-      <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-white/[.09] bg-[#07070a]/92 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-white/[.09] bg-[#0c0c0c]/92 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
           <button onClick={() => setDrawer(true)} className="grid h-9 w-9 place-items-center border border-white/15 text-[#c3c4bf] lg:hidden" aria-label="Open menu"><Menu /></button>
           {/* Website logo at the top of the dashboard (mobile) */}
-          <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden border border-white/15 bg-[#12131a] lg:hidden">
+          <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden border border-white/15 bg-[#1c1c1e] lg:hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={logoSrc} alt="Store logo" className="h-full w-full object-contain p-1" />
           </span>
           <div>
             {/* Breadcrumb: section / current workspace */}
-            <p className="flex items-center gap-1.5 font-mono text-[8.5px] font-bold uppercase tracking-[.18em] text-[#5f625d]">
+            <p className="flex items-center gap-1.5 font-mono text-[8.5px] font-bold text-[#5f625d]">
               {activeSection?.name ?? "Main"}
               <ChevronRight className="text-[8px]" />
               <span className="text-[#a3ff12]">{activeItem?.label ?? "Overview"}</span>
             </p>
             <h1 className="mt-0.5 flex items-center gap-2 font-sans text-[15px] font-bold tracking-[-.024em] text-[#f2f2ef]">
               {activeItem?.label ?? "Overview"}
-              <span className="hidden border border-[#a3ff12]/35 px-1.5 py-0.5 font-mono text-[7.5px] font-bold uppercase tracking-[.14em] text-[#a3ff12] sm:inline-block">
+              <span className="hidden border border-[#a3ff12]/35 px-1.5 py-0.5 font-mono text-[7.5px] font-bold text-[#a3ff12] sm:inline-block">
                 {roleLabel(role)}
               </span>
             </h1>
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <a href="/" target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1.5 border border-white/15 px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[.1em] text-[#c3c4bf] transition-colors hover:border-[#a3ff12] hover:text-[#a3ff12] md:inline-flex">
+          <a href="/" target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1.5 border border-white/15 px-2.5 py-1.5 text-[10px] font-semibold text-[#c3c4bf] transition-colors hover:border-[#a3ff12] hover:text-[#a3ff12] md:inline-flex">
             <Eye className="text-[11px]" /> View site
           </a>
           <button onClick={signout} title="Sign out" className="grid h-8 w-8 place-items-center border border-white/12 text-[#8f918a] transition-colors hover:border-[#ff5b5b]/50 hover:text-[#ff5b5b]">
@@ -562,13 +562,13 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
         </div>
       </header>
       <div className="p-4 sm:p-6 lg:p-8">
-        {notice && <div className="fixed right-4 top-20 z-[60] border-l-2 border-[#a3ff12] bg-[#0d0e13] px-3.5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[.1em] text-[#a3ff12] shadow-[4px_4px_0_0_rgba(0,0,0,.6)]">{notice}</div>}
+        {notice && <div className="fixed right-4 top-20 z-[60] border-l-2 border-[#a3ff12] bg-[#161719] px-3.5 py-2.5 font-mono text-[10px] font-bold text-[#a3ff12] shadow-[4px_4px_0_0_rgba(0,0,0,.6)]">{notice}</div>}
         {databaseError && (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border border-[#ff5b5b]/30 bg-[#ff5b5b]/[.05] p-3.5">
             <span className="text-[12.5px] text-[#ff5b5b]">{databaseError}</span>
             <button
               onClick={() => { void load(); }}
-              className="inline-flex items-center gap-1.5 border border-[#ff5b5b]/40 px-2.5 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[.12em] text-[#ff5b5b]"
+              className="inline-flex items-center gap-1.5 border border-[#ff5b5b]/40 px-2.5 py-1.5 font-mono text-[9px] font-bold text-[#ff5b5b]"
             >
               <RefreshCw className="text-[10px]" /> Retry
             </button>
@@ -678,14 +678,14 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
       {/* KPI row */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map(({ label, value, sub, icon: IconComp, tint }) => (
-          <article className="group relative border border-white/[.1] bg-[#0d0e13] p-4 transition-colors hover:border-[#a3ff12]/35" key={label}>
+          <article className="group relative border border-white/[.1] bg-[#161719] p-4 transition-colors hover:border-[#a3ff12]/35" key={label}>
             <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#a3ff12]/50 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
             <div className="flex items-start justify-between">
-              <p className="font-mono text-[8.5px] font-bold uppercase tracking-[.16em] text-[#8f918a]">{label}</p>
+              <p className="font-mono text-[8.5px] font-bold text-[#8f918a]">{label}</p>
               <IconComp className="text-[13px] text-[#5f625d]" />
             </div>
-            <p className="mt-4 font-display text-[clamp(1.4rem,2.4vw,1.85rem)] font-black leading-none tracking-[-.035em] text-[#f2f2ef]">{value}</p>
-            <p className="mt-2 flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[.1em] text-[#5f625d]">
+            <p className="mt-4 font-display text-[clamp(1.4rem,2.4vw,1.85rem)] font-semibold leading-none tracking-[-.035em] text-[#f2f2ef]">{value}</p>
+            <p className="mt-2 flex items-center gap-1.5 font-mono text-[8px] text-[#5f625d]">
               <span className="h-1 w-1 bg-[#3ddc97]" /> {sub}
             </p>
           </article>
@@ -696,11 +696,11 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
       {visibleAttention.length > 0 && (
         <div className="grid gap-3 sm:grid-cols-3">
           {visibleAttention.map(({ label, count, copy, view, tint }) => (
-            <button key={label} onClick={() => go(view)} className="group flex items-center gap-3 border border-white/[.1] border-l-2 border-l-[#ffab3d] bg-[#0d0e13] p-3.5 text-left transition-colors hover:bg-[#12131a]">
+            <button key={label} onClick={() => go(view)} className="group flex items-center gap-3 border border-white/[.1] border-l-2 border-l-[#ffab3d] bg-[#161719] p-3.5 text-left transition-colors hover:bg-[#1c1c1e]">
               <span className="grid h-9 w-9 shrink-0 place-items-center bg-[#ffab3d]/[.12] font-mono text-[13px] font-bold text-[#ffab3d]">{count}</span>
               <span className="min-w-0">
                 <span className="block text-[12px] font-semibold text-[#f2f2ef]">{label}</span>
-                <span className="mt-0.5 block truncate font-mono text-[9px] uppercase tracking-[.06em] text-[#5f625d]">{copy}</span>
+                <span className="mt-0.5 block truncate font-mono text-[9px] text-[#5f625d]">{copy}</span>
               </span>
               <ChevronRight className="ml-auto shrink-0 text-[#5f625d] transition-transform group-hover:translate-x-0.5" />
             </button>
@@ -709,11 +709,11 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
       )}
 
       <div className="grid gap-5 xl:grid-cols-[1.3fr_.7fr]">
-        <section className="border border-white/[.1] bg-[#0d0e13]">
+        <section className="border border-white/[.1] bg-[#161719]">
           <div className="flex items-center justify-between border-b border-white/[.09] px-4 py-3">
             <div>
               <h2 className="font-sans text-[13px] font-bold tracking-[-.022em] text-[#f2f2ef]">Checkout requests</h2>
-              <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[.16em] text-[#5f625d]">Last seven days</p>
+              <p className="mt-0.5 font-mono text-[8px] text-[#5f625d]">Last seven days</p>
             </div>
             <ChartColumn className="text-[13px] text-[#a3ff12]" />
           </div>
@@ -723,7 +723,7 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
                 <XAxis dataKey="day" stroke="#5f625d" tickLine={false} axisLine={false} fontSize={10} />
                 <YAxis allowDecimals={false} stroke="#5f625d" tickLine={false} axisLine={false} fontSize={10} />
                 <Tooltip
-                  contentStyle={{ background: "#12131a", border: "1px solid rgba(244,244,242,.14)", borderRadius: 2, fontFamily: "monospace", fontSize: 11, color: "#f2f2ef" }}
+                  contentStyle={{ background: "#1c1c1e", border: "1px solid rgba(244,244,242,.14)", borderRadius: 2, fontFamily: "monospace", fontSize: 11, color: "#f2f2ef" }}
                   cursor={{ fill: "rgba(200,255,61,.07)" }}
                 />
                 <Bar dataKey="requests" fill="#a3ff12" radius={[0, 0, 0, 0]} />
@@ -732,14 +732,14 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
           </div>
         </section>
 
-        <section className="overflow-hidden border border-white/[.1] bg-[#0d0e13]">
+        <section className="overflow-hidden border border-white/[.1] bg-[#161719]">
           <div className="flex items-center justify-between border-b border-white/[.09] px-4 py-3">
             <div>
               <h2 className="font-sans text-[13px] font-bold tracking-[-.022em] text-[#f2f2ef]">Latest orders</h2>
-              <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[.16em] text-[#5f625d]">Newest checkout requests</p>
+              <p className="mt-0.5 font-mono text-[8px] text-[#5f625d]">Newest checkout requests</p>
             </div>
             {can("orders") && (
-              <button onClick={() => go("orders")} className="group inline-flex items-center gap-1 font-mono text-[9px] font-bold uppercase tracking-[.12em] text-[#a3ff12]">
+              <button onClick={() => go("orders")} className="group inline-flex items-center gap-1 font-mono text-[9px] font-bold text-[#a3ff12]">
                 View all <ChevronRight className="text-[10px] transition-transform group-hover:translate-x-0.5" />
               </button>
             )}
@@ -757,15 +757,15 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
                   </div>
                   <div className="shrink-0 text-right">
                     <p className="font-mono text-[11px] font-bold text-[#f2f2ef]">{formatINR(o.amount)}</p>
-                    <span className={`mt-0.5 inline-block border px-1.5 py-px font-mono text-[7.5px] font-bold uppercase tracking-[.06em] ${ORDER_STATUS_STYLE[o.status] ?? "border-white/12 bg-white/[.05] text-[#8f918a]"}`}>{o.status.replaceAll("_", " ")}</span>
+                    <span className={`mt-0.5 inline-block border px-1.5 py-px font-mono text-[7.5px] font-bold ${ORDER_STATUS_STYLE[o.status] ?? "border-white/12 bg-white/[.05] text-[#8f918a]"}`}>{o.status.replaceAll("_", " ")}</span>
                   </div>
                 </div>
-              )) : <p className="p-8 text-center font-mono text-[10px] uppercase tracking-[.14em] text-[#5f625d]">No orders yet</p>}
+              )) : <p className="p-8 text-center font-mono text-[10px] text-[#5f625d]">No orders yet</p>}
             </div>
           ) : (
             <div className="p-6">
-              <p className="text-[10px] font-black tracking-[.15em] text-[#65a30d]">OPERATIONS</p>
-              <h3 className="mt-3 text-lg font-black">Storefront status</h3>
+              <p className="text-[10px] font-semibold tracking-[.15em] text-[#65a30d]">OPERATIONS</p>
+              <h3 className="mt-3 text-lg font-semibold">Storefront status</h3>
               <div className="mt-5 space-y-4">{[["Catalog API", "Operational"], ["Admin session", "Protected"], ["Support channel", "Online"]].map(([a, b]) => <div className="flex items-center justify-between border-b border-[#2a2a2d] pb-3 text-xs" key={a}><span className="text-slate-400">{a}</span><span className="font-bold text-[#65a30d]">{b}</span></div>)}</div>
             </div>
           )}
@@ -781,7 +781,7 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
           </div>
           <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-5">
             {visibleQuickActions.map(({ label, copy, view, icon: Icon }) => (
-              <button key={label} onClick={() => go(view)} className="group border border-white/[.1] bg-[#0d0e13] p-3.5 text-left transition-colors hover:border-[#a3ff12]/40 hover:bg-[#12131a]">
+              <button key={label} onClick={() => go(view)} className="group border border-white/[.1] bg-[#161719] p-3.5 text-left transition-colors hover:border-[#a3ff12]/40 hover:bg-[#1c1c1e]">
                 <span className="grid h-8 w-8 place-items-center border border-white/[.1] text-[#8f918a] transition-colors group-hover:border-[#a3ff12]/50 group-hover:text-[#a3ff12]"><Icon className="text-[13px]" /></span>
                 <span className="mt-2.5 block text-[12px] font-semibold text-[#f2f2ef]">{label}</span>
                 <span className="mt-0.5 block font-mono text-[9px] leading-4 text-[#5f625d]">{copy}</span>
@@ -875,7 +875,7 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
               Publish this category on the storefront
             </label>
             <button onClick={submit} disabled={!form.name.trim()} className="admin-primary disabled:opacity-50">{editingId ? <PenLine /> : <Plus />} {editingId ? "SAVE CATEGORY" : "CREATE CATEGORY"}</button>
-            {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
+            {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-semibold tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
           </div>
         </section>
 
@@ -889,9 +889,9 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
                   <img src={c.image || images.logo} alt={c.name} className="h-14 w-14 shrink-0 rounded-sm object-cover" />
                   <div className="min-w-0 grow">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-sm font-black text-[#f1f5f9]">{c.name}</p>
+                      <p className="text-sm font-semibold text-[#f1f5f9]">{c.name}</p>
                       <span className="rounded bg-[#161719] px-2 py-0.5 text-[9px] text-slate-400">ORDER {c.sortOrder ?? 100}</span>
-                      <span className={`rounded-full border px-2 py-0.5 text-[9px] font-black ${published ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-[#2a2a2d] bg-[#161719] text-slate-400"}`}>{published ? "LIVE" : "HIDDEN"}</span>
+                      <span className={`rounded-full border px-2 py-0.5 text-[9px] font-semibold ${published ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-[#2a2a2d] bg-[#161719] text-slate-400"}`}>{published ? "LIVE" : "HIDDEN"}</span>
                     </div>
                     <p className="mt-1 font-mono text-xs text-[#65a30d]">{categoryHref(c.slug)}</p>
                     <p className="mt-1 truncate text-xs text-slate-400">{c.description}</p>
@@ -900,7 +900,7 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
                       <Action onClick={() => manageProducts(c.slug)} label="Manage Products" icon={Box} />
                       <Action onClick={() => void togglePublish(c)} label={published ? "Unpublish" : "Publish"} icon={Settings} />
                       <Action onClick={() => remove("category", c.id)} label="Delete" icon={Trash2} danger />
-                      <a href={categoryHref(c.slug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#2a2a2d] px-2 py-1 text-[9px] font-black text-[#65a30d]">
+                      <a href={categoryHref(c.slug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#2a2a2d] px-2 py-1 text-[9px] font-semibold text-[#65a30d]">
                         <ExternalLink /> VIEW
                       </a>
                     </div>
@@ -1025,7 +1025,7 @@ function ProductsManager({ heading, fixedCategorySlug, products, categories, cre
             {editingId ? <PenLine /> : <Plus />}
             {editingId ? (form.isPublished ? "SAVE PRODUCT" : "SAVE AS DRAFT") : (form.isPublished ? "PUBLISH PRODUCT" : "SAVE DRAFT")}
           </button>
-          {editingId && <button onClick={() => { setEditingId(null); setForm(makeEmpty()); }} className="text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
+          {editingId && <button onClick={() => { setEditingId(null); setForm(makeEmpty()); }} className="text-[10px] font-semibold tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
         </div>
       </section>
 
@@ -1039,17 +1039,17 @@ function ProductsManager({ heading, fixedCategorySlug, products, categories, cre
                 <img src={p.image || images.logo} alt={p.title} className="h-16 w-16 shrink-0 rounded-sm object-cover" />
                 <div className="min-w-0 grow">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate text-sm font-black text-[#f1f5f9]">{p.title}</p>
-                    {p.badge && <span className="rounded bg-[#16240f] px-2 py-0.5 text-[9px] font-black text-[#65a30d]">{p.badge}</span>}
-                    <span className={`rounded-full border px-2 py-0.5 text-[9px] font-black ${published ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-amber-500/30 bg-amber-500/10 text-amber-400"}`}>{published ? "LIVE" : "DRAFT"}</span>
+                    <p className="truncate text-sm font-semibold text-[#f1f5f9]">{p.title}</p>
+                    {p.badge && <span className="rounded bg-[#16240f] px-2 py-0.5 text-[9px] font-semibold text-[#65a30d]">{p.badge}</span>}
+                    <span className={`rounded-full border px-2 py-0.5 text-[9px] font-semibold ${published ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-amber-500/30 bg-amber-500/10 text-amber-400"}`}>{published ? "LIVE" : "DRAFT"}</span>
                   </div>
-                  <p className="mt-1 text-sm font-black text-[#65a30d]">{formatINR(p.price)}</p>
+                  <p className="mt-1 text-sm font-semibold text-[#65a30d]">{formatINR(p.price)}</p>
                   <p className="mt-1 text-[10px] text-slate-400">{p.features.length} features · Category {p.categorySlug} · Order {p.sortOrder ?? 0}</p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     <Action onClick={() => startEdit(p)} label="Edit" icon={PenLine} />
                     <Action onClick={() => void togglePublish(p)} label={published ? "Unpublish" : "Publish"} icon={Settings} />
                     <Action onClick={() => remove("product", p.id)} label="Delete" icon={Trash2} danger />
-                    <a href={categoryHref(p.categorySlug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#2a2a2d] px-2 py-1 text-[9px] font-black text-[#65a30d]">
+                    <a href={categoryHref(p.categorySlug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#2a2a2d] px-2 py-1 text-[9px] font-semibold text-[#65a30d]">
                       <ExternalLink /> VIEW
                     </a>
                   </div>
@@ -1132,7 +1132,7 @@ function PagesManager({ pages, create, update, remove }: { pages: StorePage[]; c
             Publish this page
           </label>
           <button onClick={submit} disabled={!form.title.trim()} className="admin-primary disabled:opacity-50">{editingId ? <PenLine /> : <Plus />} {editingId ? "SAVE PAGE" : "CREATE PAGE"}</button>
-          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
+          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-semibold tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
         </div>
       </section>
 
@@ -1145,9 +1145,9 @@ function PagesManager({ pages, create, update, remove }: { pages: StorePage[]; c
               <div className={`flex gap-3 p-4 ${published ? "" : "bg-[#161719]"}`} key={page.id}>
                 <div className="min-w-0 grow">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate text-sm font-black text-[#f1f5f9]">{page.title}</p>
-                    <span className={`rounded-full border px-2 py-0.5 text-[9px] font-black ${published ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-amber-500/30 bg-amber-500/10 text-amber-400"}`}>{published ? "LIVE" : "DRAFT"}</span>
-                    {page.showInNav && <span className="rounded-full border border-[#16240f] bg-[#161719] px-2 py-0.5 text-[9px] font-black text-[#65a30d]">IN NAV</span>}
+                    <p className="truncate text-sm font-semibold text-[#f1f5f9]">{page.title}</p>
+                    <span className={`rounded-full border px-2 py-0.5 text-[9px] font-semibold ${published ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-amber-500/30 bg-amber-500/10 text-amber-400"}`}>{published ? "LIVE" : "DRAFT"}</span>
+                    {page.showInNav && <span className="rounded-full border border-[#16240f] bg-[#161719] px-2 py-0.5 text-[9px] font-semibold text-[#65a30d]">IN NAV</span>}
                   </div>
                   <p className="mt-1 font-mono text-xs text-[#65a30d]">{pageHref(page.slug)}</p>
                   <p className="mt-1 line-clamp-2 text-xs text-slate-400">{page.content || "No content yet."}</p>
@@ -1155,7 +1155,7 @@ function PagesManager({ pages, create, update, remove }: { pages: StorePage[]; c
                     <Action onClick={() => startEdit(page)} label="Edit" icon={PenLine} />
                     <Action onClick={() => void togglePublish(page)} label={published ? "Unpublish" : "Publish"} icon={Settings} />
                     <Action onClick={() => remove("page", page.id)} label="Delete" icon={Trash2} danger />
-                    <a href={pageHref(page.slug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#2a2a2d] px-2 py-1 text-[9px] font-black text-[#65a30d]">
+                    <a href={pageHref(page.slug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#2a2a2d] px-2 py-1 text-[9px] font-semibold text-[#65a30d]">
                       <ExternalLink /> VIEW
                     </a>
                   </div>
@@ -1193,7 +1193,7 @@ function UcManager({ packs, create, update, remove }: { packs: UcPackageItem[]; 
             Publish on the live storefront
           </label>
           <button onClick={submit} className="admin-primary">{editingId ? <PenLine /> : <Plus />} {editingId ? "SAVE CHANGES" : "ADD UC PACKAGE"}</button>
-          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
+          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-semibold tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
         </div>
       </section>
       <section className="overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010]">
@@ -1204,7 +1204,7 @@ function UcManager({ packs, create, update, remove }: { packs: UcPackageItem[]; 
             return (
               <div className={`flex flex-wrap items-center justify-between gap-3 p-4 ${published ? "" : "bg-[#161719]"}`} key={p.id}>
                 <div>
-                  <p className="text-sm font-black text-[#f1f5f9]">{p.ucAmount.toLocaleString("en-IN")} UC</p>
+                  <p className="text-sm font-semibold text-[#f1f5f9]">{p.ucAmount.toLocaleString("en-IN")} UC</p>
                   <p className="mt-1 text-xs font-bold text-[#65a30d]">{formatINR(p.price)} · {p.bonusLabel ?? "STANDARD"} · {published ? "LIVE" : "DRAFT"}</p>
                 </div>
                 <div className="flex gap-2">
@@ -1231,7 +1231,7 @@ function CouponManager({ coupons, create, update, remove }: { coupons: Coupon[];
     const ok = await create("coupon", { ...form, discountValue: Number(form.discountValue), usageLimit: form.usageLimit ? Number(form.usageLimit) : null });
     if (ok) setForm(empty);
   };
-  return <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]"><section className="h-fit rounded-none border border-[#2a2a2d] bg-[#101010] p-5"><PanelTitle icon={Gift} title="Create coupon" copy="Users can apply coupon codes on the checkout page." /><div className="mt-5 grid gap-3"><input value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} placeholder="Coupon code" className="admin-input" /><div className="grid grid-cols-2 gap-3"><input value={form.discountValue} onChange={(e) => setForm({ ...form, discountValue: e.target.value })} type="number" placeholder="Discount" className="admin-input" /><select value={form.discountType} onChange={(e) => setForm({ ...form, discountType: e.target.value })} className="admin-input"><option value="percent">Percent %</option><option value="flat">Flat INR</option></select></div><input value={form.usageLimit} onChange={(e) => setForm({ ...form, usageLimit: e.target.value })} type="number" placeholder="Usage limit (optional)" className="admin-input" /><input value={form.expiresAt} onChange={(e) => setForm({ ...form, expiresAt: e.target.value })} type="date" className="admin-input" /><button onClick={add} className="admin-primary"><Plus /> CREATE COUPON</button></div></section><section className="overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010]"><ListHeader title="Active coupons" count={coupons.length} /><div className="divide-y divide-[#2a2a2d]">{coupons.length ? coupons.map((c) => <div className="flex flex-wrap items-center justify-between gap-3 p-4" key={c.id}><div><p className="font-mono text-sm font-black text-[#65a30d]">{c.code}</p><p className="mt-1 text-xs text-slate-400">{c.discountValue}{c.discountType === "percent" ? "%" : " INR"} off · {c.usageCount}/{c.usageLimit ?? "∞"} used · {c.expiresAt ? `expires ${new Date(c.expiresAt).toLocaleDateString("en-IN")}` : "no expiry"} · {c.isActive ? "Enabled" : "Disabled"}</p></div><div className="flex gap-2"><Action onClick={() => update("coupon", c.id, { discountType: c.discountType, discountValue: c.discountValue, usageLimit: c.usageLimit, expiresAt: c.expiresAt, isActive: !c.isActive })} label={c.isActive ? "Disable" : "Enable"} icon={Settings} /><Action onClick={() => remove("coupon", c.id)} label="Delete" icon={Trash2} danger /></div></div>) : <Empty text="No promotion coupons created." />}</div></section></div>;
+  return <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]"><section className="h-fit rounded-none border border-[#2a2a2d] bg-[#101010] p-5"><PanelTitle icon={Gift} title="Create coupon" copy="Users can apply coupon codes on the checkout page." /><div className="mt-5 grid gap-3"><input value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} placeholder="Coupon code" className="admin-input" /><div className="grid grid-cols-2 gap-3"><input value={form.discountValue} onChange={(e) => setForm({ ...form, discountValue: e.target.value })} type="number" placeholder="Discount" className="admin-input" /><select value={form.discountType} onChange={(e) => setForm({ ...form, discountType: e.target.value })} className="admin-input"><option value="percent">Percent %</option><option value="flat">Flat INR</option></select></div><input value={form.usageLimit} onChange={(e) => setForm({ ...form, usageLimit: e.target.value })} type="number" placeholder="Usage limit (optional)" className="admin-input" /><input value={form.expiresAt} onChange={(e) => setForm({ ...form, expiresAt: e.target.value })} type="date" className="admin-input" /><button onClick={add} className="admin-primary"><Plus /> CREATE COUPON</button></div></section><section className="overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010]"><ListHeader title="Active coupons" count={coupons.length} /><div className="divide-y divide-[#2a2a2d]">{coupons.length ? coupons.map((c) => <div className="flex flex-wrap items-center justify-between gap-3 p-4" key={c.id}><div><p className="font-mono text-sm font-semibold text-[#65a30d]">{c.code}</p><p className="mt-1 text-xs text-slate-400">{c.discountValue}{c.discountType === "percent" ? "%" : " INR"} off · {c.usageCount}/{c.usageLimit ?? "∞"} used · {c.expiresAt ? `expires ${new Date(c.expiresAt).toLocaleDateString("en-IN")}` : "no expiry"} · {c.isActive ? "Enabled" : "Disabled"}</p></div><div className="flex gap-2"><Action onClick={() => update("coupon", c.id, { discountType: c.discountType, discountValue: c.discountValue, usageLimit: c.usageLimit, expiresAt: c.expiresAt, isActive: !c.isActive })} label={c.isActive ? "Disable" : "Enable"} icon={Settings} /><Action onClick={() => remove("coupon", c.id)} label="Delete" icon={Trash2} danger /></div></div>) : <Empty text="No promotion coupons created." />}</div></section></div>;
 }
 
 const ORDER_STATUSES = ["awaiting_contact", "payment_review", "payment_confirmed", "delivered", "cancelled"];
@@ -1275,15 +1275,15 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
       <section className="overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010]">
         <div className="flex items-center justify-between border-b border-[#2a2a2d] p-5">
           <div>
-            <h2 className="font-black text-[#f1f5f9]">Order requests</h2>
+            <h2 className="font-semibold text-[#f1f5f9]">Order requests</h2>
             <p className="mt-1 text-xs text-slate-400">Full order details with player identity, buyer IP trace & payment proof.</p>
           </div>
           <div className="flex items-center gap-2">
             <span className="rounded bg-[#161719] px-2 py-1 text-[10px] font-bold text-slate-400">{orders.length} ITEMS</span>
             {canDelete ? (
-              <button disabled={!selected.length} onClick={deleteSelected} className="rounded border border-red-500/30 px-3 py-2 text-[10px] font-black text-red-400 transition-colors hover:bg-red-500/10 disabled:opacity-40">DELETE SELECTED ({selected.length})</button>
+              <button disabled={!selected.length} onClick={deleteSelected} className="rounded border border-red-500/30 px-3 py-2 text-[10px] font-semibold text-red-400 transition-colors hover:bg-red-500/10 disabled:opacity-40">DELETE SELECTED ({selected.length})</button>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded border border-[#2a2a2d] px-3 py-2 text-[9px] font-black text-slate-500" title="Only the owner can delete orders">
+              <span className="inline-flex items-center gap-1 rounded border border-[#2a2a2d] px-3 py-2 text-[9px] font-semibold text-slate-500" title="Only the owner can delete orders">
                 <Lock /> DELETE: OWNER ONLY
               </span>
             )}
@@ -1292,7 +1292,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
         {orders.length ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1360px] text-left">
-              <thead className="bg-[#161719] text-[9px] font-black tracking-[.13em] text-slate-400">
+              <thead className="bg-[#161719] text-[9px] font-semibold tracking-[.13em] text-slate-400">
                 <tr>
                   {canDelete && <th className="p-4"><input type="checkbox" checked={allSelected} onChange={toggleAll} /></th>}
                   <th className="p-4">REFERENCE</th>
@@ -1320,8 +1320,8 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
                     <td className="p-4">
                       {o.playerUid ? (
                         <div>
-                          <span className="rounded bg-[#16240f] px-2 py-1 font-mono font-black text-[#65a30d]">{o.playerUid}</span>
-                          {o.playerName && <p className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-black text-[#0e9f6e]"><User /> {o.playerName}</p>}
+                          <span className="rounded bg-[#16240f] px-2 py-1 font-mono font-semibold text-[#65a30d]">{o.playerUid}</span>
+                          {o.playerName && <p className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-semibold text-[#0e9f6e]"><User /> {o.playerName}</p>}
                         </div>
                       ) : <span className="text-slate-500">—</span>}
                     </td>
@@ -1333,34 +1333,34 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
                         </div>
                       ) : <span className="text-slate-500">—</span>}
                     </td>
-                    <td className="p-4 text-[#f1f5f9]"><p>Original: {formatINR(o.originalAmount ?? o.amount)}</p><p className="text-[#65a30d]">Discount: {formatINR(o.discountAmount ?? 0)}</p><p className="font-black">Final: {formatINR(o.amount)}</p></td>
+                    <td className="p-4 text-[#f1f5f9]"><p>Original: {formatINR(o.originalAmount ?? o.amount)}</p><p className="text-[#65a30d]">Discount: {formatINR(o.discountAmount ?? 0)}</p><p className="font-semibold">Final: {formatINR(o.amount)}</p></td>
                     <td className="p-4">
                       {o.paymentScreenshot ? (
                         <button onClick={() => setPreview(o)} className="group relative block overflow-hidden rounded-sm border border-[#2a2a2d] transition-transform hover:scale-105" title="Click to preview full screenshot">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={o.paymentScreenshot} alt={`Payment proof ${o.orderCode}`} className="h-14 w-14 object-cover" />
-                          <span className="absolute inset-0 grid place-items-center bg-white/[.07]/0 text-white opacity-0 transition-all group-hover:bg-white/[.07]/40 group-hover:opacity-100"><Eye /></span>
+                          <span className="absolute inset-0 grid place-items-center bg-white/[.07]/0 text-white opacity-0 transition-[color,background-color,border-color,opacity,transform] group-hover:bg-white/[.07]/40 group-hover:opacity-100"><Eye /></span>
                         </button>
-                      ) : <span className="rounded bg-[#161719] px-2 py-1 text-[9px] font-black text-slate-500">NO PROOF</span>}
+                      ) : <span className="rounded bg-[#161719] px-2 py-1 text-[9px] font-semibold text-slate-500">NO PROOF</span>}
                     </td>
                     <td className="p-4">
                       <div className="flex flex-col gap-2">
                         <select value={o.status} onChange={(e) => setStatus(o.id, e.target.value)} className="admin-input !h-9 w-44 text-[10px]">{ORDER_STATUSES.map((s) => <option key={s} value={s}>{s.replaceAll("_", " ").toUpperCase()}</option>)}</select>
                         {o.categorySlug === "accounts" && (
-                          <button onClick={() => openCredModal(o)} className="inline-flex items-center justify-center gap-1 rounded border border-[#65a30d]/30 px-2 py-1 text-[9px] font-black text-[#65a30d] transition-colors hover:bg-[#65a30d] hover:text-white">
+                          <button onClick={() => openCredModal(o)} className="inline-flex items-center justify-center gap-1 rounded border border-[#65a30d]/30 px-2 py-1 text-[9px] font-semibold text-[#65a30d] transition-colors hover:bg-[#65a30d] hover:text-white">
                             <KeyRound /> {o.status === "delivered" || o.status === "payment_confirmed" ? "EDIT ID/PASSWORD / OTP" : "SET CREDENTIALS + CONFIRM"}
                           </button>
                         )}
                         {o.status === "delivered" && (
-                          <button onClick={() => downloadInvoice(o, { upiId, whatsappNumber, whatsappEnabled })} className="inline-flex items-center justify-center gap-1 rounded border border-[#65a30d]/30 px-2 py-1 text-[9px] font-black text-[#65a30d] transition-colors hover:bg-[#65a30d] hover:text-white" title="Generate & download invoice for this delivered order">
+                          <button onClick={() => downloadInvoice(o, { upiId, whatsappNumber, whatsappEnabled })} className="inline-flex items-center justify-center gap-1 rounded border border-[#65a30d]/30 px-2 py-1 text-[9px] font-semibold text-[#65a30d] transition-colors hover:bg-[#65a30d] hover:text-white" title="Generate & download invoice for this delivered order">
                             <Download /> INVOICE
                           </button>
                         )}
                         {o.categorySlug !== "accounts" && (
-                          <button onClick={() => setStatus(o.id, "payment_confirmed")} className="rounded border border-[#0e9f6e]/30 px-2 py-1 text-[9px] font-black text-[#0e9f6e] transition-colors hover:bg-[#0e9f6e] hover:text-white">MARK CONFIRMED</button>
+                          <button onClick={() => setStatus(o.id, "payment_confirmed")} className="rounded border border-[#0e9f6e]/30 px-2 py-1 text-[9px] font-semibold text-[#0e9f6e] transition-colors hover:bg-[#0e9f6e] hover:text-white">MARK CONFIRMED</button>
                         )}
                         {canDelete && (
-                          <button onClick={async () => { if (!confirm('Delete this order permanently?')) return; const r = await fetch('/api/orders', { method: 'DELETE', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: o.id }) }); if (r.ok) window.location.reload(); }} className="rounded border border-red-500/30 px-2 py-1 text-[9px] font-black text-red-400 transition-colors hover:bg-red-500/10">DELETE ORDER</button>
+                          <button onClick={async () => { if (!confirm('Delete this order permanently?')) return; const r = await fetch('/api/orders', { method: 'DELETE', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: o.id }) }); if (r.ok) window.location.reload(); }} className="rounded border border-red-500/30 px-2 py-1 text-[9px] font-semibold text-red-400 transition-colors hover:bg-red-500/10">DELETE ORDER</button>
                         )}
                       </div>
                     </td>
@@ -1377,11 +1377,11 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
           <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-2xl overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010] shadow-[0_30px_80px_rgba(0,0,0,.35)]">
             <div className="flex items-center justify-between border-b border-[#2a2a2d] px-5 py-4">
               <div>
-                <p className="text-[10px] font-black tracking-[.14em] text-[#65a30d]">PAYMENT SCREENSHOT</p>
-                <p className="mt-0.5 font-mono text-sm font-black text-[#f1f5f9]">{preview.orderCode} · {formatINR(preview.amount)}</p>
+                <p className="text-[10px] font-semibold tracking-[.14em] text-[#65a30d]">PAYMENT SCREENSHOT</p>
+                <p className="mt-0.5 font-mono text-sm font-semibold text-[#f1f5f9]">{preview.orderCode} · {formatINR(preview.amount)}</p>
               </div>
               <div className="flex items-center gap-2">
-                <a href={preview.paymentScreenshot} download={`payment-${preview.orderCode}.jpg`} className="inline-flex items-center gap-1.5 rounded-sm border border-[#2a2a2d] px-3 py-2 text-[10px] font-black text-[#65a30d] transition-colors hover:bg-[#161719]"><Download /> DOWNLOAD</a>
+                <a href={preview.paymentScreenshot} download={`payment-${preview.orderCode}.jpg`} className="inline-flex items-center gap-1.5 rounded-sm border border-[#2a2a2d] px-3 py-2 text-[10px] font-semibold text-[#65a30d] transition-colors hover:bg-[#161719]"><Download /> DOWNLOAD</a>
                 <button onClick={() => setPreview(null)} aria-label="Close preview" className="grid h-9 w-9 place-items-center rounded-sm border border-[#2a2a2d] text-slate-400 transition-colors hover:bg-[#161719] hover:text-[#f1f5f9]"><X /></button>
               </div>
             </div>
@@ -1404,8 +1404,8 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
           <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-lg rounded-none border border-[#2a2a2d] bg-[#101010] p-6 shadow-[0_30px_80px_rgba(0,0,0,.3)]">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-[10px] font-black tracking-[.14em] text-[#65a30d]">ACCOUNT CREDENTIALS & OTP</p>
-                <p className="mt-1 font-mono text-sm font-black text-[#f1f5f9]">{credModal.orderCode}</p>
+                <p className="text-[10px] font-semibold tracking-[.14em] text-[#65a30d]">ACCOUNT CREDENTIALS & OTP</p>
+                <p className="mt-1 font-mono text-sm font-semibold text-[#f1f5f9]">{credModal.orderCode}</p>
                 <p className="mt-1 text-xs text-slate-400">{credModal.productName}</p>
               </div>
               <button onClick={() => setCredModal(null)} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-sm border border-[#2a2a2d] text-slate-400 transition-colors hover:bg-[#161719] hover:text-[#f1f5f9]"><X /></button>
@@ -1414,18 +1414,18 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
               These credentials are revealed to the buyer together with their <b className="text-[#65a30d]">automatically generated 6-digit OTP</b> once the order is marked <b className="text-[#65a30d]">Payment Confirmed</b> or <b className="text-[#65a30d]">Delivered</b>. You never need to type an OTP — confirming issues one, and approving a &quot;Get New OTP&quot; request in <b className="text-[#65a30d]">Account Orders</b> issues a fresh one.
             </p>
             <div className="mt-5 grid gap-3">
-              <label className="grid gap-2 text-[10px] font-black tracking-[.12em] text-slate-400">ACCOUNT LOGIN TYPE
+              <label className="grid gap-2 text-[10px] font-semibold tracking-[.12em] text-slate-400">ACCOUNT LOGIN TYPE
                 <input value={credForm.accountLoginType} onChange={(e) => setCredForm({ ...credForm, accountLoginType: e.target.value })} placeholder="FACEBOOK / GOOGLE / PLAYER ID" className="admin-input" />
               </label>
-              <label className="grid gap-2 text-[10px] font-black tracking-[.12em] text-slate-400">MAIL
+              <label className="grid gap-2 text-[10px] font-semibold tracking-[.12em] text-slate-400">MAIL
                 <input value={credForm.accountEmail} onChange={(e) => setCredForm({ ...credForm, accountEmail: e.target.value })} placeholder="Account ID or email" className="admin-input" />
               </label>
-              <label className="grid gap-2 text-[10px] font-black tracking-[.12em] text-slate-400">PASSWORD
+              <label className="grid gap-2 text-[10px] font-semibold tracking-[.12em] text-slate-400">PASSWORD
                 <input value={credForm.accountPassword} onChange={(e) => setCredForm({ ...credForm, accountPassword: e.target.value })} placeholder="account password" className="admin-input" />
               </label>
               <div className="rounded-sm border border-[#2a2a2d] bg-[#161719] p-3">
-                <p className="text-[10px] font-black tracking-[.12em] text-[#65a30d]">CURRENT ACTIVE OTP (AUTO-GENERATED)</p>
-                <p className="mt-1 font-mono text-xl font-black tracking-[.24em] text-[#f1f5f9]">
+                <p className="text-[10px] font-semibold tracking-[.12em] text-[#65a30d]">CURRENT ACTIVE OTP (AUTO-GENERATED)</p>
+                <p className="mt-1 font-mono text-xl font-semibold tracking-[.24em] text-[#f1f5f9]">
                   {credModal.otpCode ?? "—"}
                 </p>
                 <p className="mt-1 text-[10px] leading-4 text-slate-400">
@@ -1437,8 +1437,8 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
             </div>
             <div className="mt-5 flex flex-wrap gap-2">
               <button onClick={() => { deliver(credModal.id, credForm); setCredModal(null); }} className="admin-primary flex-[1.2]"><KeyRound /> CONFIRM & SAVE</button>
-              <button onClick={() => { deliver(credModal.id, credForm, "delivered"); setCredModal(null); }} className="rounded-none border border-[#0e9f6e]/40 px-4 py-3 text-[10px] font-black text-[#0e9f6e] transition-colors hover:bg-[#0e9f6e] hover:text-white">MARK DELIVERED</button>
-              <button onClick={() => { updateCreds(credModal.id, credForm); setCredModal(null); }} className="rounded-none border border-[#2a2a2d] px-4 py-3 text-[10px] font-black text-slate-400 transition-colors hover:bg-[#161719] hover:text-[#f1f5f9]">SAVE ONLY (no status)</button>
+              <button onClick={() => { deliver(credModal.id, credForm, "delivered"); setCredModal(null); }} className="rounded-none border border-[#0e9f6e]/40 px-4 py-3 text-[10px] font-semibold text-[#0e9f6e] transition-colors hover:bg-[#0e9f6e] hover:text-white">MARK DELIVERED</button>
+              <button onClick={() => { updateCreds(credModal.id, credForm); setCredModal(null); }} className="rounded-none border border-[#2a2a2d] px-4 py-3 text-[10px] font-semibold text-slate-400 transition-colors hover:bg-[#161719] hover:text-[#f1f5f9]">SAVE ONLY (no status)</button>
             </div>
           </div>
         </div>
@@ -1450,7 +1450,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
 function MessagePanel({ messages, refresh }: { messages: Message[]; refresh: () => void }) {
   const { whatsappEnabled } = useStoreSettings();
   const read = async (id: string) => { await fetch("/api/admin/management", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messageId: id, markRead: true }) }); refresh(); };
-  return <section className="overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010]"><ListHeader title="Customer inbox" count={messages.length} /><div className="divide-y divide-[#2a2a2d]">{messages.length ? messages.map((m) => <article key={m.id} className={`p-5 ${!m.isRead ? "bg-[#161719]" : ""}`}><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-sm font-black text-[#f1f5f9]">{m.name} <span className="ml-2 text-xs font-medium text-slate-400">{m.whatsapp}</span></p><p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">{m.message}</p></div><div className="flex items-center gap-3">{whatsappEnabled && <a href={`https://wa.me/91${m.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="text-[#65a30d]" title="Reply on WhatsApp"><FaWhatsapp /></a>}{!m.isRead && <button onClick={() => read(m.id)} className="rounded border border-[#2a2a2d] px-2 py-1 text-[9px] font-black text-slate-400">MARK READ</button>}</div></div></article>) : <Empty text="The customer inbox is clear." />}</div></section>;
+  return <section className="overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010]"><ListHeader title="Customer inbox" count={messages.length} /><div className="divide-y divide-[#2a2a2d]">{messages.length ? messages.map((m) => <article key={m.id} className={`p-5 ${!m.isRead ? "bg-[#161719]" : ""}`}><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-sm font-semibold text-[#f1f5f9]">{m.name} <span className="ml-2 text-xs font-medium text-slate-400">{m.whatsapp}</span></p><p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">{m.message}</p></div><div className="flex items-center gap-3">{whatsappEnabled && <a href={`https://wa.me/91${m.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="text-[#65a30d]" title="Reply on WhatsApp"><FaWhatsapp /></a>}{!m.isRead && <button onClick={() => read(m.id)} className="rounded border border-[#2a2a2d] px-2 py-1 text-[9px] font-semibold text-slate-400">MARK READ</button>}</div></div></article>) : <Empty text="The customer inbox is clear." />}</div></section>;
 }
 
 function SitePanel({ settings, save }: { settings: SettingRow[]; save: (k: string, v: unknown) => void }) {
@@ -1476,7 +1476,7 @@ function SitePanel({ settings, save }: { settings: SettingRow[]; save: (k: strin
   return <div className="grid gap-5 xl:grid-cols-2">
     <section className="rounded-none border border-[#2a2a2d] bg-[#101010] p-6"><PanelTitle icon={LayoutDashboard} title="Homepage & contact" copy="Public headline, WhatsApp channel & socials. Change reflects instantly on site." />
 <div className="mt-5 grid gap-3"><input value={hero} onChange={(e) => setHero(e.target.value)} className="admin-input" placeholder="Homepage headline" />
-<label className="flex items-center justify-between rounded-sm border border-[#2a2a2d] bg-[#161719] p-4 cursor-pointer"><span><span className="block text-sm font-black text-[#f1f5f9]">WhatsApp contact channel</span><span className="mt-1 block text-xs text-slate-400">While OFF, every WhatsApp button, icon & link stays hidden site-wide (session / QR connection toggle).</span></span><input checked={whatsappEnabled} onChange={(e) => { setWhatsappEnabled(e.target.checked); save("whatsapp_enabled", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[#16a34a] cursor-pointer" /></label>
+<label className="flex items-center justify-between rounded-sm border border-[#2a2a2d] bg-[#161719] p-4 cursor-pointer"><span><span className="block text-sm font-semibold text-[#f1f5f9]">WhatsApp contact channel</span><span className="mt-1 block text-xs text-slate-400">While OFF, every WhatsApp button, icon & link stays hidden site-wide (session / QR connection toggle).</span></span><input checked={whatsappEnabled} onChange={(e) => { setWhatsappEnabled(e.target.checked); save("whatsapp_enabled", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[#16a34a] cursor-pointer" /></label>
 <input value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className="admin-input" placeholder="WhatsApp number (10-digit)" disabled={!whatsappEnabled} /><ImageInput value={logo} onChange={setLogo} label="SITE LOGO (header + footer) — PNG transparency supported" placeholder="Logo URL or upload a PNG/JPG logo" transparent square maxDimension={512} /><input value={instagram} onChange={(e) => setInstagram(e.target.value)} className="admin-input" placeholder="Instagram URL" /><input value={youtube} onChange={(e) => setYoutube(e.target.value)} className="admin-input" placeholder="YouTube URL" /><button onClick={() => { save("homepage_headline", hero); save("whatsapp_number", whatsapp); save("logo_url", logo); save("instagram_url", instagram); save("youtube_url", youtube); }} className="admin-primary"><Settings /> SAVE PUBLIC SETTINGS</button></div></section>
     <section className="rounded-none border border-[#2a2a2d] bg-[#101010] p-6">
       <PanelTitle icon={Star} title="Browser favicon (separate from logo)" copy="Tab icon alag image se set hota hai — logo se independent. Square PNG (512x512 ya 256x256) best rehta hai, transparency bhi support hai." />
@@ -1491,22 +1491,22 @@ function SitePanel({ settings, save }: { settings: SettingRow[]; save: (k: strin
         </div>
         <div className="flex flex-wrap gap-2">
           <button onClick={() => save("favicon_url", favicon)} className="admin-primary"><Settings /> SAVE FAVICON</button>
-          {favicon && <button onClick={() => { setFavicon(""); save("favicon_url", ""); }} className="rounded-sm border border-[#2a2a2d] px-4 py-3 text-[10px] font-black text-slate-400 hover:text-[#f1f5f9]">RESET TO LOGO</button>}
+          {favicon && <button onClick={() => { setFavicon(""); save("favicon_url", ""); }} className="rounded-sm border border-[#2a2a2d] px-4 py-3 text-[10px] font-semibold text-slate-400 hover:text-[#f1f5f9]">RESET TO LOGO</button>}
         </div>
         <p className="text-[10px] leading-4 text-slate-500">Tip: favicon update karne ke baad browser tab ko hard-refresh karein (Ctrl+Shift+R) — browsers icon 5 min cache karte hain.</p>
       </div>
     </section>
-    <section className="rounded-none border border-[#2a2a2d] bg-[#101010] p-6"><PanelTitle icon={Image} title="Featured Drop (hero card)" copy="Homepage hero image ke upar wala badge — label, title aur image yahi se change hote hain." /><div className="mt-5 grid gap-3"><label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">SMALL LABEL <span className="font-normal normal-case tracking-normal text-slate-500">(default: FEATURED DROP)</span><input value={featuredLabel} onChange={(e) => setFeaturedLabel(e.target.value)} className="admin-input" placeholder="FEATURED DROP" /></label><label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">BIG TITLE <span className="font-normal normal-case tracking-normal text-slate-500">(default: ELITE INVENTORY)</span><input value={featuredTitle} onChange={(e) => setFeaturedTitle(e.target.value)} className="admin-input" placeholder="ELITE INVENTORY" /></label><ImageInput value={featuredImage} onChange={setFeaturedImage} label="HERO IMAGE (khaali chhoda to pehli category ki image dikhegi)" placeholder="Image URL or upload image" /><button onClick={() => { save("featured_drop_label", featuredLabel); save("featured_drop_title", featuredTitle); save("featured_drop_image", featuredImage); }} className="admin-primary"><Settings /> SAVE FEATURED DROP</button></div></section>
+    <section className="rounded-none border border-[#2a2a2d] bg-[#101010] p-6"><PanelTitle icon={Image} title="Featured Drop (hero card)" copy="Homepage hero image ke upar wala badge — label, title aur image yahi se change hote hain." /><div className="mt-5 grid gap-3"><label className="grid gap-2 text-[10px] font-semibold tracking-wide text-slate-400">SMALL LABEL <span className="font-normal normal-case tracking-normal text-slate-500">(default: FEATURED DROP)</span><input value={featuredLabel} onChange={(e) => setFeaturedLabel(e.target.value)} className="admin-input" placeholder="FEATURED DROP" /></label><label className="grid gap-2 text-[10px] font-semibold tracking-wide text-slate-400">BIG TITLE <span className="font-normal normal-case tracking-normal text-slate-500">(default: ELITE INVENTORY)</span><input value={featuredTitle} onChange={(e) => setFeaturedTitle(e.target.value)} className="admin-input" placeholder="ELITE INVENTORY" /></label><ImageInput value={featuredImage} onChange={setFeaturedImage} label="HERO IMAGE (khaali chhoda to pehli category ki image dikhegi)" placeholder="Image URL or upload image" /><button onClick={() => { save("featured_drop_label", featuredLabel); save("featured_drop_title", featuredTitle); save("featured_drop_image", featuredImage); }} className="admin-primary"><Settings /> SAVE FEATURED DROP</button></div></section>
     <section className="rounded-none border border-[#16240f] bg-gradient-to-br from-[#161719] to-[#101010] p-6">
       <PanelTitle icon={Gift} title="Payment & Checkout Control" copy="Control Checkout button behaviour & UPI QR. Premium glassmorphism panel." />
       <div className="mt-5 grid gap-4">
-        <label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">UPI ID <span className="font-normal normal-case tracking-normal text-slate-500">QR isi se generate hoga</span>
+        <label className="grid gap-2 text-[10px] font-semibold tracking-wide text-slate-400">UPI ID <span className="font-normal normal-case tracking-normal text-slate-500">QR isi se generate hoga</span>
           <input value={upiId} onChange={(e) => setUpiId(e.target.value)} placeholder="yourname@upi" className="admin-input font-mono text-sm" />
         </label>
-        <label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">CHECKOUT BUTTON ACTION
+        <label className="grid gap-2 text-[10px] font-semibold tracking-wide text-slate-400">CHECKOUT BUTTON ACTION
           <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={() => setCheckoutMode("qr")} className={`rounded-none border px-3 py-3 text-xs font-black transition ${checkoutMode === "qr" ? "border-[#65a30d] bg-[#65a30d] text-white shadow-[0_6px_18px_rgba(101,163,13,.25)]" : "border-[#2a2a2d] bg-[#101010] text-slate-400 hover:text-[#f1f5f9]"}`}>💳 QR PAYMENT</button>
-            <button type="button" onClick={() => setCheckoutMode("whatsapp")} className={`rounded-none border px-3 py-3 text-xs font-black transition ${checkoutMode === "whatsapp" ? "border-[#16a34a] bg-[#16a34a] text-white shadow-[0_6px_18px_rgba(22,163,74,.25)]" : "border-[#2a2a2d] bg-[#101010] text-slate-400 hover:text-[#f1f5f9]"}`}>💬 WHATSAPP</button>
+            <button type="button" onClick={() => setCheckoutMode("qr")} className={`rounded-none border px-3 py-3 text-xs font-semibold transition ${checkoutMode === "qr" ? "border-[#65a30d] bg-[#65a30d] text-white shadow-[0_6px_18px_rgba(101,163,13,.25)]" : "border-[#2a2a2d] bg-[#101010] text-slate-400 hover:text-[#f1f5f9]"}`}>💳 QR PAYMENT</button>
+            <button type="button" onClick={() => setCheckoutMode("whatsapp")} className={`rounded-none border px-3 py-3 text-xs font-semibold transition ${checkoutMode === "whatsapp" ? "border-[#16a34a] bg-[#16a34a] text-white shadow-[0_6px_18px_rgba(22,163,74,.25)]" : "border-[#2a2a2d] bg-[#101010] text-slate-400 hover:text-[#f1f5f9]"}`}>💬 WHATSAPP</button>
           </div>
           <p className="text-[10px] leading-4 text-slate-400">{checkoutMode === "qr" ? "✨ User details ke baad instant UPI QR generate hoga — exact payable amount ke saath. Order auto-save." : "↗️ User details ke baad direct WhatsApp redirect (old flow). QR nahi dikhega."}{!whatsappEnabled && checkoutMode === "whatsapp" ? " WhatsApp channel is currently OFF — checkout automatically uses the QR flow until it is enabled above." : ""}</p>
         </label>
@@ -1514,21 +1514,21 @@ function SitePanel({ settings, save }: { settings: SettingRow[]; save: (k: strin
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={qrPreview} alt="UPI QR preview" width={80} height={80} className="h-20 w-20 rounded-sm bg-[#101010] p-1 shrink-0" />
           <div className="min-w-0">
-            <p className="text-[10px] font-black tracking-widest text-[#65a30d]">QR PREVIEW</p>
-            <p className="mt-1 truncate font-mono text-xs font-black text-[#f1f5f9]">{upiId || "—"}</p>
+            <p className="text-[10px] font-semibold tracking-widest text-[#65a30d]">QR PREVIEW</p>
+            <p className="mt-1 truncate font-mono text-xs font-semibold text-[#f1f5f9]">{upiId || "—"}</p>
             <p className="mt-1 text-[11px] leading-4 text-slate-400">Har order ka QR alag amount pe auto-banta hai. Coupon discount ke baad ka final amount.</p>
           </div>
         </div>
         <button onClick={() => { save("upi_id", upiId); save("checkout_mode", checkoutMode); }} className="admin-primary w-full justify-center"><Settings /> SAVE PAYMENT SETTINGS</button>
       </div>
     </section>
-    <section className="rounded-none border border-[#2a2a2d] bg-[#101010] p-6 xl:col-span-2"><PanelTitle icon={Image} title="Operations" copy="Maintenance & content areas." /><div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><label className="flex flex-1 items-center justify-between rounded-sm border border-[#2a2a2d] bg-[#161719] p-4 cursor-pointer"><span><span className="block text-sm font-black text-[#f1f5f9]">Maintenance mode</span><span className="mt-1 block text-xs text-slate-400">Live notice banner across storefront.</span></span><input checked={maintenance} onChange={(e) => { setMaintenance(e.target.checked); save("maintenance_mode", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[#65a30d] cursor-pointer" /></label><p className="text-xs text-slate-500 hidden sm:block">Payment settings upar alag se save hote hain</p></div></section></div>;
+    <section className="rounded-none border border-[#2a2a2d] bg-[#101010] p-6 xl:col-span-2"><PanelTitle icon={Image} title="Operations" copy="Maintenance & content areas." /><div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><label className="flex flex-1 items-center justify-between rounded-sm border border-[#2a2a2d] bg-[#161719] p-4 cursor-pointer"><span><span className="block text-sm font-semibold text-[#f1f5f9]">Maintenance mode</span><span className="mt-1 block text-xs text-slate-400">Live notice banner across storefront.</span></span><input checked={maintenance} onChange={(e) => { setMaintenance(e.target.checked); save("maintenance_mode", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[#65a30d] cursor-pointer" /></label><p className="text-xs text-slate-500 hidden sm:block">Payment settings upar alag se save hote hain</p></div></section></div>;
 }
 
-function PanelTitle({ icon: Icon, title, copy }: { icon: typeof Plus; title: string; copy: string }) { return <div><div className="flex items-center gap-2 text-[#65a30d]"><Icon /><p className="text-[10px] font-black tracking-[.14em]">MANAGEMENT</p></div><h2 className="mt-3 text-xl font-black text-[#f1f5f9]">{title}</h2><p className="mt-2 text-xs leading-5 text-slate-400">{copy}</p></div>; }
-function ListHeader({ title, count }: { title: string; count: number }) { return <div className="flex items-center justify-between border-b border-[#2a2a2d] p-5"><h2 className="font-black text-[#f1f5f9]">{title}</h2><span className="rounded bg-[#161719] px-2 py-1 text-[10px] font-bold text-slate-400">{count} ITEMS</span></div>; }
+function PanelTitle({ icon: Icon, title, copy }: { icon: typeof Plus; title: string; copy: string }) { return <div><div className="flex items-center gap-2 text-[#65a30d]"><Icon /><p className="text-[10px] font-semibold tracking-[.14em]">MANAGEMENT</p></div><h2 className="mt-3 text-xl font-semibold text-[#f1f5f9]">{title}</h2><p className="mt-2 text-xs leading-5 text-slate-400">{copy}</p></div>; }
+function ListHeader({ title, count }: { title: string; count: number }) { return <div className="flex items-center justify-between border-b border-[#2a2a2d] p-5"><h2 className="font-semibold text-[#f1f5f9]">{title}</h2><span className="rounded bg-[#161719] px-2 py-1 text-[10px] font-bold text-slate-400">{count} ITEMS</span></div>; }
 function Empty({ text }: { text: string }) { return <p className="p-9 text-center text-sm text-slate-400">{text}</p>; }
-function Action({ onClick, label, icon: Icon, danger }: { onClick: () => void; label: string; icon: typeof Trash2; danger?: boolean }) { return <button onClick={onClick} className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[9px] font-black ${danger ? "border-red-500/30 text-red-400" : "border-[#2a2a2d] text-slate-400"}`}><Icon />{label}</button>; }
+function Action({ onClick, label, icon: Icon, danger }: { onClick: () => void; label: string; icon: typeof Trash2; danger?: boolean }) { return <button onClick={onClick} className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[9px] font-semibold ${danger ? "border-red-500/30 text-red-400" : "border-[#2a2a2d] text-slate-400"}`}><Icon />{label}</button>; }
 
 function FeedbacksManager({ create, update, remove, onCountsChange }: { create: CatalogMutation; update: CatalogUpdate; remove: CatalogDelete; onCountsChange?: (pending: number) => void }) {
   type FeedbackItem = {
@@ -1638,7 +1638,7 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
             <ImageInput value={form.avatar} onChange={(avatar) => setForm({ ...form, avatar })} label="AVATAR IMAGE" />
           </div>
           <button onClick={submit} className="admin-primary">{editingId ? <PenLine /> : <Plus />} {editingId ? "UPDATE FEEDBACK" : "ADD FEEDBACK"}</button>
-          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL</button>}
+          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-semibold tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL</button>}
         </div>
 
         {counts.pending > 0 && (
@@ -1651,12 +1651,12 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
 
       <section className="overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010]">
         <div className="flex flex-wrap items-center gap-2 border-b border-[#2a2a2d] p-4">
-          <h2 className="mr-auto font-black text-[#f1f5f9]">Player Feedbacks</h2>
+          <h2 className="mr-auto font-semibold text-[#f1f5f9]">Player Feedbacks</h2>
           {([["pending", "Pending"], ["approved", "Live"], ["rejected", "Denied"], ["all", "All"]] as const).map(([key, label]) => (
             <button
               key={key}
               onClick={() => setTab(key)}
-              className={`rounded-full border px-3 py-1.5 text-[10px] font-black transition ${
+              className={`rounded-full border px-3 py-1.5 text-[10px] font-semibold transition ${
                 tab === key ? "border-[#65a30d] bg-[#65a30d] text-white" : "border-[#2a2a2d] bg-[#101010] text-slate-400 hover:text-[#f1f5f9]"
               }`}
             >
@@ -1672,13 +1672,13 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
                 {f.avatar
                   // eslint-disable-next-line @next/next/no-img-element
                   ? <img src={f.avatar} alt={f.name} className="h-12 w-12 shrink-0 rounded-full object-cover" />
-                  : <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#16240f] text-sm font-black text-[#65a30d]">{f.name?.[0]?.toUpperCase() ?? "?"}</span>}
+                  : <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#16240f] text-sm font-semibold text-[#65a30d]">{f.name?.[0]?.toUpperCase() ?? "?"}</span>}
                 <div className="min-w-0 grow">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-black text-[#f1f5f9]">{f.name}</p>
+                    <p className="text-sm font-semibold text-[#f1f5f9]">{f.name}</p>
                     <span className="text-[#f4b400]">{"★".repeat(Math.max(1, Math.min(5, f.rating || 5)))}</span>
-                    <span className={`rounded-full border px-2 py-0.5 text-[9px] font-black uppercase ${STATUS_STYLE[status]}`}>{status}</span>
-                    {f.isActive === false && <span className="rounded-full border border-[#2a2a2d] px-2 py-0.5 text-[9px] font-black text-slate-400">HIDDEN</span>}
+                    <span className={`rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase ${STATUS_STYLE[status]}`}>{status}</span>
+                    {f.isActive === false && <span className="rounded-full border border-[#2a2a2d] px-2 py-0.5 text-[9px] font-semibold text-slate-400">HIDDEN</span>}
                   </div>
                   <p className="mt-1 text-xs leading-5 text-slate-400">{f.review}</p>
                   {(f.submittedByEmail || f.createdAt) && (
@@ -1692,7 +1692,7 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
                       <button
                         disabled={busyId === f.id}
                         onClick={() => moderate(f.id, "approved")}
-                        className="inline-flex items-center gap-1 rounded border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[9px] font-black text-emerald-400 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 rounded border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[9px] font-semibold text-emerald-400 disabled:opacity-50"
                       >
                         <ThumbsUp /> ACCEPT &amp; SHOW
                       </button>
@@ -1701,7 +1701,7 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
                       <button
                         disabled={busyId === f.id}
                         onClick={() => moderate(f.id, "rejected")}
-                        className="inline-flex items-center gap-1 rounded border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[9px] font-black text-red-400 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 rounded border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[9px] font-semibold text-red-400 disabled:opacity-50"
                       >
                         <ThumbsDown /> DENY
                       </button>

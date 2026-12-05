@@ -1,0 +1,127 @@
+# BGMI Store — locked design system
+
+This file is the system. Every new page, block and component follows it; anything that
+disagrees with it is a bug in that file, not a reason to change the system.
+
+Built under three external references, kept as attribution rather than as code:
+
+- **Watermelon UI** (MIT) — landing block architecture: `Container`, `Heading`,
+  `StatsSection`, `InteractiveBento`, `Features`, `SiteFooter`.
+- **Meta Astryx** (MIT, astryx.atmeta.com) — composition and convention discipline:
+  open internals, tokens over wrappers, documented naming.
+- **Hallmark** (MIT) + **Unslop** (CC BY 4.0, Damir Sokolovsky) + **21st.dev** —
+  the anti-slop floor: no gradient text, no glow, no emoji icons, no uppercase
+  tracked labels, no heavy weights, no decorative loops.
+- **hairline** (MIT, Lucas Markes) — the isometric line figures.
+
+---
+
+## 1. Direction
+
+- **Product.** A verified marketplace for BGMI accounts and UC, sold to players in
+  India who care about what is actually inside an account.
+- **Character.** Exact, unhurried, slightly industrial. Not "hype gamer".
+- **World.** Instruments and shift logs: control rooms, calibrated readouts, stamped
+  records. The page should feel like a panel someone maintains, not a poster.
+- **Moments.** The Hairline figures in the feature bento; the UC ladder on the home
+  page; the counting stats. Everything else stays quiet.
+- **Signature.** The hairline rule + crosshair corner bracket (`wm-corners`), used on
+  every card and frame and nowhere else.
+
+## 2. Colour
+
+Dark only (`<html class="dark">`). One neutral ramp, one accent, three text roles.
+
+| Token | Value | Role |
+| --- | --- | --- |
+| ground | `#101010` | page |
+| well | `#0c0c0c` | recessed band, card fill |
+| panel | `#1c1c1e` / `#161719` | raised surface, control |
+| chip | `#2a2a2d` | border, divider, inactive chip |
+| ink | `#f2f2ef` | primary text |
+| ink-2 | `#c3c4bf` | secondary text |
+| muted | `#8f918a` | captions, meta |
+| quiet | `#5f625d` | disabled, hairline labels |
+| accent | `#a3ff12` (`oklch(76.8% 0.233 130.85)`) | signal |
+| accent-hover | `#b4ff3d` | hover step |
+| accent-ink | `#0b1400` | text on accent |
+| gold | `#ffc93c` | UC only |
+| danger | `#ff5b5b` | error only |
+| success | `#3ddc97` | live state only |
+
+**Rules.** The accent is a signal, never a fill — it marks the primary action, the
+selected tier, and the one figure that matters, under 5% of any viewport. No hue
+gradients, no gradient text, no coloured glow, no coloured shadow. Depth comes from
+surface steps and 1px hairlines (`white/[.08]`, `#2a2a2d`), never from shadow. Gold
+belongs to UC and nothing else.
+
+## 3. Type
+
+Two families. `Inter` for everything spoken, `JetBrains Mono` for figures, order IDs,
+prices and measured meta — never for prose.
+
+| Role | Size | Weight | Tracking |
+| --- | --- | --- | --- |
+| display | `clamp(2.1rem, 5vw, 3.6rem)` | 600 | `-0.04em` |
+| h2 | `clamp(1.5rem, 3.2vw, 2.25rem)` | 600 | `-0.03em` |
+| h3 | `1.125rem` | 600 | `-0.02em` |
+| body | `0.9375rem` (15px), min 14 | 400 | 0 |
+| meta | `0.6875rem` (11px) | 500 | 0 |
+| mono figure | `tabular-nums` | 500–600 | 0 |
+
+**Banned.** `font-black`, `font-extrabold`, any weight above 700. `uppercase` with
+letter-spacing (`tracking-[.1em]` and friends) — the single strongest AI-template
+tell. Negative tracking on text below 18px. Italic for emphasis. Sentence case
+everywhere.
+
+## 4. Space and shape
+
+4px grid. Gaps `8 / 12 / 16 / 24 / 40 / 64`. Section padding `py-20` to `py-32`.
+Page gutters come from `Container` (`max-w-[1440px]`, `px-4 md:px-8 lg:px-12 xl:px-16`).
+Card padding 20–32. Nothing is nudged off the line with a stray translate.
+
+Corners: `2px` on chips and inputs, `0` on panels and frame cards (the bracket look
+depends on square corners), `999px` only on a live status dot. Never pills for
+anything a person clicks.
+
+## 5. Motion
+
+One easing curve (`[0.16, 1, 0.3, 1]`), three durations: `120ms` press/tick,
+`220ms` hover, `420ms` enter. Only `transform` and `opacity` animate — never width,
+height, top, left, margin or a large blur. Transition properties are always named
+(`transition-[color,background-color,border-color,opacity,transform]`), never
+`transition-all`.
+
+One entrance per page, staggered 40–60ms, once. Loops are allowed only where they
+report a live state (the supply readout, the marquee) and every one of them stops
+under `prefers-reduced-motion: reduce`, which is enforced globally in `globals.css`.
+
+## 6. Blocks
+
+| Block | File | Used on |
+| --- | --- | --- |
+| `Container` | `src/components/landing/container.tsx` | every landing section |
+| `Heading` / `SubHeading` | `landing/heading.tsx`, `subheading.tsx` | every section head |
+| `StatsSection` | `landing/stats.tsx` | home |
+| `InteractiveBento` | `landing/interactive-bento.tsx` | home |
+| `Features` | `landing/features.tsx` | home, UC, accounts (prop-driven) |
+| `SiteFooter` | `site-chrome.tsx` | every page |
+| Hairline figures | `src/components/hairline/figures.tsx` | feature bento |
+
+`Features` takes `eyebrow`, `heading` and `items`, so each page supplies its own four
+pillars over the same Watermelon 5-column 3/2 grid: home covers verification, UC
+covers UID delivery, accounts covers handover.
+
+## 7. Copy
+
+Plain, specific, calm. No exclamation marks, no hype words (supercharge, seamless,
+unlock, magic), no invented metrics, no emoji. A claim that cannot be checked is
+either made verifiable or removed. Numbers use one format and `tabular-nums`.
+Headlines say what the product does for whom; they are not slogans.
+
+## 8. Accessibility floor
+
+Contrast ≥ 4.5:1 for body, 3:1 for large text and focus rings. Every interactive
+element has a visible `:focus-visible` ring (2px accent, 2px offset, no animation).
+Content is visible with motion disabled. Images carry alt text; decorative figures
+carry `aria-hidden` or a Hairline `label`.

@@ -159,7 +159,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.05 }}
-            className="mt-3 text-4xl font-black tracking-[-.05em] text-[#f2f2ef]"
+            className="mt-3 text-4xl font-semibold tracking-[-.05em] text-[#f2f2ef]"
           >
             Earned in the
             <br />
@@ -235,7 +235,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={session.user.picture} alt="" className="h-9 w-9 rounded-[2px] object-cover" />
                     ) : (
-                      <span className="grid h-9 w-9 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-[11px] font-black text-[#a3ff12]">
+                      <span className="grid h-9 w-9 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-[11px] font-semibold text-[#a3ff12]">
                         {initials(session.user?.name ?? "You")}
                       </span>
                     )}
@@ -270,7 +270,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                     rows={4}
                     maxLength={1000}
                     placeholder="How was your buying experience? (min 10 characters)"
-                    className="w-full rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-3 text-sm text-[#f2f2ef] outline-none focus:border-[#a3ff12]/40"
+                    className="w-full rounded-[2px] border border-white/[.1] bg-[#161719] p-3 text-sm text-[#f2f2ef] outline-none focus:border-[#a3ff12]/40"
                   />
 
                   {error && <p className="text-[11px] font-bold text-red-400">{error}</p>}
@@ -299,7 +299,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
         >
           {movingFeedbacks.length === 0 ? (
             <div className="premium-card md:col-span-3 p-8 text-center" data-aos="fade-up">
-              <p className="text-sm font-black text-[#f2f2ef]">No approved feedback is live yet.</p>
+              <p className="text-sm font-semibold text-[#f2f2ef]">No approved feedback is live yet.</p>
               <p className="mt-2 text-xs text-slate-400">Approved database reviews will move here automatically.</p>
             </div>
           ) : null}
@@ -324,7 +324,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={item.avatar} alt="" className="h-8 w-8 rounded-[2px] object-cover" />
                   ) : (
-                    <span className="grid h-8 w-8 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-[10px] font-black text-[#a3ff12]">
+                    <span className="grid h-8 w-8 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-[10px] font-semibold text-[#a3ff12]">
                       {initials(item.name)}
                     </span>
                   )}

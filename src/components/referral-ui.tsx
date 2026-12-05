@@ -28,10 +28,10 @@ const STATUS_STYLE: Record<string, { label: string; className: string; icon: typ
 
 /** Coloured status pill used by the dashboard, the points store and the admin panel. */
 export function StatusChip({ status }: { status: string }) {
-  const style = STATUS_STYLE[status] ?? { label: status.toUpperCase(), className: "bg-[#12131a] text-slate-400 border-white/[.1]", icon: Clock };
+  const style = STATUS_STYLE[status] ?? { label: status.toUpperCase(), className: "bg-[#1c1c1e] text-slate-400 border-white/[.1]", icon: Clock };
   const Icon = style.icon;
   return (
-    <span className={`inline-flex items-center gap-1 rounded-[2px] border px-2 py-1 text-[9px] font-black tracking-[.12em] ${style.className}`}>
+    <span className={`inline-flex items-center gap-1 rounded-[2px] border px-2 py-1 text-[9px] font-semibold tracking-[.12em] ${style.className}`}>
       <Icon className="text-xs" /> {style.label}
     </span>
   );

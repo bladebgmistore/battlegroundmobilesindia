@@ -41,12 +41,12 @@ export default async function DynamicPage({ params }: PageProps) {
         />
         <section className="mx-auto max-w-4xl px-5 pb-20 lg:px-8">
           {page.image && (
-            <div className="mb-8 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13]">
+            <div className="mb-8 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#161719]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={page.image} alt={page.title} className="max-h-[420px] w-full object-cover" />
             </div>
           )}
-          <article className="rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-6 sm:p-9">
+          <article className="rounded-[2px] border border-white/[.1] bg-[#161719] p-6 sm:p-9">
             <div className="space-y-5">
               {paragraphs.length ? (
                 paragraphs.map((paragraph, index) => (

@@ -176,7 +176,7 @@ export function SupportChat({
       <div className="grid flex-1 place-items-center p-8 text-center">
         <div>
           <span className="mx-auto grid h-14 w-14 place-items-center rounded-[2px] bg-[#0c231b] text-2xl text-[#3ddc97]"><CircleCheck /></span>
-          <p className="mt-4 text-sm font-black text-[#f2f2ef]">This ticket has been resolved and closed.</p>
+          <p className="mt-4 text-sm font-semibold text-[#f2f2ef]">This ticket has been resolved and closed.</p>
           <p className="mt-1 text-xs text-slate-400">The conversation history was cleared by the admin.</p>
         </div>
       </div>
@@ -186,7 +186,7 @@ export function SupportChat({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {/* Messages */}
-      <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-[#12131a] p-4">
+      <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-[#1c1c1e] p-4">
         {!loaded ? (
           <p className="py-10 text-center text-xs font-bold text-slate-500">Loading conversation…</p>
         ) : messages.length === 0 ? (
@@ -197,9 +197,9 @@ export function SupportChat({
             const isImage = Boolean(m.attachment && /^data:image\//.test(m.attachment));
             return (
               <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-                <div className={`max-w-[78%] rounded-[2px] px-4 py-3 text-sm shadow-sm ${mine ? "rounded-br-sm bg-[#a3ff12] text-white" : "rounded-bl-sm border border-white/[.1] bg-[#0d0e13] text-[#f2f2ef]"}`}>
+                <div className={`max-w-[78%] rounded-[2px] px-4 py-3 text-sm shadow-sm ${mine ? "rounded-br-sm bg-[#a3ff12] text-white" : "rounded-bl-sm border border-white/[.1] bg-[#161719] text-[#f2f2ef]"}`}>
                   {!mine && m.senderName && (
-                    <p className="mb-1 text-[9px] font-black tracking-[.12em] uppercase text-[#a3ff12]">{m.senderName}</p>
+                    <p className="mb-1 text-[9px] font-semibold tracking-[.12em] uppercase text-[#a3ff12]">{m.senderName}</p>
                   )}
                   {m.attachment && (
                     <div className="mb-2">
@@ -207,7 +207,7 @@ export function SupportChat({
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={m.attachment} alt={m.attachmentName ?? "Attachment"} className="max-h-64 rounded-[2px] border border-white/20 object-contain" />
                       ) : (
-                        <a href={m.attachment ?? "#"} download={m.attachmentName ?? "attachment"} className={`inline-flex items-center gap-2 rounded-[2px] px-3 py-2 text-xs font-bold ${mine ? "bg-[#0d0e13]/15 text-white" : "bg-[#12131a] text-[#a3ff12]"}`}>
+                        <a href={m.attachment ?? "#"} download={m.attachmentName ?? "attachment"} className={`inline-flex items-center gap-2 rounded-[2px] px-3 py-2 text-xs font-bold ${mine ? "bg-[#161719]/15 text-white" : "bg-[#1c1c1e] text-[#a3ff12]"}`}>
                           <Download /> {m.attachmentName ?? "Download file"}
                         </a>
                       )}
@@ -226,20 +226,20 @@ export function SupportChat({
       </div>
 
       {/* Composer */}
-      <div className="border-t border-white/[.1] bg-[#0d0e13] p-3">
+      <div className="border-t border-white/[.1] bg-[#161719] p-3">
         {attachment && (
-          <div className="mb-2 flex items-center gap-3 rounded-[2px] border border-white/[.1] bg-[#12131a] p-2">
+          <div className="mb-2 flex items-center gap-3 rounded-[2px] border border-white/[.1] bg-[#1c1c1e] p-2">
             {/^data:image\//.test(attachment.dataUrl) ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={attachment.dataUrl} alt="Preview" className="h-12 w-12 rounded-[2px] border border-white/[.1] object-cover" />
             ) : (
-              <span className="grid h-12 w-12 place-items-center rounded-[2px] border border-white/[.1] bg-[#0d0e13] text-[#a3ff12]"><Image /></span>
+              <span className="grid h-12 w-12 place-items-center rounded-[2px] border border-white/[.1] bg-[#161719] text-[#a3ff12]"><Image /></span>
             )}
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-bold text-[#f2f2ef]">{attachment.name}</p>
               <p className="text-[10px] text-slate-500">{formatBytes(attachment.size)}</p>
             </div>
-            <button type="button" onClick={() => setAttachment(null)} className="text-[10px] font-black text-red-400 hover:underline">REMOVE</button>
+            <button type="button" onClick={() => setAttachment(null)} className="text-[10px] font-semibold text-red-400 hover:underline">REMOVE</button>
           </div>
         )}
         {error && <p className="mb-2 rounded-[2px] bg-red-500/10 px-3 py-2 text-[11px] font-bold text-red-400">{error}</p>}

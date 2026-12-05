@@ -162,7 +162,7 @@ export default function WhatsappPrompt() {
         aria-modal="true"
         aria-labelledby="whatsapp-prompt-title"
         onClick={(event) => event.stopPropagation()}
-        className="my-auto w-full max-w-md overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13] shadow-[0_30px_80px_rgba(0,0,0,.3)]"
+        className="my-auto w-full max-w-md overflow-hidden rounded-[2px] border border-white/[.1] bg-[#161719] shadow-[0_30px_80px_rgba(0,0,0,.3)]"
       >
         <div className="relative bg-gradient-to-br from-[#65a30d] to-[#84cc16] p-6 text-white">
           {!saved && (
@@ -170,18 +170,18 @@ export default function WhatsappPrompt() {
               type="button"
               onClick={() => close(true)}
               aria-label="Close"
-              className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-[2px] bg-[#0d0e13]/15 transition hover:bg-[#0d0e13]/25"
+              className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-[2px] bg-[#161719]/15 transition hover:bg-[#161719]/25"
             >
               <X />
             </button>
           )}
-          <span className="grid h-12 w-12 place-items-center rounded-[2px] bg-[#0d0e13]/15 text-2xl">
+          <span className="grid h-12 w-12 place-items-center rounded-[2px] bg-[#161719]/15 text-2xl">
             <FaWhatsapp />
           </span>
-          <p className="mt-4 text-[10px] font-black tracking-[.22em] text-[#ffd76a]">
+          <p className="mt-4 text-[10px] font-semibold tracking-[.22em] text-[#ffd76a]">
             {isNewAccount ? "WELCOME TO THE STORE" : "ONE QUICK THING"}
           </p>
-          <h2 id="whatsapp-prompt-title" className="mt-1 text-2xl font-black tracking-[-.03em]">
+          <h2 id="whatsapp-prompt-title" className="mt-1 text-2xl font-semibold tracking-[-.03em]">
             {isNewAccount ? "Add your WhatsApp number" : "Keep your orders updated"}
           </h2>
           <p className="mt-2 text-sm leading-6 text-white/85">
@@ -194,7 +194,7 @@ export default function WhatsappPrompt() {
           {saved ? (
             <div className="rounded-[2px] border border-emerald-500/30 bg-emerald-500/10 p-4 text-center">
               <CircleCheck className="mx-auto text-2xl text-[#3ddc97]" />
-              <p className="mt-2 text-sm font-black text-[#f2f2ef]">WhatsApp number saved</p>
+              <p className="mt-2 text-sm font-semibold text-[#f2f2ef]">WhatsApp number saved</p>
               <p className="mt-1 font-mono text-sm font-bold text-[#3ddc97]">{saved}</p>
             </div>
           ) : (
@@ -206,7 +206,7 @@ export default function WhatsappPrompt() {
               }}
             >
               <div>
-                <label htmlFor="signup-whatsapp" className="mb-2 block text-[10px] font-black tracking-[.14em] text-[#cbd5e1]">
+                <label htmlFor="signup-whatsapp" className="mb-2 block text-[10px] font-semibold tracking-[.14em] text-[#cbd5e1]">
                   ACTIVE WHATSAPP NUMBER
                 </label>
                 <WhatsappInput
@@ -241,14 +241,14 @@ export default function WhatsappPrompt() {
               <button
                 type="submit"
                 disabled={!complete || busy}
-                className="btn-primary w-full justify-center py-3.5 text-xs font-black tracking-[.12em] disabled:cursor-not-allowed disabled:opacity-50"
+                className="btn-primary w-full justify-center py-3.5 text-xs font-semibold tracking-[.12em] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <MessageCircle /> {busy ? "SAVING…" : "SAVE WHATSAPP NUMBER"}
               </button>
               <button
                 type="button"
                 onClick={() => close(true)}
-                className="w-full text-center text-[10px] font-black tracking-[.14em] text-slate-500 transition hover:text-[#f2f2ef]"
+                className="w-full text-center text-[10px] font-semibold tracking-[.14em] text-slate-500 transition hover:text-[#f2f2ef]"
               >
                 SKIP FOR NOW
               </button>

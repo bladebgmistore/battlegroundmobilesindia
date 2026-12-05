@@ -75,13 +75,13 @@ export default function RewardsPage() {
         <section className="mx-auto max-w-[1400px] px-5 pb-20 lg:px-8">
           {/* ── Balance ──────────────────────────────────────────── */}
           <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div className="premium-card flex flex-wrap items-center gap-6 rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-6">
+            <div className="premium-card flex flex-wrap items-center gap-6 rounded-[2px] border border-white/[.1] bg-[#161719] p-6">
               <span className="grid h-14 w-14 place-items-center rounded-[2px] bg-[#2a1f08] text-2xl text-[#b7791f]">
                 <FaBolt />
               </span>
               <div>
-                <p className="text-[10px] font-black tracking-[.18em] text-slate-400">AVAILABLE POINTS</p>
-                <p className="mt-1 text-4xl font-black tracking-[-.05em] text-[#f2f2ef]">
+                <p className="text-[10px] font-semibold tracking-[.18em] text-slate-400">AVAILABLE POINTS</p>
+                <p className="mt-1 text-4xl font-semibold tracking-[-.05em] text-[#f2f2ef]">
                   {balance === null ? "—" : formatPoints(balance)}
                 </p>
               </div>
@@ -89,7 +89,7 @@ export default function RewardsPage() {
                 Points come from your referrals: 20% of each confirmed purchase. Points are not cash and cannot be withdrawn.
               </p>
             </div>
-            <Link href="/refer-earn" className="btn-outline justify-center px-5 py-4 text-xs font-black tracking-[.12em]">
+            <Link href="/refer-earn" className="btn-outline justify-center px-5 py-4 text-xs font-semibold tracking-[.12em]">
               EARN MORE POINTS <ArrowRight />
             </Link>
           </div>
@@ -104,7 +104,7 @@ export default function RewardsPage() {
           {error && (
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-400">
               <span>{error}</span>
-              <button onClick={refresh} className="inline-flex items-center gap-1 rounded-[2px] border border-amber-300 px-3 py-1.5 text-[10px] font-black">
+              <button onClick={refresh} className="inline-flex items-center gap-1 rounded-[2px] border border-amber-300 px-3 py-1.5 text-[10px] font-semibold">
                 <RefreshCw /> TRY AGAIN
               </button>
             </div>
@@ -115,8 +115,8 @@ export default function RewardsPage() {
             {loading && items.length === 0 ? (
               <div className="grid place-items-center py-20"><div className="spinner" /></div>
             ) : items.length === 0 ? (
-              <div className="rounded-[2px] border border-dashed border-white/[.12] bg-[#0d0e13]/60 py-20 text-center">
-                <p className="text-lg font-black text-[#f2f2ef]">No rewards are live right now.</p>
+              <div className="rounded-[2px] border border-dashed border-white/[.12] bg-[#161719]/60 py-20 text-center">
+                <p className="text-lg font-semibold text-[#f2f2ef]">No rewards are live right now.</p>
                 <p className="mt-2 text-sm text-slate-400">Check back soon — new UC packages are added regularly.</p>
               </div>
             ) : (
@@ -133,14 +133,14 @@ export default function RewardsPage() {
                         <FaBolt className="text-2xl text-[#ffc93c]" />
                       </div>
                       <div className="mt-6">
-                        <p className="text-4xl font-black tracking-[-.06em] text-[#f2f2ef]">
+                        <p className="text-4xl font-semibold tracking-[-.06em] text-[#f2f2ef]">
                           {formatPoints(item.ucAmount)} <span className="text-lg text-[#a3ff12]">UC</span>
                         </p>
                         <p className="mt-1 text-xs font-bold text-slate-400">{item.title}</p>
                       </div>
                       <div className="mt-7 flex items-center justify-between gap-3 border-t border-white/[.1] pt-5">
                         <p>
-                          <span className="text-xl font-black text-[#f2f2ef]">{formatPoints(item.pointsCost)}</span>{" "}
+                          <span className="text-xl font-semibold text-[#f2f2ef]">{formatPoints(item.pointsCost)}</span>{" "}
                           <span className="text-xs font-bold text-slate-400">points</span>
                         </p>
                         {canAfford ? (
@@ -148,7 +148,7 @@ export default function RewardsPage() {
                             REDEEM <ArrowRight />
                           </button>
                         ) : (
-                          <span className="rounded-[2px] bg-[#12131a] px-3 py-2 text-[10px] font-black tracking-[.1em] text-slate-400">
+                          <span className="rounded-[2px] bg-[#1c1c1e] px-3 py-2 text-[10px] font-semibold tracking-[.1em] text-slate-400">
                             NEED {formatPoints(missing)} MORE
                           </span>
                         )}
@@ -161,9 +161,9 @@ export default function RewardsPage() {
           </div>
 
           {/* ── My redemptions ───────────────────────────────────── */}
-          <section className="mt-12 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13]">
+          <section className="mt-12 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#161719]">
             <div className="flex items-center justify-between border-b border-[#161719] p-5">
-              <h2 className="font-black text-[#f2f2ef]">My redemptions</h2>
+              <h2 className="font-semibold text-[#f2f2ef]">My redemptions</h2>
               <span className="text-[10px] font-bold text-slate-400">{redemptions.length} REQUESTS</span>
             </div>
             {redemptions.length === 0 ? (
@@ -173,7 +173,7 @@ export default function RewardsPage() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="bg-[#12131a] text-[10px] font-black uppercase tracking-[.1em] text-slate-400">
+                  <thead className="bg-[#1c1c1e] text-[10px] font-semibold text-slate-400">
                     <tr>
                       <th className="px-5 py-3">Requested</th>
                       <th className="px-5 py-3">Reward</th>
@@ -184,12 +184,12 @@ export default function RewardsPage() {
                   </thead>
                   <tbody className="divide-y divide-[#161719]">
                     {redemptions.map((row) => (
-                      <tr key={row.id} className="hover:bg-[#12131a]">
+                      <tr key={row.id} className="hover:bg-[#1c1c1e]">
                         <td className="whitespace-nowrap px-5 py-3 text-xs text-slate-400">{formatDateTime(row.createdAt)}</td>
                         <td className="px-5 py-3 font-bold text-[#f2f2ef]">{row.ucAmount.toLocaleString("en-IN")} UC</td>
                         <td className="px-5 py-3 text-xs font-semibold text-[#cbd5e1]">{row.playerUid}{row.playerName ? ` · ${row.playerName}` : ""}</td>
                         <td className="px-5 py-3"><StatusChip status={row.status} /></td>
-                        <td className="px-5 py-3 text-right font-black text-[#f2f2ef]">
+                        <td className="px-5 py-3 text-right font-semibold text-[#f2f2ef]">
                           {formatSignedPoints(row.status === "rejected" ? 0 : -row.pointsCost)}
                         </td>
                       </tr>
@@ -325,25 +325,25 @@ function RedeemDialog({
         aria-modal="true"
         aria-labelledby="redeem-title"
         onClick={(event) => event.stopPropagation()}
-        className="modal-card w-full max-w-md rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-6 shadow-[0_30px_80px_rgba(0,0,0,.3)]"
+        className="modal-card w-full max-w-md rounded-[2px] border border-white/[.1] bg-[#161719] p-6 shadow-[0_30px_80px_rgba(0,0,0,.3)]"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-[10px] font-black tracking-[.18em] text-[#a3ff12]">CONFIRM REDEMPTION</p>
-            <h2 id="redeem-title" className="mt-1 text-xl font-black text-[#f2f2ef]">
+            <p className="text-[10px] font-semibold tracking-[.18em] text-[#a3ff12]">CONFIRM REDEMPTION</p>
+            <h2 id="redeem-title" className="mt-1 text-xl font-semibold text-[#f2f2ef]">
               {formatPoints(item.ucAmount)} UC · {formatPoints(item.pointsCost)} points
             </h2>
           </div>
           <button onClick={onClose} aria-label="Close" className="text-slate-400"><X /></button>
         </div>
 
-        <div className="mt-5 rounded-[2px] border border-white/[.1] bg-[#12131a] p-4 text-xs leading-5 text-[#cbd5e1]">
+        <div className="mt-5 rounded-[2px] border border-white/[.1] bg-[#1c1c1e] p-4 text-xs leading-5 text-[#cbd5e1]">
           <div className="flex justify-between"><span>Points now</span><b>{formatPoints(balance)}</b></div>
           <div className="flex justify-between"><span>Points spent</span><b>−{formatPoints(item.pointsCost)}</b></div>
           <div className="mt-2 flex justify-between border-t border-white/[.1] pt-2"><span>Points left</span><b>{formatPoints(remaining)}</b></div>
         </div>
 
-        <label className="mt-5 block text-[10px] font-black tracking-[.14em] text-slate-400" htmlFor="redeem-uid">
+        <label className="mt-5 block text-[10px] font-semibold tracking-[.14em] text-slate-400" htmlFor="redeem-uid">
           BGMI CHARACTER ID (UID)
         </label>
         <input
@@ -364,11 +364,11 @@ function RedeemDialog({
         {formError && <p className="mt-3 rounded-[2px] bg-red-500/10 px-3 py-2 text-xs font-bold text-red-400">{formError}</p>}
 
         <div className="mt-6 flex flex-col gap-2 sm:flex-row">
-          <button onClick={onClose} className="btn-outline flex-1 justify-center py-3 text-xs font-black tracking-[.12em]">CANCEL</button>
+          <button onClick={onClose} className="btn-outline flex-1 justify-center py-3 text-xs font-semibold tracking-[.12em]">CANCEL</button>
           <button
             onClick={submit}
             disabled={submitting || verify === "checking"}
-            className="btn-primary flex-[1.4] justify-center py-3 text-xs font-black tracking-[.12em] disabled:opacity-60"
+            className="btn-primary flex-[1.4] justify-center py-3 text-xs font-semibold tracking-[.12em] disabled:opacity-60"
           >
             {submitting ? <Loader className="animate-spin" /> : null} {submitting ? "REDEEMING…" : "CONFIRM & REDEEM"}
           </button>

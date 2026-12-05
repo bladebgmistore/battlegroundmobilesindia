@@ -47,7 +47,7 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
         )}
 
         {/* ── Profile card ─────────────────────────────────────────── */}
-        <section className="premium-card flex flex-wrap items-center gap-6 rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-7">
+        <section className="premium-card flex flex-wrap items-center gap-6 rounded-[2px] border border-white/[.1] bg-[#161719] p-7">
           {user.picture ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -57,18 +57,18 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
               className="h-20 w-20 rounded-[2px] border-2 border-[#16240f] object-cover"
             />
           ) : (
-            <span className="grid h-20 w-20 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-2xl font-black text-[#a3ff12]">
+            <span className="grid h-20 w-20 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-2xl font-semibold text-[#a3ff12]">
               {user.name?.[0]?.toUpperCase() ?? "U"}
             </span>
           )}
 
           <div className="min-w-[200px] flex-1">
             <p className="text-[11px] font-bold tracking-[.22em] text-[#a3ff12]">MY DASHBOARD</p>
-            <h1 className="mt-2 text-3xl font-black tracking-[-.04em] text-[#f2f2ef]">{user.name}</h1>
+            <h1 className="mt-2 text-3xl font-semibold tracking-[-.04em] text-[#f2f2ef]">{user.name}</h1>
             <p className="mt-1 flex items-center gap-2 text-sm text-slate-400">
               <Mail className="text-[#a3ff12]" /> {user.email || "—"}
             </p>
-            <p className="mt-3 inline-flex items-center gap-2 rounded-[2px] bg-[#34d399]/10 px-3 py-1.5 text-[11px] font-black text-emerald-400">
+            <p className="mt-3 inline-flex items-center gap-2 rounded-[2px] bg-[#34d399]/10 px-3 py-1.5 text-[11px] font-semibold text-emerald-400">
               <CircleCheck /> SIGNED IN WITH GOOGLE · {user.role.toUpperCase()}
             </p>
           </div>
@@ -77,14 +77,14 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
             {(user.adminAccess ?? user.isOwner) && (
               <Link
                 href="/admin"
-                className="btn-primary flex items-center justify-center gap-2 px-5 py-3 text-xs font-black tracking-[.12em]"
+                className="btn-primary flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold tracking-[.12em]"
               >
                 <ShieldCheck /> OPEN ADMIN PANEL
               </Link>
             )}
             <a
               href="/auth/logout"
-              className="btn-outline flex items-center justify-center gap-2 px-5 py-3 text-xs font-black tracking-[.12em]"
+              className="btn-outline flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold tracking-[.12em]"
             >
               <LogOut /> SIGN OUT
             </a>
@@ -94,10 +94,10 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
         {/* ── Staff banner (owner / admin / manager / moderator) ──── */}
         {(user.adminAccess ?? user.isOwner) && (
           <section className="mt-6 rounded-[2px] border border-[#a3ff12]/40/20 bg-[#a3ff12] p-6 text-white">
-            <p className="text-[10px] font-black tracking-[.2em] text-white/70">
+            <p className="text-[10px] font-semibold tracking-[.2em] text-white/70">
               {user.role === "owner" ? "OWNER ACCESS" : `STAFF ACCESS · ${user.role.toUpperCase()}`}
             </p>
-            <h2 className="mt-2 text-xl font-black">
+            <h2 className="mt-2 text-xl font-semibold">
               {user.role === "owner" ? "You are signed in as the store owner" : `You are on the store team as ${user.role}`}
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-white/80">
@@ -106,7 +106,7 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
             </p>
             <Link
               href="/admin"
-              className="mt-4 inline-flex items-center gap-2 rounded-[2px] bg-[#0d0e13] px-5 py-3 text-xs font-black tracking-[.12em] text-[#a3ff12]"
+              className="mt-4 inline-flex items-center gap-2 rounded-[2px] bg-[#161719] px-5 py-3 text-xs font-semibold tracking-[.12em] text-[#a3ff12]"
             >
               GO TO ADMIN <ArrowRight />
             </Link>
@@ -119,12 +119,12 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
             <Link
               key={href}
               href={href}
-              className="group rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-5 transition hover:border-[#a3ff12]/40 hover:shadow-lg"
+              className="group rounded-[2px] border border-white/[.1] bg-[#161719] p-5 transition hover:border-[#a3ff12]/40 hover:shadow-lg"
             >
               <Icon className="text-xl text-[#a3ff12]" />
-              <p className="mt-3 text-sm font-black text-[#f2f2ef]">{label}</p>
+              <p className="mt-3 text-sm font-semibold text-[#f2f2ef]">{label}</p>
               <p className="mt-1 text-xs leading-5 text-slate-400">{copy}</p>
-              <span className="mt-3 inline-flex items-center gap-1 text-[10px] font-black tracking-[.12em] text-[#a3ff12]">
+              <span className="mt-3 inline-flex items-center gap-1 text-[10px] font-semibold tracking-[.12em] text-[#a3ff12]">
                 OPEN <ArrowRight className="transition group-hover:translate-x-0.5" />
               </span>
             </Link>
@@ -132,12 +132,12 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
         </section>
 
         {/* ── Recent orders ────────────────────────────────────────── */}
-        <section className="mt-8 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13]">
+        <section className="mt-8 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#161719]">
           <div className="flex items-center justify-between border-b border-[#161719] p-5">
-            <h2 className="flex items-center gap-2 font-black text-[#f2f2ef]">
+            <h2 className="flex items-center gap-2 font-semibold text-[#f2f2ef]">
               <User className="text-[#a3ff12]" /> Recent orders
             </h2>
-            <Link href="/account" className="text-[10px] font-black tracking-[.12em] text-[#a3ff12]">
+            <Link href="/account" className="text-[10px] font-semibold tracking-[.12em] text-[#a3ff12]">
               VIEW ALL
             </Link>
           </div>
@@ -156,8 +156,8 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-black text-[#f2f2ef]">₹{order.amount}</p>
-                    <p className="text-[10px] font-black tracking-[.1em] text-[#a3ff12]">
+                    <p className="text-sm font-semibold text-[#f2f2ef]">₹{order.amount}</p>
+                    <p className="text-[10px] font-semibold tracking-[.1em] text-[#a3ff12]">
                       {order.status.replace(/_/g, " ").toUpperCase()}
                     </p>
                   </div>

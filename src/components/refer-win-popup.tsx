@@ -53,22 +53,22 @@ export default function ReferWinPopup() {
         aria-modal="true"
         aria-labelledby="refer-win-title"
         onClick={(event) => event.stopPropagation()}
-        className="modal-card w-full max-w-md overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13] shadow-[0_30px_80px_rgba(0,0,0,.3)]"
+        className="modal-card w-full max-w-md overflow-hidden rounded-[2px] border border-white/[.1] bg-[#161719] shadow-[0_30px_80px_rgba(0,0,0,.3)]"
       >
         <div className="relative bg-gradient-to-br from-[#65a30d] to-[#84cc16] p-6 text-white">
           <button
             type="button"
             onClick={close}
             aria-label="Close"
-            className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-[2px] bg-[#0d0e13]/15 text-white transition hover:bg-[#0d0e13]/25"
+            className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-[2px] bg-[#161719]/15 text-white transition hover:bg-[#161719]/25"
           >
             <X />
           </button>
-          <span className="grid h-12 w-12 place-items-center rounded-[2px] bg-[#0d0e13]/15 text-2xl">
+          <span className="grid h-12 w-12 place-items-center rounded-[2px] bg-[#161719]/15 text-2xl">
             <Gift />
           </span>
-          <p className="mt-4 text-[10px] font-black tracking-[.22em] text-[#ffd76a]">REFER &amp; WIN</p>
-          <h2 id="refer-win-title" className="mt-1 text-2xl font-black tracking-[-.03em]">
+          <p className="mt-4 text-[10px] font-semibold tracking-[.22em] text-[#ffd76a]">REFER &amp; WIN</p>
+          <h2 id="refer-win-title" className="mt-1 text-2xl font-semibold tracking-[-.03em]">
             Invite friends, earn points
           </h2>
           <p className="mt-2 text-sm leading-6 text-white/85">
@@ -78,7 +78,7 @@ export default function ReferWinPopup() {
 
         <div className="space-y-4 p-6">
           <div>
-            <p className="mb-2 text-[10px] font-black tracking-[.16em] text-slate-400">YOUR REFERRAL LINK</p>
+            <p className="mb-2 text-[10px] font-semibold tracking-[.16em] text-slate-400">YOUR REFERRAL LINK</p>
             <ReferralLinkBox code={code} />
           </div>
 
@@ -86,14 +86,14 @@ export default function ReferWinPopup() {
             <Link
               href="/refer-earn"
               onClick={close}
-              className="btn-primary flex-1 justify-center py-3 text-xs font-black tracking-[.12em]"
+              className="btn-primary flex-1 justify-center py-3 text-xs font-semibold tracking-[.12em]"
             >
               VIEW REFER &amp; EARN <ArrowRight />
             </Link>
             <button
               type="button"
               onClick={close}
-              className="btn-outline flex-1 justify-center py-3 text-xs font-black tracking-[.12em]"
+              className="btn-outline flex-1 justify-center py-3 text-xs font-semibold tracking-[.12em]"
             >
               MAYBE LATER
             </button>

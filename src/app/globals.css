@@ -611,3 +611,40 @@ img { transition: opacity .3s ease; }
   --color-muted-foreground: var(--text-muted);
   --font-heading: 'Inter', system-ui, sans-serif;
 }
+
+/* ── Reduced motion: one global fallback ───────────────────────────
+   Hallmark Floor #7 / unslop pass 9. Every loop, marquee and entrance
+   collapses to its end state for anyone who asks the OS for less motion,
+   without removing the content. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee,
+  .animate-pulse,
+  .animate-ping,
+  .animate-spin {
+    animation: none !important;
+  }
+}
+
+/* ── Overflow safety ───────────────────────────────────────────────
+   Hallmark Floor #4: `clip` keeps sticky/fixed working where `hidden`
+   breaks them, and never lets a bleed visual create a horizontal scroll. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* ── Focus is instant, never animated ──────────────────────────────
+   Hallmark Floor #6 / #15. One ring, in the accent, on every control. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  transition: none !important;
+}

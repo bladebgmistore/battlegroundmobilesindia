@@ -5,6 +5,7 @@ import { ShieldCheck, Wallet, Layers, Clock } from "lucide-react";
 import Container from "./container";
 import Heading from "./heading";
 import { RadarVisual, PipelineVisual, HandoverVisual, StatusGridVisual } from "./feature-visuals";
+import { VaultFigure, RelayFigure, LockersFigure, FormatFigure } from "@/components/hairline/figures";
 
 /**
  * Features — adapted from Watermelon UI
@@ -20,7 +21,8 @@ export type Feature = {
   body: string;
   icon: typeof ShieldCheck;
   span: string;
-  visual: () => React.ReactElement;
+  /** Any component that renders an element — an SVG visual or a Hairline figure. */
+  visual: React.ComponentType<Record<string, never>> | React.ComponentType;
 };
 
 export const FEATURES: Feature[] = [
@@ -29,28 +31,28 @@ export const FEATURES: Feature[] = [
     body: "Every account is checked before it reaches the store. Inventory, level and linked-skin details are published exactly as inspected.",
     icon: ShieldCheck,
     span: "lg:col-span-3",
-    visual: RadarVisual,
+    visual: VaultFigure,
   },
   {
     title: "Instant UC delivery",
     body: "UC bundles are credited to the UID you enter at checkout, usually within minutes of payment confirmation.",
     icon: Wallet,
     span: "lg:col-span-2",
-    visual: PipelineVisual,
+    visual: RelayFigure,
   },
   {
     title: "Real inventory only",
     body: "Listings are database-backed. Nothing is staged, nothing is a mock-up — if a card is on the shelf, it is for sale.",
     icon: Layers,
     span: "lg:col-span-2",
-    visual: HandoverVisual,
+    visual: LockersFigure,
   },
   {
     title: "Tracked end to end",
     body: "Order state, payment proof and delivery log live in your account. Support tickets attach directly to the order.",
     icon: Clock,
     span: "lg:col-span-3",
-    visual: StatusGridVisual,
+    visual: FormatFigure,
   },
 ];
 
@@ -116,7 +118,7 @@ export default function Features({
             <motion.article
               key={title}
               variants={itemVariants}
-              className={`group relative overflow-hidden border border-white/10 bg-black/40 backdrop-blur-md transition-colors duration-300 hover:bg-white/[.02] ${span}`}
+              className={`group relative overflow-hidden border border-white/[.08] bg-[#0c0c0c] transition-colors duration-300 hover:border-white/[.16] ${span}`}
             >
               <div className="absolute left-0 top-0 h-2 w-2 border-l border-t border-white/40" />
               <div className="absolute right-0 top-0 h-2 w-2 border-r border-t border-white/40" />
@@ -126,7 +128,7 @@ export default function Features({
               <div className="relative z-10 flex h-full flex-col justify-center p-8 md:max-w-[58%]">
                 <Icon className="mb-5 h-5 w-5 text-primary" />
                 <h3 className="font-sans text-lg font-bold tracking-[-.02em] text-foreground">{title}</h3>
-                <p className="mt-3 text-[13px] leading-6 text-white/45">{body}</p>
+                <p className="mt-3 max-w-[34ch] text-[13px] leading-6 text-white/45">{body}</p>
               </div>
 
               <Visual />

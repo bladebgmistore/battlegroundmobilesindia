@@ -111,8 +111,8 @@ export default function ProofsPage() {
                   <Icon />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[9px] font-black tracking-[.16em] text-slate-400">{label}</p>
-                  <p className="mt-0.5 truncate text-xl font-black tracking-[-.03em] text-[#f2f2ef]">{value}</p>
+                  <p className="text-[9px] font-semibold tracking-[.16em] text-slate-400">{label}</p>
+                  <p className="mt-0.5 truncate text-xl font-semibold tracking-[-.03em] text-[#f2f2ef]">{value}</p>
                   <p className="text-[10px] font-medium text-slate-500">{sub}</p>
                 </div>
               </div>
@@ -126,11 +126,11 @@ export default function ProofsPage() {
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {Array.from({ length: 8 }).map((_, index) => (
                 <div key={index} className="premium-card overflow-hidden rounded-[2px]">
-                  <div className="aspect-[4/3] animate-pulse bg-[#12131a]" />
+                  <div className="aspect-[4/3] animate-pulse bg-[#1c1c1e]" />
                   <div className="space-y-3 p-5">
-                    <div className="h-4 w-2/3 animate-pulse rounded bg-[#12131a]" />
-                    <div className="h-3 w-full animate-pulse rounded bg-[#12131a]" />
-                    <div className="h-3 w-5/6 animate-pulse rounded bg-[#12131a]" />
+                    <div className="h-4 w-2/3 animate-pulse rounded bg-[#1c1c1e]" />
+                    <div className="h-3 w-full animate-pulse rounded bg-[#1c1c1e]" />
+                    <div className="h-3 w-5/6 animate-pulse rounded bg-[#1c1c1e]" />
                   </div>
                 </div>
               ))}
@@ -145,7 +145,7 @@ export default function ProofsPage() {
 
           {!loading && !offline && proofs.length === 0 && (
             <div className="premium-card p-10 text-center">
-              <p className="text-sm font-black text-[#f2f2ef]">No proofs published yet.</p>
+              <p className="text-sm font-semibold text-[#f2f2ef]">No proofs published yet.</p>
               <p className="mt-2 text-xs text-slate-400">Verified deliveries will appear here as soon as orders are completed.</p>
             </div>
           )}
@@ -163,7 +163,7 @@ export default function ProofsPage() {
                   <button
                     type="button"
                     onClick={() => setLightbox(proof)}
-                    className="relative aspect-[4/3] overflow-hidden bg-[#12131a] text-left"
+                    className="relative aspect-[4/3] overflow-hidden bg-[#1c1c1e] text-left"
                     aria-label={`View proof image for order ${proof.orderCode}`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -173,10 +173,10 @@ export default function ProofsPage() {
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
-                    <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-[2px] bg-[#3ddc97] px-2 py-1 text-[9px] font-black tracking-[.12em] text-white shadow">
+                    <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-[2px] bg-[#3ddc97] px-2 py-1 text-[9px] font-semibold tracking-[.12em] text-white shadow">
                       <CircleCheck /> VERIFIED
                     </span>
-                    <span className="absolute right-3 top-3 rounded-[2px] bg-[#0d0e13]/95 px-2 py-1 font-mono text-[10px] font-black tracking-[.06em] text-[#a3ff12] shadow">
+                    <span className="absolute right-3 top-3 rounded-[2px] bg-[#161719]/95 px-2 py-1 font-mono text-[10px] font-semibold tracking-[.06em] text-[#a3ff12] shadow">
                       {proof.orderCode}
                     </span>
                     <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-[2px] bg-black/55 px-2 py-1 text-[9px] font-bold tracking-[.1em] text-white backdrop-blur">
@@ -187,22 +187,22 @@ export default function ProofsPage() {
                   {/* Card details */}
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#f2f2ef]">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#f2f2ef]">
                         <User className="text-[#a3ff12]" /> {proof.customerName}
                       </span>
                       <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-400">
                         <Calendar className="text-slate-500" /> {deliveredLabel(proof.deliveredAt)}
                       </span>
                     </div>
-                    <h3 className="mt-3 line-clamp-2 min-h-[40px] text-[13px] font-black leading-5 tracking-[.01em] text-[#f2f2ef]">
+                    <h3 className="mt-3 line-clamp-2 min-h-[40px] text-[13px] font-semibold leading-5 tracking-[.01em] text-[#f2f2ef]">
                       {proof.productTitle}
                     </h3>
                     <div className="mt-auto flex items-end justify-between border-t border-white/[.1] pt-4">
                       <div>
-                        <p className="text-[9px] font-black tracking-[.14em] text-slate-500">AMOUNT PAID</p>
-                        <p className="mt-0.5 text-lg font-black tracking-[-.02em] text-[#a3ff12]">{formatINR(proof.amount)}</p>
+                        <p className="text-[9px] font-semibold tracking-[.14em] text-slate-500">AMOUNT PAID</p>
+                        <p className="mt-0.5 text-lg font-semibold tracking-[-.02em] text-[#a3ff12]">{formatINR(proof.amount)}</p>
                       </div>
-                      <span className="rounded-[2px] bg-[#a3ff12]/[.08] px-2 py-1 font-mono text-[10px] font-black tracking-[.06em] text-[#a3ff12]">
+                      <span className="rounded-[2px] bg-[#a3ff12]/[.08] px-2 py-1 font-mono text-[10px] font-semibold tracking-[.06em] text-[#a3ff12]">
                         {proof.orderCode}
                       </span>
                     </div>
@@ -219,7 +219,7 @@ export default function ProofsPage() {
             <span className="mx-auto grid h-14 w-14 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-2xl text-[#a3ff12]">
               <ShieldCheck />
             </span>
-            <h2 className="mt-5 text-3xl font-black tracking-[-.045em] text-[#f2f2ef]">Your order could be next.</h2>
+            <h2 className="mt-5 text-3xl font-semibold tracking-[-.045em] text-[#f2f2ef]">Your order could be next.</h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-400">
               Every delivery on this page was completed with a guided, secure handover. Browse the store and get the same experience.
             </p>
@@ -264,12 +264,12 @@ export default function ProofsPage() {
               />
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-5 py-4 text-white">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-black">{lightbox.customerName} · {lightbox.productTitle}</p>
+                  <p className="truncate text-sm font-semibold">{lightbox.customerName} · {lightbox.productTitle}</p>
                   <p className="mt-0.5 text-[11px] font-bold text-white/60">{deliveredLabel(lightbox.deliveredAt)}</p>
                 </div>
                 <div className="text-right">
-                  <p className="font-mono text-xs font-black text-[#4dd6ff]">{lightbox.orderCode}</p>
-                  <p className="mt-0.5 text-lg font-black text-[#fbbf24]">{formatINR(lightbox.amount)}</p>
+                  <p className="font-mono text-xs font-semibold text-[#4dd6ff]">{lightbox.orderCode}</p>
+                  <p className="mt-0.5 text-lg font-semibold text-[#fbbf24]">{formatINR(lightbox.amount)}</p>
                 </div>
               </div>
             </motion.div>

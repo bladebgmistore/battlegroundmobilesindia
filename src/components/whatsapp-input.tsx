@@ -82,7 +82,7 @@ export function WhatsappInput({
           value={dial}
           onChange={handleDial}
           disabled={disabled}
-          className="appearance-none bg-transparent py-3 pl-2 pr-7 text-xs font-black text-[#f1f5f9] outline-none"
+          className="appearance-none bg-transparent py-3 pl-2 pr-7 text-xs font-semibold text-[#f1f5f9] outline-none"
         >
           {COUNTRY_DIAL_CODES.map((item) => (
             <option key={`${item.iso}-${item.dial}`} value={item.dial}>

@@ -15,7 +15,7 @@ import { navigateToCheckout } from "@/lib/checkout-auth";
 
 import { ArrowLeft, ArrowRight, Clock, Layers, RefreshCw, ShieldCheck, Wallet, Zap } from "lucide-react";
 import FeaturesBlock, { type Feature } from "@/components/landing/features";
-import { PipelineVisual, StatusGridVisual, RadarVisual, HandoverVisual } from "@/components/landing/feature-visuals";
+import { RelayFigure, LockersFigure, VaultFigure, FormatFigure } from "@/components/hairline/figures";
 
 /**
  * UC purchase pillars — same Watermelon bento used on the landing page, but
@@ -27,28 +27,28 @@ const UC_FEATURES: Feature[] = [
     body: "The player UID you enter at checkout is the one the team loads against. It is re-read on the order before any credit is issued.",
     icon: ShieldCheck,
     span: "lg:col-span-3",
-    visual: PipelineVisual,
+    visual: RelayFigure,
   },
   {
     title: "Bonus tiers honoured",
     body: "Where a bundle carries a first-recharge or bonus label, that label is printed on the order and honoured exactly as listed.",
     icon: Wallet,
     span: "lg:col-span-2",
-    visual: RadarVisual,
+    visual: VaultFigure,
   },
   {
     title: "GB region only",
     body: "UC packs are for India-region BGMI accounts. Cross-region UIDs are refused before payment instead of after.",
     icon: Layers,
     span: "lg:col-span-2",
-    visual: HandoverVisual,
+    visual: LockersFigure,
   },
   {
     title: "Proof attached to every order",
     body: "Credit screenshot and payment proof stay on the order record, so a dispute can be settled from your dashboard.",
     icon: Clock,
     span: "lg:col-span-3",
-    visual: StatusGridVisual,
+    visual: FormatFigure,
   },
 ];
 
@@ -83,7 +83,7 @@ export default function UcPage() {
 
         <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
           {/* ── Status bar ─────────────────────────────────────── */}
-          <div className="grid grid-cols-2 border border-white/[.1] bg-[#0d0e13] lg:grid-cols-4">
+          <div className="grid grid-cols-2 border border-white/[.1] bg-[#161719] lg:grid-cols-4">
             {[
               { icon: FaBolt, label: "Instant Route", value: "Admin verified" },
               { icon: ShieldCheck, label: "Handover", value: "Guided by team" },
@@ -100,8 +100,8 @@ export default function UcPage() {
               >
                 <Icon className="mt-0.5 shrink-0 text-[12px] text-[#a3ff12]" />
                 <div className="min-w-0">
-                  <p className="font-mono text-[7.5px] uppercase tracking-[.18em] text-[#5f625d]">{label}</p>
-                  <p className="mt-0.5 truncate font-mono text-[10px] font-bold uppercase tracking-[.06em] text-[#c3c4bf]">
+                  <p className="font-mono text-[7.5px] text-[#5f625d]">{label}</p>
+                  <p className="mt-0.5 truncate font-mono text-[10px] font-bold text-[#c3c4bf]">
                     {value}
                   </p>
                 </div>
@@ -113,7 +113,7 @@ export default function UcPage() {
           {!catalogLoaded ? (
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="border border-white/[.09] bg-[#0d0e13] p-5">
+                <div key={i} className="border border-white/[.09] bg-[#161719] p-5">
                   <div className="h-8 w-2/3 animate-pulse bg-white/[.05]" />
                   <div className="mt-4 h-2 w-1/3 animate-pulse bg-white/[.04]" />
                   <div className="mt-6 h-10 w-full animate-pulse bg-white/[.05]" />
@@ -122,7 +122,7 @@ export default function UcPage() {
             </div>
           ) : error ? (
             <div className="mt-8 border border-[#ff5b5b]/30 bg-[#ff5b5b]/[.04] p-6">
-              <p className="text-[10px] font-semibold uppercase tracking-[.12em] text-[#ff5b5b]">Packages Offline</p>
+              <p className="text-[10px] font-semibold text-[#ff5b5b]">Packages Offline</p>
               <p className="mt-2 text-[13px] leading-6 text-[#c3c4bf]">
                 UC packages could not be loaded. This is usually a temporary database connection issue.
               </p>
@@ -132,7 +132,7 @@ export default function UcPage() {
             </div>
           ) : unavailable ? (
             <div className="mt-8 border border-dashed border-white/15 px-6 py-16 text-center">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf]">
+              <p className="font-mono text-[10px] font-bold text-[#c3c4bf]">
                 UC Purchase temporarily unavailable
               </p>
               <p className="mt-2 text-[12px] text-[#5f625d]">Please check back soon or contact the support desk.</p>
@@ -142,7 +142,7 @@ export default function UcPage() {
             </div>
           ) : packs.length === 0 ? (
             <div className="mt-8 border border-dashed border-white/15 px-6 py-16 text-center">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf]">
+              <p className="font-mono text-[10px] font-bold text-[#c3c4bf]">
                 No UC packages live
               </p>
               <p className="mt-2 text-[12px] text-[#5f625d]">
@@ -163,27 +163,27 @@ export default function UcPage() {
                   <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#ffc93c] via-[#ffc93c]/40 to-transparent" />
 
                   <div className="flex items-start justify-between gap-3">
-                    <span className="font-mono text-[8px] font-bold uppercase tracking-[.18em] text-[#ffc93c]">
+                    <span className="font-mono text-[8px] font-bold text-[#ffc93c]">
                       {pack.bonusLabel ?? "UC Bundle"}
                     </span>
-                    <span className="font-mono text-[8px] uppercase tracking-[.14em] text-[#5f625d]">
+                    <span className="font-mono text-[8px] text-[#5f625d]">
                       #{String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
 
                   <div className="mt-5">
-                    <p className="font-display text-[clamp(1.75rem,3.4vw,2.4rem)] font-black leading-none tracking-[-.04em] text-[#f2f2ef]">
+                    <p className="font-display text-[clamp(1.75rem,3.4vw,2.4rem)] font-semibold leading-none tracking-[-.04em] text-[#f2f2ef]">
                       {pack.ucAmount.toLocaleString("en-IN")}
                       <span className="ml-1.5 font-mono text-[11px] font-bold tracking-[.12em] text-[#ffc93c]">UC</span>
                     </p>
-                    <p className="mt-1.5 font-mono text-[8px] uppercase tracking-[.2em] text-[#5f625d]">
+                    <p className="mt-1.5 font-mono text-[8px] text-[#5f625d]">
                       Unknown Cash
                     </p>
                   </div>
 
                   <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-white/[.09] pt-4">
                     <div>
-                      <p className="font-mono text-[7.5px] uppercase tracking-[.2em] text-[#5f625d]">Price</p>
+                      <p className="font-mono text-[7.5px] text-[#5f625d]">Price</p>
                       <PriceTag price={pack.price} align="start" priceClass="mt-0.5 font-mono text-[17px] font-bold text-[#f2f2ef]" />
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -209,19 +209,9 @@ export default function UcPage() {
             </div>
           )}
 
-          {/* ── Trust bento (Watermelon features block) ─────────── */}
-          <FeaturesBlock
-            eyebrow="Before you pay"
-            heading={
-              <>
-                UC that lands on <span className="text-primary">your</span> UID
-              </>
-            }
-            items={UC_FEATURES}
-          />
 
           {/* ── Process steps ──────────────────────────────────── */}
-          <div className="mt-12 border border-white/[.1] bg-[#0d0e13]">
+          <div className="mt-12 border border-white/[.1] bg-[#161719]">
             <div className="border-b border-white/[.09] px-4 py-2.5">
               <div className="section-mark !text-[#8f918a]">Purchase Flow</div>
             </div>
@@ -232,8 +222,8 @@ export default function UcPage() {
                 ["03", "Complete Payment", "Pay, upload proof, and track approval in your dashboard."],
               ].map(([no, title, copy]) => (
                 <div key={no} className="p-4">
-                  <p className="font-display text-[24px] font-black leading-none tracking-[-.04em] text-[#a3ff12]/25">{no}</p>
-                  <p className="mt-2 font-mono text-[9px] font-bold uppercase tracking-[.16em] text-[#f2f2ef]">{title}</p>
+                  <p className="font-display text-[24px] font-semibold leading-none tracking-[-.04em] text-[#a3ff12]/25">{no}</p>
+                  <p className="mt-2 font-mono text-[9px] font-bold text-[#f2f2ef]">{title}</p>
                   <p className="mt-1.5 text-[12px] leading-5 text-[#8f918a]">{copy}</p>
                 </div>
               ))}
@@ -241,9 +231,9 @@ export default function UcPage() {
           </div>
 
           {/* ── Support strip ──────────────────────────────────── */}
-          <div className="mt-4 flex flex-col items-start justify-between gap-4 border border-white/[.1] bg-[#0d0e13] p-4 sm:flex-row sm:items-center">
+          <div className="mt-4 flex flex-col items-start justify-between gap-4 border border-white/[.1] bg-[#161719] p-4 sm:flex-row sm:items-center">
             <div>
-              <p className="font-mono text-[9px] font-bold uppercase tracking-[.16em] text-[#f2f2ef]">
+              <p className="font-mono text-[9px] font-bold text-[#f2f2ef]">
                 Need help choosing a quantity?
               </p>
               <p className="mt-1 text-[12px] text-[#8f918a]">Speak to the official support desk before you pay.</p>
@@ -259,6 +249,17 @@ export default function UcPage() {
             )}
           </div>
         </section>
+
+        {/* ── Trust bento (Watermelon features block) ─────────── */}
+        <FeaturesBlock
+          eyebrow="Before you pay"
+          heading={
+            <>
+              UC that lands on <span className="text-primary">your</span> UID
+            </>
+          }
+          items={UC_FEATURES}
+        />
       </main>
       <SiteFooter />
     </>

@@ -26,7 +26,7 @@ export default function Heading({
     none: "",
   };
   return (
-    <Tag className={cn("font-heading font-extrabold tracking-[-.04em]", variants[variant], className)}>
+    <Tag className={cn("font-heading font-semibold tracking-[-.04em]", variants[variant], className)}>
       {children}
     </Tag>
   );

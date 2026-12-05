@@ -44,17 +44,17 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
           <div className="mb-5 flex items-center justify-between">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[.1em] text-[#5f625d] transition-colors hover:text-[#f2f2ef]"
+              className="inline-flex items-center gap-2 text-[10.5px] font-semibold text-[#5f625d] transition-colors hover:text-[#f2f2ef]"
             >
               <ArrowLeft /> Back to store
             </Link>
-            <span className="flex items-center gap-1.5 border border-[#3ddc97]/30 bg-[#3ddc97]/[.07] px-2 py-1 font-mono text-[8.5px] font-bold uppercase tracking-[.16em] text-[#3ddc97]">
+            <span className="flex items-center gap-1.5 border border-[#3ddc97]/30 bg-[#3ddc97]/[.07] px-2 py-1 font-mono text-[8.5px] font-bold text-[#3ddc97]">
               <span className="h-1 w-1 animate-pulse rounded-full bg-[#3ddc97]" />
               Secure sign-in
             </span>
           </div>
 
-          <div className="grid border border-white/[.12] bg-[#0d0e13] lg:grid-cols-[.9fr_1.1fr]">
+          <div className="grid border border-white/[.12] bg-[#161719] lg:grid-cols-[.9fr_1.1fr]">
             {/* ── Left: identity panel ─────────────────────── */}
             <div className="relative hidden flex-col justify-between overflow-hidden border-r border-white/[.09] p-8 lg:flex">
               <div className="absolute inset-0 bg-[linear-gradient(150deg,rgba(200,255,61,.07),transparent_55%,rgba(53,230,208,.05))]" />
@@ -63,18 +63,18 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
 
               <div className="relative">
                 <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center overflow-hidden border border-white/15 bg-[#07070a]">
+                  <span className="grid h-10 w-10 place-items-center overflow-hidden border border-white/15 bg-[#0c0c0c]">
                     <img src={images.logo} alt="" className="h-full w-full object-cover" />
                   </span>
                   <div>
-                    <p className="font-mono text-[8px] uppercase tracking-[.24em] text-[#5f625d]">Battlegrounds</p>
-                    <p className="font-mono text-[11px] font-bold uppercase tracking-[.08em] text-[#f2f2ef]">
+                    <p className="font-mono text-[8px] text-[#5f625d]">Battlegrounds</p>
+                    <p className="font-mono text-[11px] font-bold text-[#f2f2ef]">
                       Mobile India Store
                     </p>
                   </div>
                 </div>
 
-                <h1 className="mt-10 font-sans text-[32px] font-extrabold leading-[1.02] tracking-[-.04em] text-[#f2f2ef]">
+                <h1 className="mt-10 font-sans text-[32px] font-semibold leading-[1.02] tracking-[-.04em] text-[#f2f2ef]">
                   Player
                   <br />
                   <span className="text-[#a3ff12]">Access.</span>
@@ -96,10 +96,10 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
 
             {/* ── Right: sign-in ───────────────────────────── */}
             <div className="p-6 sm:p-8 lg:p-10">
-              <p className="font-mono text-[9px] font-bold uppercase tracking-[.2em] text-[#a3ff12]">
+              <p className="font-mono text-[9px] font-bold text-[#a3ff12]">
                 Identity Verification
               </p>
-              <h2 className="mt-3 font-sans text-[26px] font-extrabold leading-[1.08] tracking-[-.034em] text-[#f2f2ef]">
+              <h2 className="mt-3 font-sans text-[26px] font-semibold leading-[1.08] tracking-[-.034em] text-[#f2f2ef]">
                 Sign in to continue
               </h2>
               <p className="mt-3 text-[12.5px] leading-6 text-[#8f918a]">
@@ -129,7 +129,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
                 href={googleHref}
                 onClick={() => setBusy(true)}
                 aria-busy={busy}
-                className="mt-6 flex w-full items-center justify-center gap-3 border border-white/[.14] bg-[#12131a] px-5 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[.14em] text-[#f2f2ef] transition-all hover:-translate-y-0.5 hover:border-[#a3ff12]/50 hover:bg-[#1c1c1e] hover:shadow-[4px_4px_0_0_rgba(200,255,61,.15)]"
+                className="mt-6 flex w-full items-center justify-center gap-3 border border-white/[.14] bg-[#1c1c1e] px-5 py-3.5 font-mono text-[11px] font-bold text-[#f2f2ef] transition-[color,background-color,border-color,opacity,transform] hover:-translate-y-0.5 hover:border-[#a3ff12]/50 hover:bg-[#1c1c1e] hover:shadow-[4px_4px_0_0_rgba(200,255,61,.15)]"
               >
                 <FcGoogle className="text-lg" />
                 {busy ? "Redirecting to Google…" : "Continue with Google"}
@@ -141,11 +141,34 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
                   Secure Google sign-in. Only your verified email and basic public profile are used
                   for your player account.
                 </p>
-                <p className="mt-3 flex items-center gap-2 font-mono text-[8.5px] uppercase tracking-[.16em] text-[#5f625d]">
+                <p className="mt-3 flex items-center gap-2 font-mono text-[8.5px] text-[#5f625d]">
                   <ShieldCheck className="text-[11px]" /> Google protected · No password stored
                 </p>
               </div>
             </div>
+          </div>
+
+          {/* ── Trust strip — Watermelon mono labels + crosshair ticks ── */}
+          <div className="mt-5 grid grid-cols-1 border border-white/[.09] bg-[#161719] sm:grid-cols-3">
+            {[
+              ["//", "Verified catalog", "Every listing is DB-backed"],
+              ["//", "Guided handover", "Team walks the transfer"],
+              ["//", "Tracked orders", "Proof attached to each order"],
+            ].map(([mark, label, copy], i) => (
+              <div
+                key={label}
+                className={`relative px-4 py-3.5 ${
+                  i > 0 ? "border-t border-white/[.09] sm:border-l sm:border-t-0" : ""
+                }`}
+              >
+                <span className="absolute left-0 top-0 h-1.5 w-1.5 border-l border-t border-[#a3ff12]/60" />
+                <p className="flex items-center gap-1.5 font-mono text-[8.5px] font-bold text-[#a3ff12]">
+                  <span className="opacity-70">{mark}</span>
+                  {label}
+                </p>
+                <p className="mt-1.5 text-[11px] leading-4 text-[#8f918a]">{copy}</p>
+              </div>
+            ))}
           </div>
         </div>
       </main>

@@ -89,7 +89,7 @@ function SectionHead({
             <span className="text-white/25">{index}</span>
             {label}
           </div>
-          <h2 className="mt-4 max-w-2xl font-sans text-[clamp(1.7rem,3.4vw,2.5rem)] font-extrabold leading-[1.04] tracking-[-.038em] text-[#f2f2ef]">
+          <h2 className="mt-4 max-w-2xl font-sans text-[clamp(1.7rem,3.4vw,2.5rem)] font-semibold leading-[1.04] tracking-[-.038em] text-[#f2f2ef]">
             {title}
           </h2>
           {copy && <p className="mt-3 max-w-md text-[13.5px] leading-6 text-white/45">{copy}</p>}
@@ -107,29 +107,29 @@ function ProductTile({ item, category }: { item: Product; category: Category }) 
     <article className="wm-corners premium-card gaming-card group flex h-full flex-col overflow-hidden">
       <span className="wm-corner-bl" />
       <span className="wm-corner-br" />
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#12131a]">
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#1c1c1e]">
         <img
           src={item.image}
           alt={item.title}
           loading="lazy"
           className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/25 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0c0c0c] via-[#0c0c0c]/25 to-transparent" />
 
         {/* index + badge data strip */}
         <div className="absolute inset-x-0 top-0 flex items-start justify-between p-3">
-          <span className="border border-white/15 bg-[#07070a]/80 px-1.5 py-0.5 font-mono text-[8px] font-bold tracking-[.14em] text-[#8f918a] backdrop-blur">
+          <span className="border border-white/15 bg-[#0c0c0c]/80 px-1.5 py-0.5 font-mono text-[8px] font-bold tracking-[.14em] text-[#8f918a] backdrop-blur">
             {categoryLabel(category).slice(0, 3).toUpperCase()} · {item.id.slice(0, 4).toUpperCase()}
           </span>
           {item.badge && (
-            <span className="bg-[#ffc93c] px-1.5 py-0.5 font-mono text-[8px] font-bold uppercase tracking-[.14em] text-[#2a1d02]">
+            <span className="bg-[#ffc93c] px-1.5 py-0.5 font-mono text-[8px] font-bold text-[#2a1d02]">
               {item.badge}
             </span>
           )}
         </div>
 
         {/* price plate */}
-        <div className="absolute bottom-0 right-0 border-l border-t border-white/15 bg-[#07070a]/92 px-3 py-1.5 backdrop-blur">
+        <div className="absolute bottom-0 right-0 border-l border-t border-white/15 bg-[#0c0c0c]/92 px-3 py-1.5 backdrop-blur">
           <PriceTag price={item.price} align="start" priceClass="font-mono text-[15px] font-bold text-[#a3ff12]" />
         </div>
       </div>
@@ -181,7 +181,7 @@ function CategoryBlock({ category, products, index }: { category: Category; prod
           action={
             <Link
               href={categoryHref(category.slug)}
-              className="group inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf] transition-colors hover:border-[#a3ff12] hover:text-[#a3ff12]"
+              className="group inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[10px] font-bold text-[#c3c4bf] transition-colors hover:border-[#a3ff12] hover:text-[#a3ff12]"
             >
               View all
               <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -198,7 +198,7 @@ function CategoryBlock({ category, products, index }: { category: Category; prod
             ))
           ) : (
             <div className="sm:col-span-2 lg:col-span-3 xl:col-span-4 border border-dashed border-white/12 px-6 py-14 text-center">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf]">
+              <p className="font-mono text-[10px] font-bold text-[#c3c4bf]">
                 Shelf empty
               </p>
               <p className="mt-2 text-[12px] text-[#5f625d]">
@@ -336,7 +336,7 @@ export default function HomePage() {
               {/* badge */}
               <motion.div
                 variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] } } }}
-                className="mb-9 inline-flex items-center gap-2 border border-white/10 bg-white/[.03] px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[.18em] text-[#a3ff12] backdrop-blur-sm"
+                className="mb-9 inline-flex items-center gap-2 border border-white/10 bg-white/[.03] px-4 py-1.5 font-mono text-[11px] font-bold text-[#a3ff12] backdrop-blur-sm"
               >
                 <span className="h-1.5 w-1.5 animate-pulse bg-[#3ddc97]" />
                 Live inventory · {totalListings} listings
@@ -345,7 +345,7 @@ export default function HomePage() {
               {/* headline with rotating word */}
               <motion.h1
                 variants={{ hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } } }}
-                className="font-sans text-[clamp(2.5rem,7.4vw,5.6rem)] font-extrabold leading-[.94] tracking-[-.045em] text-[#f2f2ef]"
+                className="font-sans text-[clamp(2.5rem,7.4vw,5.6rem)] font-semibold leading-[.94] tracking-[-.045em] text-[#f2f2ef]"
               >
                 Everything for
                 <br />
@@ -381,14 +381,14 @@ export default function HomePage() {
               >
                 <Link
                   href={heroLinks[0]?.href ?? "/accounts"}
-                  className="group inline-flex items-center justify-center gap-2 bg-[#a3ff12] px-7 py-3.5 font-mono text-[12px] font-bold uppercase tracking-[.14em] text-[#0b1400] transition-all hover:bg-[#b4ff3d] active:scale-[.97]"
+                  className="group inline-flex items-center justify-center gap-2 bg-[#a3ff12] px-7 py-3.5 font-mono text-[12px] font-bold text-[#0b1400] transition-[color,background-color,border-color,opacity,transform] hover:bg-[#b4ff3d] active:scale-[.97]"
                 >
                   {heroLinks[0]?.label ?? "Browse accounts"}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href={heroLinks[1]?.href ?? "/uc-purchase"}
-                  className="inline-flex items-center justify-center gap-2 border border-white/12 px-7 py-3.5 font-mono text-[12px] font-bold uppercase tracking-[.14em] text-[#f2f2ef] transition-all hover:bg-white/[.06] active:scale-[.97]"
+                  className="inline-flex items-center justify-center gap-2 border border-white/12 px-7 py-3.5 font-mono text-[12px] font-bold text-[#f2f2ef] transition-[color,background-color,border-color,opacity,transform] hover:bg-white/[.06] active:scale-[.97]"
                 >
                   {heroLinks[1]?.label ?? "Buy UC"}
                   <FaBolt className="h-3.5 w-3.5 text-[#ffc93c]" />
@@ -400,7 +400,7 @@ export default function HomePage() {
                 variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.8 } } }}
                 className="mt-14 flex flex-col items-center gap-4"
               >
-                <div className="flex items-center gap-3 font-mono text-[10.5px] uppercase tracking-[.2em] text-white/35">
+                <div className="flex items-center gap-3 font-mono text-[10.5px] text-white/35">
                   <span className="h-px w-8 bg-white/12" />
                   Trusted by the BGMI community
                   <span className="h-px w-8 bg-white/12" />
@@ -409,7 +409,7 @@ export default function HomePage() {
                   {["12K+ players", "8.6K+ orders", "Guided handover"].map((stat) => (
                     <span
                       key={stat}
-                      className="border border-white/[.07] bg-white/[.02] px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[.14em] text-white/55"
+                      className="border border-white/[.07] bg-white/[.02] px-3.5 py-1.5 font-mono text-[10px] font-bold text-white/55"
                     >
                       {stat}
                     </span>
@@ -441,7 +441,7 @@ export default function HomePage() {
                     }}
                   >
                     <div
-                      className={`wm-corners relative overflow-hidden border bg-[#0d0e13] ${
+                      className={`wm-corners relative overflow-hidden border bg-[#161719] ${
                         index === 1 ? "border-[#a3ff12]/30" : "border-white/10"
                       }`}
                     >
@@ -454,11 +454,11 @@ export default function HomePage() {
                           loading={index === 1 ? "eager" : "lazy"}
                           className="h-full w-full object-cover opacity-85 transition duration-700 hover:opacity-100"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-transparent to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0c0c0c] via-transparent to-transparent" />
                       </div>
                       <div className="border-t border-white/10 px-2.5 py-2">
                         <p className="line-clamp-1 text-[10.5px] font-semibold text-[#f2f2ef]">{item.title}</p>
-                        <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[.1em] text-[#a3ff12]">
+                        <p className="mt-0.5 font-mono text-[9px] text-[#a3ff12]">
                           {formatINR(item.price)}
                         </p>
                       </div>
@@ -471,7 +471,7 @@ export default function HomePage() {
         </section>
 
         {/* ══ MARQUEE ══════════════════════════════════════════════ */}
-        <div className="overflow-hidden border-y border-white/[.09] bg-[#0a0a0f] py-3">
+        <div className="overflow-hidden border-y border-white/[.09] bg-[#101010] py-3">
           <div className="flex animate-marquee whitespace-nowrap">
             {[0, 1].map((rep) => (
               <div key={rep} className="flex shrink-0 items-center">
@@ -483,7 +483,7 @@ export default function HomePage() {
                   "Verified Proofs",
                 ].map((text) => (
                   <span key={text} className="flex items-center">
-                    <span className="px-6 font-mono text-[10px] font-bold uppercase tracking-[.24em] text-[#8f918a]">
+                    <span className="px-6 font-mono text-[10px] font-bold text-[#8f918a]">
                       {text}
                     </span>
                     <Zap className="text-[11px] text-[#a3ff12]" />
@@ -518,7 +518,7 @@ export default function HomePage() {
                   <StaggerItem key={category.id}>
                     <Link
                       href={categoryHref(category.slug)}
-                      className="wm-corners group relative flex min-h-[168px] flex-col justify-end overflow-hidden border border-white/[.1] bg-[#0d0e13] p-4 transition-all hover:-translate-y-0.5 hover:border-[#a3ff12]/45"
+                      className="wm-corners group relative flex min-h-[168px] flex-col justify-end overflow-hidden border border-white/[.1] bg-[#161719] p-4 transition-[color,background-color,border-color,opacity,transform] hover:-translate-y-0.5 hover:border-[#a3ff12]/45"
                     >
                       {category.image ? (
                         <img
@@ -530,13 +530,13 @@ export default function HomePage() {
                       ) : (
                         <span className="absolute inset-0 bg-[linear-gradient(135deg,rgba(200,255,61,.06),transparent_60%)]" />
                       )}
-                      <span className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/70 to-transparent" />
+                      <span className="absolute inset-0 bg-gradient-to-t from-[#0c0c0c] via-[#0c0c0c]/70 to-transparent" />
 
                       <span className="relative flex items-center justify-between">
-                        <span className="font-mono text-[8px] font-bold uppercase tracking-[.16em] text-[#a3ff12]">
+                        <span className="font-mono text-[8px] font-bold text-[#a3ff12]">
                           {String(count).padStart(2, "0")} {count === 1 ? "Listing" : "Listings"}
                         </span>
-                        <ArrowUpRight className="text-[13px] text-[#8f918a] transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#a3ff12]" />
+                        <ArrowUpRight className="text-[13px] text-[#8f918a] transition-[color,background-color,border-color,opacity,transform] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#a3ff12]" />
                       </span>
                       <span className="relative mt-1.5 block text-[15px] font-bold leading-tight tracking-[-.01em] text-[#f2f2ef]">
                         {categoryLabel(category)}
@@ -555,10 +555,10 @@ export default function HomePage() {
         {/* ══ DATA STATES ══════════════════════════════════════════ */}
         {!storeLoaded && (
           <section className="mx-auto max-w-[1400px] px-4 pb-14 sm:px-6 lg:px-10">
-            <div className="border border-white/[.1] bg-[#0d0e13] px-6 py-10">
+            <div className="border border-white/[.1] bg-[#161719] px-6 py-10">
               <div className="flex items-center gap-3">
                 <span className="spinner" />
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf]">
+                <p className="font-mono text-[10px] font-bold text-[#c3c4bf]">
                   Loading live catalog…
                 </p>
               </div>
@@ -574,7 +574,7 @@ export default function HomePage() {
         {storeLoaded && error && (
           <section className="mx-auto max-w-[1400px] px-4 pb-14 sm:px-6 lg:px-10">
             <div className="border border-[#ff5b5b]/30 bg-[#ff5b5b]/[.04] p-6">
-              <p className="text-[10px] font-semibold uppercase tracking-[.12em] text-[#ff5b5b]">
+              <p className="text-[10px] font-semibold text-[#ff5b5b]">
                 Catalog Offline
               </p>
               <p className="mt-2 text-[13px] leading-6 text-[#c3c4bf]">
@@ -591,7 +591,7 @@ export default function HomePage() {
         {storeLoaded && !error && categories.length === 0 && (
           <section className="mx-auto max-w-[1400px] px-4 pb-14 sm:px-6 lg:px-10">
             <div className="border border-dashed border-white/15 px-6 py-12 text-center">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf]">
+              <p className="font-mono text-[10px] font-bold text-[#c3c4bf]">
                 No live catalog data
               </p>
               <p className="mt-2 text-[12px] text-[#5f625d]">
@@ -612,7 +612,7 @@ export default function HomePage() {
 
         {/* ══ UC SPOTLIGHT ═════════════════════════════════════════ */}
         {ucCategory && (
-          <section id="uc" className="relative overflow-hidden border-t border-white/[.07] bg-[#0a0a0f] py-16 sm:py-20">
+          <section id="uc" className="relative overflow-hidden border-t border-white/[.07] bg-[#101010] py-16 sm:py-20">
             <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
               <SectionHead
                 index="03"
@@ -622,7 +622,7 @@ export default function HomePage() {
                 action={
                   <Link
                     href="/uc-purchase"
-                    className="group inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf] transition-colors hover:border-[#ffc93c] hover:text-[#ffc93c]"
+                    className="group inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[10px] font-bold text-[#c3c4bf] transition-colors hover:border-[#ffc93c] hover:text-[#ffc93c]"
                   >
                     Full UC store
                     <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -633,7 +633,7 @@ export default function HomePage() {
               <div className="mt-8 grid gap-6 lg:grid-cols-[.9fr_1.1fr] lg:gap-8">
                 {/* gold display panel */}
                 <Reveal>
-                  <div className="relative h-full min-h-[260px] overflow-hidden border border-[#ffc93c]/25 bg-[#0d0e13]">
+                  <div className="relative h-full min-h-[260px] overflow-hidden border border-[#ffc93c]/25 bg-[#161719]">
                     <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#ffc93c]" />
                     <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#ffc93c]" />
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(255,201,60,.12),transparent_64%)]" />
@@ -646,25 +646,25 @@ export default function HomePage() {
                           className="flex items-center justify-between border border-[#ffc93c]/20 bg-[#ffc93c]/[.05] px-3.5 py-2.5"
                           style={{ marginLeft: row * 12, marginRight: (3 - row) * 12 }}
                         >
-                          <span className="font-mono text-[11px] font-bold uppercase tracking-[.12em] text-[#ffc93c]">
+                          <span className="font-mono text-[11px] font-bold text-[#ffc93c]">
                             {["60", "325", "660", "1800"][row]} UC
                           </span>
-                          <span className="font-mono text-[9px] uppercase tracking-[.1em] text-white/30">bundle</span>
+                          <span className="font-mono text-[9px] text-white/30">bundle</span>
                         </div>
                       ))}
-                      <div className="mt-2 flex items-center justify-center gap-2 font-mono text-[9px] uppercase tracking-[.18em] text-white/30">
+                      <div className="mt-2 flex items-center justify-center gap-2 font-mono text-[9px] text-white/30">
                         <span className="h-1 w-1 bg-[#ffc93c]" /> verified delivery
                       </div>
                     </div>
 
-                    <div className="relative flex items-end justify-between border-t border-[#ffc93c]/20 bg-[#07070a]/70 px-4 py-3 backdrop-blur">
+                    <div className="relative flex items-end justify-between border-t border-[#ffc93c]/20 bg-[#0c0c0c]/70 px-4 py-3 backdrop-blur">
                       <div>
-                        <p className="font-mono text-[8px] uppercase tracking-[.2em] text-[#5f625d]">Currency</p>
-                        <p className="mt-0.5 font-mono text-[13px] font-bold uppercase tracking-[.1em] text-[#ffc93c]">
+                        <p className="font-mono text-[8px] text-[#5f625d]">Currency</p>
+                        <p className="mt-0.5 font-mono text-[13px] font-bold text-[#ffc93c]">
                           Unknown Cash
                         </p>
                       </div>
-                      <p className="font-mono text-[9px] uppercase tracking-[.14em] text-[#8f918a]">
+                      <p className="font-mono text-[9px] text-[#8f918a]">
                         {ucList.length} Bundles
                       </p>
                     </div>
@@ -677,7 +677,7 @@ export default function HomePage() {
                     <StaggerItem key={pack.id}>
                       <SpotlightCard className="group flex h-full flex-col justify-between p-4">
                         <div className="flex items-start justify-between gap-2">
-                          <p className="font-display text-[22px] font-black leading-none tracking-[-.03em] text-[#f2f2ef]">
+                          <p className="font-display text-[22px] font-semibold leading-none tracking-[-.03em] text-[#f2f2ef]">
                             {pack.ucAmount.toLocaleString("en-IN")}
                             <span className="ml-1 font-mono text-[10px] font-bold tracking-[.1em] text-[#ffc93c]">
                               UC
@@ -685,7 +685,7 @@ export default function HomePage() {
                           </p>
                           <FaBolt className="shrink-0 text-[13px] text-[#ffc93c]/60" />
                         </div>
-                        <p className="mt-1 font-mono text-[8px] uppercase tracking-[.16em] text-[#5f625d]">
+                        <p className="mt-1 font-mono text-[8px] text-[#5f625d]">
                           {pack.bonusLabel ?? "UC Bundle"}
                         </p>
                         <div className="mt-3 flex items-end justify-between gap-2 border-t border-white/[.09] pt-3">
@@ -717,7 +717,7 @@ export default function HomePage() {
                   ))}
                   {ucList.length === 0 && (
                     <div className="sm:col-span-2 border border-dashed border-white/12 px-6 py-12 text-center">
-                      <p className="font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf]">
+                      <p className="font-mono text-[10px] font-bold text-[#c3c4bf]">
                         No bundles live
                       </p>
                       <p className="mt-2 text-[12px] text-[#5f625d]">Add active UC packages in admin to show them here.</p>
@@ -755,7 +755,7 @@ export default function HomePage() {
                   <span className="text-white/25">06</span>
                   FAQ
                 </div>
-                <h2 className="mt-4 font-sans text-[clamp(1.7rem,3.4vw,2.5rem)] font-extrabold leading-[1.04] tracking-[-.038em] text-[#f2f2ef]">
+                <h2 className="mt-4 font-sans text-[clamp(1.7rem,3.4vw,2.5rem)] font-semibold leading-[1.04] tracking-[-.038em] text-[#f2f2ef]">
                   Questions,
                   <br />
                   answered.
@@ -765,7 +765,7 @@ export default function HomePage() {
                 </p>
                 <Link
                   href="/contact"
-                  className="group mt-6 inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[10px] font-bold uppercase tracking-[.16em] text-[#c3c4bf] transition-colors hover:border-[#a3ff12] hover:text-[#a3ff12]"
+                  className="group mt-6 inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[10px] font-bold text-[#c3c4bf] transition-colors hover:border-[#a3ff12] hover:text-[#a3ff12]"
                 >
                   Still stuck? Talk to us
                   <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -820,7 +820,7 @@ export default function HomePage() {
         </section>
 
         {/* ══ FINAL CTA ════════════════════════════════════════════ */}
-        <section className="border-t border-white/[.07] bg-[#0a0a0f]">
+        <section className="border-t border-white/[.07] bg-[#101010]">
           <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
             <Reveal>
               <div className="relative overflow-hidden border border-[#a3ff12]/25 px-6 py-10 sm:px-10 sm:py-12">
@@ -834,7 +834,7 @@ export default function HomePage() {
                       <span>{"//"}</span>
                       Standing by
                     </div>
-                    <h2 className="mt-4 max-w-xl font-sans text-[clamp(1.7rem,3.8vw,2.7rem)] font-extrabold leading-[1.02] tracking-[-.04em] text-[#f2f2ef]">
+                    <h2 className="mt-4 max-w-xl font-sans text-[clamp(1.7rem,3.8vw,2.7rem)] font-semibold leading-[1.02] tracking-[-.04em] text-[#f2f2ef]">
                       Have a product
                       <br />
                       in mind?

@@ -17,10 +17,14 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.19",
+    "@astryxdesign/theme-neutral": "^0.7.19",
     "@hugeicons/core-free-icons": "^4.4.0",
     "@hugeicons/react": "^1.1.10",
+    "@lucasmarkes/hairline": "^0.5.1",
     "@neondatabase/serverless": "^1.1.0",
     "@netlify/plugin-nextjs": "^5.15.13",
+    "@stylexjs/stylex": "^0.19.2",
     "@types/nodemailer": "^8.0.1",
     "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",

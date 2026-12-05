@@ -32,6 +32,10 @@ Built under three external references, kept as attribution rather than as code:
 
 Dark only (`<html class="dark">`). One neutral ramp, one accent, three text roles.
 
+**One accent.** Lime marks the primary action and the selected state; gold is UC
+only. There is no second accent — the cyan/teal that used to run through the chrome
+is retired. Semantic colours (success, danger) never decorate.
+
 | Token | Value | Role |
 | --- | --- | --- |
 | ground | `#101010` | page |
@@ -68,6 +72,9 @@ prices and measured meta — never for prose.
 | body | `0.9375rem` (15px), min 14 | 400 | 0 |
 | meta | `0.6875rem` (11px) | 500 | 0 |
 | mono figure | `tabular-nums` | 500–600 | 0 |
+
+The floor is 10px; nothing renders smaller. Display sizes carry **negative**
+tracking (-0.02 to -0.04em) and nothing else carries any tracking at all.
 
 **Banned.** `font-black`, `font-extrabold`, any weight above 700. `uppercase` with
 letter-spacing (`tracking-[.1em]` and friends) — the single strongest AI-template
@@ -106,7 +113,8 @@ under `prefers-reduced-motion: reduce`, which is enforced globally in `globals.c
 | `InteractiveBento` | `landing/interactive-bento.tsx` | home |
 | `Features` | `landing/features.tsx` | home, UC, accounts (prop-driven) |
 | `SiteFooter` | `site-chrome.tsx` | every page |
-| Hairline figures | `src/components/hairline/figures.tsx` | feature bento |
+| Hairline figures | `src/components/hairline/figures.tsx` | feature bento, hero |
+| Astryx tokens | `@astryxdesign/core` + bridge in `globals.css` | available for any new block |
 
 `Features` takes `eyebrow`, `heading` and `items`, so each page supplies its own four
 pillars over the same Watermelon 5-column 3/2 grid: home covers verification, UC

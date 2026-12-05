@@ -29,7 +29,7 @@ const BADGE_META: Record<string, string> = {
   "General": "bg-[#1c1c1e] text-slate-400",
   "Offer": "bg-[#e879f9]/12 text-[#f0abfc]",
   "Urgent Maintenance": "bg-[#f87171]/12 text-[#f87171]",
-  "Update": "bg-[#818cf8]/12 text-[#a5b4fc]",
+  "Update": "bg-white/[.06] text-[#c3c4bf]",
 };
 
 function timeAgo(iso: string): string {

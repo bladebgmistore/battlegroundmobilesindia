@@ -135,7 +135,7 @@ export default function AdminUcOrdersPanel({
           { label: "UC orders", value: stats.total, copy: "All time", tint: "from-[#65a30d] to-[#84cc16]" },
           { label: "Awaiting payment", value: stats.review, copy: "New / in review", tint: "from-[#f59e0b] to-[#fbbf24]" },
           { label: "Delivered", value: stats.delivered, copy: "UC credited", tint: "from-[#0e9f6e] to-[#34d399]" },
-          { label: "Delivered value", value: formatINR(stats.revenue), copy: "Confirmed revenue", tint: "from-[#7c3aed] to-[#a855f7]" },
+          { label: "Delivered value", value: formatINR(stats.revenue), copy: "Confirmed revenue" },
         ].map((card) => (
           <article key={card.label} className="rounded-[2px] border border-white/[.1] bg-[#161719] p-5">
             <p className="text-xs font-bold text-slate-400">{card.label}</p>

@@ -371,7 +371,7 @@ export default function AdminAccountOrdersPanel({
                           <button
                             onClick={() => void patchOrder(order, { status: "payment_confirmed" }, `Payment confirmed for ${order.orderCode}.`)}
                             disabled={busy}
-                            className="inline-flex items-center justify-center gap-1.5 rounded-[2px] border border-[#7c3aed]/40 px-3 py-2 text-[10px] font-semibold text-[#7c3aed] transition hover:bg-[#7c3aed] hover:text-white disabled:opacity-50"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-[2px] border border-white/22 px-3 py-2 text-[10px] font-semibold text-[#c3c4bf] transition hover:border-[#a3ff12] hover:text-[#f2f2ef] disabled:opacity-50"
                           >
                             <CircleCheck /> CONFIRM PAYMENT
                           </button>

@@ -13,6 +13,7 @@ import { GridBackdrop, PageTitle, SiteFooter, SiteHeader } from "@/components/si
 import { useStoreCatalog } from "@/lib/use-store-catalog";
 import { addToCart, viewContent } from "@/lib/fpixel";
 import { navigateToCheckout } from "@/lib/checkout-auth";
+import { useDialog } from "@/lib/use-dialog";
 
 import { ArrowLeft, Check, Clock, Copy, Fingerprint, Maximize2, RefreshCw, Search, ShieldCheck, SlidersHorizontal, X } from "lucide-react";
 import FeaturesBlock, { type Feature } from "@/components/landing/features";
@@ -107,6 +108,13 @@ export default function AccountsPage() {
   };
 
   const activeFilters = (query ? 1 : 0) + (maxPrice < 100000 ? 1 : 0);
+
+  /* Modal contract: Escape, scroll-lock, focus trap, restore, ARIA. */
+  const { panelRef, panelProps } = useDialog<HTMLDivElement>({
+    open: selected !== null,
+    onClose: () => setSelected(null),
+    labelId: "quickview-title",
+  });
 
   return (
     <>
@@ -366,7 +374,7 @@ export default function AccountsPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-[#0c0c0c]/95 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-[#0c0c0c]/95 p-4"
             onMouseDown={() => setSelected(null)}
           >
             <motion.div
@@ -375,14 +383,16 @@ export default function AccountsPage() {
               exit={{ scale: 0.985, y: 12 }}
               transition={{ duration: 0.28, ease: [0.2, 0.7, 0.3, 1] }}
               onMouseDown={(e) => e.stopPropagation()}
-              className="relative my-auto w-full max-w-5xl border border-white/[.14] bg-[#161719]"
+              ref={panelRef}
+              {...panelProps}
+              className="relative my-auto w-full max-w-5xl border border-white/[.14] bg-[#161719] outline-none"
             >
               <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#a3ff12]" />
               <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#a3ff12]" />
 
               <button
                 onClick={() => setSelected(null)}
-                className="absolute right-3 top-3 z-10 grid h-8 w-8 place-items-center border border-white/15 bg-[#0c0c0c]/95 text-[#c3c4bf] transition-colors hover:border-[#ff5b5b]/50 hover:text-[#ff5b5b]"
+                className="absolute right-3 top-3 z-10 grid h-8 w-8 place-items-center border border-white/15 bg-[#0c0c0c] text-[#c3c4bf] transition-colors hover:border-[#ff5b5b]/50 hover:text-[#ff5b5b]"
                 aria-label="Close"
               >
                 <X />
@@ -403,7 +413,7 @@ export default function AccountsPage() {
                     <span className="h-px w-5 bg-[#a3ff12]" />
                     Account Inventory
                   </div>
-                  <h2 className="mt-3 font-sans text-[20px] font-semibold leading-[1.08] tracking-[-.034em] text-[#f2f2ef]">
+                  <h2 id="quickview-title" className="mt-3 font-sans text-[20px] font-semibold leading-[1.08] tracking-[-.034em] text-[#f2f2ef]">
                     {selected.title}
                   </h2>
 

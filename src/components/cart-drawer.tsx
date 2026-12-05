@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect } from "react";
+
 import { useCart } from "@/components/cart-provider";
 import { formatINR } from "@/lib/store-data";
 import { navigateToCheckout } from "@/lib/checkout-auth";
+import { useDialog } from "@/lib/use-dialog";
 
 import { ArrowRight, Lock, Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 
@@ -22,25 +23,11 @@ export function CartDrawer() {
     useCart();
   const router = useRouter();
 
-  /* Escape closes the drawer. */
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeCart();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [closeCart, isOpen]);
-
-  /* Lock background scrolling while the drawer is open. */
-  useEffect(() => {
-    if (!isOpen) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, [isOpen]);
+  /* Dialog contract: Escape, scroll-lock, focus trap, focus restore. */
+  const { panelRef, panelProps } = useDialog<HTMLElement>({
+    open: isOpen,
+    onClose: closeCart,
+  });
 
   const checkout = async () => {
     const url = buildCheckoutUrl();
@@ -60,9 +47,6 @@ export function CartDrawer() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           className="fixed inset-0 z-[70]"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Shopping cart"
         >
           <div onClick={closeCart} className="absolute inset-0 bg-black/45 backdrop-blur-sm" />
 
@@ -71,7 +55,10 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 32, stiffness: 320 }}
-            className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-white/[.1] bg-[#161719] shadow-2xl"
+            ref={panelRef}
+            {...panelProps}
+            aria-label="Shopping cart"
+            className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-white/[.1] bg-[#161719] shadow-2xl outline-none"
           >
             {/* Header */}
             <header className="flex items-center justify-between gap-3 border-b border-white/[.1] px-5 py-4">
@@ -80,7 +67,7 @@ export function CartDrawer() {
                   <ShoppingBag />
                 </span>
                 <div>
-                  <p className="text-[11px] font-bold text-[#a3ff12]">YOUR CART</p>
+                  <p className="text-[11px] font-medium text-[#a3ff12]">Your cart</p>
                   <p className="text-sm font-semibold tracking-[-.02em] text-[#f2f2ef]">
                     {count === 0 ? "No items yet" : `${count} item${count === 1 ? "" : "s"}`}
                   </p>

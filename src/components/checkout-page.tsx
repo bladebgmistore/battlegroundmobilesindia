@@ -343,11 +343,35 @@ export default function CheckoutPage() {
               <div className="wm-eyebrow">
                 <span>{"//"}</span>
                 <span className="text-white/25">03</span>
-                Secure Checkout
+                Secure checkout
               </div>
               <h1 className="mt-4 font-sans text-[clamp(1.7rem,4vw,2.9rem)] font-semibold leading-[1.04] tracking-[-.038em] text-[#f2f2ef]">
                 Confirm your order.
               </h1>
+
+              {/* Progress: where this screen sits, and what is already done. */}
+              <ol className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[10.5px]">
+                {([
+                  ["01", "Selection", true],
+                  ["02", "Sign in", true],
+                  ["03", "Confirm order", true],
+                  ["04", isQrMode ? "Pay on UPI" : "Pay on WhatsApp", false],
+                ] as const).map(([no, label, done], i, all) => (
+                  <li key={no} className="flex items-center gap-2">
+                    <span
+                      className={`grid h-5 w-5 place-items-center border text-[9.5px] ${
+                        done
+                          ? "border-[#a3ff12]/40 bg-[#a3ff12]/[.08] text-[#a3ff12]"
+                          : "border-white/15 text-[#5f625d]"
+                      }`}
+                    >
+                      {done ? <CircleCheck className="h-3 w-3" /> : no}
+                    </span>
+                    <span className={done ? "text-[#c3c4bf]" : "text-[#5f625d]"}>{label}</span>
+                    {i < all.length - 1 && <span className="mx-1 h-px w-5 bg-white/10" aria-hidden />}
+                  </li>
+                ))}
+              </ol>
             </div>
 
             <div className="mt-7 grid gap-4 lg:grid-cols-[.85fr_1.15fr] lg:gap-5">
@@ -355,7 +379,7 @@ export default function CheckoutPage() {
               <aside className="border border-white/[.1] bg-[#161719]">
                 <div className="flex items-center justify-between border-b border-white/[.09] px-4 py-2.5">
                   <span className="text-[11px] font-semibold text-[#8f918a]">
-                    Your Selection
+                    Your selection
                   </span>
                   <span className="font-mono text-[10px] text-[#5f625d]">
                     {isQrMode ? "UPI QR" : "WhatsApp"}

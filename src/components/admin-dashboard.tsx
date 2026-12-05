@@ -647,18 +647,21 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
   const can = (scope: AdminScope) => roleHasScope(role, scope);
   const todayCount = orders.filter((o) => new Date(o.createdAt).toDateString() === new Date().toDateString()).length;
 
-  const stats: { label: string; value: string | number; sub: string; icon: typeof Box; tint: string }[] = [
-    { label: "Delivered revenue", value: formatINR(totalRevenue), sub: `${deliveredCount} orders delivered`, icon: ChartColumn, tint: "from-[#0e9f6e] to-[#34d399]" },
-    { label: "Total orders", value: orders.length, sub: `${todayCount} today`, icon: Archive, tint: "from-[#65a30d] to-[#84cc16]" },
-    { label: "Live products", value: productsCount + packsCount, sub: `${productsCount} products · ${packsCount} UC packs`, icon: Box, tint: "from-[#7c3aed] to-[#a855f7]" },
-    { label: "Needs attention", value: pendingOrders + unreadMessages + pendingFeedbacks, sub: "orders · messages · reviews", icon: CircleAlert, tint: "from-[#f59e0b] to-[#fbbf24]" },
+  /* Rhythm over four equal boxes (unslop pass 6): revenue and attention carry
+     the weight, the two counters sit narrower. Tints are gone — the accent on
+     the number is the only colour a KPI needs. */
+  const stats: { label: string; value: string | number; sub: string; icon: typeof Box; span: string; lead?: boolean }[] = [
+    { label: "Delivered revenue", value: formatINR(totalRevenue), sub: `${deliveredCount} orders delivered`, icon: ChartColumn, span: "xl:col-span-2", lead: true },
+    { label: "Needs attention", value: pendingOrders + unreadMessages + pendingFeedbacks, sub: "orders · messages · reviews", icon: CircleAlert, span: "xl:col-span-2" },
+    { label: "Total orders", value: orders.length, sub: `${todayCount} today`, icon: Archive, span: "xl:col-span-1" },
+    { label: "Live products", value: productsCount + packsCount, sub: `${productsCount} products · ${packsCount} UC packs`, icon: Box, span: "xl:col-span-1" },
   ];
 
-  const attention: { label: string; count: number; copy: string; view: View; scope: AdminScope; tint: string }[] = [
-    { label: "Pending orders", count: pendingOrders, copy: "Awaiting contact / payment review", view: "orders", scope: "orders", tint: "border-[#0e9f6e]/30 text-[#0e9f6e]" },
-    { label: "Unread messages", count: unreadMessages, copy: "Customer inbox replies", view: "messages", scope: "messages", tint: "border-[#65a30d]/30 text-[#65a30d]" },
-    { label: "Reviews to approve", count: pendingFeedbacks, copy: "Player feedbacks waiting", view: "feedbacks", scope: "feedbacks", tint: "border-[#f59e0b]/30 text-[#f59e0b]" },
-    { label: "UC redemptions", count: pendingRedemptions, copy: "Points → UC requests to deliver", view: "referrals", scope: "referrals", tint: "border-[#7c3aed]/30 text-[#7c3aed]" },
+  const attention: { label: string; count: number; copy: string; view: View; scope: AdminScope }[] = [
+    { label: "Pending orders", count: pendingOrders, copy: "Awaiting contact / payment review", view: "orders", scope: "orders" },
+    { label: "Unread messages", count: unreadMessages, copy: "Customer inbox replies", view: "messages", scope: "messages" },
+    { label: "Reviews to approve", count: pendingFeedbacks, copy: "Player feedbacks waiting", view: "feedbacks", scope: "feedbacks" },
+    { label: "UC redemptions", count: pendingRedemptions, copy: "Points → UC requests to deliver", view: "referrals", scope: "referrals" },
   ];
   const visibleAttention = attention.filter((item) => can(item.scope) && item.count > 0);
 
@@ -675,16 +678,16 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
 
   return (
     <div className="space-y-5">
-      {/* KPI row */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {stats.map(({ label, value, sub, icon: IconComp, tint }) => (
-          <article className="group relative border border-white/[.1] bg-[#161719] p-4 transition-colors hover:border-[#a3ff12]/35" key={label}>
-            <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#a3ff12]/50 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+      {/* KPI bento — 2 wide, 2 narrow; the number is the only coloured element */}
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+        {stats.map(({ label, value, sub, icon: IconComp, span, lead }) => (
+          <article className={`group relative border border-white/[.1] bg-[#161719] p-4 transition-colors hover:border-[#a3ff12]/35 ${span}`} key={label}>
+            <span className="absolute -left-px -top-px h-2 w-2 border-l border-t border-white/30 transition-colors group-hover:border-[#a3ff12]" />
             <div className="flex items-start justify-between">
-              <p className="font-mono text-[10px] font-bold text-[#8f918a]">{label}</p>
+              <p className="font-mono text-[10px] font-medium text-[#8f918a]">{label}</p>
               <IconComp className="text-[13px] text-[#5f625d]" />
             </div>
-            <p className="mt-4 font-display text-[clamp(1.4rem,2.4vw,1.85rem)] font-semibold leading-none tracking-[-.035em] text-[#f2f2ef]">{value}</p>
+            <p className={`mt-4 font-display font-semibold leading-none tracking-[-.035em] ${lead ? "text-[clamp(1.7rem,3vw,2.4rem)] text-[#a3ff12]" : "text-[clamp(1.4rem,2.4vw,1.85rem)] text-[#f2f2ef]"}`}>{value}</p>
             <p className="mt-2 flex items-center gap-1.5 font-mono text-[10px] text-[#5f625d]">
               <span className="h-1 w-1 bg-[#3ddc97]" /> {sub}
             </p>
@@ -694,8 +697,8 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
 
       {/* Action queue */}
       {visibleAttention.length > 0 && (
-        <div className="grid gap-3 sm:grid-cols-3">
-          {visibleAttention.map(({ label, count, copy, view, tint }) => (
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {visibleAttention.map(({ label, count, copy, view }) => (
             <button key={label} onClick={() => go(view)} className="group flex items-center gap-3 border border-white/[.1] border-l-2 border-l-[#ffab3d] bg-[#161719] p-3.5 text-left transition-colors hover:bg-[#1c1c1e]">
               <span className="grid h-9 w-9 shrink-0 place-items-center bg-[#ffab3d]/[.12] font-mono text-[13px] font-bold text-[#ffab3d]">{count}</span>
               <span className="min-w-0">

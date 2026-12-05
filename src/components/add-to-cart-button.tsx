@@ -62,8 +62,8 @@ export function AddToCartButton({
       }}
       aria-label={added ? `${item.title} added to cart` : `Add ${item.title} to cart`}
       className={`${skins[variant]} group inline-flex items-center justify-center gap-2 font-semibold transition ${base} ${
-        added ? "!border-[#0e9f6e] !bg-[#0c231b] !text-[#3ddc97]" : ""
-      } ${className}`}
+ added ? "!border-[#0e9f6e] !bg-[#0c231b] !text-[#3ddc97]" : ""
+ } ${className}`}
     >
       <AnimatePresence initial={false} mode="wait">
         {added ? (

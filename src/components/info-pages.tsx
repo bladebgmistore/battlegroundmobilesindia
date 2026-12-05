@@ -214,8 +214,8 @@ function Rules() {
           <p
             key={rule}
             className={`flex items-start gap-2.5 px-5 py-4 text-[12.5px] leading-5 text-[#8f918a] ${
-              i > 1 ? "md:border-t md:border-white/[.09]" : ""
-            } ${i === 2 ? "md:border-l-0" : ""}`}
+ i > 1 ? "md:border-t md:border-white/[.09]" : ""
+ } ${i === 2 ? "md:border-l-0" : ""}`}
           >
             <Check className="mt-0.5 shrink-0 text-[11px] text-[#a3ff12]" />
             {rule}

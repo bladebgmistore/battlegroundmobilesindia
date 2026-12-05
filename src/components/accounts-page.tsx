@@ -264,10 +264,10 @@ export default function AccountsPage() {
                         <button
                           onClick={() => toggleWishlist(item.id)}
                           className={`grid h-7 w-7 place-items-center border backdrop-blur transition-colors ${
-                            liked
-                              ? "border-[#ff5b5b]/50 bg-[#ff5b5b]/15 text-[#ff5b5b]"
-                              : "border-white/15 bg-[#0c0c0c]/80 text-[#8f918a] hover:border-[#ff5b5b]/40 hover:text-[#ff5b5b]"
-                          }`}
+ liked
+ ? "border-[#ff5b5b]/50 bg-[#ff5b5b]/15 text-[#ff5b5b]"
+ : "border-white/15 bg-[#0c0c0c]/80 text-[#8f918a] hover:border-[#ff5b5b]/40 hover:text-[#ff5b5b]"
+ }`}
                           aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
                         >
                           {liked ? <FaHeart className="text-[11px]" /> : <FaRegHeart className="text-[11px]" />}

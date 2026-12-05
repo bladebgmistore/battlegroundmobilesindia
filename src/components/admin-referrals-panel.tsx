@@ -228,8 +228,8 @@ export default function AdminReferralsPanel() {
               key={id}
               onClick={() => setTab(id)}
               className={`inline-flex items-center gap-2 rounded-[2px] border px-4 py-2.5 text-[11px] font-semibold tracking-[.08em] transition ${
-                active ? "border-[#a3ff12]/40 bg-[#a3ff12] text-white" : "border-white/[.1] bg-[#161719] text-[#cbd5e1] hover:border-[#a3ff12]/40"
-              }`}
+ active ? "border-[#a3ff12]/40 bg-[#a3ff12] text-white" : "border-white/[.1] bg-[#161719] text-[#cbd5e1] hover:border-[#a3ff12]/40"
+ }`}
             >
               <Icon /> {label.toUpperCase()}
               {badge > 0 && (
@@ -259,8 +259,8 @@ export default function AdminReferralsPanel() {
                     key={item}
                     onClick={() => setFilter(item)}
                     className={`rounded-[2px] border px-3 py-2 text-[10px] font-semibold tracking-[.1em] ${
-                      filter === item ? "border-[#a3ff12]/40 bg-[#a3ff12]/[.08] text-[#a3ff12]" : "border-white/[.1] text-slate-400"
-                    }`}
+ filter === item ? "border-[#a3ff12]/40 bg-[#a3ff12]/[.08] text-[#a3ff12]" : "border-white/[.1] text-slate-400"
+ }`}
                   >
                     {item.toUpperCase()} · {count}
                   </button>

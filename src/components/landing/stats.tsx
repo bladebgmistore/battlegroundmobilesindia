@@ -103,7 +103,7 @@ export default function Stats({
         >
           <motion.div
             variants={itemVariants}
-            className="text-primary mb-8 inline-flex items-center text-xs font-bold uppercase tracking-widest"
+            className="text-primary mb-8 inline-flex items-center text-xs font-bold"
           >
             <span className="mr-3 opacity-70">{"//"}</span>
             Telemetry data
@@ -115,7 +115,7 @@ export default function Stats({
           </motion.div>
           <motion.p
             variants={itemVariants}
-            className="mt-6 max-w-2xl text-pretty font-mono text-sm uppercase tracking-widest text-white/50"
+            className="mt-6 max-w-2xl text-pretty font-mono text-sm text-white/50"
           >
             Every figure below is real store activity — no inflated counters.
           </motion.p>
@@ -146,7 +146,7 @@ export default function Stats({
                 <div className="text-foreground mb-3 font-mono text-4xl font-bold tracking-tight tabular-nums lg:text-5xl">
                   <CountingNumber value={stat.value} />
                 </div>
-                <div className="text-xs font-bold uppercase tracking-widest text-white/40">{stat.label}</div>
+                <div className="text-xs font-bold text-white/40">{stat.label}</div>
               </div>
             </motion.div>
           ))}

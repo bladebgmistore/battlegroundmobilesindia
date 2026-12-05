@@ -113,8 +113,8 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
                     <td className="px-4 py-3">
                       <span
                         className={`rounded px-2 py-1 text-[10px] font-semibold ${
-                          ROLE_META[user.role]?.badge ?? "bg-[#1c1c1e] text-slate-400"
-                        }`}
+ ROLE_META[user.role]?.badge ?? "bg-[#1c1c1e] text-slate-400"
+ }`}
                       >
                         {(ROLE_META[user.role]?.label ?? user.role).toUpperCase()}
                       </span>

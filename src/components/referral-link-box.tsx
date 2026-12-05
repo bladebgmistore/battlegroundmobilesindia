@@ -44,8 +44,8 @@ export function ReferralLinkBox({ code, variant = "light" }: { code: string; var
           type="button"
           onClick={copy}
           className={`flex items-center justify-center gap-2 rounded-[2px] px-5 py-2.5 text-xs font-semibold tracking-[.12em] transition ${
-            dark ? "bg-[#161719] text-[#a3ff12] hover:bg-[#a3ff12]/[.08]" : "btn-primary !py-2.5"
-          }`}
+ dark ? "bg-[#161719] text-[#a3ff12] hover:bg-[#a3ff12]/[.08]" : "btn-primary !py-2.5"
+ }`}
         >
           {copied ? <Check /> : <Copy />} {copied ? "COPIED" : "COPY LINK"}
         </button>

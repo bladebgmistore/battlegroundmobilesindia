@@ -199,7 +199,7 @@ export function SupportChat({
               <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                 <div className={`max-w-[78%] rounded-[2px] px-4 py-3 text-sm shadow-sm ${mine ? "rounded-br-sm bg-[#a3ff12] text-white" : "rounded-bl-sm border border-white/[.1] bg-[#161719] text-[#f2f2ef]"}`}>
                   {!mine && m.senderName && (
-                    <p className="mb-1 text-[9px] font-semibold tracking-[.12em] uppercase text-[#a3ff12]">{m.senderName}</p>
+                    <p className="mb-1 text-[9px] font-semibold tracking-[.12em] text-[#a3ff12]">{m.senderName}</p>
                   )}
                   {m.attachment && (
                     <div className="mb-2">

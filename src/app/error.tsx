@@ -33,7 +33,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         <p className="mt-5 text-[10px] font-semibold text-[#ffab3d]">
           Something went wrong
         </p>
-        <h1 className="mt-2.5 font-display text-[clamp(1.7rem,5vw,2.4rem)] font-bold uppercase leading-[1.02] tracking-[-.01em] text-[#f2f2ef]">
+        <h1 className="mt-2.5 font-display text-[clamp(1.7rem,5vw,2.4rem)] font-bold leading-[1.02] tracking-[-.01em] text-[#f2f2ef]">
           This section could not load
         </h1>
         <p className="mx-auto mt-3 max-w-sm text-[13px] leading-6 text-[#8f918a]">

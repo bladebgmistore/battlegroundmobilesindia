@@ -277,7 +277,7 @@ export default function CheckoutPage() {
         {categoryBlocked ? (
           <div className="border border-dashed border-white/15 px-6 py-20 text-center">
             <p className="font-mono text-[10px] font-bold text-[#ff5b5b]">Unavailable</p>
-            <p className="mt-3 font-display text-[22px] font-semibold uppercase tracking-[-.02em] text-[#f2f2ef]">
+            <p className="mt-3 font-display text-[22px] font-semibold tracking-[-.02em] text-[#f2f2ef]">
               This product is no longer available.
             </p>
             <p className="mx-auto mt-2 max-w-md text-[13px] leading-6 text-[#8f918a]">
@@ -317,7 +317,7 @@ export default function CheckoutPage() {
                 </Link>
               </div>
               {authRequired && authedUser && (
-                <p className="mt-4 border-l-2 border-[#ffab3d] bg-[#ffab3d]/[.06] px-3 py-2.5 font-mono text-[10px] uppercase leading-4 tracking-[.08em] text-[#ffab3d]">
+                <p className="mt-4 border-l-2 border-[#ffab3d] bg-[#ffab3d]/[.06] px-3 py-2.5 font-mono text-[10px] leading-4 tracking-[.08em] text-[#ffab3d]">
                   Session expired — sign in again to place this order.
                 </p>
               )}
@@ -363,7 +363,7 @@ export default function CheckoutPage() {
                 </div>
 
                 <div className="p-4">
-                  <h2 className="font-display text-[17px] font-semibold uppercase leading-[1.15] tracking-[-.02em] text-[#f2f2ef]">
+                  <h2 className="font-display text-[17px] font-semibold leading-[1.15] tracking-[-.02em] text-[#f2f2ef]">
                     {product}
                   </h2>
 
@@ -415,7 +415,7 @@ export default function CheckoutPage() {
                   </div>
 
                   {needsUid && (
-                    <p className="mt-3 border-l-2 border-[#ffc93c] pl-2.5 font-mono text-[9px] uppercase leading-4 tracking-[.1em] text-[#ffc93c]">
+                    <p className="mt-3 border-l-2 border-[#ffc93c] pl-2.5 font-mono text-[9px] leading-4 tracking-[.1em] text-[#ffc93c]">
                       Player UID required for this product
                     </p>
                   )}
@@ -458,17 +458,17 @@ export default function CheckoutPage() {
               <section className="border border-white/[.1] bg-[#161719]">
                 <div className="flex items-start gap-3 border-b border-white/[.09] p-4 sm:p-5">
                   <div className={`grid h-10 w-10 shrink-0 place-items-center border text-lg ${
-                    isQrMode
-                      ? "border-[#a3ff12]/35 bg-[#a3ff12]/[.08] text-[#a3ff12]"
-                      : "border-[#ffab3d]/35 bg-[#ffab3d]/[.08] text-[#ffab3d]"
-                  }`}>
+ isQrMode
+ ? "border-[#a3ff12]/35 bg-[#a3ff12]/[.08] text-[#a3ff12]"
+ : "border-[#ffab3d]/35 bg-[#ffab3d]/[.08] text-[#ffab3d]"
+ }`}>
                     {isQrMode ? <CreditCard /> : <TriangleAlert />}
                   </div>
                   <div className="min-w-0">
                     <p className={`text-[10px] font-semibold ${isQrMode ? "text-[#a3ff12]" : "text-[#ffab3d]"}`}>
                       {isQrMode ? "Secure checkout" : "Gateway notice"}
                     </p>
-                    <h2 className="mt-1.5 font-display text-[19px] font-semibold uppercase leading-[1.1] tracking-[-.02em] text-[#f2f2ef]">
+                    <h2 className="mt-1.5 font-display text-[19px] font-semibold leading-[1.1] tracking-[-.02em] text-[#f2f2ef]">
                       {isQrMode ? `Pay ${formatINR(payableAmount)} via UPI QR` : "Payments under maintenance"}
                     </h2>
                     <p className="mt-2 text-[12px] leading-5 text-[#8f918a]">
@@ -552,8 +552,8 @@ export default function CheckoutPage() {
                             inputMode="numeric"
                             placeholder="Enter your BGMI UID"
                             className={`form-input pr-10 ${
-                              uidStatus === "verified" ? "!border-[#3ddc97]" : uidStatus === "error" ? "!border-[#ff5b5b]" : ""
-                            }`}
+ uidStatus === "verified" ? "!border-[#3ddc97]" : uidStatus === "error" ? "!border-[#ff5b5b]" : ""
+ }`}
                             autoComplete="off"
                           />
                           <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm">

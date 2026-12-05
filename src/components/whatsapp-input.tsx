@@ -72,8 +72,8 @@ export function WhatsappInput({
   return (
     <div
       className={`flex items-stretch overflow-hidden rounded-xl border bg-[#101010] transition focus-within:border-[#65a30d] ${
-        invalid ? "border-red-300" : "border-[#2a2a2d]"
-      } ${disabled ? "opacity-60" : ""} ${className}`}
+ invalid ? "border-red-300" : "border-[#2a2a2d]"
+ } ${disabled ? "opacity-60" : ""} ${className}`}
     >
       <div className="relative flex shrink-0 items-center border-r border-[#2a2a2d] bg-[#161719]">
         <span aria-hidden="true" className="pl-3 text-base leading-none">{country.flag}</span>

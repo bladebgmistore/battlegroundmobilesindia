@@ -192,10 +192,10 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                     type="button"
                     onClick={() => setRole(r)}
                     className={`flex items-start gap-3 rounded-[2px] border p-3 text-left transition ${
-                      role === r
-                        ? "border-[#a3ff12]/40 bg-[#1c1c1e] shadow-[0_6px_18px_rgba(101,163,13,.12)]"
-                        : "border-white/[.1] bg-[#161719] hover:border-white/[.14]"
-                    }`}
+ role === r
+ ? "border-[#a3ff12]/40 bg-[#1c1c1e] shadow-[0_6px_18px_rgba(101,163,13,.12)]"
+ : "border-white/[.1] bg-[#161719] hover:border-white/[.14]"
+ }`}
                   >
                     <span className={`mt-0.5 rounded-[2px] px-2 py-1 text-[9px] font-semibold ${ROLE_META[r].badge}`}>
                       {ROLE_META[r].label.toUpperCase()}
@@ -276,10 +276,10 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
         {notice && (
           <p
             className={`mx-5 mt-4 rounded-[2px] border px-3 py-2 text-xs font-bold ${
-              notice.kind === "ok"
-                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
-                : "border-red-500/30 bg-red-500/10 text-red-400"
-            }`}
+ notice.kind === "ok"
+ ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+ : "border-red-500/30 bg-red-500/10 text-red-400"
+ }`}
           >
             {notice.text}
           </p>
@@ -321,8 +321,8 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                   {m.name || m.email.split("@")[0]}
                   <span
                     className={`rounded-[2px] px-2 py-0.5 text-[9px] font-semibold ${
-                      m.isActive ? "bg-emerald-500/10 text-emerald-400" : "bg-red-500/10 text-red-400"
-                    }`}
+ m.isActive ? "bg-emerald-500/10 text-emerald-400" : "bg-red-500/10 text-red-400"
+ }`}
                   >
                     {m.isActive ? "ACTIVE" : "SUSPENDED"}
                   </span>
@@ -361,10 +361,10 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                     )
                   }
                   className={`inline-flex items-center gap-1 rounded border px-2.5 py-2 text-[9px] font-semibold transition disabled:opacity-50 ${
-                    m.isActive
-                      ? "border-amber-500/30 text-amber-400 hover:bg-amber-500/10"
-                      : "border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10"
-                  }`}
+ m.isActive
+ ? "border-amber-500/30 text-amber-400 hover:bg-amber-500/10"
+ : "border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10"
+ }`}
                 >
                   {m.isActive ? <Ban /> : <CircleCheck />} {m.isActive ? "SUSPEND" : "ACTIVATE"}
                 </button>

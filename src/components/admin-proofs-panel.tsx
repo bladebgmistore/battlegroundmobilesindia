@@ -64,10 +64,10 @@ function Action({ onClick, label, icon: Icon, danger = false }: { onClick: () =>
       title={label}
       aria-label={label}
       className={`grid h-8 w-8 place-items-center rounded-[2px] border text-sm transition ${
-        danger
-          ? "border-red-500/30 text-red-400 hover:bg-red-500/10"
-          : "border-white/[.1] text-slate-400 hover:border-[#a3ff12]/40 hover:text-[#a3ff12]"
-      }`}
+ danger
+ ? "border-red-500/30 text-red-400 hover:bg-red-500/10"
+ : "border-white/[.1] text-slate-400 hover:border-[#a3ff12]/40 hover:text-[#a3ff12]"
+ }`}
     >
       <Icon />
     </button>
@@ -353,11 +353,11 @@ export default function AdminProofsPanel() {
                     <p className="text-sm font-semibold text-[#f1f5f9]">{proof.customerName}</p>
                     <span className="rounded bg-[#a3ff12]/[.08] px-1.5 py-0.5 font-mono text-[9px] font-semibold text-[#a3ff12]">{proof.orderCode}</span>
                     {proof.isActive ? (
-                      <span className="inline-flex items-center gap-1 rounded-[2px] border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[9px] font-semibold uppercase text-emerald-400">
+                      <span className="inline-flex items-center gap-1 rounded-[2px] border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[9px] font-semibold text-emerald-400">
                         <CircleCheck /> Visible
                       </span>
                     ) : (
-                      <span className="rounded-[2px] border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[9px] font-semibold uppercase text-amber-400">Hidden</span>
+                      <span className="rounded-[2px] border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[9px] font-semibold text-amber-400">Hidden</span>
                     )}
                   </div>
                   <p className="mt-1 truncate text-xs font-medium text-slate-400">{proof.productTitle}</p>

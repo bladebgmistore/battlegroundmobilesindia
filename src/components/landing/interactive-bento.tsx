@@ -30,8 +30,8 @@ function MorphingNotify({ onSubmit }: { onSubmit?: (email: string) => void }) {
         layout
         transition={spring}
         className={`relative flex items-center overflow-hidden border ${
-          expanded ? "w-full max-w-[340px] border-primary/30 bg-[#1c1c1e] p-1" : "w-auto border-white/10 bg-[#1c1c1e] p-0"
-        }`}
+ expanded ? "w-full max-w-[340px] border-primary/30 bg-[#1c1c1e] p-1" : "w-auto border-white/10 bg-[#1c1c1e] p-0"
+ }`}
       >
         <AnimatePresence mode="popLayout">
           {expanded && (
@@ -67,8 +67,8 @@ function MorphingNotify({ onSubmit }: { onSubmit?: (email: string) => void }) {
           onClick={() => (email ? (onSubmit?.(email), setExpanded(false), setEmail("")) : setExpanded(true))}
           transition={spring}
           className={`flex items-center justify-center gap-2 whitespace-nowrap font-mono text-[11px] font-bold transition-colors ${
-            expanded ? "bg-white px-4 py-2.5 text-black hover:bg-white/90" : "bg-[#1c1c1e] px-5 py-3 text-white hover:bg-[#252529]"
-          }`}
+ expanded ? "bg-white px-4 py-2.5 text-black hover:bg-white/90" : "bg-[#1c1c1e] px-5 py-3 text-white hover:bg-[#252529]"
+ }`}
         >
           <AnimatePresence mode="popLayout" initial={false}>
             {!expanded && (
@@ -184,7 +184,7 @@ export default function InteractiveBento({ onNotify }: { onNotify?: (email: stri
         >
           <motion.div
             variants={itemVariants}
-            className="text-primary mb-8 inline-flex items-center text-xs font-bold uppercase tracking-widest"
+            className="text-primary mb-8 inline-flex items-center text-xs font-bold"
           >
             <span className="mr-3 opacity-70">{"//"}</span>
             Micro-interactions
@@ -196,7 +196,7 @@ export default function InteractiveBento({ onNotify }: { onNotify?: (email: stri
           </motion.div>
           <motion.p
             variants={itemVariants}
-            className="mt-6 max-w-2xl text-pretty font-mono text-sm uppercase tracking-widest text-white/50"
+            className="mt-6 max-w-2xl text-pretty font-mono text-sm text-white/50"
           >
             Real controls wired to real store actions — not decoration.
           </motion.p>
@@ -237,7 +237,7 @@ export default function InteractiveBento({ onNotify }: { onNotify?: (email: stri
                 <div className="mb-3 font-mono text-5xl font-bold tabular-nums tracking-tighter text-foreground lg:text-6xl">
                   24/7
                 </div>
-                <div className="text-xs font-bold uppercase tracking-widest text-primary">Support desk</div>
+                <div className="text-xs font-bold text-primary">Support desk</div>
               </div>
             </div>
           </motion.div>

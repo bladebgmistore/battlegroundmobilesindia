@@ -477,18 +477,18 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
                   key={itemView}
                   onClick={() => { setView(itemView); setDrawer(false); }}
                   className={`group flex w-full items-center gap-2.5 px-2.5 py-2 text-left text-[12.5px] font-medium transition-colors ${
-                    active
-                      ? "border-l-2 border-[#a3ff12] bg-[#a3ff12]/[.07] text-[#a3ff12]"
-                      : "border-l-2 border-transparent text-[#8f918a] hover:bg-white/[.04] hover:text-[#f2f2ef]"
-                  }`}
+ active
+ ? "border-l-2 border-[#a3ff12] bg-[#a3ff12]/[.07] text-[#a3ff12]"
+ : "border-l-2 border-transparent text-[#8f918a] hover:bg-white/[.04] hover:text-[#f2f2ef]"
+ }`}
                 >
                   <Icon className={`shrink-0 text-[13px] ${active ? "text-[#a3ff12]" : "text-[#5f625d] group-hover:text-[#8f918a]"}`} />
                   <span className="truncate">{label}</span>
                   {badge > 0 && (
                     <span className={`ml-auto shrink-0 px-1.5 py-0.5 font-mono text-[8px] font-bold ${
-                      itemView === "feedbacks" ? "bg-[#ffab3d] text-[#2a1d02]" :
-                      itemView === "orders" ? "bg-[#3ddc97] text-[#04150a]" : "bg-[#a3ff12] text-[#0b1400]"
-                    }`}>
+ itemView === "feedbacks" ? "bg-[#ffab3d] text-[#2a1d02]" :
+ itemView === "orders" ? "bg-[#3ddc97] text-[#04150a]" : "bg-[#a3ff12] text-[#0b1400]"
+ }`}>
                       {badge}
                     </span>
                   )}
@@ -1514,7 +1514,7 @@ function SitePanel({ settings, save }: { settings: SettingRow[]; save: (k: strin
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={qrPreview} alt="UPI QR preview" width={80} height={80} className="h-20 w-20 rounded-sm bg-[#101010] p-1 shrink-0" />
           <div className="min-w-0">
-            <p className="text-[10px] font-semibold tracking-widest text-[#65a30d]">QR PREVIEW</p>
+            <p className="text-[10px] font-semibold text-[#65a30d]">QR PREVIEW</p>
             <p className="mt-1 truncate font-mono text-xs font-semibold text-[#f1f5f9]">{upiId || "—"}</p>
             <p className="mt-1 text-[11px] leading-4 text-slate-400">Har order ka QR alag amount pe auto-banta hai. Coupon discount ke baad ka final amount.</p>
           </div>
@@ -1657,8 +1657,8 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
               key={key}
               onClick={() => setTab(key)}
               className={`rounded-full border px-3 py-1.5 text-[10px] font-semibold transition ${
-                tab === key ? "border-[#65a30d] bg-[#65a30d] text-white" : "border-[#2a2a2d] bg-[#101010] text-slate-400 hover:text-[#f1f5f9]"
-              }`}
+ tab === key ? "border-[#65a30d] bg-[#65a30d] text-white" : "border-[#2a2a2d] bg-[#101010] text-slate-400 hover:text-[#f1f5f9]"
+ }`}
             >
               {label} ({counts[key]})
             </button>
@@ -1677,7 +1677,7 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-semibold text-[#f1f5f9]">{f.name}</p>
                     <span className="text-[#f4b400]">{"★".repeat(Math.max(1, Math.min(5, f.rating || 5)))}</span>
-                    <span className={`rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase ${STATUS_STYLE[status]}`}>{status}</span>
+                    <span className={`rounded-full border px-2 py-0.5 text-[9px] font-semibold ${STATUS_STYLE[status]}`}>{status}</span>
                     {f.isActive === false && <span className="rounded-full border border-[#2a2a2d] px-2 py-0.5 text-[9px] font-semibold text-slate-400">HIDDEN</span>}
                   </div>
                   <p className="mt-1 text-xs leading-5 text-slate-400">{f.review}</p>

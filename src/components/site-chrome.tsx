@@ -150,10 +150,10 @@ export function SiteHeader() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: [0.2, 0.7, 0.3, 1] }}
         className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
-          scrolled
-            ? "border-white/[.09] bg-[#0c0c0c]/92 backdrop-blur-xl"
-            : "border-transparent bg-[#0c0c0c]/60 backdrop-blur-md"
-        }`}
+ scrolled
+ ? "border-white/[.09] bg-[#0c0c0c]/92 backdrop-blur-xl"
+ : "border-transparent bg-[#0c0c0c]/60 backdrop-blur-md"
+ }`}
       >
         <div className="mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
           {/* ── Wordmark ── */}
@@ -176,8 +176,8 @@ export function SiteHeader() {
                   key={href}
                   href={href}
                   className={`relative px-3 py-2 font-mono text-[10px] font-bold transition-colors ${
-                    active ? "text-[#a3ff12]" : "text-[#8f918a] hover:text-[#f2f2ef]"
-                  }`}
+ active ? "text-[#a3ff12]" : "text-[#8f918a] hover:text-[#f2f2ef]"
+ }`}
                 >
                   {label}
                   {active && (
@@ -234,8 +234,8 @@ export function SiteHeader() {
                       key={href}
                       href={href}
                       className={`group flex items-center justify-between border-b border-white/[.06] py-3.5 font-mono text-[11px] font-bold transition-colors ${
-                        pathname === href ? "text-[#a3ff12]" : "text-[#c3c4bf]"
-                      }`}
+ pathname === href ? "text-[#a3ff12]" : "text-[#c3c4bf]"
+ }`}
                     >
                       <span className="flex items-center gap-3">
                         <span className="text-[9px] text-[#5f625d]">{String(index + 1).padStart(2, "0")}</span>
@@ -288,7 +288,7 @@ export function SiteFooter() {
         <div className="relative grid grid-cols-1 gap-12 border-b border-white/5 pb-16 lg:grid-cols-12 lg:gap-8">
           {/* brand + CTA */}
           <div className="flex flex-col items-start pr-0 lg:col-span-5 lg:pr-8">
-            <div className="mb-6 flex items-center gap-2 font-mono text-xs tracking-widest text-[#a3ff12]">
+            <div className="mb-6 flex items-center gap-2 font-mono text-xs text-[#a3ff12]">
               <span className="opacity-70">{"//"}</span> BGMI STORE
             </div>
             <h3 className="mb-6 text-balance font-sans text-3xl font-semibold tracking-[-.035em] text-[#f2f2ef] md:text-[44px] md:leading-[1.05]">
@@ -301,7 +301,7 @@ export function SiteFooter() {
             </p>
             <Link
               href="/how-to-buy"
-              className="inline-flex w-fit items-center justify-center bg-[#a3ff12] px-8 py-4 text-xs font-bold uppercase tracking-widest text-[#0b1400] transition-colors hover:bg-[#b4ff3d] active:scale-[0.96]"
+              className="inline-flex w-fit items-center justify-center bg-[#a3ff12] px-8 py-4 text-xs font-bold text-[#0b1400] transition-colors hover:bg-[#b4ff3d] active:scale-[0.96]"
             >
               How to buy <ArrowUpRight className="ml-2 h-4 w-4" />
             </Link>
@@ -337,7 +337,7 @@ export function SiteFooter() {
           {/* link columns */}
           <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:col-span-7 lg:pl-8">
             <div className="flex flex-col gap-4">
-              <div className="mb-1 flex gap-2 font-mono text-xs tracking-widest text-[#a3ff12]">
+              <div className="mb-1 flex gap-2 font-mono text-xs text-[#a3ff12]">
                 <span className="opacity-70">{"//"}</span> CATALOG
               </div>
               {footerCategories.map((item) => (
@@ -351,7 +351,7 @@ export function SiteFooter() {
             </div>
 
             <div className="flex flex-col gap-4">
-              <div className="mb-1 flex gap-2 font-mono text-xs tracking-widest text-[#a3ff12]">
+              <div className="mb-1 flex gap-2 font-mono text-xs text-[#a3ff12]">
                 <span className="opacity-70">{"//"}</span> COMPANY
               </div>
               {footerPages.map((item) => (
@@ -368,7 +368,7 @@ export function SiteFooter() {
             </div>
 
             <div className="col-span-2 flex flex-col gap-4 md:col-span-1">
-              <div className="mb-1 flex gap-2 font-mono text-xs tracking-widest text-[#a3ff12]">
+              <div className="mb-1 flex gap-2 font-mono text-xs text-[#a3ff12]">
                 <span className="opacity-70">{"//"}</span> LEGAL
               </div>
               <Link href="/terms" className="text-sm text-white/50 transition-colors hover:text-white">
@@ -395,7 +395,7 @@ export function SiteFooter() {
           <div className="relative z-10 flex w-full flex-col items-center justify-between gap-6 px-2 md:flex-row">
             <div className="flex items-center gap-3">
               <div className="h-2 w-2 animate-pulse rounded-full bg-[#a3ff12] shadow-[0_0_8px_rgba(163,255,18,0.6)]" />
-              <span className="font-mono text-xs uppercase tracking-widest text-[#a3ff12]">Systems operational</span>
+              <span className="font-mono text-xs text-[#a3ff12]">Systems operational</span>
             </div>
 
             <div className="hidden items-center gap-[2px] opacity-80 lg:flex">
@@ -404,7 +404,7 @@ export function SiteFooter() {
               ))}
             </div>
 
-            <div className="font-mono text-xs tracking-widest text-[#a3ff12]">[ BGMI STORE ]</div>
+            <div className="font-mono text-xs text-[#a3ff12]">[ BGMI STORE ]</div>
           </div>
         </div>
 
@@ -419,7 +419,7 @@ export function SiteFooter() {
             </div>
             <div className="flex items-start gap-2.5 border-l border-white/10 pl-3">
               <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/30" />
-              <p className="font-mono text-[10px] uppercase leading-4 tracking-[.1em] text-white/30">
+              <p className="font-mono text-[10px] leading-4 tracking-[.1em] text-white/30">
                 Independent marketplace.
                 <br />
                 Not affiliated with Krafton or BGMI.
@@ -460,7 +460,7 @@ export function PageTitle({
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="inline-flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-widest text-[#a3ff12]">
+        <div className="inline-flex items-center gap-3 font-mono text-xs font-bold text-[#a3ff12]">
           <span className="opacity-70">{"//"}</span>
           {index && <span className="text-white/25">{index}</span>}
           {eyebrow}

@@ -477,8 +477,8 @@ export default function HomePage() {
                   >
                     <div
                       className={`wm-corners relative overflow-hidden border bg-[#161719] ${
-                        index === 1 ? "border-[#a3ff12]/30" : "border-white/10"
-                      }`}
+ index === 1 ? "border-[#a3ff12]/30" : "border-white/10"
+ }`}
                     >
                       <span className="wm-corner-bl" />
                       <span className="wm-corner-br" />

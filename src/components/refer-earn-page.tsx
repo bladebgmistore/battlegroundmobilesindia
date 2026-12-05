@@ -225,8 +225,8 @@ export default function ReferEarnPage() {
                       <td className="px-5 py-3"><StatusChip status={item.status} /></td>
                       <td
                         className={`px-5 py-3 text-right font-semibold ${
-                          item.points > 0 ? "text-emerald-400" : item.points < 0 ? "text-[#f2f2ef]" : "text-slate-500 line-through"
-                        }`}
+ item.points > 0 ? "text-emerald-400" : item.points < 0 ? "text-[#f2f2ef]" : "text-slate-500 line-through"
+ }`}
                       >
                         {formatSignedPoints(item.points)}
                       </td>

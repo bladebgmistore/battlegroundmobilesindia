@@ -91,7 +91,7 @@ export default function Features({
         >
           <motion.div
             variants={itemVariants}
-            className="text-primary mb-8 inline-flex items-center text-xs font-bold uppercase tracking-widest"
+            className="text-primary mb-8 inline-flex items-center text-xs font-bold"
           >
             <span className="mr-3 opacity-70">{"//"}</span>
             {eyebrow}

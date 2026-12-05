@@ -72,7 +72,7 @@ export default function ContactPage() {
                 <p className="mt-4 font-mono text-[8.5px] font-bold text-[#3ddc97]">
                   Fastest response
                 </p>
-                <h2 className="mt-1.5 font-display text-[17px] font-semibold uppercase leading-tight tracking-[-.01em] text-[#f2f2ef]">
+                <h2 className="mt-1.5 font-display text-[17px] font-semibold leading-tight tracking-[-.01em] text-[#f2f2ef]">
                   Official WhatsApp Admin
                 </h2>
                 <p className="mt-1 font-mono text-[12px] tracking-[.04em] text-[#8f918a]">+91 {whatsappNumber}</p>

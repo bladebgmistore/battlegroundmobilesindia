@@ -212,7 +212,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="grid h-8 w-8 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-[#a3ff12]"><Bell /></span>
                     <p className="text-sm font-semibold text-[#f1f5f9]">{a.title}</p>
-                    <span className={`rounded-[2px] border px-2 py-0.5 text-[9px] font-semibold uppercase ${BADGE_STYLE[a.badge] ?? BADGE_STYLE.General}`}>{a.badge}</span>
+                    <span className={`rounded-[2px] border px-2 py-0.5 text-[9px] font-semibold ${BADGE_STYLE[a.badge] ?? BADGE_STYLE.General}`}>{a.badge}</span>
                     <span className={`inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5 text-[9px] font-semibold ${a.target === "all" ? "border-[#a3ff12]/40/30 bg-[#a3ff12]/[.08] text-[#a3ff12]" : "border-white/[.1] bg-[#1c1c1e] text-slate-400"}`}>
                       <Users /> {a.target === "all" ? "ALL USERS" : a.targetEmail ?? "SPECIFIC USER"}
                     </span>

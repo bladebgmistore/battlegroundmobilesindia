@@ -43,7 +43,7 @@ export function FeatureCard({
 
       <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden p-6">
         <div className="absolute left-5 top-5 z-10">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-white/40 transition-colors group-hover:text-white/80">
+          <span className="font-mono text-[10px] text-white/40 transition-colors group-hover:text-white/80">
             {title}
           </span>
         </div>

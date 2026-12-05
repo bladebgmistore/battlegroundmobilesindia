@@ -159,8 +159,8 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
               <div
                 key={label}
                 className={`relative px-4 py-3.5 ${
-                  i > 0 ? "border-t border-white/[.09] sm:border-l sm:border-t-0" : ""
-                }`}
+ i > 0 ? "border-t border-white/[.09] sm:border-l sm:border-t-0" : ""
+ }`}
               >
                 <span className="absolute left-0 top-0 h-1.5 w-1.5 border-l border-t border-[#a3ff12]/60" />
                 <p className="flex items-center gap-1.5 font-mono text-[8.5px] font-bold text-[#a3ff12]">

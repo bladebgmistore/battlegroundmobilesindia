@@ -93,10 +93,10 @@ export default function UcPage() {
               <div
                 key={label}
                 className={`flex items-start gap-2.5 px-3.5 py-3 ${
-                  i % 2 !== 0 ? "border-l border-white/[.09]" : ""
-                } ${i > 1 ? "border-t border-white/[.09] lg:border-t-0" : ""} ${
-                  i === 2 ? "lg:border-l lg:border-white/[.09]" : ""
-                }`}
+ i % 2 !== 0 ? "border-l border-white/[.09]" : ""
+ } ${i > 1 ? "border-t border-white/[.09] lg:border-t-0" : ""} ${
+ i === 2 ? "lg:border-l lg:border-white/[.09]" : ""
+ }`}
               >
                 <Icon className="mt-0.5 shrink-0 text-[12px] text-[#a3ff12]" />
                 <div className="min-w-0">

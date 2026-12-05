@@ -135,7 +135,7 @@ export function PipelineVisual() {
               viewport={{ once: true }}
               transition={{ delay: 0.2, type: "spring" }}
             />
-            <span className="text-primary font-mono text-[10px] uppercase tracking-widest">Order pipeline</span>
+            <span className="text-primary font-mono text-[10px]">Order pipeline</span>
           </div>
 
           <div className="relative mt-2 h-px w-full bg-white/5">
@@ -156,8 +156,8 @@ export function PipelineVisual() {
               <motion.div
                 key={i}
                 className={`h-[22px] w-1.5 rounded-[2px] ${
-                  i < 12 ? "bg-primary shadow-[0_0_8px_currentColor]" : "bg-white/10"
-                }`}
+ i < 12 ? "bg-primary shadow-[0_0_8px_currentColor]" : "bg-white/10"
+ }`}
                 initial={{ opacity: 0, scaleY: 0 }}
                 whileInView={{ opacity: 1, scaleY: i < 12 ? 1 : 0.6 }}
                 viewport={{ once: true }}
@@ -243,7 +243,7 @@ export function StatusGridVisual() {
               animate={{ opacity: [1, 0.3, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
             />
-            <span className="font-mono text-[9px] uppercase tracking-widest text-white/40">Sys.Ready</span>
+            <span className="font-mono text-[9px] text-white/40">Sys.Ready</span>
           </div>
 
           <div className="grid grid-cols-4 gap-1.5">
@@ -251,8 +251,8 @@ export function StatusGridVisual() {
               <motion.div
                 key={i}
                 className={`h-3 w-3 rounded-[1px] ${
-                  active.includes(i) ? "bg-primary/80 drop-shadow-[0_0_4px_currentColor]" : "bg-white/5"
-                }`}
+ active.includes(i) ? "bg-primary/80 drop-shadow-[0_0_4px_currentColor]" : "bg-white/5"
+ }`}
                 initial={{ opacity: 0, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}

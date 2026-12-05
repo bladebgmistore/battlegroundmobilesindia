@@ -220,8 +220,8 @@ export default function WhatsappPrompt() {
                 <p
                   aria-live="polite"
                   className={`mt-2 flex items-start gap-1.5 text-[11px] leading-4 ${
-                    complete ? "font-bold text-[#3ddc97]" : "text-slate-400"
-                  }`}
+ complete ? "font-bold text-[#3ddc97]" : "text-slate-400"
+ }`}
                 >
                   {complete ? (
                     <CircleCheck className="mt-0.5 shrink-0" />

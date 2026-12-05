@@ -86,7 +86,7 @@ function HowContent() {
                 </span>
               </div>
               <div>
-                <p className="font-mono text-[8.5px] font-bold text-[#5f625d]">
+                <p className="font-mono text-[10px] font-bold text-[#5f625d]">
                   Step {i + 1}
                 </p>
                 <h2 className="mt-1.5 font-sans text-[17px] font-bold leading-[1.15] tracking-[-.028em] text-[#f2f2ef]">
@@ -136,7 +136,7 @@ function TermsContent() {
               transition={{ duration: 0.4, delay: i * 0.05 }}
               className="grid gap-3 border-b border-white/[.09] py-5 sm:grid-cols-[auto_1fr] sm:gap-6"
             >
-              <span className="font-mono text-[10px] font-bold tracking-[.1em] text-[#a3ff12]/40">
+              <span className="font-mono text-[11px] font-bold tracking-[.1em] text-[#a3ff12]/40">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div>
@@ -160,7 +160,7 @@ function RefundContent() {
         <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#ff5b5b]" />
         <span className="absolute inset-0 bg-[linear-gradient(115deg,rgba(255,91,91,.06),transparent_55%)]" />
         <div className="relative">
-          <p className="font-mono text-[9px] font-bold text-[#ff5b5b]">
+          <p className="font-mono text-[10px] font-bold text-[#ff5b5b]">
             Digital goods policy
           </p>
           <h2 className="mt-3 max-w-2xl font-sans text-[clamp(1.5rem,3.4vw,2.3rem)] font-semibold leading-[1.04] tracking-[-.038em] text-[#f2f2ef]">
@@ -180,7 +180,7 @@ function RefundContent() {
           ["Record the process", "We strongly recommend a continuous screen recording during account handover. It provides useful evidence for all parties."],
         ].map(([h, b], i) => (
           <article key={h} className="border border-white/[.1] bg-[#161719] p-5">
-            <p className="font-mono text-[8.5px] font-bold text-[#5f625d]">
+            <p className="font-mono text-[10px] font-bold text-[#5f625d]">
               {String(i + 1).padStart(2, "0")}
             </p>
             <h2 className="mt-2 font-sans text-[15px] font-bold tracking-[-.024em] text-[#f2f2ef]">
@@ -228,7 +228,7 @@ function Rules() {
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 text-[10.5px] font-semibold text-[#a3ff12] transition-colors hover:text-[#f2f2ef]"
+            className="group inline-flex items-center gap-2 text-[11px] font-semibold text-[#a3ff12] transition-colors hover:text-[#f2f2ef]"
           >
             <FaWhatsapp className="text-[13px]" /> Ask support a question
             <ArrowUpRight className="text-[11px] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

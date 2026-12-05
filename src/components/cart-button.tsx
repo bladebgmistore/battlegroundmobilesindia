@@ -42,7 +42,7 @@ export function CartButton({ className = "" }: { className?: string }) {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.4, opacity: 0 }}
             transition={{ type: "spring", stiffness: 480, damping: 22 }}
-            className="absolute -right-1.5 -top-1.5 grid h-[17px] min-w-[17px] place-items-center rounded-[2px] bg-[#ff5b5b] px-1 text-[9px] font-semibold text-white shadow-sm"
+            className="absolute -right-1.5 -top-1.5 grid h-[17px] min-w-[17px] place-items-center rounded-[2px] bg-[#ff5b5b] px-1 text-[10px] font-semibold text-white shadow-sm"
           >
             {badge > 99 ? "99+" : badge}
           </motion.span>

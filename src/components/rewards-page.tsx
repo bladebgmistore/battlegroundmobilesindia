@@ -80,7 +80,7 @@ export default function RewardsPage() {
                 <FaBolt />
               </span>
               <div>
-                <p className="text-[10px] font-semibold tracking-[.18em] text-slate-400">AVAILABLE POINTS</p>
+                <p className="text-[11px] font-semibold tracking-[.18em] text-slate-400">AVAILABLE POINTS</p>
                 <p className="mt-1 text-4xl font-semibold tracking-[-.05em] text-[#f2f2ef]">
                   {balance === null ? "—" : formatPoints(balance)}
                 </p>
@@ -104,7 +104,7 @@ export default function RewardsPage() {
           {error && (
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-400">
               <span>{error}</span>
-              <button onClick={refresh} className="inline-flex items-center gap-1 rounded-[2px] border border-amber-300 px-3 py-1.5 text-[10px] font-semibold">
+              <button onClick={refresh} className="inline-flex items-center gap-1 rounded-[2px] border border-amber-300 px-3 py-1.5 text-[11px] font-semibold">
                 <RefreshCw /> TRY AGAIN
               </button>
             </div>
@@ -127,7 +127,7 @@ export default function RewardsPage() {
                   return (
                     <article key={item.id} className="premium-card gaming-card group p-6">
                       <div className="flex items-start justify-between">
-                        <span className="rounded bg-[#a3ff12]/[.08] px-2 py-1 text-[9px] font-bold tracking-[.12em] text-[#a3ff12]">
+                        <span className="rounded bg-[#a3ff12]/[.08] px-2 py-1 text-[10px] font-bold tracking-[.12em] text-[#a3ff12]">
                           {item.badge ?? "UC REWARD"}
                         </span>
                         <FaBolt className="text-2xl text-[#ffc93c]" />
@@ -148,7 +148,7 @@ export default function RewardsPage() {
                             REDEEM <ArrowRight />
                           </button>
                         ) : (
-                          <span className="rounded-[2px] bg-[#1c1c1e] px-3 py-2 text-[10px] font-semibold tracking-[.1em] text-slate-400">
+                          <span className="rounded-[2px] bg-[#1c1c1e] px-3 py-2 text-[11px] font-semibold tracking-[.1em] text-slate-400">
                             NEED {formatPoints(missing)} MORE
                           </span>
                         )}
@@ -164,7 +164,7 @@ export default function RewardsPage() {
           <section className="mt-12 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#161719]">
             <div className="flex items-center justify-between border-b border-[#161719] p-5">
               <h2 className="font-semibold text-[#f2f2ef]">My redemptions</h2>
-              <span className="text-[10px] font-bold text-slate-400">{redemptions.length} REQUESTS</span>
+              <span className="text-[11px] font-bold text-slate-400">{redemptions.length} REQUESTS</span>
             </div>
             {redemptions.length === 0 ? (
               <p className="p-8 text-center text-sm text-slate-400">
@@ -173,7 +173,7 @@ export default function RewardsPage() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="bg-[#1c1c1e] text-[10px] font-semibold text-slate-400">
+                  <thead className="bg-[#1c1c1e] text-[11px] font-semibold text-slate-400">
                     <tr>
                       <th className="px-5 py-3">Requested</th>
                       <th className="px-5 py-3">Reward</th>
@@ -329,7 +329,7 @@ function RedeemDialog({
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-[10px] font-semibold tracking-[.18em] text-[#a3ff12]">CONFIRM REDEMPTION</p>
+            <p className="text-[11px] font-semibold tracking-[.18em] text-[#a3ff12]">CONFIRM REDEMPTION</p>
             <h2 id="redeem-title" className="mt-1 text-xl font-semibold text-[#f2f2ef]">
               {formatPoints(item.ucAmount)} UC · {formatPoints(item.pointsCost)} points
             </h2>
@@ -343,7 +343,7 @@ function RedeemDialog({
           <div className="mt-2 flex justify-between border-t border-white/[.1] pt-2"><span>Points left</span><b>{formatPoints(remaining)}</b></div>
         </div>
 
-        <label className="mt-5 block text-[10px] font-semibold tracking-[.14em] text-slate-400" htmlFor="redeem-uid">
+        <label className="mt-5 block text-[11px] font-semibold tracking-[.14em] text-slate-400" htmlFor="redeem-uid">
           BGMI CHARACTER ID (UID)
         </label>
         <input

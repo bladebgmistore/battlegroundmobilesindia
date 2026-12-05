@@ -69,7 +69,7 @@ export default function ContactPage() {
                   <FaWhatsapp className="text-[26px] text-[#3ddc97]" />
                   <ArrowUpRight className="text-[15px] text-[#5f625d] transition-[color,background-color,border-color,opacity,transform] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#3ddc97]" />
                 </div>
-                <p className="mt-4 font-mono text-[8.5px] font-bold text-[#3ddc97]">
+                <p className="mt-4 font-mono text-[10px] font-bold text-[#3ddc97]">
                   Fastest response
                 </p>
                 <h2 className="mt-1.5 font-display text-[17px] font-semibold leading-tight tracking-[-.01em] text-[#f2f2ef]">
@@ -81,7 +81,7 @@ export default function ContactPage() {
 
             <div className="border border-white/[.1] bg-[#161719]">
               <div className="border-b border-white/[.09] px-4 py-2.5">
-                <span className="text-[10px] font-semibold text-[#8f918a]">
+                <span className="text-[11px] font-semibold text-[#8f918a]">
                   Service Details
                 </span>
               </div>
@@ -95,7 +95,7 @@ export default function ContactPage() {
                   <div key={h as string} className={`flex gap-3 px-4 py-3.5 ${i !== 0 ? "border-t border-white/[.09]" : ""}`}>
                     <IconComp className="mt-0.5 shrink-0 text-[13px] text-[#a3ff12]" />
                     <div className="min-w-0">
-                      <p className="font-mono text-[9px] font-bold text-[#f2f2ef]">{h as string}</p>
+                      <p className="font-mono text-[10px] font-bold text-[#f2f2ef]">{h as string}</p>
                       <p className="mt-1 text-[11.5px] leading-5 text-[#8f918a]">{b as string}</p>
                     </div>
                   </div>
@@ -180,9 +180,9 @@ export default function ContactPage() {
 function Field({ label, error, children }: FieldProps) {
   return (
     <label className="grid gap-1.5">
-      <span className="text-[10px] font-semibold text-[#c3c4bf]">{label}</span>
+      <span className="text-[11px] font-semibold text-[#c3c4bf]">{label}</span>
       {children}
-      {error && <span className="font-mono text-[9px] text-[#ff5b5b]">{error}</span>}
+      {error && <span className="font-mono text-[10px] text-[#ff5b5b]">{error}</span>}
     </label>
   );
 }

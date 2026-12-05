@@ -111,9 +111,9 @@ export default function ProofsPage() {
                   <Icon />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[9px] font-semibold tracking-[.16em] text-slate-400">{label}</p>
+                  <p className="text-[10px] font-semibold tracking-[.16em] text-slate-400">{label}</p>
                   <p className="mt-0.5 truncate text-xl font-semibold tracking-[-.03em] text-[#f2f2ef]">{value}</p>
-                  <p className="text-[10px] font-medium text-slate-500">{sub}</p>
+                  <p className="text-[11px] font-medium text-slate-500">{sub}</p>
                 </div>
               </div>
             ))}
@@ -173,13 +173,13 @@ export default function ProofsPage() {
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
-                    <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-[2px] bg-[#3ddc97] px-2 py-1 text-[9px] font-semibold tracking-[.12em] text-white shadow">
+                    <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-[2px] bg-[#3ddc97] px-2 py-1 text-[10px] font-semibold tracking-[.12em] text-white shadow">
                       <CircleCheck /> VERIFIED
                     </span>
-                    <span className="absolute right-3 top-3 rounded-[2px] bg-[#161719]/95 px-2 py-1 font-mono text-[10px] font-semibold tracking-[.06em] text-[#a3ff12] shadow">
+                    <span className="absolute right-3 top-3 rounded-[2px] bg-[#161719]/95 px-2 py-1 font-mono text-[11px] font-semibold tracking-[.06em] text-[#a3ff12] shadow">
                       {proof.orderCode}
                     </span>
-                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-[2px] bg-black/55 px-2 py-1 text-[9px] font-bold tracking-[.1em] text-white backdrop-blur">
+                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-[2px] bg-black/55 px-2 py-1 text-[10px] font-bold tracking-[.1em] text-white backdrop-blur">
                       <Eye /> VIEW PROOF
                     </span>
                   </button>
@@ -190,7 +190,7 @@ export default function ProofsPage() {
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#f2f2ef]">
                         <User className="text-[#a3ff12]" /> {proof.customerName}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-400">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400">
                         <Calendar className="text-slate-500" /> {deliveredLabel(proof.deliveredAt)}
                       </span>
                     </div>
@@ -199,10 +199,10 @@ export default function ProofsPage() {
                     </h3>
                     <div className="mt-auto flex items-end justify-between border-t border-white/[.1] pt-4">
                       <div>
-                        <p className="text-[9px] font-semibold tracking-[.14em] text-slate-500">AMOUNT PAID</p>
+                        <p className="text-[10px] font-semibold tracking-[.14em] text-slate-500">AMOUNT PAID</p>
                         <p className="mt-0.5 text-lg font-semibold tracking-[-.02em] text-[#a3ff12]">{formatINR(proof.amount)}</p>
                       </div>
-                      <span className="rounded-[2px] bg-[#a3ff12]/[.08] px-2 py-1 font-mono text-[10px] font-semibold tracking-[.06em] text-[#a3ff12]">
+                      <span className="rounded-[2px] bg-[#a3ff12]/[.08] px-2 py-1 font-mono text-[11px] font-semibold tracking-[.06em] text-[#a3ff12]">
                         {proof.orderCode}
                       </span>
                     </div>

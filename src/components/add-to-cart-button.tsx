@@ -42,7 +42,7 @@ export function AddToCartButton({
   const added = lastAddedId === lineId;
 
   const base = compact
-    ? "!py-2 !px-3.5 !text-[10px]"
+    ? "!py-2 !px-3.5 !text-[11px]"
     : "!py-3.5 !px-4 text-[11px] tracking-[.1em]";
 
   const skins: Record<string, string> = {

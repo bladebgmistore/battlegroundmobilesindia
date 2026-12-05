@@ -30,7 +30,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
           <TriangleAlert className="text-xl text-[#ffab3d]" />
         </div>
 
-        <p className="mt-5 text-[10px] font-semibold text-[#ffab3d]">
+        <p className="mt-5 text-[11px] font-semibold text-[#ffab3d]">
           Something went wrong
         </p>
         <h1 className="mt-2.5 font-display text-[clamp(1.7rem,5vw,2.4rem)] font-bold leading-[1.02] tracking-[-.01em] text-[#f2f2ef]">
@@ -42,7 +42,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         </p>
 
         {isDev && (
-          <pre className="mt-4 max-h-32 overflow-auto border border-white/10 bg-[#161719] p-3 text-left font-mono text-[10px] leading-4 text-[#ff8f8f]">
+          <pre className="mt-4 max-h-32 overflow-auto border border-white/10 bg-[#161719] p-3 text-left font-mono text-[11px] leading-4 text-[#ff8f8f]">
             {error.message}
           </pre>
         )}

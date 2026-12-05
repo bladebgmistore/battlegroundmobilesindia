@@ -241,12 +241,12 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                     )}
                     <div>
                       <p className="text-xs font-bold text-[#f2f2ef]">{session.user?.name ?? "You"}</p>
-                      <p className="text-[10px] font-semibold text-slate-400">{session.user?.email}</p>
+                      <p className="text-[11px] font-semibold text-slate-400">{session.user?.email}</p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold tracking-[.12em] text-slate-400">YOUR RATING</span>
+                    <span className="text-[11px] font-bold tracking-[.12em] text-slate-400">YOUR RATING</span>
                     <div className="flex gap-1">
                       {[1, 2, 3, 4, 5].map((value) => (
                         <button
@@ -276,7 +276,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                   {error && <p className="text-[11px] font-bold text-red-400">{error}</p>}
 
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-[10px] font-semibold text-slate-500">{review.trim().length}/1000</span>
+                    <span className="text-[11px] font-semibold text-slate-500">{review.trim().length}/1000</span>
                     <button type="submit" disabled={sending} className="btn-primary w-fit disabled:opacity-60">
                       {sending ? <Loader className="animate-spin" /> : <CircleCheck />}
                       {sending ? "SENDING" : "SUBMIT REVIEW"}
@@ -324,13 +324,13 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={item.avatar} alt="" className="h-8 w-8 rounded-[2px] object-cover" />
                   ) : (
-                    <span className="grid h-8 w-8 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-[10px] font-semibold text-[#a3ff12]">
+                    <span className="grid h-8 w-8 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-[11px] font-semibold text-[#a3ff12]">
                       {initials(item.name)}
                     </span>
                   )}
                   <div>
                     <p className="text-xs font-bold text-[#f2f2ef]">{item.name}</p>
-                    <p className="mt-1 text-[9px] font-bold tracking-[.12em] text-[#3ddc97]">VERIFIED BUYER</p>
+                    <p className="mt-1 text-[10px] font-bold tracking-[.12em] text-[#3ddc97]">VERIFIED BUYER</p>
                   </div>
                 </div>
               </motion.article>

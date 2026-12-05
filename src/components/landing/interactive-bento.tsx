@@ -123,7 +123,7 @@ function UcPicker() {
               {TIERS[index].toLocaleString("en-IN")}
             </motion.p>
           </AnimatePresence>
-          <p className="font-mono text-[9px] text-white/35">UC</p>
+          <p className="font-mono text-[10px] text-white/35">UC</p>
         </div>
       </div>
 
@@ -244,7 +244,7 @@ export default function InteractiveBento({ onNotify }: { onNotify?: (email: stri
 
           <FeatureCard title="[ COMPLETE ORDER ]" variants={itemVariants} innerClassName="mt-6">
             <div className="flex flex-col items-center gap-4 px-6">
-              <div className="flex items-center gap-2 font-mono text-[10px] text-white/40">
+              <div className="flex items-center gap-2 font-mono text-[11px] text-white/40">
                 <Coins className="h-3.5 w-3.5 text-primary" /> 3 steps
               </div>
               <div className="flex items-center gap-3 font-mono text-[11px] text-white/55">
@@ -254,7 +254,7 @@ export default function InteractiveBento({ onNotify }: { onNotify?: (email: stri
                 <ArrowRight className="h-3 w-3 text-white/25" />
                 <span className="text-primary">Delivered</span>
               </div>
-              <div className="flex items-center gap-1.5 text-[10px] text-white/25">
+              <div className="flex items-center gap-1.5 text-[11px] text-white/25">
                 <Grip className="h-3 w-3" /> swipe to browse
               </div>
             </div>

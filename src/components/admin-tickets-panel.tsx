@@ -120,7 +120,7 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
             <p className="mt-1 text-xs text-slate-400">Live order-based customer chats</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="rounded bg-[#1c1c1e] px-2 py-1 text-[10px] font-bold text-slate-400">{tickets.length} OPEN</span>
+            <span className="rounded bg-[#1c1c1e] px-2 py-1 text-[11px] font-bold text-slate-400">{tickets.length} OPEN</span>
             <button onClick={() => void load()} className="grid h-8 w-8 place-items-center rounded-[2px] border border-white/[.1] text-slate-400 transition hover:text-[#a3ff12]" title="Refresh">
               <RefreshCw className={loading ? "animate-spin" : ""} />
             </button>
@@ -140,11 +140,11 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
                   <p className="truncate text-[11px] text-slate-400">{t.customerEmail ?? ""}</p>
                 </div>
                 {t.unreadCount > 0 && (
-                  <span className="shrink-0 rounded-[2px] bg-[#ff5b5b] px-2 py-0.5 text-[9px] font-semibold text-white">{t.unreadCount} NEW</span>
+                  <span className="shrink-0 rounded-[2px] bg-[#ff5b5b] px-2 py-0.5 text-[10px] font-semibold text-white">{t.unreadCount} NEW</span>
                 )}
               </div>
               <p className="mt-1.5 truncate text-[11px] text-slate-400"><Package className="inline" /> {t.productName}</p>
-              <div className="mt-1.5 flex items-center justify-between text-[10px] text-slate-500">
+              <div className="mt-1.5 flex items-center justify-between text-[11px] text-slate-500">
                 <span className="truncate">{t.lastMessage ?? "No messages yet"}</span>
                 <span className="ml-2 shrink-0 inline-flex items-center gap-1"><Clock /> {when(t.lastMessageAt ?? t.createdAt)}</span>
               </div>
@@ -163,7 +163,7 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
           <>
             <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[.1] p-4">
               <div className="min-w-0">
-                <p className="text-[10px] font-semibold tracking-[.14em] text-[#a3ff12]">TICKET · {active.orderCode}</p>
+                <p className="text-[11px] font-semibold tracking-[.14em] text-[#a3ff12]">TICKET · {active.orderCode}</p>
                 <p className="mt-0.5 truncate text-sm font-semibold text-[#f1f5f9]">
                   {active.productName} — {active.customerName || "Customer"}
                   {active.customerEmail ? <span className="font-medium text-slate-400"> ({active.customerEmail})</span> : null}
@@ -173,7 +173,7 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
                 <button
                   onClick={() => resolve(active)}
                   disabled={resolving}
-                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-red-500/30 bg-red-500/10 px-3 py-2 text-[10px] font-semibold text-red-400 transition hover:bg-red-600 hover:text-white disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-red-500/30 bg-red-500/10 px-3 py-2 text-[11px] font-semibold text-red-400 transition hover:bg-red-600 hover:text-white disabled:opacity-50"
                   title="Mark resolved and permanently delete the ticket + chat history"
                 >
                   <CircleX /> {resolving ? "RESOLVING…" : "CLOSE & RESOLVE TICKET"}
@@ -200,7 +200,7 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
             <span className="mx-auto grid h-14 w-14 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-2xl text-[#a3ff12]"><MessageSquare /></span>
             <p className="mt-4 text-sm font-semibold text-[#f1f5f9]">Select a ticket to open the chat</p>
             <p className="mt-1 text-xs text-slate-400">Customer tickets from &quot;Chat with Admin&quot; appear here in real time.</p>
-            <p className="mt-4 inline-flex items-center gap-1.5 rounded-[2px] border border-[#34d399]/25 bg-[#34d399]/10 px-3 py-1.5 text-[10px] font-bold text-[#3ddc97]">
+            <p className="mt-4 inline-flex items-center gap-1.5 rounded-[2px] border border-[#34d399]/25 bg-[#34d399]/10 px-3 py-1.5 text-[11px] font-bold text-[#3ddc97]">
               <CircleCheck /> Resolved tickets are permanently deleted from both dashboards
             </p>
           </div>

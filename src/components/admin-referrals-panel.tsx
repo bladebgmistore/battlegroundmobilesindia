@@ -207,7 +207,7 @@ export default function AdminReferralsPanel() {
               <Icon className="text-[#a3ff12]" />
             </div>
             <p className="mt-3 text-3xl font-semibold tracking-[-.04em] text-[#f1f5f9]">{value}</p>
-            <p className="mt-1 text-[10px] font-bold tracking-[.08em] text-slate-500">{sub.toUpperCase()}</p>
+            <p className="mt-1 text-[11px] font-bold tracking-[.08em] text-slate-500">{sub.toUpperCase()}</p>
           </article>
         ))}
       </div>
@@ -233,12 +233,12 @@ export default function AdminReferralsPanel() {
             >
               <Icon /> {label.toUpperCase()}
               {badge > 0 && (
-                <span className={`rounded-[2px] px-1.5 text-[10px] ${active ? "bg-[#161719] text-[#a3ff12]" : "bg-amber-400 text-[#231a02]"}`}>{badge}</span>
+                <span className={`rounded-[2px] px-1.5 text-[11px] ${active ? "bg-[#161719] text-[#a3ff12]" : "bg-amber-400 text-[#231a02]"}`}>{badge}</span>
               )}
             </button>
           );
         })}
-        <button onClick={() => void load()} className="ml-auto inline-flex items-center gap-1 rounded-[2px] border border-white/[.1] bg-[#161719] px-3 py-2.5 text-[10px] font-semibold text-slate-400">
+        <button onClick={() => void load()} className="ml-auto inline-flex items-center gap-1 rounded-[2px] border border-white/[.1] bg-[#161719] px-3 py-2.5 text-[11px] font-semibold text-slate-400">
           <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
         </button>
       </div>
@@ -258,7 +258,7 @@ export default function AdminReferralsPanel() {
                   <button
                     key={item}
                     onClick={() => setFilter(item)}
-                    className={`rounded-[2px] border px-3 py-2 text-[10px] font-semibold tracking-[.1em] ${
+                    className={`rounded-[2px] border px-3 py-2 text-[11px] font-semibold tracking-[.1em] ${
  filter === item ? "border-[#a3ff12]/40 bg-[#a3ff12]/[.08] text-[#a3ff12]" : "border-white/[.1] text-slate-400"
  }`}
                   >
@@ -274,7 +274,7 @@ export default function AdminReferralsPanel() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1020px] text-left text-sm">
-                <thead className="bg-[#1c1c1e] text-[9px] font-semibold tracking-[.13em] text-slate-400">
+                <thead className="bg-[#1c1c1e] text-[10px] font-semibold tracking-[.13em] text-slate-400">
                   <tr>
                     <th className="px-4 py-3">Requested</th>
                     <th className="px-4 py-3">Customer</th>
@@ -305,7 +305,7 @@ export default function AdminReferralsPanel() {
                       <td className="px-4 py-3 text-right font-semibold text-[#f1f5f9]">{formatSignedPoints(row.status === "rejected" ? 0 : -row.pointsCost)}</td>
                       <td className="px-4 py-3">
                         <StatusChip status={row.status} />
-                        {row.adminNote && <p className="mt-1 max-w-[180px] text-[10px] text-slate-400">{row.adminNote}</p>}
+                        {row.adminNote && <p className="mt-1 max-w-[180px] text-[11px] text-slate-400">{row.adminNote}</p>}
                       </td>
                       <td className="px-4 py-3 text-[11px] text-slate-400">
                         {row.processedAt ? (
@@ -323,20 +323,20 @@ export default function AdminReferralsPanel() {
                             <button
                               disabled={busyId === row.id}
                               onClick={() => void act(row.id, "completed")}
-                              className="inline-flex items-center gap-1 whitespace-nowrap rounded border border-[#3ddc97]/40 px-2 py-1.5 text-[9px] font-semibold text-[#3ddc97] hover:bg-[#3ddc97] hover:text-white disabled:opacity-50"
+                              className="inline-flex items-center gap-1 whitespace-nowrap rounded border border-[#3ddc97]/40 px-2 py-1.5 text-[10px] font-semibold text-[#3ddc97] hover:bg-[#3ddc97] hover:text-white disabled:opacity-50"
                             >
                               <CircleCheck /> COMPLETED
                             </button>
                             <button
                               disabled={busyId === row.id}
                               onClick={() => void act(row.id, "rejected")}
-                              className="inline-flex items-center gap-1 whitespace-nowrap rounded border border-red-500/30 px-2 py-1.5 text-[9px] font-semibold text-red-400 hover:bg-red-500/10 disabled:opacity-50"
+                              className="inline-flex items-center gap-1 whitespace-nowrap rounded border border-red-500/30 px-2 py-1.5 text-[10px] font-semibold text-red-400 hover:bg-red-500/10 disabled:opacity-50"
                             >
                               <CircleX /> REJECT &amp; REFUND
                             </button>
                           </div>
                         ) : (
-                          <span className="text-[10px] font-bold text-slate-500">{row.status === "completed" ? "DONE" : "REFUNDED"}</span>
+                          <span className="text-[11px] font-bold text-slate-500">{row.status === "completed" ? "DONE" : "REFUNDED"}</span>
                         )}
                       </td>
                     </tr>
@@ -360,7 +360,7 @@ export default function AdminReferralsPanel() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[900px] text-left text-sm">
-                <thead className="bg-[#1c1c1e] text-[9px] font-semibold tracking-[.13em] text-slate-400">
+                <thead className="bg-[#1c1c1e] text-[10px] font-semibold tracking-[.13em] text-slate-400">
                   <tr>
                     <th className="px-4 py-3">Friend (referred)</th>
                     <th className="px-4 py-3">Referred by</th>
@@ -408,7 +408,7 @@ export default function AdminReferralsPanel() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1000px] text-left text-sm">
-                <thead className="bg-[#1c1c1e] text-[9px] font-semibold tracking-[.13em] text-slate-400">
+                <thead className="bg-[#1c1c1e] text-[10px] font-semibold tracking-[.13em] text-slate-400">
                   <tr>
                     <th className="px-4 py-3">Date</th>
                     <th className="px-4 py-3">Order</th>
@@ -440,7 +440,7 @@ export default function AdminReferralsPanel() {
                       </td>
                       <td className="px-4 py-3">
                         <StatusChip status={row.status} />
-                        {row.reversedAt && <p className="mt-1 text-[10px] text-slate-400">{formatDateTime(row.reversedAt)}</p>}
+                        {row.reversedAt && <p className="mt-1 text-[11px] text-slate-400">{formatDateTime(row.reversedAt)}</p>}
                       </td>
                     </tr>
                   ))}
@@ -458,26 +458,26 @@ export default function AdminReferralsPanel() {
             <h2 className="font-semibold text-[#f1f5f9]">{editingId ? "Edit reward" : "Add a reward"}</h2>
             <p className="mt-1 text-xs text-slate-400">Customers spend points on these packages in the Points Store.</p>
             <div className="mt-5 space-y-4">
-              <label className="block text-[10px] font-semibold tracking-[.12em] text-slate-400">
+              <label className="block text-[11px] font-semibold tracking-[.12em] text-slate-400">
                 TITLE
                 <input className="admin-input mt-1" value={form.title} maxLength={180} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="e.g. 3800 UC Package" />
               </label>
               <div className="grid grid-cols-2 gap-3">
-                <label className="block text-[10px] font-semibold tracking-[.12em] text-slate-400">
+                <label className="block text-[11px] font-semibold tracking-[.12em] text-slate-400">
                   UC AMOUNT
                   <input className="admin-input mt-1" inputMode="numeric" value={form.ucAmount} onChange={(e) => setForm({ ...form, ucAmount: e.target.value.replace(/\D/g, "") })} placeholder="3800" />
                 </label>
-                <label className="block text-[10px] font-semibold tracking-[.12em] text-slate-400">
+                <label className="block text-[11px] font-semibold tracking-[.12em] text-slate-400">
                   POINTS COST
                   <input className="admin-input mt-1" inputMode="numeric" value={form.pointsCost} onChange={(e) => setForm({ ...form, pointsCost: e.target.value.replace(/\D/g, "") })} placeholder="2000" />
                 </label>
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <label className="block text-[10px] font-semibold tracking-[.12em] text-slate-400">
+                <label className="block text-[11px] font-semibold tracking-[.12em] text-slate-400">
                   BADGE (OPTIONAL)
                   <input className="admin-input mt-1" value={form.badge} maxLength={48} onChange={(e) => setForm({ ...form, badge: e.target.value })} placeholder="POPULAR" />
                 </label>
-                <label className="block text-[10px] font-semibold tracking-[.12em] text-slate-400">
+                <label className="block text-[11px] font-semibold tracking-[.12em] text-slate-400">
                   SORT ORDER
                   <input className="admin-input mt-1" inputMode="numeric" value={form.sortOrder} onChange={(e) => setForm({ ...form, sortOrder: e.target.value.replace(/[^\d-]/g, "") })} />
                 </label>
@@ -490,7 +490,7 @@ export default function AdminReferralsPanel() {
                   {saving ? "SAVING…" : editingId ? "SAVE CHANGES" : "ADD REWARD"}
                 </button>
                 {editingId && (
-                  <button onClick={resetForm} className="rounded-[2px] border border-white/[.1] px-4 py-3 text-[10px] font-semibold text-slate-400">CANCEL</button>
+                  <button onClick={resetForm} className="rounded-[2px] border border-white/[.1] px-4 py-3 text-[11px] font-semibold text-slate-400">CANCEL</button>
                 )}
               </div>
             </div>
@@ -506,7 +506,7 @@ export default function AdminReferralsPanel() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="bg-[#1c1c1e] text-[9px] font-semibold tracking-[.13em] text-slate-400">
+                  <thead className="bg-[#1c1c1e] text-[10px] font-semibold tracking-[.13em] text-slate-400">
                     <tr>
                       <th className="px-4 py-3">Reward</th>
                       <th className="px-4 py-3 text-right">UC</th>
@@ -520,19 +520,19 @@ export default function AdminReferralsPanel() {
                       <tr key={item.id} className={`hover:bg-[#1c1c1e] ${editingId === item.id ? "bg-[#22d3ee]/10" : ""}`}>
                         <td className="px-4 py-3">
                           <p className="font-bold text-[#f1f5f9]">{item.title}</p>
-                          <p className="text-[10px] text-slate-400">{item.badge ?? "no badge"} · sort {item.sortOrder}</p>
+                          <p className="text-[11px] text-slate-400">{item.badge ?? "no badge"} · sort {item.sortOrder}</p>
                         </td>
                         <td className="px-4 py-3 text-right font-bold text-[#cbd5e1]">{formatPoints(item.ucAmount)}</td>
                         <td className="px-4 py-3 text-right font-semibold text-[#f1f5f9]">{formatPoints(item.pointsCost)}</td>
                         <td className="px-4 py-3">
-                          <button onClick={() => void toggleItem(item)} className={`rounded-[2px] border px-2 py-1 text-[9px] font-semibold ${item.isActive ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-white/[.1] bg-[#1c1c1e] text-slate-400"}`}>
+                          <button onClick={() => void toggleItem(item)} className={`rounded-[2px] border px-2 py-1 text-[10px] font-semibold ${item.isActive ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-white/[.1] bg-[#1c1c1e] text-slate-400"}`}>
                             {item.isActive ? "VISIBLE" : "HIDDEN"}
                           </button>
                         </td>
                         <td className="px-4 py-3">
                           <div className="flex justify-end gap-2">
-                            <button onClick={() => startEdit(item)} className="inline-flex items-center gap-1 rounded border border-white/[.1] px-2 py-1 text-[9px] font-semibold text-slate-400"><PenLine /> EDIT</button>
-                            <button onClick={() => void removeItem(item)} className="inline-flex items-center gap-1 rounded border border-red-500/30 px-2 py-1 text-[9px] font-semibold text-red-400"><Trash2 /> DELETE</button>
+                            <button onClick={() => startEdit(item)} className="inline-flex items-center gap-1 rounded border border-white/[.1] px-2 py-1 text-[10px] font-semibold text-slate-400"><PenLine /> EDIT</button>
+                            <button onClick={() => void removeItem(item)} className="inline-flex items-center gap-1 rounded border border-red-500/30 px-2 py-1 text-[10px] font-semibold text-red-400"><Trash2 /> DELETE</button>
                           </div>
                         </td>
                       </tr>

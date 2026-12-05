@@ -68,7 +68,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
                     <img src={images.logo} alt="" className="h-full w-full object-cover" />
                   </span>
                   <div>
-                    <p className="font-mono text-[8px] text-[#5f625d]">Battlegrounds</p>
+                    <p className="font-mono text-[10px] text-[#5f625d]">Battlegrounds</p>
                     <p className="font-mono text-[11px] font-bold text-[#f2f2ef]">
                       Mobile India Store
                     </p>
@@ -88,7 +88,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
               <div className="relative mt-10 border-t border-white/[.09] pt-5">
                 {["Order history & tracking", "UC & account deliveries", "Rewards and referral points"].map((line) => (
                   <p key={line} className="flex items-start gap-2 py-1 text-[11.5px] leading-5 text-[#8f918a]">
-                    <Check className="mt-0.5 shrink-0 text-[10px] text-[#a3ff12]" />
+                    <Check className="mt-0.5 shrink-0 text-[11px] text-[#a3ff12]" />
                     {line}
                   </p>
                 ))}
@@ -97,7 +97,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
 
             {/* ── Right: sign-in ───────────────────────────── */}
             <div className="p-6 sm:p-8 lg:p-10">
-              <p className="font-mono text-[9px] font-bold text-[#a3ff12]">
+              <p className="font-mono text-[10px] font-bold text-[#a3ff12]">
                 Identity Verification
               </p>
               <h2 className="mt-3 font-sans text-[26px] font-semibold leading-[1.08] tracking-[-.034em] text-[#f2f2ef]">
@@ -142,7 +142,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
                   Secure Google sign-in. Only your verified email and basic public profile are used
                   for your player account.
                 </p>
-                <p className="mt-3 flex items-center gap-2 font-mono text-[8.5px] text-[#5f625d]">
+                <p className="mt-3 flex items-center gap-2 font-mono text-[10px] text-[#5f625d]">
                   <ShieldCheck className="text-[11px]" /> Google protected · No password stored
                 </p>
               </div>
@@ -163,7 +163,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
  }`}
               >
                 <span className="absolute left-0 top-0 h-1.5 w-1.5 border-l border-t border-[#a3ff12]/60" />
-                <p className="flex items-center gap-1.5 font-mono text-[8.5px] font-bold text-[#a3ff12]">
+                <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-[#a3ff12]">
                   <span className="opacity-70">{mark}</span>
                   {label}
                 </p>

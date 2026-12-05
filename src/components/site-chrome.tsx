@@ -137,7 +137,7 @@ export function SiteHeader() {
   return (
     <>
       {maintenance && (
-        <div className="relative z-50 flex items-center justify-center gap-2.5 border-b border-amber-500/30 bg-amber-500/[.09] px-4 py-2 text-[10.5px] font-semibold text-amber-300">
+        <div className="relative z-50 flex items-center justify-center gap-2.5 border-b border-amber-500/30 bg-amber-500/[.09] px-4 py-2 text-[11px] font-semibold text-amber-300">
           <TriangleAlert className="shrink-0 text-sm" />
           {whatsappEnabled
             ? "Payment gateway under maintenance — use official WhatsApp for orders"
@@ -175,7 +175,7 @@ export function SiteHeader() {
                 <Link
                   key={href}
                   href={href}
-                  className={`relative px-3 py-2 font-mono text-[10px] font-bold transition-colors ${
+                  className={`relative px-3 py-2 font-mono text-[11px] font-bold transition-colors ${
  active ? "text-[#a3ff12]" : "text-[#8f918a] hover:text-[#f2f2ef]"
  }`}
                 >
@@ -238,7 +238,7 @@ export function SiteHeader() {
  }`}
                     >
                       <span className="flex items-center gap-3">
-                        <span className="text-[9px] text-[#5f625d]">{String(index + 1).padStart(2, "0")}</span>
+                        <span className="text-[10px] text-[#5f625d]">{String(index + 1).padStart(2, "0")}</span>
                         {label}
                       </span>
                       <ChevronRight className="text-[#5f625d] transition-transform group-hover:translate-x-0.5" />
@@ -419,7 +419,7 @@ export function SiteFooter() {
             </div>
             <div className="flex items-start gap-2.5 border-l border-white/10 pl-3">
               <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/30" />
-              <p className="font-mono text-[10px] leading-4 tracking-[.1em] text-white/30">
+              <p className="font-mono text-[11px] leading-4 tracking-[.1em] text-white/30">
                 Independent marketplace.
                 <br />
                 Not affiliated with Krafton or BGMI.
@@ -427,7 +427,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] text-white/30">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] text-white/30">
             <span>© {new Date().getFullYear()} BGMI Store</span>
             <span className="hidden sm:inline">·</span>
             <span className="hidden sm:inline">Community marketplace</span>

@@ -107,7 +107,7 @@ export default function VerifyPage() {
       <GridBackdrop />
       <SiteHeader />
       <main className="mx-auto max-w-[1100px] px-5 py-10 lg:px-8 lg:py-14">
-        <Link href="/account" className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[.12em] text-slate-400 transition-colors hover:text-[#f2f2ef]">
+        <Link href="/account" className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[.12em] text-slate-400 transition-colors hover:text-[#f2f2ef]">
           <ArrowLeft /> BACK TO ORDERS
         </Link>
 
@@ -117,7 +117,7 @@ export default function VerifyPage() {
             <div className="flex items-center gap-3">
               <div className="grid h-10 w-10 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-[#a3ff12]">{isAccount ? <CreditCard className="text-xl" /> : <Zap className="text-xl" />}</div>
               <div>
-                <p className="text-[10px] font-semibold tracking-[.15em] text-[#a3ff12]">{title.toUpperCase()}</p>
+                <p className="text-[11px] font-semibold tracking-[.15em] text-[#a3ff12]">{title.toUpperCase()}</p>
                 <h1 className="text-xl font-semibold text-[#f2f2ef]">{heading} · {formatINR(amount)}</h1>
               </div>
             </div>
@@ -127,13 +127,13 @@ export default function VerifyPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={qrUrl} alt={`UPI QR for ${formatINR(amount)}`} width={280} height={280} className="h-[280px] w-[280px] object-contain" />
               </div>
-              <p className="mt-4 flex items-center gap-2 rounded-[2px] bg-[#a3ff12]/[.08] px-3 py-1.5 text-[10px] font-semibold tracking-wide text-[#a3ff12]"><Clock /> QR valid for this order • Amount fixed</p>
+              <p className="mt-4 flex items-center gap-2 rounded-[2px] bg-[#a3ff12]/[.08] px-3 py-1.5 text-[11px] font-semibold tracking-wide text-[#a3ff12]"><Clock /> QR valid for this order • Amount fixed</p>
 
               <div className="mt-6 w-full rounded-[2px] border border-white/[.1] bg-[#1c1c1e] p-4">
-                <p className="text-[10px] font-semibold tracking-[.12em] text-slate-400">UPI ID</p>
+                <p className="text-[11px] font-semibold tracking-[.12em] text-slate-400">UPI ID</p>
                 <div className="mt-2 flex items-center justify-between gap-3">
                   <p className="truncate font-mono text-sm font-semibold text-[#f2f2ef]">{upiId}</p>
-                  <button onClick={copyUpi} className="inline-flex items-center gap-1.5 rounded-[2px] border border-white/[.1] bg-[#161719] px-3 py-2 text-[10px] font-semibold text-[#f2f2ef] transition-colors hover:border-[#a3ff12]/40 hover:bg-[#1c1c1e]">
+                  <button onClick={copyUpi} className="inline-flex items-center gap-1.5 rounded-[2px] border border-white/[.1] bg-[#161719] px-3 py-2 text-[11px] font-semibold text-[#f2f2ef] transition-colors hover:border-[#a3ff12]/40 hover:bg-[#1c1c1e]">
                     <Copy /> {copied ? "COPIED" : "COPY"}
                   </button>
                 </div>
@@ -148,14 +148,14 @@ export default function VerifyPage() {
                 <a href={qrUrl} download={`charge-${orderCode}.png`} target="_blank" rel="noopener noreferrer" className="btn-outline !py-3.5 text-center text-xs"><Download /> DOWNLOAD QR</a>
               </div>
 
-              <p className="mt-4 text-center text-[10px] leading-4 text-slate-500">UPI apps: Google Pay • PhonePe • Paytm • BHIM • Any UPI app<br />Scanning will open your UPI app with amount pre-filled</p>
+              <p className="mt-4 text-center text-[11px] leading-4 text-slate-500">UPI apps: Google Pay • PhonePe • Paytm • BHIM • Any UPI app<br />Scanning will open your UPI app with amount pre-filled</p>
             </div>
           </div>
 
           {/* Right: details + note + proof */}
           <div className="space-y-5">
             <div className="premium-card slide-up p-6">
-              <p className="text-[10px] font-bold tracking-[.15em] text-[#a3ff12]">ORDER REFERENCE</p>
+              <p className="text-[11px] font-bold tracking-[.15em] text-[#a3ff12]">ORDER REFERENCE</p>
               <h2 className="mt-3 text-2xl font-semibold leading-6 text-[#f2f2ef]">{product}</h2>
               <div className="mt-5 space-y-2.5 rounded-[2px] border border-white/[.1] bg-[#1c1c1e] p-4 text-sm">
                 <div className="flex justify-between"><span className="text-slate-400">Order ID</span><span className="font-mono font-semibold text-[#a3ff12]">{orderCode}</span></div>
@@ -182,7 +182,7 @@ export default function VerifyPage() {
 
               {/* Screenshot upload */}
               <div className={`mt-5 rounded-[2px] border p-4 transition-colors duration-300 ${screenshotUploaded ? "border-[#134e3a] bg-[#0c231b]" : "border-white/[.1] bg-[#161719]"}`}>
-                <p className="flex items-center gap-2 text-[10px] font-semibold tracking-wide text-[#a3ff12]">
+                <p className="flex items-center gap-2 text-[11px] font-semibold tracking-wide text-[#a3ff12]">
                   <Upload /> UPLOAD PAYMENT SCREENSHOT <span className="text-red-500">*REQUIRED</span>
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -196,18 +196,18 @@ export default function VerifyPage() {
                     <input type="file" accept="image/*" className="hidden" disabled={uploadState === "compressing" || uploadState === "uploading"} onChange={(e) => { void uploadScreenshot(e.target.files?.[0]); e.target.value = ""; }} />
                   </label>
                   {screenshotUploaded && (
-                    <span className="fade-in inline-flex items-center gap-1.5 rounded-[2px] bg-[#3ddc97]/10 px-3 py-1.5 text-[10px] font-semibold text-[#3ddc97]"><CircleCheck /> UPLOADED • {formatBytes(screenshotBytes)}</span>
+                    <span className="fade-in inline-flex items-center gap-1.5 rounded-[2px] bg-[#3ddc97]/10 px-3 py-1.5 text-[11px] font-semibold text-[#3ddc97]"><CircleCheck /> UPLOADED • {formatBytes(screenshotBytes)}</span>
                   )}
                 </div>
                 {uploadState === "error" && uploadError && <p className="fade-in mt-3 rounded-[2px] border border-red-500/30 bg-red-500/10 px-3 py-2 text-[11px] font-semibold text-red-400">{uploadError}</p>}
-                {!screenshotUploaded && uploadState !== "error" && <p className="mt-3 text-[10px] leading-4 text-slate-500">Image is auto-compressed under 2 MB in your browser. The <b>I Have Paid</b> button unlocks after a successful upload.</p>}
+                {!screenshotUploaded && uploadState !== "error" && <p className="mt-3 text-[11px] leading-4 text-slate-500">Image is auto-compressed under 2 MB in your browser. The <b>I Have Paid</b> button unlocks after a successful upload.</p>}
               </div>
 
               <button onClick={handlePaid} disabled={!screenshotUploaded || busy || submitted} className={`mt-5 flex w-full items-center justify-center gap-2 rounded-[2px] py-4 text-sm font-semibold tracking-wide transition-[color,background-color,border-color,opacity,transform] duration-300 ${screenshotUploaded ? "bg-[#a3ff12] text-white shadow-[0_10px_26px_rgba(101,163,13,.28)] hover:-translate-y-0.5 hover:bg-[#4d7c0f]" : "cursor-not-allowed bg-white/[.08] text-slate-500"}`}>
                 {busy ? <Loader className="animate-spin text-lg" /> : screenshotUploaded ? <CircleCheck className="text-lg" /> : <Lock className="text-lg" />}
                 {submitted ? "PAYMENT SUBMITTED" : screenshotUploaded ? "I HAVE PAID - SUBMIT" : "UPLOAD SCREENSHOT TO UNLOCK"}
               </button>
-              <p className="mt-3 text-center text-[10px] text-slate-500">Your refundable payment will be verified by the admin. The amount is refunded to your UPI within 15–20 minutes.</p>
+              <p className="mt-3 text-center text-[11px] text-slate-500">Your refundable payment will be verified by the admin. The amount is refunded to your UPI within 15–20 minutes.</p>
             </div>
 
             {isAccount && (

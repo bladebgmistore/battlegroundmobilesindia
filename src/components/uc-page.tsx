@@ -100,8 +100,8 @@ export default function UcPage() {
               >
                 <Icon className="mt-0.5 shrink-0 text-[12px] text-[#a3ff12]" />
                 <div className="min-w-0">
-                  <p className="font-mono text-[7.5px] text-[#5f625d]">{label}</p>
-                  <p className="mt-0.5 truncate font-mono text-[10px] font-bold text-[#c3c4bf]">
+                  <p className="font-mono text-[10px] text-[#5f625d]">{label}</p>
+                  <p className="mt-0.5 truncate font-mono text-[11px] font-bold text-[#c3c4bf]">
                     {value}
                   </p>
                 </div>
@@ -122,7 +122,7 @@ export default function UcPage() {
             </div>
           ) : error ? (
             <div className="mt-8 border border-[#ff5b5b]/30 bg-[#ff5b5b]/[.04] p-6">
-              <p className="text-[10px] font-semibold text-[#ff5b5b]">Packages Offline</p>
+              <p className="text-[11px] font-semibold text-[#ff5b5b]">Packages Offline</p>
               <p className="mt-2 text-[13px] leading-6 text-[#c3c4bf]">
                 UC packages could not be loaded. This is usually a temporary database connection issue.
               </p>
@@ -132,7 +132,7 @@ export default function UcPage() {
             </div>
           ) : unavailable ? (
             <div className="mt-8 border border-dashed border-white/15 px-6 py-16 text-center">
-              <p className="font-mono text-[10px] font-bold text-[#c3c4bf]">
+              <p className="font-mono text-[11px] font-bold text-[#c3c4bf]">
                 UC Purchase temporarily unavailable
               </p>
               <p className="mt-2 text-[12px] text-[#5f625d]">Please check back soon or contact the support desk.</p>
@@ -142,7 +142,7 @@ export default function UcPage() {
             </div>
           ) : packs.length === 0 ? (
             <div className="mt-8 border border-dashed border-white/15 px-6 py-16 text-center">
-              <p className="font-mono text-[10px] font-bold text-[#c3c4bf]">
+              <p className="font-mono text-[11px] font-bold text-[#c3c4bf]">
                 No UC packages live
               </p>
               <p className="mt-2 text-[12px] text-[#5f625d]">
@@ -163,10 +163,10 @@ export default function UcPage() {
                   <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#ffc93c] via-[#ffc93c]/40 to-transparent" />
 
                   <div className="flex items-start justify-between gap-3">
-                    <span className="font-mono text-[8px] font-bold text-[#ffc93c]">
+                    <span className="font-mono text-[10px] font-bold text-[#ffc93c]">
                       {pack.bonusLabel ?? "UC Bundle"}
                     </span>
-                    <span className="font-mono text-[8px] text-[#5f625d]">
+                    <span className="font-mono text-[10px] text-[#5f625d]">
                       #{String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
@@ -176,14 +176,14 @@ export default function UcPage() {
                       {pack.ucAmount.toLocaleString("en-IN")}
                       <span className="ml-1.5 font-mono text-[11px] font-bold tracking-[.12em] text-[#ffc93c]">UC</span>
                     </p>
-                    <p className="mt-1.5 font-mono text-[8px] text-[#5f625d]">
+                    <p className="mt-1.5 font-mono text-[10px] text-[#5f625d]">
                       Unknown Cash
                     </p>
                   </div>
 
                   <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-white/[.09] pt-4">
                     <div>
-                      <p className="font-mono text-[7.5px] text-[#5f625d]">Price</p>
+                      <p className="font-mono text-[10px] text-[#5f625d]">Price</p>
                       <PriceTag price={pack.price} align="start" priceClass="mt-0.5 font-mono text-[17px] font-bold text-[#f2f2ef]" />
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -200,7 +200,7 @@ export default function UcPage() {
                       />
                       <button onClick={() => checkout(pack)} className="btn-gold group !px-2.5">
                         Checkout
-                        <ArrowRight className="text-[10px] transition-transform group-hover:translate-x-0.5" />
+                        <ArrowRight className="text-[11px] transition-transform group-hover:translate-x-0.5" />
                       </button>
                     </div>
                   </div>
@@ -223,7 +223,7 @@ export default function UcPage() {
               ].map(([no, title, copy]) => (
                 <div key={no} className="p-4">
                   <p className="font-display text-[24px] font-semibold leading-none tracking-[-.04em] text-[#a3ff12]/25">{no}</p>
-                  <p className="mt-2 font-mono text-[9px] font-bold text-[#f2f2ef]">{title}</p>
+                  <p className="mt-2 font-mono text-[10px] font-bold text-[#f2f2ef]">{title}</p>
                   <p className="mt-1.5 text-[12px] leading-5 text-[#8f918a]">{copy}</p>
                 </div>
               ))}
@@ -233,7 +233,7 @@ export default function UcPage() {
           {/* ── Support strip ──────────────────────────────────── */}
           <div className="mt-4 flex flex-col items-start justify-between gap-4 border border-white/[.1] bg-[#161719] p-4 sm:flex-row sm:items-center">
             <div>
-              <p className="font-mono text-[9px] font-bold text-[#f2f2ef]">
+              <p className="font-mono text-[10px] font-bold text-[#f2f2ef]">
                 Need help choosing a quantity?
               </p>
               <p className="mt-1 text-[12px] text-[#8f918a]">Speak to the official support desk before you pay.</p>

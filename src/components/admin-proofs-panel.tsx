@@ -48,7 +48,7 @@ function PanelHeader({ icon: Icon, title, copy }: { icon: typeof Plus; title: st
     <div>
       <div className="flex items-center gap-2 text-[#a3ff12]">
         <Icon />
-        <p className="text-[10px] font-semibold tracking-[.14em]">MANAGEMENT</p>
+        <p className="text-[11px] font-semibold tracking-[.14em]">MANAGEMENT</p>
       </div>
       <h2 className="mt-3 text-xl font-semibold text-[#f1f5f9]">{title}</h2>
       <p className="mt-2 text-xs leading-5 text-slate-400">{copy}</p>
@@ -224,7 +224,7 @@ export default function AdminProofsPanel() {
           copy="Publishes a verified delivery to /proofs immediately. Leave the Order ID blank to auto-generate a random #ORD-xxxx."
         />
         <div className="mt-5 grid gap-3">
-          <label className="grid gap-2 text-[10px] font-semibold tracking-wide text-slate-400">
+          <label className="grid gap-2 text-[11px] font-semibold tracking-wide text-slate-400">
             CUSTOMER NAME
             <input
               value={form.customerName}
@@ -233,7 +233,7 @@ export default function AdminProofsPanel() {
               className="admin-input"
             />
           </label>
-          <label className="grid gap-2 text-[10px] font-semibold tracking-wide text-slate-400">
+          <label className="grid gap-2 text-[11px] font-semibold tracking-wide text-slate-400">
             ORDER ID <span className="font-normal normal-case tracking-normal text-slate-500">(blank = auto #ORD-xxxx)</span>
             <div className="grid grid-cols-[1fr_auto] gap-2">
               <input
@@ -245,13 +245,13 @@ export default function AdminProofsPanel() {
               <button
                 type="button"
                 onClick={() => setForm({ ...form, orderCode: generateOrderCode() })}
-                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/[.1] bg-[#161719] px-3 text-[10px] font-semibold text-[#a3ff12] hover:bg-[#1c1c1e]"
+                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/[.1] bg-[#161719] px-3 text-[11px] font-semibold text-[#a3ff12] hover:bg-[#1c1c1e]"
               >
                 <Shuffle /> RANDOM
               </button>
             </div>
           </label>
-          <label className="grid gap-2 text-[10px] font-semibold tracking-wide text-slate-400">
+          <label className="grid gap-2 text-[11px] font-semibold tracking-wide text-slate-400">
             PRODUCT TITLE
             <input
               value={form.productTitle}
@@ -261,7 +261,7 @@ export default function AdminProofsPanel() {
             />
           </label>
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="grid gap-2 text-[10px] font-semibold tracking-wide text-slate-400">
+            <label className="grid gap-2 text-[11px] font-semibold tracking-wide text-slate-400">
               AMOUNT (₹)
               <input
                 value={form.amount}
@@ -272,7 +272,7 @@ export default function AdminProofsPanel() {
                 className="admin-input"
               />
             </label>
-            <label className="grid gap-2 text-[10px] font-semibold tracking-wide text-slate-400">
+            <label className="grid gap-2 text-[11px] font-semibold tracking-wide text-slate-400">
               DELIVERED ON
               <input
                 value={form.deliveredAt}
@@ -289,7 +289,7 @@ export default function AdminProofsPanel() {
             placeholder="Paste image URL or upload the invoice / payment screenshot"
             maxDimension={1280}
           />
-          <label className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-wide text-slate-400">
+          <label className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-wide text-slate-400">
             <input
               type="checkbox"
               checked={form.isActive}
@@ -304,7 +304,7 @@ export default function AdminProofsPanel() {
               {saving ? "SAVING…" : editingId ? "SAVE CHANGES" : "PUBLISH PROOF"}
             </button>
             {editingId && (
-              <button onClick={resetForm} className="text-[10px] font-semibold tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">
+              <button onClick={resetForm} className="text-[11px] font-semibold tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">
                 CANCEL EDITING
               </button>
             )}
@@ -322,7 +322,7 @@ export default function AdminProofsPanel() {
           <button
             type="button"
             onClick={load}
-            className="inline-flex items-center gap-2 rounded-[2px] border border-white/[.1] px-3 py-2 text-[10px] font-semibold text-[#a3ff12] transition hover:bg-[#1c1c1e]"
+            className="inline-flex items-center gap-2 rounded-[2px] border border-white/[.1] px-3 py-2 text-[11px] font-semibold text-[#a3ff12] transition hover:bg-[#1c1c1e]"
           >
             <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
           </button>
@@ -351,13 +351,13 @@ export default function AdminProofsPanel() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-semibold text-[#f1f5f9]">{proof.customerName}</p>
-                    <span className="rounded bg-[#a3ff12]/[.08] px-1.5 py-0.5 font-mono text-[9px] font-semibold text-[#a3ff12]">{proof.orderCode}</span>
+                    <span className="rounded bg-[#a3ff12]/[.08] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#a3ff12]">{proof.orderCode}</span>
                     {proof.isActive ? (
-                      <span className="inline-flex items-center gap-1 rounded-[2px] border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[9px] font-semibold text-emerald-400">
+                      <span className="inline-flex items-center gap-1 rounded-[2px] border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
                         <CircleCheck /> Visible
                       </span>
                     ) : (
-                      <span className="rounded-[2px] border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[9px] font-semibold text-amber-400">Hidden</span>
+                      <span className="rounded-[2px] border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-400">Hidden</span>
                     )}
                   </div>
                   <p className="mt-1 truncate text-xs font-medium text-slate-400">{proof.productTitle}</p>

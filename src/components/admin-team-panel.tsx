@@ -159,7 +159,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
         <section className="h-fit rounded-[2px] border border-white/[.1] bg-[#161719] p-6">
           <div className="flex items-center gap-2 text-[#a3ff12]">
             <UserPlus />
-            <p className="text-[10px] font-semibold tracking-[.14em]">TEAM MANAGEMENT</p>
+            <p className="text-[11px] font-semibold tracking-[.14em]">TEAM MANAGEMENT</p>
           </div>
           <h2 className="mt-3 text-xl font-semibold text-[#f1f5f9]">Add team member</h2>
           <p className="mt-2 text-xs leading-5 text-slate-400">
@@ -168,7 +168,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
           </p>
 
           <div className="mt-5 grid gap-3">
-            <label className="grid gap-2 text-[10px] font-semibold tracking-[.12em] text-slate-400">
+            <label className="grid gap-2 text-[11px] font-semibold tracking-[.12em] text-slate-400">
               GOOGLE EMAIL
               <input
                 value={email}
@@ -178,13 +178,13 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                 className="admin-input"
               />
             </label>
-            <label className="grid gap-2 text-[10px] font-semibold tracking-[.12em] text-slate-400">
+            <label className="grid gap-2 text-[11px] font-semibold tracking-[.12em] text-slate-400">
               NAME <span className="font-normal normal-case tracking-normal text-slate-500">(optional — Google se auto aa jayega)</span>
               <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Member ka naam" className="admin-input" />
             </label>
 
             <div className="grid gap-2">
-              <p className="text-[10px] font-semibold tracking-[.12em] text-slate-400">ROLE</p>
+              <p className="text-[11px] font-semibold tracking-[.12em] text-slate-400">ROLE</p>
               <div className="grid gap-2">
                 {STAFF_ROLES.map((r) => (
                   <button
@@ -197,7 +197,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
  : "border-white/[.1] bg-[#161719] hover:border-white/[.14]"
  }`}
                   >
-                    <span className={`mt-0.5 rounded-[2px] px-2 py-1 text-[9px] font-semibold ${ROLE_META[r].badge}`}>
+                    <span className={`mt-0.5 rounded-[2px] px-2 py-1 text-[10px] font-semibold ${ROLE_META[r].badge}`}>
                       {ROLE_META[r].label.toUpperCase()}
                     </span>
                     <span className="text-[11px] leading-4 text-slate-400">{ROLE_META[r].tagline}</span>
@@ -224,7 +224,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
         <section className="h-fit rounded-[2px] border border-white/[.1] bg-[#161719] p-6">
           <div className="flex items-center gap-2 text-[#a3ff12]">
             <ShieldCheck />
-            <p className="text-[10px] font-semibold tracking-[.14em]">PERMISSION GUIDE</p>
+            <p className="text-[11px] font-semibold tracking-[.14em]">PERMISSION GUIDE</p>
           </div>
           <h2 className="mt-3 text-xl font-semibold text-[#f1f5f9]">Kaun kya kar sakta hai</h2>
           <p className="mt-2 text-xs leading-5 text-slate-400">
@@ -233,7 +233,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
             {STAFF_ROLES.map((r) => (
               <article key={r} className="rounded-[2px] border border-white/[.1] bg-[#1c1c1e] p-4">
-                <span className={`inline-flex rounded-[2px] px-2 py-1 text-[9px] font-semibold ${ROLE_META[r].badge}`}>
+                <span className={`inline-flex rounded-[2px] px-2 py-1 text-[10px] font-semibold ${ROLE_META[r].badge}`}>
                   {ROLE_META[r].label.toUpperCase()}
                 </span>
                 <ul className="mt-3 space-y-1.5">
@@ -261,12 +261,12 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
             <Users className="text-[#a3ff12]" /> Team members
           </h2>
           <div className="flex items-center gap-2">
-            <span className="rounded bg-[#1c1c1e] px-2 py-1 text-[10px] font-bold text-slate-400">
+            <span className="rounded bg-[#1c1c1e] px-2 py-1 text-[11px] font-bold text-slate-400">
               {members.length} MEMBERS
             </span>
             <button
               onClick={load}
-              className="inline-flex items-center gap-1 rounded border border-white/[.1] px-3 py-2 text-[10px] font-semibold text-slate-400 transition hover:text-[#f1f5f9]"
+              className="inline-flex items-center gap-1 rounded border border-white/[.1] px-3 py-2 text-[11px] font-semibold text-slate-400 transition hover:text-[#f1f5f9]"
             >
               <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
             </button>
@@ -294,8 +294,8 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
             <div className="min-w-0 grow">
               <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#f1f5f9]">
                 Site Owner
-                <span className={`rounded-[2px] px-2 py-0.5 text-[9px] font-semibold ${ROLE_META.owner.badge}`}>OWNER</span>
-                <span className="rounded-[2px] bg-emerald-500/10 px-2 py-0.5 text-[9px] font-semibold text-emerald-400">ALWAYS ACTIVE</span>
+                <span className={`rounded-[2px] px-2 py-0.5 text-[10px] font-semibold ${ROLE_META.owner.badge}`}>OWNER</span>
+                <span className="rounded-[2px] bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">ALWAYS ACTIVE</span>
               </p>
               <p className="mt-1 flex items-center gap-1.5 truncate text-xs text-slate-400">
                 <Mail className="shrink-0 text-[#a3ff12]" /> {ownerEmail}{" "}
@@ -320,7 +320,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                 <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#f1f5f9]">
                   {m.name || m.email.split("@")[0]}
                   <span
-                    className={`rounded-[2px] px-2 py-0.5 text-[9px] font-semibold ${
+                    className={`rounded-[2px] px-2 py-0.5 text-[10px] font-semibold ${
  m.isActive ? "bg-emerald-500/10 text-emerald-400" : "bg-red-500/10 text-red-400"
  }`}
                   >
@@ -342,7 +342,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                   value={isStaffRole(m.role) ? m.role : "moderator"}
                   disabled={busyId === m.id}
                   onChange={(e) => patch(m.id, { role: e.target.value }, `Role updated to ${roleLabel(e.target.value)}.`)}
-                  className={`h-9 cursor-pointer rounded-[2px] border-0 px-2 text-[10px] font-semibold ${ROLE_META[m.role]?.badge ?? ROLE_META.customer.badge} disabled:opacity-50`}
+                  className={`h-9 cursor-pointer rounded-[2px] border-0 px-2 text-[11px] font-semibold ${ROLE_META[m.role]?.badge ?? ROLE_META.customer.badge} disabled:opacity-50`}
                   title="Change role"
                 >
                   {STAFF_ROLES.map((r) => (
@@ -360,7 +360,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                       m.isActive ? "Member suspended — access turant band." : "Member re-activated.",
                     )
                   }
-                  className={`inline-flex items-center gap-1 rounded border px-2.5 py-2 text-[9px] font-semibold transition disabled:opacity-50 ${
+                  className={`inline-flex items-center gap-1 rounded border px-2.5 py-2 text-[10px] font-semibold transition disabled:opacity-50 ${
  m.isActive
  ? "border-amber-500/30 text-amber-400 hover:bg-amber-500/10"
  : "border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10"
@@ -371,7 +371,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                 <button
                   disabled={busyId === m.id}
                   onClick={() => remove(m)}
-                  className="inline-flex items-center gap-1 rounded border border-red-500/30 px-2.5 py-2 text-[9px] font-semibold text-red-400 transition hover:bg-red-500/10 disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded border border-red-500/30 px-2.5 py-2 text-[10px] font-semibold text-red-400 transition hover:bg-red-500/10 disabled:opacity-50"
                 >
                   <Trash2 /> REMOVE
                 </button>

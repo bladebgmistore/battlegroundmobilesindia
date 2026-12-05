@@ -176,7 +176,7 @@ export function NotificationBell() {
       >
         <Bell />
         {unreadCount > 0 && (
-          <span className="absolute -right-1.5 -top-1.5 grid min-w-[17px] h-[17px] place-items-center rounded-[2px] bg-[#ff5b5b] px-1 text-[9px] font-semibold text-white shadow-sm">
+          <span className="absolute -right-1.5 -top-1.5 grid min-w-[17px] h-[17px] place-items-center rounded-[2px] bg-[#ff5b5b] px-1 text-[10px] font-semibold text-white shadow-sm">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         )}
@@ -187,11 +187,11 @@ export function NotificationBell() {
           <div className="flex items-center justify-between border-b border-[#161719] px-4 py-3">
             <p className="text-sm font-semibold text-[#f2f2ef]">Notifications</p>
             {unreadCount > 0 ? (
-              <button type="button" onClick={() => void markAllRead()} className="inline-flex items-center gap-1 text-[10px] font-semibold tracking-[.08em] text-[#a3ff12] hover:underline">
+              <button type="button" onClick={() => void markAllRead()} className="inline-flex items-center gap-1 text-[11px] font-semibold tracking-[.08em] text-[#a3ff12] hover:underline">
                 <CircleCheck /> MARK ALL AS READ
               </button>
             ) : (
-              <span className="text-[10px] font-bold text-slate-500">ALL CAUGHT UP</span>
+              <span className="text-[11px] font-bold text-slate-500">ALL CAUGHT UP</span>
             )}
           </div>
 
@@ -202,7 +202,7 @@ export function NotificationBell() {
               <div className="p-8 text-center">
                 <Bell className="mx-auto text-2xl text-[#e2e8f0]" />
                 <p className="mt-2 text-xs font-bold text-slate-400">No notifications yet</p>
-                <p className="mt-1 text-[10px] text-slate-500">Order updates, support replies and announcements appear here.</p>
+                <p className="mt-1 text-[11px] text-slate-500">Order updates, support replies and announcements appear here.</p>
               </div>
             ) : (
               notifications.map((n) => {
@@ -217,9 +217,9 @@ export function NotificationBell() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className={`rounded px-1.5 py-0.5 text-[8px] font-semibold tracking-[.1em] ${chip}`}>{label}</span>
+                        <span className={`rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-[.1em] ${chip}`}>{label}</span>
                         {!n.isRead && <span className="h-1.5 w-1.5 rounded-[2px] bg-[#ff5b5b]" aria-label="unread" />}
-                        <span className="ml-auto text-[9px] font-bold text-slate-500">{timeAgo(n.createdAt)}</span>
+                        <span className="ml-auto text-[10px] font-bold text-slate-500">{timeAgo(n.createdAt)}</span>
                       </div>
                       <p className="mt-1 text-xs font-semibold text-[#f2f2ef]">{n.title}</p>
                       {n.body && <p className="mt-0.5 line-clamp-2 text-[11px] leading-4 text-slate-400">{n.body}</p>}
@@ -236,10 +236,10 @@ export function NotificationBell() {
           </div>
 
           <div className="flex items-center justify-between border-t border-[#161719] px-4 py-2.5">
-            <span className="text-[10px] font-bold text-slate-500">
+            <span className="text-[11px] font-bold text-slate-500">
               {unreadCount > 0 ? `${unreadCount} unread` : "Inbox zero ✨"}
             </span>
-            <Link href="/account" onClick={() => setOpen(false)} className="inline-flex items-center gap-1 text-[10px] font-semibold tracking-[.08em] text-[#a3ff12] hover:underline">
+            <Link href="/account" onClick={() => setOpen(false)} className="inline-flex items-center gap-1 text-[11px] font-semibold tracking-[.08em] text-[#a3ff12] hover:underline">
               <Check /> MY ORDERS
             </Link>
           </div>

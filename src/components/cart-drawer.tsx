@@ -80,7 +80,7 @@ export function CartDrawer() {
                   <ShoppingBag />
                 </span>
                 <div>
-                  <p className="text-[10px] font-bold tracking-[.18em] text-[#a3ff12]">YOUR CART</p>
+                  <p className="text-[11px] font-bold tracking-[.18em] text-[#a3ff12]">YOUR CART</p>
                   <p className="text-sm font-semibold tracking-[-.02em] text-[#f2f2ef]">
                     {count === 0 ? "No items yet" : `${count} item${count === 1 ? "" : "s"}`}
                   </p>
@@ -110,10 +110,10 @@ export function CartDrawer() {
                     Browse the live catalog and tap <span className="font-bold">ADD TO CART</span> on any listing.
                   </p>
                   <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-                    <button type="button" onClick={closeCart} className="btn-primary !py-3 !px-5 text-[10px]">
+                    <button type="button" onClick={closeCart} className="btn-primary !py-3 !px-5 text-[11px]">
                       CONTINUE SHOPPING
                     </button>
-                    <Link href="/accounts" onClick={closeCart} className="btn-outline !py-3 !px-5 text-[10px]">
+                    <Link href="/accounts" onClick={closeCart} className="btn-outline !py-3 !px-5 text-[11px]">
                       BROWSE ACCOUNTS
                     </Link>
                   </div>
@@ -150,7 +150,7 @@ export function CartDrawer() {
                         </div>
 
                         {item.categorySlug ? (
-                          <p className="mt-1 text-[9px] font-bold tracking-[.14em] text-[#a3ff12]">
+                          <p className="mt-1 text-[10px] font-bold tracking-[.14em] text-[#a3ff12]">
                             {item.categorySlug.replace(/-/g, " ").toUpperCase()}
                           </p>
                         ) : null}
@@ -180,7 +180,7 @@ export function CartDrawer() {
                           <div className="text-right">
                             <p className="text-sm font-semibold text-[#f2f2ef]">{formatINR(item.price * item.quantity)}</p>
                             {item.quantity > 1 ? (
-                              <p className="text-[10px] font-semibold text-slate-500">{formatINR(item.price)} each</p>
+                              <p className="text-[11px] font-semibold text-slate-500">{formatINR(item.price)} each</p>
                             ) : null}
                           </div>
                         </div>
@@ -212,7 +212,7 @@ export function CartDrawer() {
                 </div>
 
                 {requiresUid ? (
-                  <p className="mt-3 rounded-[2px] border border-white/[.1] bg-[#1c1c1e] px-3 py-2 text-[10px] font-bold leading-4 tracking-wide text-[#a3ff12]">
+                  <p className="mt-3 rounded-[2px] border border-white/[.1] bg-[#1c1c1e] px-3 py-2 text-[11px] font-bold leading-4 tracking-wide text-[#a3ff12]">
                     A BGMI PLAYER UID IS REQUIRED FOR ONE OR MORE ITEMS — YOU’LL ADD IT AT CHECKOUT.
                   </p>
                 ) : null}
@@ -224,19 +224,19 @@ export function CartDrawer() {
                   <button
                     type="button"
                     onClick={closeCart}
-                    className="text-[10px] font-bold tracking-[.12em] text-slate-400 transition hover:text-[#f2f2ef]"
+                    className="text-[11px] font-bold tracking-[.12em] text-slate-400 transition hover:text-[#f2f2ef]"
                   >
                     CONTINUE SHOPPING
                   </button>
                   <button
                     type="button"
                     onClick={clear}
-                    className="text-[10px] font-bold tracking-[.12em] text-[#f87171] transition hover:text-[#8f2020]"
+                    className="text-[11px] font-bold tracking-[.12em] text-[#f87171] transition hover:text-[#8f2020]"
                   >
                     CLEAR CART
                   </button>
                 </div>
-                <p className="mt-3 flex items-center justify-center gap-1.5 text-[10px] font-medium tracking-wide text-slate-500">
+                <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] font-medium tracking-wide text-slate-500">
                   <Lock /> Coupons can still be applied on the checkout page.
                 </p>
               </footer>

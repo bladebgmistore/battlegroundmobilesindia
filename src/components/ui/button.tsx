@@ -29,7 +29,7 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-4 text-[10px]",
+  sm: "h-9 px-4 text-[11px]",
   md: "h-12 px-6",
   lg: "h-14 px-8 text-[12px]",
 };

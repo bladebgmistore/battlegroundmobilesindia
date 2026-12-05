@@ -42,7 +42,7 @@ export function PriceTag({
     </s>
   );
   const badge = showBadge ? (
-    <span className="rounded bg-[#34d399]/12 px-1.5 py-0.5 text-[8px] font-semibold tracking-[.08em] text-[#3ddc97]">
+    <span className="rounded bg-[#34d399]/12 px-1.5 py-0.5 text-[10px] font-semibold tracking-[.08em] text-[#3ddc97]">
       {DISCOUNT_PERCENT}% OFF
     </span>
   ) : null;

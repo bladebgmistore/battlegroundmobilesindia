@@ -57,7 +57,7 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
       <div className="rounded-[2px] border border-white/[.1] bg-[#161719] p-6">
         <div className="flex items-center gap-2 text-[#a3ff12]">
           <ShieldCheck />
-          <p className="text-[10px] font-semibold tracking-[.14em]">ACCESS CONTROL</p>
+          <p className="text-[11px] font-semibold tracking-[.14em]">ACCESS CONTROL</p>
         </div>
         <h2 className="mt-3 text-xl font-semibold text-[#f1f5f9]">Google Sign-In only</h2>
         <p className="mt-2 max-w-2xl text-xs leading-5 text-slate-400">
@@ -76,7 +76,7 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
           <h2 className="flex items-center gap-2 font-semibold text-[#f1f5f9]">
             <Users className="text-[#a3ff12]" /> Signed-in users
           </h2>
-          <button onClick={load} className="inline-flex items-center gap-1 rounded border border-white/[.1] px-3 py-2 text-[10px] font-semibold text-slate-400">
+          <button onClick={load} className="inline-flex items-center gap-1 rounded border border-white/[.1] px-3 py-2 text-[11px] font-semibold text-slate-400">
             <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
           </button>
         </div>
@@ -86,7 +86,7 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="bg-[#1c1c1e] text-[10px] font-semibold text-slate-400">
+              <thead className="bg-[#1c1c1e] text-[11px] font-semibold text-slate-400">
                 <tr>
                   <th className="px-4 py-3">User</th>
                   <th className="px-4 py-3">Email</th>
@@ -112,7 +112,7 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
                     <td className="px-4 py-3 text-xs text-[#cbd5e1]">{user.email}</td>
                     <td className="px-4 py-3">
                       <span
-                        className={`rounded px-2 py-1 text-[10px] font-semibold ${
+                        className={`rounded px-2 py-1 text-[11px] font-semibold ${
  ROLE_META[user.role]?.badge ?? "bg-[#1c1c1e] text-slate-400"
  }`}
                       >

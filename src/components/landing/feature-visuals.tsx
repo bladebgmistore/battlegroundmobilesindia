@@ -135,7 +135,7 @@ export function PipelineVisual() {
               viewport={{ once: true }}
               transition={{ delay: 0.2, type: "spring" }}
             />
-            <span className="text-primary font-mono text-[10px]">Order pipeline</span>
+            <span className="text-primary font-mono text-[11px]">Order pipeline</span>
           </div>
 
           <div className="relative mt-2 h-px w-full bg-white/5">
@@ -243,7 +243,7 @@ export function StatusGridVisual() {
               animate={{ opacity: [1, 0.3, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
             />
-            <span className="font-mono text-[9px] text-white/40">Sys.Ready</span>
+            <span className="font-mono text-[10px] text-white/40">Sys.Ready</span>
           </div>
 
           <div className="grid grid-cols-4 gap-1.5">

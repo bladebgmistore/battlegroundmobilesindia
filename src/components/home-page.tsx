@@ -62,7 +62,7 @@ export function UcBuyButton({ item }: { item: BuyableItem }) {
   return (
     <button onClick={buy} className="btn-gold group">
       Checkout
-      <ArrowRight className="text-[10px] transition-transform group-hover:translate-x-0.5" />
+      <ArrowRight className="text-[11px] transition-transform group-hover:translate-x-0.5" />
     </button>
   );
 }
@@ -119,11 +119,11 @@ function ProductTile({ item, category }: { item: Product; category: Category }) 
 
         {/* index + badge data strip */}
         <div className="absolute inset-x-0 top-0 flex items-start justify-between p-3">
-          <span className="border border-white/15 bg-[#0c0c0c]/80 px-1.5 py-0.5 font-mono text-[8px] font-bold tracking-[.14em] text-[#8f918a] backdrop-blur">
+          <span className="border border-white/15 bg-[#0c0c0c]/80 px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-[.14em] text-[#8f918a] backdrop-blur">
             {categoryLabel(category).slice(0, 3).toUpperCase()} · {item.id.slice(0, 4).toUpperCase()}
           </span>
           {item.badge && (
-            <span className="bg-[#ffc93c] px-1.5 py-0.5 font-mono text-[8px] font-bold text-[#2a1d02]">
+            <span className="bg-[#ffc93c] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#2a1d02]">
               {item.badge}
             </span>
           )}
@@ -143,7 +143,7 @@ function ProductTile({ item, category }: { item: Product; category: Category }) 
         <div className="mt-3 space-y-1.5">
           {item.features.slice(0, 3).map((feature) => (
             <div key={feature} className="flex items-start gap-1.5 text-[11px] leading-4 text-[#8f918a]">
-              <Check className="mt-0.5 shrink-0 text-[10px] text-[#a3ff12]" />
+              <Check className="mt-0.5 shrink-0 text-[11px] text-[#a3ff12]" />
               <span className="line-clamp-1">{feature}</span>
             </div>
           ))}
@@ -182,7 +182,7 @@ function CategoryBlock({ category, products, index }: { category: Category; prod
           action={
             <Link
               href={categoryHref(category.slug)}
-              className="group inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[10px] font-bold text-[#c3c4bf] transition-colors hover:border-[#a3ff12] hover:text-[#a3ff12]"
+              className="group inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[11px] font-bold text-[#c3c4bf] transition-colors hover:border-[#a3ff12] hover:text-[#a3ff12]"
             >
               View all
               <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -199,7 +199,7 @@ function CategoryBlock({ category, products, index }: { category: Category; prod
             ))
           ) : (
             <div className="sm:col-span-2 lg:col-span-3 xl:col-span-4 border border-dashed border-white/12 px-6 py-14 text-center">
-              <p className="font-mono text-[10px] font-bold text-[#c3c4bf]">
+              <p className="font-mono text-[11px] font-bold text-[#c3c4bf]">
                 Shelf empty
               </p>
               <p className="mt-2 text-[12px] text-[#5f625d]">
@@ -402,7 +402,7 @@ export default function HomePage() {
                 variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.8 } } }}
                 className="mt-12 flex flex-col items-start gap-3"
               >
-                <div className="flex items-center gap-3 font-mono text-[10.5px] text-white/35">
+                <div className="flex items-center gap-3 font-mono text-[11px] text-white/35">
                   <span className="h-px w-6 bg-white/12" />
                   Trusted by the BGMI community
                 </div>
@@ -410,7 +410,7 @@ export default function HomePage() {
                   {["12K+ players", "8.6K+ orders", "Guided handover"].map((stat) => (
                     <span
                       key={stat}
-                      className="border border-white/[.07] bg-white/[.02] px-3.5 py-1.5 font-mono text-[10px] font-bold text-white/55"
+                      className="border border-white/[.07] bg-white/[.02] px-3.5 py-1.5 font-mono text-[11px] font-bold text-white/55"
                     >
                       {stat}
                     </span>
@@ -425,10 +425,10 @@ export default function HomePage() {
                 <span className="wm-corner-bl" />
                 <span className="wm-corner-br" />
                 <div className="flex items-center justify-between border-b border-white/[.08] px-4 py-2.5">
-                  <span className="font-mono text-[10px] font-medium text-[#8f918a]">
+                  <span className="font-mono text-[11px] font-medium text-[#8f918a]">
                     intake · live
                   </span>
-                  <span className="font-mono text-[10px] font-medium text-[#a3ff12]">
+                  <span className="font-mono text-[11px] font-medium text-[#a3ff12]">
                     {totalListings.toString().padStart(3, "0")} held
                   </span>
                 </div>
@@ -444,8 +444,8 @@ export default function HomePage() {
                     ["record", "kept"],
                   ].map(([k, v]) => (
                     <div key={k} className="px-3 py-3">
-                      <p className="font-mono text-[9px] text-[#5f625d]">{k}</p>
-                      <p className="mt-0.5 font-mono text-[10.5px] font-medium text-[#c3c4bf]">{v}</p>
+                      <p className="font-mono text-[10px] text-[#5f625d]">{k}</p>
+                      <p className="mt-0.5 font-mono text-[11px] font-medium text-[#c3c4bf]">{v}</p>
                     </div>
                   ))}
                 </div>
@@ -492,8 +492,8 @@ export default function HomePage() {
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0c0c0c] via-transparent to-transparent" />
                       </div>
                       <div className="border-t border-white/10 px-2.5 py-2">
-                        <p className="line-clamp-1 text-[10.5px] font-semibold text-[#f2f2ef]">{item.title}</p>
-                        <p className="mt-0.5 font-mono text-[9px] text-[#a3ff12]">
+                        <p className="line-clamp-1 text-[11px] font-semibold text-[#f2f2ef]">{item.title}</p>
+                        <p className="mt-0.5 font-mono text-[10px] text-[#a3ff12]">
                           {formatINR(item.price)}
                         </p>
                       </div>
@@ -518,7 +518,7 @@ export default function HomePage() {
                   "Verified Proofs",
                 ].map((text) => (
                   <span key={text} className="flex items-center">
-                    <span className="px-6 font-mono text-[10px] font-bold text-[#8f918a]">
+                    <span className="px-6 font-mono text-[11px] font-bold text-[#8f918a]">
                       {text}
                     </span>
                     <Zap className="text-[11px] text-[#a3ff12]" />
@@ -568,7 +568,7 @@ export default function HomePage() {
                       <span className="absolute inset-0 bg-gradient-to-t from-[#0c0c0c] via-[#0c0c0c]/70 to-transparent" />
 
                       <span className="relative flex items-center justify-between">
-                        <span className="font-mono text-[8px] font-bold text-[#a3ff12]">
+                        <span className="font-mono text-[10px] font-bold text-[#a3ff12]">
                           {String(count).padStart(2, "0")} {count === 1 ? "Listing" : "Listings"}
                         </span>
                         <ArrowUpRight className="text-[13px] text-[#8f918a] transition-[color,background-color,border-color,opacity,transform] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#a3ff12]" />
@@ -593,7 +593,7 @@ export default function HomePage() {
             <div className="border border-white/[.1] bg-[#161719] px-6 py-10">
               <div className="flex items-center gap-3">
                 <span className="spinner" />
-                <p className="font-mono text-[10px] font-bold text-[#c3c4bf]">
+                <p className="font-mono text-[11px] font-bold text-[#c3c4bf]">
                   Loading live catalog…
                 </p>
               </div>
@@ -609,7 +609,7 @@ export default function HomePage() {
         {storeLoaded && error && (
           <section className="mx-auto max-w-[1400px] px-4 pb-14 sm:px-6 lg:px-10">
             <div className="border border-[#ff5b5b]/30 bg-[#ff5b5b]/[.04] p-6">
-              <p className="text-[10px] font-semibold text-[#ff5b5b]">
+              <p className="text-[11px] font-semibold text-[#ff5b5b]">
                 Catalog Offline
               </p>
               <p className="mt-2 text-[13px] leading-6 text-[#c3c4bf]">
@@ -626,7 +626,7 @@ export default function HomePage() {
         {storeLoaded && !error && categories.length === 0 && (
           <section className="mx-auto max-w-[1400px] px-4 pb-14 sm:px-6 lg:px-10">
             <div className="border border-dashed border-white/15 px-6 py-12 text-center">
-              <p className="font-mono text-[10px] font-bold text-[#c3c4bf]">
+              <p className="font-mono text-[11px] font-bold text-[#c3c4bf]">
                 No live catalog data
               </p>
               <p className="mt-2 text-[12px] text-[#5f625d]">
@@ -657,7 +657,7 @@ export default function HomePage() {
                 action={
                   <Link
                     href="/uc-purchase"
-                    className="group inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[10px] font-bold text-[#c3c4bf] transition-colors hover:border-[#ffc93c] hover:text-[#ffc93c]"
+                    className="group inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[11px] font-bold text-[#c3c4bf] transition-colors hover:border-[#ffc93c] hover:text-[#ffc93c]"
                   >
                     Full UC store
                     <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -684,22 +684,22 @@ export default function HomePage() {
                           <span className="font-mono text-[11px] font-bold text-[#ffc93c]">
                             {["60", "325", "660", "1800"][row]} UC
                           </span>
-                          <span className="font-mono text-[9px] text-white/30">bundle</span>
+                          <span className="font-mono text-[10px] text-white/30">bundle</span>
                         </div>
                       ))}
-                      <div className="mt-2 flex items-center justify-center gap-2 font-mono text-[9px] text-white/30">
+                      <div className="mt-2 flex items-center justify-center gap-2 font-mono text-[10px] text-white/30">
                         <span className="h-1 w-1 bg-[#ffc93c]" /> verified delivery
                       </div>
                     </div>
 
                     <div className="relative flex items-end justify-between border-t border-[#ffc93c]/20 bg-[#0c0c0c]/70 px-4 py-3 backdrop-blur">
                       <div>
-                        <p className="font-mono text-[8px] text-[#5f625d]">Currency</p>
+                        <p className="font-mono text-[10px] text-[#5f625d]">Currency</p>
                         <p className="mt-0.5 font-mono text-[13px] font-bold text-[#ffc93c]">
                           Unknown Cash
                         </p>
                       </div>
-                      <p className="font-mono text-[9px] text-[#8f918a]">
+                      <p className="font-mono text-[10px] text-[#8f918a]">
                         {ucList.length} Bundles
                       </p>
                     </div>
@@ -714,13 +714,13 @@ export default function HomePage() {
                         <div className="flex items-start justify-between gap-2">
                           <p className="font-display text-[22px] font-semibold leading-none tracking-[-.03em] text-[#f2f2ef]">
                             {pack.ucAmount.toLocaleString("en-IN")}
-                            <span className="ml-1 font-mono text-[10px] font-bold tracking-[.1em] text-[#ffc93c]">
+                            <span className="ml-1 font-mono text-[11px] font-bold tracking-[.1em] text-[#ffc93c]">
                               UC
                             </span>
                           </p>
                           <FaBolt className="shrink-0 text-[13px] text-[#ffc93c]/60" />
                         </div>
-                        <p className="mt-1 font-mono text-[8px] text-[#5f625d]">
+                        <p className="mt-1 font-mono text-[10px] text-[#5f625d]">
                           {pack.bonusLabel ?? "UC Bundle"}
                         </p>
                         <div className="mt-3 flex items-end justify-between gap-2 border-t border-white/[.09] pt-3">
@@ -752,7 +752,7 @@ export default function HomePage() {
                   ))}
                   {ucList.length === 0 && (
                     <div className="sm:col-span-2 border border-dashed border-white/12 px-6 py-12 text-center">
-                      <p className="font-mono text-[10px] font-bold text-[#c3c4bf]">
+                      <p className="font-mono text-[11px] font-bold text-[#c3c4bf]">
                         No bundles live
                       </p>
                       <p className="mt-2 text-[12px] text-[#5f625d]">Add active UC packages in admin to show them here.</p>
@@ -800,7 +800,7 @@ export default function HomePage() {
                 </p>
                 <Link
                   href="/contact"
-                  className="group mt-6 inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[10px] font-bold text-[#c3c4bf] transition-colors hover:border-[#a3ff12] hover:text-[#a3ff12]"
+                  className="group mt-6 inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[11px] font-bold text-[#c3c4bf] transition-colors hover:border-[#a3ff12] hover:text-[#a3ff12]"
                 >
                   Still stuck? Talk to us
                   <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -819,7 +819,7 @@ export default function HomePage() {
                           className="group flex w-full items-start justify-between gap-5 py-4 text-left"
                         >
                           <span className="flex items-start gap-3.5">
-                            <span className="mt-0.5 shrink-0 font-mono text-[9px] font-bold tracking-[.1em] text-[#5f625d]">
+                            <span className="mt-0.5 shrink-0 font-mono text-[10px] font-bold tracking-[.1em] text-[#5f625d]">
                               {String(index + 1).padStart(2, "0")}
                             </span>
                             <span className={`text-[13.5px] font-semibold leading-6 transition-colors ${open ? "text-[#a3ff12]" : "text-[#f2f2ef] group-hover:text-[#a3ff12]"}`}>

@@ -199,7 +199,7 @@ export function SupportChat({
               <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                 <div className={`max-w-[78%] rounded-[2px] px-4 py-3 text-sm shadow-sm ${mine ? "rounded-br-sm bg-[#a3ff12] text-white" : "rounded-bl-sm border border-white/[.1] bg-[#161719] text-[#f2f2ef]"}`}>
                   {!mine && m.senderName && (
-                    <p className="mb-1 text-[9px] font-semibold tracking-[.12em] text-[#a3ff12]">{m.senderName}</p>
+                    <p className="mb-1 text-[10px] font-semibold tracking-[.12em] text-[#a3ff12]">{m.senderName}</p>
                   )}
                   {m.attachment && (
                     <div className="mb-2">
@@ -214,7 +214,7 @@ export function SupportChat({
                     </div>
                   )}
                   {m.message && <p className="whitespace-pre-wrap leading-6">{m.message}</p>}
-                  <p className={`mt-1.5 flex items-center justify-end text-[9px] font-bold ${mine ? "text-white/60" : "text-slate-500"}`}>
+                  <p className={`mt-1.5 flex items-center justify-end text-[10px] font-bold ${mine ? "text-white/60" : "text-slate-500"}`}>
                     {new Date(m.createdAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
                     {viewer === "admin" && !mine && <SeenTicks seen={m.isRead} />}
                   </p>
@@ -237,9 +237,9 @@ export function SupportChat({
             )}
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-bold text-[#f2f2ef]">{attachment.name}</p>
-              <p className="text-[10px] text-slate-500">{formatBytes(attachment.size)}</p>
+              <p className="text-[11px] text-slate-500">{formatBytes(attachment.size)}</p>
             </div>
-            <button type="button" onClick={() => setAttachment(null)} className="text-[10px] font-semibold text-red-400 hover:underline">REMOVE</button>
+            <button type="button" onClick={() => setAttachment(null)} className="text-[11px] font-semibold text-red-400 hover:underline">REMOVE</button>
           </div>
         )}
         {error && <p className="mb-2 rounded-[2px] bg-red-500/10 px-3 py-2 text-[11px] font-bold text-red-400">{error}</p>}

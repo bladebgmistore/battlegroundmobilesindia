@@ -48,7 +48,7 @@ export function AddToCartButton({
   const skins: Record<string, string> = {
     outline: "btn-outline",
     primary: "btn-primary",
-    ghost: "inline-flex items-center justify-center gap-2 rounded-[2px] border border-white/[.1] bg-[#161719] font-bold text-[#a3ff12]",
+    ghost: "inline-flex items-center justify-center gap-2 rounded-2xl bg-white/[.04] backdrop-blur-xl font-bold text-[#ffb84d]",
   };
 
   return (
@@ -62,7 +62,7 @@ export function AddToCartButton({
       }}
       aria-label={added ? `${item.title} added to cart` : `Add ${item.title} to cart`}
       className={`${skins[variant]} group inline-flex items-center justify-center gap-2 font-semibold transition ${base} ${
- added ? "!border-[#0e9f6e] !bg-[#0c231b] !text-[#3ddc97]" : ""
+ added ? "!border-[#5fe0b0] !bg-[#0b2f2b] !text-[#5fe0b0]" : ""
  } ${className}`}
     >
       <AnimatePresence initial={false} mode="wait">

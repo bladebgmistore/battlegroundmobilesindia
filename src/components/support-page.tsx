@@ -122,60 +122,60 @@ export default function SupportPage() {
       <main className="mx-auto flex min-h-[70vh] w-full max-w-[1400px] flex-col px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
         <Link
           href="/account"
-          className="inline-flex w-fit items-center gap-2 text-[11px] font-semibold text-[#5f625d] transition-colors hover:text-[#f2f2ef]"
+          className="inline-flex w-fit items-center gap-2 text-[11px] font-semibold text-[#7e8aa0] transition-colors hover:text-[#f2f5fa]"
         >
           <ArrowLeft /> Back to my orders
         </Link>
 
         {loading ? (
           <div className="grid flex-1 place-items-center py-24">
-            <div className="flex items-center gap-2.5 border border-white/[.1] bg-[#161719] px-4 py-3">
-              <RefreshCw className="animate-spin text-[#a3ff12]" />
-              <span className="text-[11px] font-semibold text-[#8f918a]">
+            <div className="flex items-center gap-2.5 bg-white/[.04] backdrop-blur-xl px-4 py-3">
+              <RefreshCw className="animate-spin text-[#ffb84d]" />
+              <span className="text-[11px] font-semibold text-[#9aa6bc]">
                 Opening your support ticket…
               </span>
             </div>
           </div>
         ) : error ? (
           <div className="mt-8 border border-dashed border-white/15 px-6 py-14 text-center">
-            <p className="font-mono text-[11px] font-bold text-[#ff5b5b]">Ticket unavailable</p>
-            <p className="mx-auto mt-3 max-w-md text-[13px] leading-6 text-[#8f918a]">{error}</p>
+            <p className="font-mono text-[12px] font-medium text-[#ff7b7b]">Ticket unavailable</p>
+            <p className="mx-auto mt-3 max-w-md text-[13px] leading-6 text-[#9aa6bc]">{error}</p>
             <Link href="/account" className="btn-primary mt-6">
               Go to my orders
             </Link>
           </div>
         ) : ticket ? (
-          <section className="mt-6 flex min-h-[60vh] flex-col overflow-hidden border border-white/[.1] bg-[#161719]">
+          <section className="mt-6 flex min-h-[60vh] flex-col overflow-hidden bg-white/[.04] backdrop-blur-xl">
             {/* ticket header */}
             <header className="border-b border-white/[.09]">
               <div className="flex flex-wrap items-start justify-between gap-3 px-4 py-3.5 sm:px-5">
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold text-[#a3ff12]">
+                  <p className="text-[11px] font-semibold text-[#ffb84d]">
                     Support Ticket · {ticket.orderCode}
                   </p>
-                  <h1 className="mt-1.5 flex items-center gap-2 font-sans text-[17px] font-bold leading-[1.15] tracking-[-.026em] text-[#f2f2ef]">
-                    <Package className="shrink-0 text-[14px] text-[#8f918a]" />
+                  <h1 className="mt-1.5 flex items-center gap-2 font-sans text-[17px] font-bold leading-[1.15] tracking-[-.026em] text-[#f2f5fa]">
+                    <Package className="shrink-0 text-[14px] text-[#9aa6bc]" />
                     <span className="line-clamp-1">{order?.productName ?? ticket.productName}</span>
                   </h1>
                 </div>
-                <span className={`inline-block h-fit border px-2.5 py-1 font-mono text-[10px] font-bold ${st.className}`}>
+                <span className={`inline-block h-fit border px-2.5 py-1 font-mono text-[11px] font-medium ${st.className}`}>
                   {st.label}
                 </span>
               </div>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/[.09] px-4 py-2 sm:px-5">
-                <span className="flex items-center gap-1.5 font-mono text-[10px] text-[#5f625d]">
+                <span className="flex items-center gap-1.5 font-mono text-[10px] text-[#7e8aa0]">
                   <Clock className="text-[11px]" />
                   {new Date(ticket.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                 </span>
                 {order && (
-                  <span className="font-mono text-[10px] text-[#5f625d]">
-                    Amount <b className="text-[#f2f2ef]">{formatINR(order.amount)}</b>
+                  <span className="font-mono text-[10px] text-[#7e8aa0]">
+                    Amount <b className="text-[#f2f5fa]">{formatINR(order.amount)}</b>
                   </span>
                 )}
               </div>
 
-              <p className="border-t border-white/[.09] px-4 py-2.5 text-[11px] leading-5 text-[#8f918a] sm:px-5">
+              <p className="border-t border-white/[.09] px-4 py-2.5 text-[11px] leading-5 text-[#9aa6bc] sm:px-5">
                 Chat directly with the store team about this order. Attach payment proofs or error
                 screenshots if needed.
               </p>

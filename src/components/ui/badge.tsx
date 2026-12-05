@@ -6,11 +6,11 @@ import type { ReactNode } from "react";
 type Tone = "lime" | "gold" | "success" | "danger" | "neutral";
 
 const tones: Record<Tone, string> = {
-  lime: "border-[#a3ff12]/38 bg-[#a3ff12]/[.1] text-[#a3ff12]",
-  gold: "border-[#ffc93c]/35 bg-[#ffc93c]/[.1] text-[#ffc93c]",
-  success: "border-[#3ddc97]/32 bg-[#3ddc97]/[.1] text-[#3ddc97]",
-  danger: "border-[#ff5b5b]/35 bg-[#ff5b5b]/[.1] text-[#ff5b5b]",
-  neutral: "border-white/15 bg-white/[.05] text-[#c3c4bf]",
+  lime: "border-[#ffb84d]/38 bg-[#ffb84d]/[.1] text-[#ffb84d]",
+  gold: "border-[#7ee3d8]/35 bg-[#7ee3d8]/[.1] text-[#7ee3d8]",
+  success: "border-[#5fe0b0]/32 bg-[#5fe0b0]/[.1] text-[#5fe0b0]",
+  danger: "border-[#ff7b7b]/35 bg-[#ff7b7b]/[.1] text-[#ff7b7b]",
+  neutral: "border-white/15 bg-white/[.05] text-[#c6cfdd]",
 };
 
 export function Badge({
@@ -26,7 +26,7 @@ export function Badge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 font-mono text-[10px] font-medium ${tones[tone]} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-2xl border px-2 py-0.5 font-mono text-[10px] font-medium ${tones[tone]} ${className}`}
     >
       {dot && <span className="h-1 w-1 bg-current animate-pulse" />}
       {children}

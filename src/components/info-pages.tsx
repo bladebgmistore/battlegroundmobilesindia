@@ -61,11 +61,10 @@ function HowContent() {
       <div className="grid gap-8 lg:grid-cols-[.6fr_1.4fr] lg:gap-12">
         <div>
           <div className="wm-eyebrow">
-            <span>{"//"}</span>
             <span className="text-white/25">SEQ</span>
             Process
           </div>
-          <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#8f918a]">
+          <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#9aa6bc]">
             Four steps from selection to delivery. No hidden stages, no offline negotiation.
           </p>
         </div>
@@ -81,18 +80,18 @@ function HowContent() {
               className="group relative grid gap-3 border-b border-white/[.09] py-6 sm:grid-cols-[auto_1fr] sm:gap-6"
             >
               <div className="flex items-start gap-3">
-                <span className="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-semibold leading-none tracking-[-.05em] text-[#a3ff12]/25 transition-colors group-hover:text-[#a3ff12]/50">
+                <span className="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-semibold leading-none tracking-[-.05em] text-[#ffb84d]/25 transition-colors group-hover:text-[#ffb84d]/50">
                   {number}
                 </span>
               </div>
               <div>
-                <p className="font-mono text-[10px] font-bold text-[#5f625d]">
+                <p className="font-mono text-[11px] font-medium text-[#7e8aa0]">
                   Step {i + 1}
                 </p>
-                <h2 className="mt-1.5 font-sans text-[17px] font-bold leading-[1.15] tracking-[-.028em] text-[#f2f2ef]">
+                <h2 className="mt-1.5 font-sans text-[17px] font-bold leading-[1.15] tracking-[-.028em] text-[#f2f5fa]">
                   {heading}
                 </h2>
-                <p className="mt-2 max-w-xl text-[12.5px] leading-6 text-[#8f918a]">{body}</p>
+                <p className="mt-2 max-w-xl text-[12.5px] leading-6 text-[#9aa6bc]">{body}</p>
               </div>
             </motion.div>
           ))}
@@ -110,11 +109,10 @@ function TermsContent() {
       <div className="grid gap-8 lg:grid-cols-[.6fr_1.4fr] lg:gap-12">
         <div>
           <div className="wm-eyebrow">
-            <span>{"//"}</span>
             <span className="text-white/25">DOC</span>
             Clauses
           </div>
-          <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#8f918a]">
+          <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#9aa6bc]">
             Five clauses covering marketplace status, listing accuracy, buyer obligations, delivery
             and conduct.
           </p>
@@ -136,12 +134,12 @@ function TermsContent() {
               transition={{ duration: 0.4, delay: i * 0.05 }}
               className="grid gap-3 border-b border-white/[.09] py-5 sm:grid-cols-[auto_1fr] sm:gap-6"
             >
-              <span className="font-mono text-[11px] font-bold text-[#a3ff12]/40">
+              <span className="font-mono text-[12px] font-medium text-[#ffb84d]/40">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div>
-                <h2 className="font-sans text-[15px] font-bold tracking-[-.024em] text-[#f2f2ef]">{h}</h2>
-                <p className="mt-1.5 text-[12.5px] leading-6 text-[#8f918a]">{b}</p>
+                <h2 className="font-sans text-[15px] font-bold tracking-[-.024em] text-[#f2f5fa]">{h}</h2>
+                <p className="mt-1.5 text-[12.5px] leading-6 text-[#9aa6bc]">{b}</p>
               </div>
             </motion.article>
           ))}
@@ -156,17 +154,17 @@ function TermsContent() {
 function RefundContent() {
   return (
     <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
-      <div className="relative overflow-hidden border border-[#ff5b5b]/25 bg-[#161719] p-6 sm:p-8">
-        <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#ff5b5b]" />
+      <div className="relative overflow-hidden border border-[#ff7b7b]/25 bg-[#141c2c] p-6 sm:p-8">
+        <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#ff7b7b]" />
         <span className="absolute inset-0 bg-[linear-gradient(115deg,rgba(255,91,91,.06),transparent_55%)]" />
         <div className="relative">
-          <p className="font-mono text-[10px] font-bold text-[#ff5b5b]">
+          <p className="font-mono text-[11px] font-medium text-[#ff7b7b]">
             Digital goods policy
           </p>
-          <h2 className="mt-3 max-w-2xl font-sans text-[clamp(1.5rem,3.4vw,2.3rem)] font-semibold leading-[1.04] tracking-[-.038em] text-[#f2f2ef]">
+          <h2 className="mt-3 max-w-2xl font-sans text-[clamp(1.5rem,3.4vw,2.3rem)] font-semibold leading-[1.04] tracking-[-.038em] text-[#f2f5fa]">
             No refund after successful delivery.
           </h2>
-          <p className="mt-3 max-w-2xl text-[13px] leading-6 text-[#8f918a]">
+          <p className="mt-3 max-w-2xl text-[13px] leading-6 text-[#9aa6bc]">
             Because products are digital and account ownership can transfer immediately, we cannot
             reverse a completed delivery. Please inspect the listing and ask support any questions
             before making payment.
@@ -179,14 +177,14 @@ function RefundContent() {
           ["Before delivery", "If a confirmed item becomes unavailable before delivery, our support team will offer an alternative option or discuss the appropriate resolution."],
           ["Record the process", "We strongly recommend a continuous screen recording during account handover. It provides useful evidence for all parties."],
         ].map(([h, b], i) => (
-          <article key={h} className="border border-white/[.1] bg-[#161719] p-5">
-            <p className="font-mono text-[10px] font-bold text-[#5f625d]">
+          <article key={h} className="bg-white/[.04] backdrop-blur-xl p-5">
+            <p className="font-mono text-[11px] font-medium text-[#7e8aa0]">
               {String(i + 1).padStart(2, "0")}
             </p>
-            <h2 className="mt-2 font-sans text-[15px] font-bold tracking-[-.024em] text-[#f2f2ef]">
+            <h2 className="mt-2 font-sans text-[15px] font-bold tracking-[-.024em] text-[#f2f5fa]">
               {h}
             </h2>
-            <p className="mt-2 text-[12.5px] leading-6 text-[#8f918a]">{b}</p>
+            <p className="mt-2 text-[12.5px] leading-6 text-[#9aa6bc]">{b}</p>
           </article>
         ))}
       </div>
@@ -201,10 +199,9 @@ function Rules() {
   const { whatsapp, whatsappEnabled } = useStoreSettings();
 
   return (
-    <div className="mt-12 border border-white/[.1] bg-[#161719]">
+    <div className="mt-12 bg-white/[.04] backdrop-blur-xl">
       <div className="border-b border-white/[.09] px-5 py-2.5">
         <div className="wm-eyebrow">
-          <span>{"//"}</span>
           <span className="text-white/25">R</span>
           Important rules
         </div>
@@ -213,11 +210,11 @@ function Rules() {
         {rules.map((rule, i) => (
           <p
             key={rule}
-            className={`flex items-start gap-2.5 px-5 py-4 text-[12.5px] leading-5 text-[#8f918a] ${
+            className={`flex items-start gap-2.5 px-5 py-4 text-[12.5px] leading-5 text-[#9aa6bc] ${
  i > 1 ? "md:border-t md:border-white/[.09]" : ""
  } ${i === 2 ? "md:border-l-0" : ""}`}
           >
-            <Check className="mt-0.5 shrink-0 text-[11px] text-[#a3ff12]" />
+            <Check className="mt-0.5 shrink-0 text-[11px] text-[#ffb84d]" />
             {rule}
           </p>
         ))}
@@ -228,7 +225,7 @@ function Rules() {
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 text-[11px] font-semibold text-[#a3ff12] transition-colors hover:text-[#f2f2ef]"
+            className="group inline-flex items-center gap-2 text-[11px] font-semibold text-[#ffb84d] transition-colors hover:text-[#f2f5fa]"
           >
             <FaWhatsapp className="text-[13px]" /> Ask support a question
             <ArrowUpRight className="text-[11px] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

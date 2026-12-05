@@ -51,15 +51,15 @@ type Order = {
 // only shown on the payment page, not on the order card.
 
 const STATUS_LABEL: Record<string, { label: string; className: string }> = {
-  awaiting_contact: { label: "Awaiting contact", className: "bg-[#2a1f08] text-[#fbbf24]" },
-  payment_review: { label: "Payment review", className: "bg-[#a3ff12]/[.08] text-[#a3ff12]" },
-  payment_confirmed: { label: "Payment confirmed", className: "bg-[#0c231b] text-[#3ddc97]" },
-  delivered: { label: "Delivered", className: "bg-[#0c231b] text-[#3ddc97]" },
-  cancelled: { label: "Cancelled", className: "bg-[#f87171]/12 text-[#f87171]" },
+  awaiting_contact: { label: "Awaiting contact", className: "bg-[#2a3450] text-[#ffc76e]" },
+  payment_review: { label: "Payment review", className: "bg-[#ffb84d]/[.08] text-[#ffb84d]" },
+  payment_confirmed: { label: "Payment confirmed", className: "bg-[#0b2f2b] text-[#5fe0b0]" },
+  delivered: { label: "Delivered", className: "bg-[#0b2f2b] text-[#5fe0b0]" },
+  cancelled: { label: "Cancelled", className: "bg-[#ff7b7b]/12 text-[#ff7b7b]" },
 };
 
 export function statusInfo(status: string) {
-  return STATUS_LABEL[status] ?? { label: status.replace(/_/g, " "), className: "bg-[#1c1c1e] text-slate-400" };
+  return STATUS_LABEL[status] ?? { label: status.replace(/_/g, " "), className: "bg-[#1c2438] text-[#9aa6bc]" };
 }
 
 /**
@@ -83,33 +83,33 @@ function OtpAction({ order }: { order: Order }) {
   };
 
   return (
-    <div className="mt-4 rounded-[2px] border border-[#16240f] bg-[#161719] p-4">
+    <div className="mt-4 rounded-2xl border border-[#2a3450] bg-[#141c2c] p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="flex items-center gap-1.5 text-xs font-semibold text-[#a3ff12]"><KeyRound /> ACCOUNT OTP</p>
+        <p className="flex items-center gap-1.5 text-xs font-semibold text-[#ffb84d]"><KeyRound /> ACCOUNT OTP</p>
         {otpReady && (
-          <span className="rounded-[2px] bg-[#0c231b] px-2.5 py-1 text-[10px] font-semibold text-[#3ddc97]">
+          <span className="rounded-2xl bg-[#0b2f2b] px-2.5 py-1 text-[10px] font-semibold text-[#5fe0b0]">
             ACTIVE · AUTO-GENERATED
           </span>
         )}
       </div>
 
       {otpReady ? (
-        <div className="mt-3 rounded-[2px] border border-white/[.1] bg-[#1c1c1e] p-3">
-          <p className="text-[11px] font-semibold text-[#a3ff12]">YOUR 6-DIGIT OTP</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#f2f2ef]">{order.otpCode}</p>
-          <p className="mt-2 text-[11px] leading-4 text-slate-400">
+        <div className="mt-3 rounded-2xl bg-white/[.04] backdrop-blur-xl p-3">
+          <p className="text-[11px] font-semibold text-[#ffb84d]">YOUR 6-DIGIT OTP</p>
+          <p className="mt-1 font-mono text-2xl font-semibold text-[#f2f5fa]">{order.otpCode}</p>
+          <p className="mt-2 text-[11px] leading-4 text-[#9aa6bc]">
             Use this OTP to complete your account sign-in. It is generated automatically by the store — never share it with anyone.
           </p>
         </div>
       ) : pending ? (
-        <div className="mt-3 rounded-[2px] border border-[#3a2c0c] bg-[#2a1f08] p-3">
-          <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#fbbf24]"><Clock /> OTP REQUEST PENDING APPROVAL</p>
-          <p className="mt-1.5 text-[11px] leading-4 text-[#fbbf24]">
+        <div className="mt-3 rounded-2xl border border-[#2a1f08] bg-[#2a3450] p-3">
+          <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#ffc76e]"><Clock /> OTP REQUEST PENDING APPROVAL</p>
+          <p className="mt-1.5 text-[11px] leading-4 text-[#ffc76e]">
             Your verification payment is confirmed. As soon as the admin approves this request a brand-new 6-digit OTP is generated here automatically.
           </p>
         </div>
       ) : (
-        <p className="mt-2 text-[11px] leading-5 text-slate-400">
+        <p className="mt-2 text-[11px] leading-5 text-[#9aa6bc]">
           {rejected
             ? "Your last OTP request was not approved. You can submit a fresh request below."
             : "Your OTP is generated automatically once the store team confirms your purchase. If it expires or stops working, request a new one."}
@@ -125,14 +125,14 @@ function OtpAction({ order }: { order: Order }) {
           <RefreshCw /> GET NEW OTP
         </button>
         {order.otpIssuedAt && (
-          <span className="inline-flex items-center gap-1.5 self-center text-[11px] font-bold text-slate-500">
+          <span className="inline-flex items-center gap-1.5 self-center text-[11px] font-bold text-[#7e8aa0]">
             <Zap /> Issued {new Date(order.otpIssuedAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
           </span>
         )}
       </div>
 
       {pending && (
-        <p className="mt-2 flex items-center gap-1.5 text-[11px] font-bold text-[#3ddc97]">
+        <p className="mt-2 flex items-center gap-1.5 text-[11px] font-bold text-[#5fe0b0]">
           <CircleCheck /> Verification payment received — the refund returns to your UPI within 15–20 minutes.
         </p>
       )}
@@ -295,7 +295,7 @@ export default function AccountPage() {
         <GridBackdrop />
         <SiteHeader />
         <main className="mx-auto grid min-h-[60vh] max-w-[1100px] place-items-center px-5">
-          <div className="flex items-center gap-2 text-sm font-bold text-slate-400"><RefreshCw className="animate-spin" /> Loading your account…</div>
+          <div className="flex items-center gap-2 text-sm font-bold text-[#9aa6bc]"><RefreshCw className="animate-spin" /> Loading your account…</div>
         </main>
       </>
     );
@@ -310,9 +310,9 @@ export default function AccountPage() {
       <main className="mx-auto max-w-[1400px] px-5 py-12 lg:px-8 lg:py-16">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-[11px] font-bold text-[#a3ff12]">MY ACCOUNT</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-[-.04em] text-[#f2f2ef]">Hi, {user.name}</h1>
-            <p className="mt-2 text-sm text-slate-400">View your orders and manage your profile.</p>
+            <p className="text-[11px] font-bold text-[#ffb84d]">MY ACCOUNT</p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-[-.04em] text-[#f2f5fa]">Hi, {user.name}</h1>
+            <p className="mt-2 text-sm text-[#9aa6bc]">View your orders and manage your profile.</p>
           </div>
           <button onClick={logout} disabled={loggingOut} className="btn-outline flex items-center gap-2 text-xs font-semibold">
             <LogOut />{loggingOut ? "SIGNING OUT..." : "SIGN OUT"}
@@ -324,17 +324,17 @@ export default function AccountPage() {
           <aside className="premium-card h-fit p-2">
             <button
               onClick={() => setActiveTab("orders")}
-              className={`flex w-full items-center gap-3 rounded-[2px] px-4 py-3 text-left text-sm font-bold transition ${activeTab === "orders" ? "bg-[#a3ff12] text-white" : "text-[#cbd5e1] hover:bg-[#1c1c1e]"}`}
+              className={`flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-bold transition ${activeTab === "orders" ? "bg-[#ffb84d] text-white" : "text-[#c6cfdd] hover:bg-[#1c2438]"}`}
             >
               <Package /> My Orders <ChevronRight className="ml-auto" />
             </button>
             <button
               onClick={() => setActiveTab("profile")}
-              className={`mt-1 flex w-full items-center gap-3 rounded-[2px] px-4 py-3 text-left text-sm font-bold transition ${activeTab === "profile" ? "bg-[#a3ff12] text-white" : "text-[#cbd5e1] hover:bg-[#1c1c1e]"}`}
+              className={`mt-1 flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-bold transition ${activeTab === "profile" ? "bg-[#ffb84d] text-white" : "text-[#c6cfdd] hover:bg-[#1c2438]"}`}
             >
               <User /> Profile & Security <ChevronRight className="ml-auto" />
             </button>
-            <div className="mt-3 border-t border-white/[.1] px-4 py-3 text-[11px] font-bold text-slate-500">
+            <div className="mt-3 border-t border-white/[.1] px-4 py-3 text-[11px] font-bold text-[#7e8aa0]">
               <ShieldCheck className="mr-1 inline" /> Session protected
             </div>
           </aside>
@@ -344,17 +344,17 @@ export default function AccountPage() {
             {activeTab === "orders" && (
               <div className="premium-card overflow-hidden p-6 sm:p-8">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xl font-semibold tracking-[-.03em] text-[#f2f2ef]">Your Orders</h2>
-                  <span className="text-xs font-bold text-slate-400">{orders.length} {orders.length === 1 ? "order" : "orders"}</span>
+                  <h2 className="text-xl font-semibold tracking-[-.03em] text-[#f2f5fa]">Your Orders</h2>
+                  <span className="text-xs font-bold text-[#9aa6bc]">{orders.length} {orders.length === 1 ? "order" : "orders"}</span>
                 </div>
 
                 {!ordersLoaded ? (
-                  <div className="mt-8 flex items-center gap-2 text-sm font-bold text-slate-400"><RefreshCw className="animate-spin" /> Loading orders…</div>
+                  <div className="mt-8 flex items-center gap-2 text-sm font-bold text-[#9aa6bc]"><RefreshCw className="animate-spin" /> Loading orders…</div>
                 ) : orders.length === 0 ? (
-                  <div className="mt-8 rounded-[2px] border border-dashed border-white/[.1] p-10 text-center">
-                    <Package className="mx-auto text-3xl text-slate-500" />
-                    <p className="mt-3 text-sm font-bold text-[#cbd5e1]">No orders yet</p>
-                    <p className="mt-1 text-xs text-slate-400">Orders you place while signed in will appear here.</p>
+                  <div className="mt-8 rounded-2xl border border-dashed border-white/[.1] p-10 text-center">
+                    <Package className="mx-auto text-3xl text-[#7e8aa0]" />
+                    <p className="mt-3 text-sm font-bold text-[#c6cfdd]">No orders yet</p>
+                    <p className="mt-1 text-xs text-[#9aa6bc]">Orders you place while signed in will appear here.</p>
                     <a href="/accounts" className="btn-primary mt-5 inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold">BROWSE ACCOUNTS</a>
                   </div>
                 ) : (
@@ -368,23 +368,23 @@ export default function AccountPage() {
                       const hasCreds = isAccount && delivered && Boolean(order.accountLoginType && order.accountEmail && order.accountPassword);
                       const websiteChargeUrl = `/verify?orderCode=${encodeURIComponent(order.orderCode)}&type=charge&amount=499&product=${encodeURIComponent(order.productName)}`;
                       return (
-                        <div key={order.id} className="rounded-[2px] border border-white/[.1] p-4 sm:p-5">
+                        <div key={order.id} className="rounded-2xl border border-white/[.08] p-4 sm:p-5">
                           <div className="flex flex-wrap items-start justify-between gap-3">
                             <div>
-                              <p className="text-[11px] font-semibold text-[#a3ff12]">{order.orderCode}</p>
-                              <h3 className="mt-1 text-sm font-semibold text-[#f2f2ef]">{order.productName}</h3>
-                              <div className="mt-2 flex flex-wrap gap-3 text-xs text-slate-400">
+                              <p className="text-[11px] font-semibold text-[#ffb84d]">{order.orderCode}</p>
+                              <h3 className="mt-1 text-sm font-semibold text-[#f2f5fa]">{order.productName}</h3>
+                              <div className="mt-2 flex flex-wrap gap-3 text-xs text-[#9aa6bc]">
                                 <span className="inline-flex items-center gap-1"><Clock /> {new Date(order.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
                                 {order.playerUid && <span className="inline-flex items-center gap-1">UID: {order.playerUid}</span>}
                               </div>
                             </div>
                             <div className="text-right">
-                              <span className={`inline-block rounded-[2px] px-2.5 py-1 text-[11px] font-bold ${st.className}`}>{st.label}</span>
-                              <p className="mt-2 text-sm font-semibold text-[#f2f2ef]">{formatINR(order.amount)}</p>
+                              <span className={`inline-block rounded-2xl px-2.5 py-1 text-[11px] font-bold ${st.className}`}>{st.label}</span>
+                              <p className="mt-2 text-sm font-semibold text-[#f2f5fa]">{formatINR(order.amount)}</p>
                               <button
                                 type="button"
                                 onClick={() => router.push(`/support?orderId=${order.id}`)}
-                                className="mt-2 inline-flex items-center gap-1.5 rounded-[2px] border border-[#a3ff12]/40/30 px-3 py-1.5 text-[11px] font-semibold text-[#a3ff12] transition hover:bg-[#a3ff12] hover:text-white"
+                                className="mt-2 inline-flex items-center gap-1.5 rounded-2xl border border-[#ffb84d] px-3 py-1.5 text-[11px] font-semibold text-[#ffb84d] transition hover:bg-[#ffb84d] hover:text-white"
                               >
                                 <MessageSquare /> CHAT WITH ADMIN
                               </button>
@@ -392,8 +392,8 @@ export default function AccountPage() {
                           </div>
                           {/* Delivered → invoice (generate, print & download) */}
                           {order.status === "delivered" && (
-                            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-[#16240f] bg-[#1c1c1e] p-3.5">
-                              <p className="flex items-center gap-1.5 text-[11px] font-bold text-[#3ddc97]">
+                            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#2a3450] bg-[#1c2438] p-3.5">
+                              <p className="flex items-center gap-1.5 text-[11px] font-bold text-[#5fe0b0]">
                                 <CircleCheck /> Product delivered — your invoice is ready
                               </p>
                               <button
@@ -412,17 +412,17 @@ export default function AccountPage() {
 
                           {/* Payment confirmed / delivered → reveal account credentials + GET OTP */}
                           {delivered && isAccount && (
-                            <div className="mt-4 rounded-[2px] border border-white/[.1] bg-[#1c1c1e] p-4">
-                              <p className="flex items-center gap-2 text-[11px] font-semibold text-[#a3ff12]"><KeyRound /> ACCOUNT ID & PASSWORD</p>
+                            <div className="mt-4 rounded-2xl bg-white/[.04] backdrop-blur-xl p-4">
+                              <p className="flex items-center gap-2 text-[11px] font-semibold text-[#ffb84d]"><KeyRound /> ACCOUNT ID & PASSWORD</p>
                               {hasCreds ? (
-                                <div className="mt-3 grid gap-2 rounded-[2px] border border-white/[.1] bg-[#161719] p-4 text-xs">
-                                  <div className="flex justify-between"><span className="text-slate-400">Order ID</span><span className="font-mono font-semibold text-[#a3ff12]">{order.orderCode}</span></div>
-                                  <div className="flex justify-between"><span className="text-slate-400">Account Login Type</span><span className="font-semibold text-[#f2f2ef]">{order.accountLoginType}</span></div>
-                                  <div className="flex justify-between"><span className="text-slate-400">Mail</span><span className="font-mono font-semibold text-[#f2f2ef]">{order.accountEmail}</span></div>
-                                  <div className="flex justify-between"><span className="text-slate-400">Password</span><span className="font-mono font-semibold text-[#f2f2ef]">{order.accountPassword}</span></div>
+                                <div className="mt-3 grid gap-2 rounded-2xl bg-white/[.04] backdrop-blur-xl p-4 text-xs">
+                                  <div className="flex justify-between"><span className="text-[#9aa6bc]">Order ID</span><span className="font-mono font-semibold text-[#ffb84d]">{order.orderCode}</span></div>
+                                  <div className="flex justify-between"><span className="text-[#9aa6bc]">Account Login Type</span><span className="font-semibold text-[#f2f5fa]">{order.accountLoginType}</span></div>
+                                  <div className="flex justify-between"><span className="text-[#9aa6bc]">Mail</span><span className="font-mono font-semibold text-[#f2f5fa]">{order.accountEmail}</span></div>
+                                  <div className="flex justify-between"><span className="text-[#9aa6bc]">Password</span><span className="font-mono font-semibold text-[#f2f5fa]">{order.accountPassword}</span></div>
                                 </div>
                               ) : (
-                                <p className="mt-2 text-[11px] text-slate-400">Credentials will be shown here once your order is confirmed and delivered.</p>
+                                <p className="mt-2 text-[11px] text-[#9aa6bc]">Credentials will be shown here once your order is confirmed and delivered.</p>
                               )}
 
                               {/* Auto-generated OTP + Get New OTP request */}
@@ -451,21 +451,21 @@ export default function AccountPage() {
             {activeTab === "profile" && (
               <div className="grid gap-6 lg:grid-cols-2">
                 <form onSubmit={saveProfile} className="premium-card p-6 sm:p-8">
-                  <h2 className="text-xl font-semibold tracking-[-.03em] text-[#f2f2ef]">Profile</h2>
+                  <h2 className="text-xl font-semibold tracking-[-.03em] text-[#f2f5fa]">Profile</h2>
                   <div className="mt-6 grid gap-4">
-                    <label className="grid gap-2 text-[11px] font-semibold text-[#cbd5e1]">
+                    <label className="grid gap-2 text-[11px] font-semibold text-[#c6cfdd]">
                       YOUR NAME
                       <input value={name} onChange={(e) => setName(e.target.value)} required className="form-input" />
                     </label>
-                    <label className="grid gap-2 text-[11px] font-semibold text-[#cbd5e1]">
+                    <label className="grid gap-2 text-[11px] font-semibold text-[#c6cfdd]">
                       EMAIL ADDRESS (GOOGLE)
                       <div className="relative">
                         <input value={email} readOnly disabled type="email" className="form-input pl-10 opacity-70" />
-                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-[#7e8aa0]" />
                       </div>
                     </label>
                     <div className="grid gap-2">
-                      <label htmlFor="profile-whatsapp" className="flex items-center justify-between text-[11px] font-semibold text-[#cbd5e1]">
+                      <label htmlFor="profile-whatsapp" className="flex items-center justify-between text-[11px] font-semibold text-[#c6cfdd]">
                         <span>WHATSAPP NUMBER</span>
                       </label>
                       <WhatsappInput
@@ -477,7 +477,7 @@ export default function AccountPage() {
                       />
                     </div>
                     {profileMsg && (
-                      <p className={`flex items-center gap-2 rounded-[2px] p-3 text-xs font-bold ${profileMsg.type === "ok" ? "bg-[#0c231b] text-[#3ddc97]" : "bg-red-500/100/10 text-[#f87171]"}`}>
+                      <p className={`flex items-center gap-2 rounded-2xl p-3 text-xs font-bold ${profileMsg.type === "ok" ? "bg-[#0b2f2b] text-[#5fe0b0]" : "bg-red-500/100/10 text-[#ff7b7b]"}`}>
                         {profileMsg.type === "ok" ? <CircleCheck /> : <CircleAlert />}{profileMsg.text}
                       </p>
                     )}
@@ -488,25 +488,25 @@ export default function AccountPage() {
                 </form>
 
                 <div className="premium-card p-6 sm:p-8">
-                  <h2 className="text-xl font-semibold tracking-[-.03em] text-[#f2f2ef]">Sign-in &amp; Security</h2>
-                  <p className="mt-3 text-sm leading-6 text-slate-400">
+                  <h2 className="text-xl font-semibold tracking-[-.03em] text-[#f2f5fa]">Sign-in &amp; Security</h2>
+                  <p className="mt-3 text-sm leading-6 text-[#9aa6bc]">
                     This store uses <strong>Google Sign-In</strong>. There is no store password to manage — your
                     password, 2-step verification and device security are handled by Google.
                   </p>
-                  <div className="mt-5 divide-y divide-[#161719] rounded-[2px] border border-white/[.1]">
+                  <div className="mt-5 divide-y divide-[#141c2c] rounded-2xl border border-white/[.08]">
                     <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
-                      <span className="flex items-center gap-2 text-[11px] font-semibold text-slate-400"><Mail /> EMAIL ADDRESS</span>
-                      <span className="font-mono text-xs font-bold text-[#f2f2ef]">{user.email || "—"}</span>
+                      <span className="flex items-center gap-2 text-[11px] font-semibold text-[#9aa6bc]"><Mail /> EMAIL ADDRESS</span>
+                      <span className="font-mono text-xs font-bold text-[#f2f5fa]">{user.email || "—"}</span>
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
-                      <span className="flex items-center gap-2 text-[11px] font-semibold text-slate-400"><Phone /> WHATSAPP NUMBER</span>
+                      <span className="flex items-center gap-2 text-[11px] font-semibold text-[#9aa6bc]"><Phone /> WHATSAPP NUMBER</span>
                       {user.whatsapp ? (
                         <span className="flex items-center gap-3">
-                          <span className="font-mono text-xs font-bold text-[#f2f2ef]">{formatWhatsapp(user.whatsapp)}</span>
+                          <span className="font-mono text-xs font-bold text-[#f2f5fa]">{formatWhatsapp(user.whatsapp)}</span>
                           <button
                             type="button"
                             onClick={() => setActiveTab("profile")}
-                            className="text-[10px] font-semibold text-[#a3ff12] hover:underline"
+                            className="text-[10px] font-semibold text-[#ffb84d] hover:underline"
                           >
                             CHANGE
                           </button>
@@ -514,7 +514,7 @@ export default function AccountPage() {
                             type="button"
                             onClick={() => void removeWhatsapp()}
                             disabled={profileBusy}
-                            className="inline-flex items-center gap-1 text-[10px] font-semibold text-red-500 hover:underline disabled:opacity-50"
+                            className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#ff7b7b] hover:underline disabled:opacity-50"
                           >
                             <Trash2 /> REMOVE
                           </button>
@@ -523,14 +523,14 @@ export default function AccountPage() {
                         <button
                           type="button"
                           onClick={() => setActiveTab("profile")}
-                          className="inline-flex items-center gap-1 rounded-[2px] border border-[#a3ff12]/40/30 px-2.5 py-1.5 text-[10px] font-semibold text-[#a3ff12] transition hover:bg-[#a3ff12] hover:text-white"
+                          className="inline-flex items-center gap-1 rounded-2xl border border-[#ffb84d] px-2.5 py-1.5 text-[10px] font-semibold text-[#ffb84d] transition hover:bg-[#ffb84d] hover:text-white"
                         >
                           <Plus /> ADD PHONE NUMBER
                         </button>
                       )}
                     </div>
                   </div>
-                  <div className="mt-4 flex items-center gap-2 rounded-[2px] border border-[#34d399]/25 bg-[#34d399]/10 px-4 py-3 text-xs font-bold text-[#3ddc97]">
+                  <div className="mt-4 flex items-center gap-2 rounded-2xl border border-[#7ee3d8]/25 bg-[#7ee3d8]/10 px-4 py-3 text-xs font-bold text-[#5fe0b0]">
                     <CircleCheck className="shrink-0 text-base" /> Signed in with Google
                   </div>
                   <a href="https://myaccount.google.com/security" target="_blank" rel="noreferrer" className="btn-outline mt-5 flex items-center justify-center gap-2 py-3.5 text-xs font-semibold">

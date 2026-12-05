@@ -5,7 +5,7 @@ export const metadata = { title: "Verification Payment | Battleground India Stor
 
 export default function Page() {
   return (
-    <Suspense fallback={<div className="grid min-h-[60vh] place-items-center text-sm font-bold text-slate-400">Loading…</div>}>
+    <Suspense fallback={<div className="grid min-h-[60vh] place-items-center text-sm font-bold text-[#9aa6bc]">Loading…</div>}>
       <VerifyPage />
     </Suspense>
   );

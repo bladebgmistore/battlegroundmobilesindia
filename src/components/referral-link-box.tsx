@@ -32,19 +32,19 @@ export function ReferralLinkBox({ code, variant = "light" }: { code: string; var
 
   return (
     <div className="space-y-3">
-      <div className={`flex flex-col gap-2 rounded-[2px] border p-2 sm:flex-row ${dark ? "border-white/25 bg-[#161719]/10" : "border-white/[.1] bg-[#161719]"}`}>
+      <div className={`flex flex-col gap-2 rounded-2xl border p-2 sm:flex-row ${dark ? "border-white/25 bg-[#141c2c]/10" : "border-white/[.1] bg-[#141c2c]"}`}>
         <input
           readOnly
           aria-label="Your referral link"
           value={link}
           onFocus={(event) => event.currentTarget.select()}
-          className={`min-w-0 flex-1 rounded-[2px] bg-transparent px-3 py-2.5 text-sm font-semibold outline-none ${dark ? "text-white placeholder:text-white/60" : "text-[#f2f2ef]"}`}
+          className={`min-w-0 flex-1 rounded-2xl bg-transparent px-3 py-2.5 text-sm font-semibold outline-none ${dark ? "text-white placeholder:text-white/60" : "text-[#f2f5fa]"}`}
         />
         <button
           type="button"
           onClick={copy}
-          className={`flex items-center justify-center gap-2 rounded-[2px] px-5 py-2.5 text-xs font-semibold transition ${
- dark ? "bg-[#161719] text-[#a3ff12] hover:bg-[#a3ff12]/[.08]" : "btn-primary !py-2.5"
+          className={`flex items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-xs font-semibold transition ${
+ dark ? "bg-[#141c2c] text-[#ffb84d] hover:bg-[#ffb84d]/[.08]" : "btn-primary !py-2.5"
  }`}
         >
           {copied ? <Check /> : <Copy />} {copied ? "COPIED" : "COPY LINK"}
@@ -54,7 +54,7 @@ export function ReferralLinkBox({ code, variant = "light" }: { code: string; var
         href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex items-center gap-2 text-xs font-semibold ${dark ? "text-white/90 hover:text-white" : "text-[#16a34a] hover:text-[#15803d]"}`}
+        className={`inline-flex items-center gap-2 text-xs font-semibold ${dark ? "text-white/90 hover:text-white" : "text-[#5fe0b0] hover:text-[#1d3b38]"}`}
       >
         <FaWhatsapp className="text-base" /> SHARE ON WHATSAPP
       </a>

@@ -22,7 +22,7 @@ export function Empty({
 }) {
   return (
     <div
-      className={`flex w-full flex-col items-center justify-center gap-3 rounded-[2px] border border-dashed border-white/15 bg-[#0c0c0c] p-10 text-center ${className}`}
+      className={`flex w-full flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-white/15 bg-[#0a1020] p-10 text-center ${className}`}
     >
       {icon && (
         <div className="mb-1 flex h-12 w-12 items-center justify-center rounded-2xl border border-lime-400/25 bg-lime-400/10 text-2xl text-lime-300">
@@ -30,7 +30,7 @@ export function Empty({
         </div>
       )}
       <p className="text-base font-bold text-white">{title}</p>
-      {description && <p className="max-w-sm text-sm leading-6 text-slate-400">{description}</p>}
+      {description && <p className="max-w-sm text-sm leading-6 text-[#9aa6bc]">{description}</p>}
       {action && <div className="mt-3">{action}</div>}
     </div>
   );

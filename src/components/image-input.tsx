@@ -49,7 +49,7 @@ export function ImageInput({
   };
 
   return (
-    <label className="grid gap-2 text-[11px] font-bold tracking-wide text-[#cbd5e1]">
+    <label className="grid gap-2 text-[11px] font-bold tracking-wide text-[#c6cfdd]">
       {label}
       <div className="grid gap-2 sm:grid-cols-[1fr_auto]">
         <input
@@ -58,20 +58,20 @@ export function ImageInput({
           placeholder={placeholder}
           className="admin-input"
         />
-        <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-[2px] border border-white/[.1] bg-[#161719] px-4 py-3 text-[11px] font-semibold text-[#a3ff12] hover:bg-[#1c1c1e]">
+        <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl px-4 py-3 text-[11px] font-semibold text-[#ffb84d] hover:bg-[#1c2438]">
           <Upload /> {busy ? "UPLOADING" : "UPLOAD"}
           <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon,image/*" className="hidden" onChange={(e) => void upload(e.target.files?.[0])} />
         </label>
       </div>
-      {error && <span className="text-[11px] font-bold normal-case tracking-normal text-red-400">{error}</span>}
+      {error && <span className="text-[11px] font-bold normal-case tracking-normal text-[#ff7b7b]">{error}</span>}
       {value && (
-        <div className="mt-1 flex items-center gap-3 rounded-[2px] border border-white/[.1] bg-[#1c1c1e] p-2">
+        <div className="mt-1 flex items-center gap-3 rounded-2xl bg-white/[.04] backdrop-blur-xl p-2">
           {/* Checkerboard so transparent PNGs are obvious */}
           <span
-            className={`grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-[2px] border border-white/[.1] ${square ? "bg-[#161719]" : ""}`}
+            className={`grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-2xl border border-white/[.08] ${square ? "bg-[#141c2c]" : ""}`}
             style={{
               backgroundImage:
-                "linear-gradient(45deg,#161719 25%,transparent 25%),linear-gradient(-45deg,#161719 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#161719 75%),linear-gradient(-45deg,transparent 75%,#161719 75%)",
+                "linear-gradient(45deg,#141c2c 25%,transparent 25%),linear-gradient(-45deg,#141c2c 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#141c2c 75%),linear-gradient(-45deg,transparent 75%,#141c2c 75%)",
               backgroundSize: "10px 10px",
               backgroundPosition: "0 0,0 5px,5px -5px,-5px 0",
             }}
@@ -79,7 +79,7 @@ export function ImageInput({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={value} alt="Preview" className={`h-14 w-14 ${square ? "object-contain p-1" : "object-cover"}`} />
           </span>
-          <span className="flex items-center gap-1 text-[11px] font-medium normal-case tracking-normal text-slate-400">
+          <span className="flex items-center gap-1 text-[11px] font-medium normal-case tracking-normal text-[#9aa6bc]">
             <Image /> {transparent ? "PNG transparency preserved" : "Image preview"}
           </span>
         </div>

@@ -20,16 +20,16 @@ export type UserNotification = {
 };
 
 const TYPE_META: Record<string, { label: string; className: string; icon: typeof Bell }> = {
-  order_update: { label: "ORDER", className: "bg-[#a3ff12]/[.08] text-[#a3ff12]", icon: Package },
-  support_reply: { label: "SUPPORT", className: "bg-[#0c231b] text-[#3ddc97]", icon: MessageSquare },
-  announcement: { label: "NEWS", className: "bg-[#2a1f08] text-[#fbbf24]", icon: Radio },
+  order_update: { label: "ORDER", className: "bg-[#ffb84d]/[.08] text-[#ffb84d]", icon: Package },
+  support_reply: { label: "SUPPORT", className: "bg-[#0b2f2b] text-[#5fe0b0]", icon: MessageSquare },
+  announcement: { label: "NEWS", className: "bg-[#2a3450] text-[#ffc76e]", icon: Radio },
 };
 
 const BADGE_META: Record<string, string> = {
-  "General": "bg-[#1c1c1e] text-slate-400",
-  "Offer": "bg-[#e879f9]/12 text-[#f0abfc]",
-  "Urgent Maintenance": "bg-[#f87171]/12 text-[#f87171]",
-  "Update": "bg-white/[.06] text-[#c3c4bf]",
+  "General": "bg-[#1c2438] text-[#9aa6bc]",
+  "Offer": "bg-[#7ee3d8]/12 text-[#7ee3d8]",
+  "Urgent Maintenance": "bg-[#ff7b7b]/12 text-[#ff7b7b]",
+  "Update": "bg-white/[.06] text-[#c6cfdd]",
 };
 
 function timeAgo(iso: string): string {
@@ -160,7 +160,7 @@ export function NotificationBell() {
   if (signedIn === false) return null;
   if (signedIn === null) {
     return (
-      <span className="grid h-9 w-9 place-items-center rounded-[2px] border border-white/[.1] text-[#e2e8f0]" aria-hidden>
+      <span className="grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] text-[#dfe6f0]" aria-hidden>
         <Bell />
       </span>
     );
@@ -172,57 +172,57 @@ export function NotificationBell() {
         type="button"
         onClick={toggle}
         aria-label="Notifications"
-        className="relative grid h-9 w-9 place-items-center rounded-[2px] border border-white/[.1] bg-[#161719] text-[#cbd5e1] transition hover:border-[#a3ff12]/40 hover:text-[#a3ff12]"
+        className="relative grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl text-[#c6cfdd] transition hover:border-[#ffb84d]/40 hover:text-[#ffb84d]"
       >
         <Bell />
         {unreadCount > 0 && (
-          <span className="absolute -right-1.5 -top-1.5 grid min-w-[17px] h-[17px] place-items-center rounded-[2px] bg-[#ff5b5b] px-1 text-[10px] font-semibold text-white shadow-sm">
+          <span className="absolute -right-1.5 -top-1.5 grid min-w-[17px] h-[17px] place-items-center rounded-2xl bg-[#ff7b7b] px-1 text-[10px] font-semibold text-white shadow-sm">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-[min(22rem,calc(100vw-2.5rem))] overflow-hidden rounded-[2px] border border-white/[.1] bg-[#161719] shadow-xl">
-          <div className="flex items-center justify-between border-b border-[#161719] px-4 py-3">
-            <p className="text-sm font-semibold text-[#f2f2ef]">Notifications</p>
+        <div className="absolute right-0 z-50 mt-2 w-[min(22rem,calc(100vw-2.5rem))] overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl shadow-xl">
+          <div className="flex items-center justify-between border-b border-[#141c2c] px-4 py-3">
+            <p className="text-sm font-semibold text-[#f2f5fa]">Notifications</p>
             {unreadCount > 0 ? (
-              <button type="button" onClick={() => void markAllRead()} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#a3ff12] hover:underline">
+              <button type="button" onClick={() => void markAllRead()} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#ffb84d] hover:underline">
                 <CircleCheck /> MARK ALL AS READ
               </button>
             ) : (
-              <span className="text-[11px] font-bold text-slate-500">ALL CAUGHT UP</span>
+              <span className="text-[11px] font-bold text-[#7e8aa0]">ALL CAUGHT UP</span>
             )}
           </div>
 
           <div className="max-h-[26rem] overflow-y-auto">
             {!loaded ? (
-              <p className="p-6 text-center text-xs font-bold text-slate-500">Loading…</p>
+              <p className="p-6 text-center text-xs font-bold text-[#7e8aa0]">Loading…</p>
             ) : notifications.length === 0 ? (
               <div className="p-8 text-center">
-                <Bell className="mx-auto text-2xl text-[#e2e8f0]" />
-                <p className="mt-2 text-xs font-bold text-slate-400">No notifications yet</p>
-                <p className="mt-1 text-[11px] text-slate-500">Order updates, support replies and announcements appear here.</p>
+                <Bell className="mx-auto text-2xl text-[#dfe6f0]" />
+                <p className="mt-2 text-xs font-bold text-[#9aa6bc]">No notifications yet</p>
+                <p className="mt-1 text-[11px] text-[#7e8aa0]">Order updates, support replies and announcements appear here.</p>
               </div>
             ) : (
               notifications.map((n) => {
-                const meta = TYPE_META[n.type] ?? { label: "INFO", className: "bg-[#1c1c1e] text-slate-400", icon: Bell };
+                const meta = TYPE_META[n.type] ?? { label: "INFO", className: "bg-[#1c2438] text-[#9aa6bc]", icon: Bell };
                 const Icon = meta.icon;
                 const chip = n.type === "announcement" && n.badge ? BADGE_META[n.badge] ?? BADGE_META.General : meta.className;
                 const label = n.type === "announcement" && n.badge ? n.badge.toUpperCase() : meta.label;
                 const inner = (
-                  <div className={`flex gap-3 px-4 py-3 transition hover:bg-[#1c1c1e] ${n.isRead ? "" : "bg-[#1c1c1e]"}`}>
-                    <span className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-[2px] ${meta.className.replace(/bg-\[[^\]]+\]\s*/, "bg-[#1c1c1e] ")} text-[#a3ff12]`}>
+                  <div className={`flex gap-3 px-4 py-3 transition hover:bg-[#1c2438] ${n.isRead ? "" : "bg-[#1c2438]"}`}>
+                    <span className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-2xl ${meta.className.replace(/bg-\[[^\]]+\]\s*/, "bg-[#1c2438] ")} text-[#ffb84d]`}>
                       <Icon className="text-sm" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${chip}`}>{label}</span>
-                        {!n.isRead && <span className="h-1.5 w-1.5 rounded-[2px] bg-[#ff5b5b]" aria-label="unread" />}
-                        <span className="ml-auto text-[10px] font-bold text-slate-500">{timeAgo(n.createdAt)}</span>
+                        {!n.isRead && <span className="h-1.5 w-1.5 rounded-2xl bg-[#ff7b7b]" aria-label="unread" />}
+                        <span className="ml-auto text-[10px] font-bold text-[#7e8aa0]">{timeAgo(n.createdAt)}</span>
                       </div>
-                      <p className="mt-1 text-xs font-semibold text-[#f2f2ef]">{n.title}</p>
-                      {n.body && <p className="mt-0.5 line-clamp-2 text-[11px] leading-4 text-slate-400">{n.body}</p>}
+                      <p className="mt-1 text-xs font-semibold text-[#f2f5fa]">{n.title}</p>
+                      {n.body && <p className="mt-0.5 line-clamp-2 text-[11px] leading-4 text-[#9aa6bc]">{n.body}</p>}
                     </div>
                   </div>
                 );
@@ -235,11 +235,11 @@ export function NotificationBell() {
             )}
           </div>
 
-          <div className="flex items-center justify-between border-t border-[#161719] px-4 py-2.5">
-            <span className="text-[11px] font-bold text-slate-500">
+          <div className="flex items-center justify-between border-t border-[#141c2c] px-4 py-2.5">
+            <span className="text-[11px] font-bold text-[#7e8aa0]">
               {unreadCount > 0 ? `${unreadCount} unread` : "Inbox zero ✨"}
             </span>
-            <Link href="/account" onClick={() => setOpen(false)} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#a3ff12] hover:underline">
+            <Link href="/account" onClick={() => setOpen(false)} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#ffb84d] hover:underline">
               <Check /> MY ORDERS
             </Link>
           </div>

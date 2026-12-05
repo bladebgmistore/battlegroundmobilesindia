@@ -12,20 +12,20 @@ type Variant = "primary" | "gold" | "outline" | "ghost" | "whatsapp" | "proof";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-mono text-[11px] font-medium select-none disabled:opacity-40 disabled:pointer-events-none rounded-[2px]";
+  "inline-flex items-center justify-center gap-2 font-mono text-[11px] font-medium select-none disabled:opacity-40 disabled:pointer-events-none rounded-2xl";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-[#a3ff12] text-[#0b1400] border border-[#a3ff12] hover:bg-[#b4ff3d]",
+    "bg-[#ffb84d] text-[#1a1000] border border-[#ffb84d] hover:bg-[#ffc76e]",
   gold:
-    "bg-[#ffc93c] text-[#2a1d02] border border-[#ffc93c] hover:bg-[#ffd66b]",
+    "bg-[#7ee3d8] text-[#2a3450] border border-[#7ee3d8] hover:bg-[#ffc76e]",
   outline:
-    "border border-white/22 bg-transparent text-[#c3c4bf] hover:border-[#a3ff12] hover:bg-white/[.05] hover:text-[#f2f2ef]",
-  ghost: "text-[#8f918a] hover:text-[#f2f2ef] hover:bg-white/[.05]",
+    "border border-white/22 bg-transparent text-[#c6cfdd] hover:border-[#ffb84d] hover:bg-white/[.05] hover:text-[#f2f5fa]",
+  ghost: "text-[#9aa6bc] hover:text-[#f2f5fa] hover:bg-white/[.05]",
   whatsapp:
-    "border border-[#3ddc97]/50 bg-transparent text-[#3ddc97] hover:border-[#3ddc97] hover:bg-[#3ddc97]/[.12]",
+    "border border-[#5fe0b0]/50 bg-transparent text-[#5fe0b0] hover:border-[#5fe0b0] hover:bg-[#5fe0b0]/[.12]",
   proof:
-    "border border-white/22 bg-transparent text-[#c3c4bf] hover:border-[#a3ff12] hover:text-[#f2f2ef]",
+    "border border-white/22 bg-transparent text-[#c6cfdd] hover:border-[#ffb84d] hover:text-[#f2f5fa]",
 };
 
 const sizes: Record<Size, string> = {

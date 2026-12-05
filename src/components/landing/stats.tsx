@@ -73,7 +73,7 @@ export default function Stats({
   };
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#101010] py-24 font-mono md:py-32">
+    <section className="relative w-full overflow-hidden bg-[#070b14] py-24 font-mono md:py-32">
       {/* technical borders */}
       <div className="absolute left-0 top-0 hidden w-full border-t border-white/5 lg:block" />
       <div className="absolute bottom-0 left-0 hidden w-full border-b border-white/5 lg:block" />
@@ -103,9 +103,8 @@ export default function Stats({
         >
           <motion.div
             variants={itemVariants}
-            className="text-primary mb-8 inline-flex items-center text-xs font-bold"
+            className="mb-8 inline-flex items-center gap-2 font-mono text-[11px] font-medium text-primary"
           >
-            <span className="mr-3 opacity-70">{"//"}</span>
             Telemetry data
           </motion.div>
           <motion.div variants={itemVariants}>
@@ -132,7 +131,7 @@ export default function Stats({
             <motion.div
               key={stat.id}
               variants={itemVariants}
-              className="group relative border border-white/[.08] bg-[#0c0c0c] transition-colors duration-300 hover:border-white/[.16]"
+              className="group relative border border-white/[.07] bg-white/[.03] backdrop-blur-lg transition-colors duration-300 hover:border-white/[.16]"
             >
               <div className="absolute left-0 top-0 h-2 w-2 border-l border-t border-white/40" />
               <div className="absolute right-0 top-0 h-2 w-2 border-r border-t border-white/40" />

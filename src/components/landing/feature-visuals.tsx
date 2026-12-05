@@ -155,7 +155,7 @@ export function PipelineVisual() {
             {Array.from({ length: 26 }).map((_, i) => (
               <motion.div
                 key={i}
-                className={`h-[22px] w-1.5 rounded-[2px] ${
+                className={`h-[22px] w-1.5 rounded-2xl ${
  i < 12 ? "bg-primary" : "bg-white/10"
  }`}
                 initial={{ opacity: 0, scaleY: 0 }}
@@ -250,7 +250,7 @@ export function StatusGridVisual() {
             {Array.from({ length: 16 }).map((_, i) => (
               <motion.div
                 key={i}
-                className={`h-3 w-3 rounded-[1px] ${
+                className={`h-3 w-3 rounded-lg ${
  active.includes(i) ? "bg-primary/80" : "bg-white/5"
  }`}
                 initial={{ opacity: 0, scale: 0.5 }}

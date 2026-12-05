@@ -77,7 +77,7 @@ export default function Features({
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#101010] py-24 font-mono md:py-32">
+    <section className="relative overflow-hidden bg-[#070b14] py-24 font-mono md:py-32">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:24px_24px]" />
 
       <Container className="relative z-10">
@@ -90,9 +90,8 @@ export default function Features({
         >
           <motion.div
             variants={itemVariants}
-            className="text-primary mb-8 inline-flex items-center text-xs font-bold"
+            className="mb-8 inline-flex items-center gap-2 font-mono text-[11px] font-medium text-primary"
           >
-            <span className="mr-3 opacity-70">{"//"}</span>
             {eyebrow}
           </motion.div>
           <motion.div variants={itemVariants}>
@@ -117,7 +116,7 @@ export default function Features({
             <motion.article
               key={title}
               variants={itemVariants}
-              className={`group relative overflow-hidden border border-white/[.08] bg-[#0c0c0c] transition-colors duration-300 hover:border-white/[.16] ${span}`}
+              className={`group relative overflow-hidden border border-white/[.07] bg-white/[.03] backdrop-blur-lg transition-colors duration-300 hover:border-white/[.16] ${span}`}
             >
               <div className="absolute left-0 top-0 h-2 w-2 border-l border-t border-white/40" />
               <div className="absolute right-0 top-0 h-2 w-2 border-r border-t border-white/40" />

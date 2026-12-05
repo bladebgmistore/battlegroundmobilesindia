@@ -86,11 +86,11 @@ function SectionHead({
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="min-w-0">
           <div className="wm-eyebrow">
-            <span>{"//"}</span>
-            <span className="text-white/25">{index}</span>
-            {label}
+            <span className="text-white/30">{index}</span>
+            <span className="text-white/20" aria-hidden>·</span>
+            <span>{label}</span>
           </div>
-          <h2 className="mt-4 max-w-2xl font-sans text-[clamp(1.7rem,3.4vw,2.5rem)] font-semibold leading-[1.04] tracking-[-.038em] text-[#f2f2ef]">
+          <h2 className="mt-4 max-w-2xl font-sans text-[clamp(1.7rem,3.4vw,2.5rem)] font-semibold leading-[1.04] tracking-[-.038em] text-[#f2f5fa]">
             {title}
           </h2>
           {copy && <p className="mt-3 max-w-md text-[13.5px] leading-6 text-white/45">{copy}</p>}
@@ -108,42 +108,42 @@ function ProductTile({ item, category }: { item: Product; category: Category }) 
     <article className="wm-corners premium-card gaming-card group flex h-full flex-col overflow-hidden">
       <span className="wm-corner-bl" />
       <span className="wm-corner-br" />
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#1c1c1e]">
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#1c2438]">
         <img
           src={item.image}
           alt={item.title}
           loading="lazy"
           className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0c0c0c] via-[#0c0c0c]/25 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0a1020] via-[#0a1020]/25 to-transparent" />
 
         {/* index + badge data strip */}
         <div className="absolute inset-x-0 top-0 flex items-start justify-between p-3">
-          <span className="border border-white/15 bg-[#0c0c0c]/92 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#8f918a]">
+          <span className="bg-[#0a1020]/92 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#9aa6bc]">
             {categoryLabel(category).slice(0, 3).toUpperCase()} · {item.id.slice(0, 4).toUpperCase()}
           </span>
           {item.badge && (
-            <span className="bg-[#ffc93c] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#2a1d02]">
+            <span className="bg-[#7ee3d8] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#2a3450]">
               {item.badge}
             </span>
           )}
         </div>
 
         {/* price plate */}
-        <div className="absolute bottom-0 right-0 border-l border-t border-white/15 bg-[#0c0c0c]/95 px-3 py-1.5">
-          <PriceTag price={item.price} align="start" priceClass="font-mono text-[15px] font-bold text-[#a3ff12]" />
+        <div className="absolute bottom-0 right-0 border-l border-t border-white/15 bg-[#0a1020]/95 px-3 py-1.5">
+          <PriceTag price={item.price} align="start" priceClass="font-mono text-[15px] font-bold text-[#ffb84d]" />
         </div>
       </div>
 
       <div className="flex flex-1 flex-col p-4">
-        <h3 className="line-clamp-2 min-h-[38px] text-[13.5px] font-bold leading-[1.35] tracking-[-.01em] text-[#f2f2ef]">
+        <h3 className="line-clamp-2 min-h-[38px] text-[13.5px] font-bold leading-[1.35] tracking-[-.01em] text-[#f2f5fa]">
           {item.title}
         </h3>
 
         <div className="mt-3 space-y-1.5">
           {item.features.slice(0, 3).map((feature) => (
-            <div key={feature} className="flex items-start gap-1.5 text-[11px] leading-4 text-[#8f918a]">
-              <Check className="mt-0.5 shrink-0 text-[11px] text-[#a3ff12]" />
+            <div key={feature} className="flex items-start gap-1.5 text-[11px] leading-4 text-[#9aa6bc]">
+              <Check className="mt-0.5 shrink-0 text-[11px] text-[#ffb84d]" />
               <span className="line-clamp-1">{feature}</span>
             </div>
           ))}
@@ -182,7 +182,7 @@ function CategoryBlock({ category, products, index }: { category: Category; prod
           action={
             <Link
               href={categoryHref(category.slug)}
-              className="group inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[11px] font-bold text-[#c3c4bf] transition-colors hover:border-[#a3ff12] hover:text-[#a3ff12]"
+              className="group inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[12px] font-medium text-[#c6cfdd] transition-colors hover:border-[#ffb84d] hover:text-[#ffb84d]"
             >
               View all
               <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -199,10 +199,10 @@ function CategoryBlock({ category, products, index }: { category: Category; prod
             ))
           ) : (
             <div className="sm:col-span-2 lg:col-span-3 xl:col-span-4 border border-dashed border-white/12 px-6 py-14 text-center">
-              <p className="font-mono text-[11px] font-bold text-[#c3c4bf]">
+              <p className="font-mono text-[12px] font-medium text-[#c6cfdd]">
                 Shelf empty
               </p>
-              <p className="mt-2 text-[12px] text-[#5f625d]">
+              <p className="mt-2 text-[12px] text-[#7e8aa0]">
                 This collection is live and ready for products added in the admin panel.
               </p>
             </div>
@@ -338,16 +338,16 @@ export default function HomePage() {
               {/* badge */}
               <motion.div
                 variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] } } }}
-                className="mb-8 inline-flex items-center gap-2 border border-[#a3ff12]/25 px-3 py-1.5 font-mono text-[11px] font-medium text-[#a3ff12]"
+                className="mb-8 inline-flex items-center gap-2 border border-[#ffb84d]/25 px-3 py-1.5 font-mono text-[11px] font-medium text-[#ffb84d]"
               >
-                <span className="h-1.5 w-1.5 bg-[#3ddc97]" />
+                <span className="h-1.5 w-1.5 bg-[#5fe0b0]" />
                 Live inventory · {totalListings} listings
               </motion.div>
 
               {/* headline with rotating word */}
               <motion.h1
                 variants={{ hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } } }}
-                className="font-sans text-[clamp(2.5rem,7.4vw,5.6rem)] font-semibold leading-[.94] tracking-[-.045em] text-[#f2f2ef]"
+                className="font-sans text-[clamp(2.5rem,7.4vw,5.6rem)] font-semibold leading-[.94] tracking-[-.045em] text-[#f2f5fa]"
               >
                 Everything for
                 <br />
@@ -355,7 +355,7 @@ export default function HomePage() {
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={rotatingWord}
-                      className="inline-block text-[#a3ff12]"
+                      className="inline-block text-[#ffb84d]"
                       initial={{ y: 14, opacity: 0, filter: "blur(5px)" }}
                       animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
                       exit={{ y: -14, opacity: 0, filter: "blur(5px)", transition: { duration: 0.16, ease: "easeIn" } }}
@@ -383,17 +383,17 @@ export default function HomePage() {
               >
                 <Link
                   href={heroLinks[0]?.href ?? "/accounts"}
-                  className="group inline-flex items-center justify-center gap-2 bg-[#a3ff12] px-7 py-3.5 font-mono text-[12px] font-bold text-[#0b1400] transition-[color,background-color,border-color,opacity,transform] hover:bg-[#b4ff3d] active:scale-[.97]"
+                  className="group inline-flex items-center justify-center gap-2 bg-[#ffb84d] px-7 py-3.5 font-mono text-[12px] font-bold text-[#1a1000] transition-[color,background-color,border-color,opacity,transform] hover:bg-[#ffc76e] active:scale-[.97]"
                 >
                   {heroLinks[0]?.label ?? "Browse accounts"}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <Link
                   href={heroLinks[1]?.href ?? "/uc-purchase"}
-                  className="inline-flex items-center justify-center gap-2 border border-white/12 px-7 py-3.5 font-mono text-[12px] font-bold text-[#f2f2ef] transition-[color,background-color,border-color,opacity,transform] hover:bg-white/[.06] active:scale-[.97]"
+                  className="inline-flex items-center justify-center gap-2 border-white/12 px-7 py-3.5 font-mono text-[12px] font-bold text-[#f2f5fa] transition-[color,background-color,border-color,opacity,transform] hover:bg-white/[.06] active:scale-[.97]"
                 >
                   {heroLinks[1]?.label ?? "Buy UC"}
-                  <Zap className="h-3.5 w-3.5 text-[#ffc93c]" />
+                  <Zap className="h-3.5 w-3.5 text-[#7ee3d8]" />
                 </Link>
               </motion.div>
 
@@ -410,7 +410,7 @@ export default function HomePage() {
                   {["12K+ players", "8.6K+ orders", "Guided handover"].map((stat) => (
                     <span
                       key={stat}
-                      className="border border-white/[.07] bg-white/[.02] px-3.5 py-1.5 font-mono text-[11px] font-bold text-white/55"
+                      className="bg-white/[.02] px-3.5 py-1.5 font-mono text-[12px] font-medium text-white/55"
                     >
                       {stat}
                     </span>
@@ -421,14 +421,14 @@ export default function HomePage() {
 
             {/* ── instrument column: the account safe, wired to the pointer ── */}
             <div className="relative hidden lg:col-span-5 lg:block">
-              <div className="wm-corners relative border border-white/[.08] bg-[#0c0c0c]">
+              <div className="wm-corners relative bg-white/[.03] backdrop-blur-lg">
                 <span className="wm-corner-bl" />
                 <span className="wm-corner-br" />
                 <div className="flex items-center justify-between border-b border-white/[.08] px-4 py-2.5">
-                  <span className="font-mono text-[11px] font-medium text-[#8f918a]">
+                  <span className="font-mono text-[11px] font-medium text-[#9aa6bc]">
                     intake · live
                   </span>
-                  <span className="font-mono text-[11px] font-medium text-[#a3ff12]">
+                  <span className="font-mono text-[11px] font-medium text-[#ffb84d]">
                     {totalListings.toString().padStart(3, "0")} held
                   </span>
                 </div>
@@ -444,8 +444,8 @@ export default function HomePage() {
                     ["record", "kept"],
                   ].map(([k, v]) => (
                     <div key={k} className="px-3 py-3">
-                      <p className="font-mono text-[10px] text-[#5f625d]">{k}</p>
-                      <p className="mt-0.5 font-mono text-[11px] font-medium text-[#c3c4bf]">{v}</p>
+                      <p className="font-mono text-[10px] text-[#7e8aa0]">{k}</p>
+                      <p className="mt-0.5 font-mono text-[11px] font-medium text-[#c6cfdd]">{v}</p>
                     </div>
                   ))}
                 </div>
@@ -476,8 +476,8 @@ export default function HomePage() {
                     }}
                   >
                     <div
-                      className={`wm-corners relative overflow-hidden border bg-[#161719] ${
- index === 1 ? "border-[#a3ff12]/30" : "border-white/10"
+                      className={`wm-corners relative overflow-hidden border bg-[#141c2c] ${
+ index === 1 ? "border-[#ffb84d]/30" : "border-white/10"
  }`}
                     >
                       <span className="wm-corner-bl" />
@@ -489,11 +489,11 @@ export default function HomePage() {
                           loading={index === 1 ? "eager" : "lazy"}
                           className="h-full w-full object-cover opacity-85 transition duration-700 hover:opacity-100"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0c0c0c] via-transparent to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0a1020] via-transparent to-transparent" />
                       </div>
                       <div className="border-t border-white/10 px-2.5 py-2">
-                        <p className="line-clamp-1 text-[11px] font-semibold text-[#f2f2ef]">{item.title}</p>
-                        <p className="mt-0.5 font-mono text-[10px] text-[#a3ff12]">
+                        <p className="line-clamp-1 text-[11px] font-semibold text-[#f2f5fa]">{item.title}</p>
+                        <p className="mt-0.5 font-mono text-[10px] text-[#ffb84d]">
                           {formatINR(item.price)}
                         </p>
                       </div>
@@ -506,7 +506,7 @@ export default function HomePage() {
         </section>
 
         {/* ══ MARQUEE ══════════════════════════════════════════════ */}
-        <div className="overflow-hidden border-y border-white/[.09] bg-[#101010] py-3">
+        <div className="overflow-hidden border-y border-white/[.09] bg-[#070b14] py-3">
           <div className="flex animate-marquee whitespace-nowrap">
             {[0, 1].map((rep) => (
               <div key={rep} className="flex shrink-0 items-center">
@@ -518,10 +518,10 @@ export default function HomePage() {
                   "Verified Proofs",
                 ].map((text) => (
                   <span key={text} className="flex items-center">
-                    <span className="px-6 font-mono text-[11px] font-bold text-[#8f918a]">
+                    <span className="px-6 font-mono text-[12px] font-medium text-[#9aa6bc]">
                       {text}
                     </span>
-                    <Zap className="text-[11px] text-[#a3ff12]" />
+                    <Zap className="text-[11px] text-[#ffb84d]" />
                   </span>
                 ))}
               </div>
@@ -553,7 +553,7 @@ export default function HomePage() {
                   <StaggerItem key={category.id}>
                     <Link
                       href={categoryHref(category.slug)}
-                      className="wm-corners group relative flex min-h-[168px] flex-col justify-end overflow-hidden border border-white/[.1] bg-[#161719] p-4 transition-[color,background-color,border-color,opacity,transform] hover:-translate-y-0.5 hover:border-[#a3ff12]/45"
+                      className="wm-corners group relative flex min-h-[168px] flex-col justify-end overflow-hidden border border-white/[.08] bg-white/[.04] backdrop-blur-xl p-4 transition-[color,background-color,border-color,opacity,transform] hover:-translate-y-0.5 hover:border-[#ffb84d]/45"
                     >
                       {category.image ? (
                         <img
@@ -565,18 +565,18 @@ export default function HomePage() {
                       ) : (
                         <span className="absolute inset-0 bg-[linear-gradient(135deg,rgba(163,255,18,.06),transparent_60%)]" />
                       )}
-                      <span className="absolute inset-0 bg-gradient-to-t from-[#0c0c0c] via-[#0c0c0c]/70 to-transparent" />
+                      <span className="absolute inset-0 bg-gradient-to-t from-[#0a1020] via-[#0a1020]/70 to-transparent" />
 
                       <span className="relative flex items-center justify-between">
-                        <span className="font-mono text-[10px] font-bold text-[#a3ff12]">
+                        <span className="font-mono text-[11px] font-medium text-[#ffb84d]">
                           {String(count).padStart(2, "0")} {count === 1 ? "Listing" : "Listings"}
                         </span>
-                        <ArrowUpRight className="text-[13px] text-[#8f918a] transition-[color,background-color,border-color,opacity,transform] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#a3ff12]" />
+                        <ArrowUpRight className="text-[13px] text-[#9aa6bc] transition-[color,background-color,border-color,opacity,transform] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#ffb84d]" />
                       </span>
-                      <span className="relative mt-1.5 block text-[15px] font-bold leading-tight tracking-[-.01em] text-[#f2f2ef]">
+                      <span className="relative mt-1.5 block text-[15px] font-bold leading-tight tracking-[-.01em] text-[#f2f5fa]">
                         {categoryLabel(category)}
                       </span>
-                      <span className="relative mt-1 line-clamp-2 text-[11px] leading-4 text-[#8f918a]">
+                      <span className="relative mt-1 line-clamp-2 text-[11px] leading-4 text-[#9aa6bc]">
                         {category.description || "Open the collection to see every published listing."}
                       </span>
                     </Link>
@@ -590,10 +590,10 @@ export default function HomePage() {
         {/* ══ DATA STATES ══════════════════════════════════════════ */}
         {!storeLoaded && (
           <section className="mx-auto max-w-[1400px] px-4 pb-14 sm:px-6 lg:px-10">
-            <div className="border border-white/[.1] bg-[#161719] px-6 py-10">
+            <div className="bg-white/[.04] backdrop-blur-xl px-6 py-10">
               <div className="flex items-center gap-3">
                 <span className="spinner" />
-                <p className="font-mono text-[11px] font-bold text-[#c3c4bf]">
+                <p className="font-mono text-[12px] font-medium text-[#c6cfdd]">
                   Loading live catalog…
                 </p>
               </div>
@@ -608,11 +608,11 @@ export default function HomePage() {
 
         {storeLoaded && error && (
           <section className="mx-auto max-w-[1400px] px-4 pb-14 sm:px-6 lg:px-10">
-            <div className="border border-[#ff5b5b]/30 bg-[#ff5b5b]/[.04] p-6">
-              <p className="text-[11px] font-semibold text-[#ff5b5b]">
+            <div className="border border-[#ff7b7b]/30 bg-[#ff7b7b]/[.04] p-6">
+              <p className="text-[11px] font-semibold text-[#ff7b7b]">
                 Catalog Offline
               </p>
-              <p className="mt-2 text-[13px] leading-6 text-[#c3c4bf]">
+              <p className="mt-2 text-[13px] leading-6 text-[#c6cfdd]">
                 The live catalog could not be loaded. This is usually a temporary database
                 connection issue — categories and products return as soon as the API responds.
               </p>
@@ -626,10 +626,10 @@ export default function HomePage() {
         {storeLoaded && !error && categories.length === 0 && (
           <section className="mx-auto max-w-[1400px] px-4 pb-14 sm:px-6 lg:px-10">
             <div className="border border-dashed border-white/15 px-6 py-12 text-center">
-              <p className="font-mono text-[11px] font-bold text-[#c3c4bf]">
+              <p className="font-mono text-[12px] font-medium text-[#c6cfdd]">
                 No live catalog data
               </p>
-              <p className="mt-2 text-[12px] text-[#5f625d]">
+              <p className="mt-2 text-[12px] text-[#7e8aa0]">
                 Add active categories and products in the admin panel to show them here.
               </p>
             </div>
@@ -647,7 +647,7 @@ export default function HomePage() {
 
         {/* ══ UC SPOTLIGHT ═════════════════════════════════════════ */}
         {ucCategory && (
-          <section id="uc" className="relative overflow-hidden border-t border-white/[.07] bg-[#101010] py-16 sm:py-20">
+          <section id="uc" className="relative overflow-hidden border-t border-white/[.07] bg-[#070b14] py-16 sm:py-20">
             <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
               <SectionHead
                 index="03"
@@ -657,7 +657,7 @@ export default function HomePage() {
                 action={
                   <Link
                     href="/uc-purchase"
-                    className="group inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[11px] font-bold text-[#c3c4bf] transition-colors hover:border-[#ffc93c] hover:text-[#ffc93c]"
+                    className="group inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[12px] font-medium text-[#c6cfdd] transition-colors hover:border-[#7ee3d8] hover:text-[#7ee3d8]"
                   >
                     Full UC store
                     <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -668,9 +668,9 @@ export default function HomePage() {
               <div className="mt-8 grid gap-6 lg:grid-cols-[.9fr_1.1fr] lg:gap-8">
                 {/* gold display panel */}
                 <Reveal>
-                  <div className="relative h-full min-h-[260px] overflow-hidden border border-[#ffc93c]/25 bg-[#161719]">
-                    <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#ffc93c]" />
-                    <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#ffc93c]" />
+                  <div className="relative h-full min-h-[260px] overflow-hidden border border-[#7ee3d8]/25 bg-[#141c2c]">
+                    <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#7ee3d8]" />
+                    <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#7ee3d8]" />
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(255,201,60,.045),transparent_70%)]" />
 
                     {/* UC denomination ladder — the real product, no render */}
@@ -678,28 +678,28 @@ export default function HomePage() {
                       {[0, 1, 2, 3].map((row) => (
                         <div
                           key={row}
-                          className="flex items-center justify-between border border-[#ffc93c]/20 bg-[#ffc93c]/[.05] px-3.5 py-2.5"
+                          className="flex items-center justify-between border border-[#7ee3d8]/20 bg-[#7ee3d8]/[.05] px-3.5 py-2.5"
                           style={{ marginLeft: row * 12, marginRight: (3 - row) * 12 }}
                         >
-                          <span className="font-mono text-[11px] font-bold text-[#ffc93c]">
+                          <span className="font-mono text-[12px] font-medium text-[#7ee3d8]">
                             {["60", "325", "660", "1800"][row]} UC
                           </span>
                           <span className="font-mono text-[10px] text-white/30">bundle</span>
                         </div>
                       ))}
                       <div className="mt-2 flex items-center justify-center gap-2 font-mono text-[10px] text-white/30">
-                        <span className="h-1 w-1 bg-[#ffc93c]" /> verified delivery
+                        <span className="h-1 w-1 bg-[#7ee3d8]" /> verified delivery
                       </div>
                     </div>
 
-                    <div className="relative flex items-end justify-between border-t border-[#ffc93c]/20 bg-[#0c0c0c] px-4 py-3">
+                    <div className="relative flex items-end justify-between border-t border-[#7ee3d8]/20 bg-[#0a1020] px-4 py-3">
                       <div>
-                        <p className="font-mono text-[10px] text-[#5f625d]">Currency</p>
-                        <p className="mt-0.5 font-mono text-[13px] font-bold text-[#ffc93c]">
+                        <p className="font-mono text-[10px] text-[#7e8aa0]">Currency</p>
+                        <p className="mt-0.5 font-mono text-[13px] font-bold text-[#7ee3d8]">
                           Unknown Cash
                         </p>
                       </div>
-                      <p className="font-mono text-[10px] text-[#8f918a]">
+                      <p className="font-mono text-[10px] text-[#9aa6bc]">
                         {ucList.length} Bundles
                       </p>
                     </div>
@@ -712,19 +712,19 @@ export default function HomePage() {
                     <StaggerItem key={pack.id}>
                       <SpotlightCard className="group flex h-full flex-col justify-between p-4">
                         <div className="flex items-start justify-between gap-2">
-                          <p className="font-display text-[22px] font-semibold leading-none tracking-[-.03em] text-[#f2f2ef]">
+                          <p className="font-display text-[22px] font-semibold leading-none tracking-[-.03em] text-[#f2f5fa]">
                             {pack.ucAmount.toLocaleString("en-IN")}
-                            <span className="ml-1 font-mono text-[11px] font-medium text-[#ffc93c]">
+                            <span className="ml-1 font-mono text-[11px] font-medium text-[#7ee3d8]">
                               UC
                             </span>
                           </p>
-                          <Zap className="shrink-0 text-[13px] text-[#ffc93c]/60" />
+                          <Zap className="shrink-0 text-[13px] text-[#7ee3d8]/60" />
                         </div>
-                        <p className="mt-1 font-mono text-[10px] text-[#5f625d]">
+                        <p className="mt-1 font-mono text-[10px] text-[#7e8aa0]">
                           {pack.bonusLabel ?? "UC Bundle"}
                         </p>
                         <div className="mt-3 flex items-end justify-between gap-2 border-t border-white/[.09] pt-3">
-                          <PriceTag price={pack.price} align="start" priceClass="font-mono text-[14px] font-bold text-[#f2f2ef]" />
+                          <PriceTag price={pack.price} align="start" priceClass="font-mono text-[14px] font-bold text-[#f2f5fa]" />
                           <div className="flex items-center gap-1.5">
                             <AddToCartButton
                               item={{
@@ -752,10 +752,10 @@ export default function HomePage() {
                   ))}
                   {ucList.length === 0 && (
                     <div className="sm:col-span-2 border border-dashed border-white/12 px-6 py-12 text-center">
-                      <p className="font-mono text-[11px] font-bold text-[#c3c4bf]">
+                      <p className="font-mono text-[12px] font-medium text-[#c6cfdd]">
                         No bundles live
                       </p>
-                      <p className="mt-2 text-[12px] text-[#5f625d]">Add active UC packages in admin to show them here.</p>
+                      <p className="mt-2 text-[12px] text-[#7e8aa0]">Add active UC packages in admin to show them here.</p>
                     </div>
                   )}
                 </Stagger>
@@ -786,21 +786,20 @@ export default function HomePage() {
             <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
               <div>
                 <div className="wm-eyebrow">
-                  <span>{"//"}</span>
                   <span className="text-white/25">06</span>
                   FAQ
                 </div>
-                <h2 className="mt-4 font-sans text-[clamp(1.7rem,3.4vw,2.5rem)] font-semibold leading-[1.04] tracking-[-.038em] text-[#f2f2ef]">
+                <h2 className="mt-4 font-sans text-[clamp(1.7rem,3.4vw,2.5rem)] font-semibold leading-[1.04] tracking-[-.038em] text-[#f2f5fa]">
                   Questions,
                   <br />
                   answered.
                 </h2>
-                <p className="mt-3 max-w-xs text-[13px] leading-6 text-[#8f918a]">
+                <p className="mt-3 max-w-xs text-[13px] leading-6 text-[#9aa6bc]">
                   Everything about ordering, delivery and support — in one place.
                 </p>
                 <Link
                   href="/contact"
-                  className="group mt-6 inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[11px] font-bold text-[#c3c4bf] transition-colors hover:border-[#a3ff12] hover:text-[#a3ff12]"
+                  className="group mt-6 inline-flex items-center gap-2 border-b border-white/20 pb-1 font-mono text-[12px] font-medium text-[#c6cfdd] transition-colors hover:border-[#ffb84d] hover:text-[#ffb84d]"
                 >
                   Still stuck? Talk to us
                   <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -819,15 +818,15 @@ export default function HomePage() {
                           className="group flex w-full items-start justify-between gap-5 py-4 text-left"
                         >
                           <span className="flex items-start gap-3.5">
-                            <span className="mt-0.5 shrink-0 font-mono text-[10px] font-bold text-[#5f625d]">
+                            <span className="mt-0.5 shrink-0 font-mono text-[11px] font-medium text-[#7e8aa0]">
                               {String(index + 1).padStart(2, "0")}
                             </span>
-                            <span className={`text-[13.5px] font-semibold leading-6 transition-colors ${open ? "text-[#a3ff12]" : "text-[#f2f2ef] group-hover:text-[#a3ff12]"}`}>
+                            <span className={`text-[13.5px] font-semibold leading-6 transition-colors ${open ? "text-[#ffb84d]" : "text-[#f2f5fa] group-hover:text-[#ffb84d]"}`}>
                               {faq.question}
                             </span>
                           </span>
                           <ChevronDown
-                            className={`mt-0.5 shrink-0 text-base text-[#8f918a] transition-transform duration-300 ${open ? "rotate-180 text-[#a3ff12]" : ""}`}
+                            className={`mt-0.5 shrink-0 text-base text-[#9aa6bc] transition-transform duration-300 ${open ? "rotate-180 text-[#ffb84d]" : ""}`}
                           />
                         </button>
                         <AnimatePresence initial={false}>
@@ -839,7 +838,7 @@ export default function HomePage() {
                               transition={{ duration: 0.28, ease: [0.2, 0.7, 0.3, 1] }}
                               className="overflow-hidden"
                             >
-                              <p className="max-w-xl pb-4 pl-[26px] text-[13px] leading-6 text-[#8f918a]">
+                              <p className="max-w-xl pb-4 pl-[26px] text-[13px] leading-6 text-[#9aa6bc]">
                                 {faq.answer}
                               </p>
                             </motion.div>
@@ -855,26 +854,25 @@ export default function HomePage() {
         </section>
 
         {/* ══ FINAL CTA ════════════════════════════════════════════ */}
-        <section className="border-t border-white/[.07] bg-[#101010]">
+        <section className="border-t border-white/[.07] bg-[#070b14]">
           <div className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 lg:px-10 lg:py-20">
             <Reveal>
-              <div className="relative overflow-hidden border border-[#a3ff12]/25 px-6 py-10 sm:px-10 sm:py-12">
-                <span className="absolute -left-px -top-px h-5 w-5 border-l border-t border-[#a3ff12]" />
-                <span className="absolute -bottom-px -right-px h-5 w-5 border-b border-r border-[#a3ff12]" />
+              <div className="relative overflow-hidden border border-[#ffb84d]/25 px-6 py-10 sm:px-10 sm:py-12">
+                <span className="absolute -left-px -top-px h-5 w-5 border-l border-t border-[#ffb84d]" />
+                <span className="absolute -bottom-px -right-px h-5 w-5 border-b border-r border-[#ffb84d]" />
                 <div className="absolute inset-0 bg-[linear-gradient(110deg,rgba(163,255,18,.06),transparent_55%)]" />
 
                 <div className="relative flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-end">
                   <div>
                     <div className="wm-eyebrow">
-                      <span>{"//"}</span>
                       Standing by
                     </div>
-                    <h2 className="mt-4 max-w-xl font-sans text-[clamp(1.7rem,3.8vw,2.7rem)] font-semibold leading-[1.02] tracking-[-.04em] text-[#f2f2ef]">
+                    <h2 className="mt-4 max-w-xl font-sans text-[clamp(1.7rem,3.8vw,2.7rem)] font-semibold leading-[1.02] tracking-[-.04em] text-[#f2f5fa]">
                       Have a product
                       <br />
                       in mind?
                     </h2>
-                    <p className="mt-3 max-w-sm text-[13px] leading-6 text-[#8f918a]">
+                    <p className="mt-3 max-w-sm text-[13px] leading-6 text-[#9aa6bc]">
                       Select it now and we will route you to our official support channel.
                     </p>
                   </div>

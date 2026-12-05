@@ -17,8 +17,8 @@ export function Skeleton({ className = "", children }: { className?: string; chi
 
 export function ProductCardSkeleton() {
   return (
-    <div className="overflow-hidden rounded-[2px] border border-white/[.08] bg-[#0c0c0c]">
-      <Skeleton className="aspect-[1.22] w-full rounded-none" />
+    <div className="overflow-hidden rounded-2xl bg-white/[.03] backdrop-blur-lg">
+      <Skeleton className="aspect-[1.22] w-full rounded-2xl" />
       <div className="space-y-3 p-5">
         <Skeleton className="h-4 w-3/4" />
         <Skeleton className="h-3 w-full" />

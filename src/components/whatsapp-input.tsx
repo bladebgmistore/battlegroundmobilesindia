@@ -71,18 +71,18 @@ export function WhatsappInput({
 
   return (
     <div
-      className={`flex items-stretch overflow-hidden rounded-xl border bg-[#101010] transition focus-within:border-[#65a30d] ${
- invalid ? "border-red-300" : "border-[#2a2a2d]"
+      className={`flex items-stretch overflow-hidden rounded-xl border bg-[#070b14] transition focus-within:border-[#5fe0b0] ${
+ invalid ? "border-red-300" : "border-[#2a3450]"
  } ${disabled ? "opacity-60" : ""} ${className}`}
     >
-      <div className="relative flex shrink-0 items-center border-r border-[#2a2a2d] bg-[#161719]">
+      <div className="relative flex shrink-0 items-center border-r border-[#2a3450] bg-[#141c2c]">
         <span aria-hidden="true" className="pl-3 text-base leading-none">{country.flag}</span>
         <select
           aria-label="Country calling code"
           value={dial}
           onChange={handleDial}
           disabled={disabled}
-          className="appearance-none bg-transparent py-3 pl-2 pr-7 text-xs font-semibold text-[#f1f5f9] outline-none"
+          className="appearance-none bg-transparent py-3 pl-2 pr-7 text-xs font-semibold text-[#f2f5fa] outline-none"
         >
           {COUNTRY_DIAL_CODES.map((item) => (
             <option key={`${item.iso}-${item.dial}`} value={item.dial}>
@@ -90,7 +90,7 @@ export function WhatsappInput({
             </option>
           ))}
         </select>
-        <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-2 text-xs text-slate-500" />
+        <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-2 text-xs text-[#7e8aa0]" />
       </div>
       {/* text-base (16px) on phones stops iOS Safari from zooming the page on
           focus, which made the field feel frozen while typing. */}
@@ -108,7 +108,7 @@ export function WhatsappInput({
         spellCheck={false}
         placeholder={placeholder}
         aria-invalid={invalid ? true : undefined}
-        className="min-w-0 flex-1 bg-transparent px-3 py-3 text-base font-semibold text-[#f1f5f9] outline-none placeholder:font-medium placeholder:text-slate-400 sm:text-sm"
+        className="min-w-0 flex-1 bg-transparent px-3 py-3 text-base font-semibold text-[#f2f5fa] outline-none placeholder:font-medium placeholder:text-[#9aa6bc] sm:text-sm"
       />
     </div>
   );

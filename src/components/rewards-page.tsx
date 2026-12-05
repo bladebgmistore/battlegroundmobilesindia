@@ -75,17 +75,17 @@ export default function RewardsPage() {
         <section className="mx-auto max-w-[1400px] px-5 pb-20 lg:px-8">
           {/* ── Balance ──────────────────────────────────────────── */}
           <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div className="premium-card flex flex-wrap items-center gap-6 rounded-[2px] border border-white/[.1] bg-[#161719] p-6">
-              <span className="grid h-14 w-14 place-items-center rounded-[2px] bg-[#2a1f08] text-2xl text-[#b7791f]">
+            <div className="premium-card flex flex-wrap items-center gap-6 rounded-2xl bg-white/[.04] backdrop-blur-xl p-6">
+              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#2a3450] text-2xl text-[#e8a33a]">
                 <FaBolt />
               </span>
               <div>
-                <p className="text-[11px] font-semibold text-slate-400">AVAILABLE POINTS</p>
-                <p className="mt-1 text-4xl font-semibold tracking-[-.05em] text-[#f2f2ef]">
+                <p className="text-[11px] font-semibold text-[#9aa6bc]">AVAILABLE POINTS</p>
+                <p className="mt-1 text-4xl font-semibold tracking-[-.05em] text-[#f2f5fa]">
                   {balance === null ? "—" : formatPoints(balance)}
                 </p>
               </div>
-              <p className="max-w-md text-xs leading-5 text-slate-400">
+              <p className="max-w-md text-xs leading-5 text-[#9aa6bc]">
                 Points come from your referrals: 20% of each confirmed purchase. Points are not cash and cannot be withdrawn.
               </p>
             </div>
@@ -95,16 +95,16 @@ export default function RewardsPage() {
           </div>
 
           {notice && (
-            <div className="mt-6 flex items-start gap-3 rounded-[2px] border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-bold text-emerald-400">
+            <div className="mt-6 flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-bold text-emerald-400">
               <CircleCheck className="mt-0.5 shrink-0 text-base" />
               <span className="flex-1">{notice}</span>
               <button onClick={() => setNotice("")} aria-label="Dismiss" className="text-emerald-400"><X /></button>
             </div>
           )}
           {error && (
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-400">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-[#ffb84d]">
               <span>{error}</span>
-              <button onClick={refresh} className="inline-flex items-center gap-1 rounded-[2px] border border-amber-300 px-3 py-1.5 text-[11px] font-semibold">
+              <button onClick={refresh} className="inline-flex items-center gap-1 rounded-2xl border border-amber-300 px-3 py-1.5 text-[11px] font-semibold">
                 <RefreshCw /> TRY AGAIN
               </button>
             </div>
@@ -115,9 +115,9 @@ export default function RewardsPage() {
             {loading && items.length === 0 ? (
               <div className="grid place-items-center py-20"><div className="spinner" /></div>
             ) : items.length === 0 ? (
-              <div className="rounded-[2px] border border-dashed border-white/[.12] bg-[#161719]/60 py-20 text-center">
-                <p className="text-lg font-semibold text-[#f2f2ef]">No rewards are live right now.</p>
-                <p className="mt-2 text-sm text-slate-400">Check back soon — new UC packages are added regularly.</p>
+              <div className="rounded-2xl border border-dashed border-white/[.12] bg-[#141c2c]/60 py-20 text-center">
+                <p className="text-lg font-semibold text-[#f2f5fa]">No rewards are live right now.</p>
+                <p className="mt-2 text-sm text-[#9aa6bc]">Check back soon — new UC packages are added regularly.</p>
               </div>
             ) : (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -127,28 +127,28 @@ export default function RewardsPage() {
                   return (
                     <article key={item.id} className="premium-card gaming-card group p-6">
                       <div className="flex items-start justify-between">
-                        <span className="rounded bg-[#a3ff12]/[.08] px-2 py-1 text-[10px] font-bold text-[#a3ff12]">
+                        <span className="rounded bg-[#ffb84d]/[.08] px-2 py-1 text-[10px] font-bold text-[#ffb84d]">
                           {item.badge ?? "UC REWARD"}
                         </span>
-                        <FaBolt className="text-2xl text-[#ffc93c]" />
+                        <FaBolt className="text-2xl text-[#7ee3d8]" />
                       </div>
                       <div className="mt-6">
-                        <p className="text-4xl font-semibold tracking-[-.06em] text-[#f2f2ef]">
-                          {formatPoints(item.ucAmount)} <span className="text-lg text-[#a3ff12]">UC</span>
+                        <p className="text-4xl font-semibold tracking-[-.06em] text-[#f2f5fa]">
+                          {formatPoints(item.ucAmount)} <span className="text-lg text-[#ffb84d]">UC</span>
                         </p>
-                        <p className="mt-1 text-xs font-bold text-slate-400">{item.title}</p>
+                        <p className="mt-1 text-xs font-bold text-[#9aa6bc]">{item.title}</p>
                       </div>
                       <div className="mt-7 flex items-center justify-between gap-3 border-t border-white/[.1] pt-5">
                         <p>
-                          <span className="text-xl font-semibold text-[#f2f2ef]">{formatPoints(item.pointsCost)}</span>{" "}
-                          <span className="text-xs font-bold text-slate-400">points</span>
+                          <span className="text-xl font-semibold text-[#f2f5fa]">{formatPoints(item.pointsCost)}</span>{" "}
+                          <span className="text-xs font-bold text-[#9aa6bc]">points</span>
                         </p>
                         {canAfford ? (
                           <button onClick={() => setSelected(item)} className="btn-primary !py-2.5 !px-4 text-[11px]">
                             REDEEM <ArrowRight />
                           </button>
                         ) : (
-                          <span className="rounded-[2px] bg-[#1c1c1e] px-3 py-2 text-[11px] font-semibold text-slate-400">
+                          <span className="rounded-2xl bg-[#1c2438] px-3 py-2 text-[11px] font-semibold text-[#9aa6bc]">
                             NEED {formatPoints(missing)} MORE
                           </span>
                         )}
@@ -161,19 +161,19 @@ export default function RewardsPage() {
           </div>
 
           {/* ── My redemptions ───────────────────────────────────── */}
-          <section className="mt-12 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#161719]">
-            <div className="flex items-center justify-between border-b border-[#161719] p-5">
-              <h2 className="font-semibold text-[#f2f2ef]">My redemptions</h2>
-              <span className="text-[11px] font-bold text-slate-400">{redemptions.length} REQUESTS</span>
+          <section className="mt-12 overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl">
+            <div className="flex items-center justify-between border-b border-[#141c2c] p-5">
+              <h2 className="font-semibold text-[#f2f5fa]">My redemptions</h2>
+              <span className="text-[11px] font-bold text-[#9aa6bc]">{redemptions.length} REQUESTS</span>
             </div>
             {redemptions.length === 0 ? (
-              <p className="p-8 text-center text-sm text-slate-400">
+              <p className="p-8 text-center text-sm text-[#9aa6bc]">
                 {loading ? "Loading…" : "No redemptions yet. Your UC requests will show up here with their status."}
               </p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="bg-[#1c1c1e] text-[11px] font-semibold text-slate-400">
+                  <thead className="bg-[#1c2438] text-[11px] font-semibold text-[#9aa6bc]">
                     <tr>
                       <th className="px-5 py-3">Requested</th>
                       <th className="px-5 py-3">Reward</th>
@@ -182,14 +182,14 @@ export default function RewardsPage() {
                       <th className="px-5 py-3 text-right">Points</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#161719]">
+                  <tbody className="divide-y divide-[#141c2c]">
                     {redemptions.map((row) => (
-                      <tr key={row.id} className="hover:bg-[#1c1c1e]">
-                        <td className="whitespace-nowrap px-5 py-3 text-xs text-slate-400">{formatDateTime(row.createdAt)}</td>
-                        <td className="px-5 py-3 font-bold text-[#f2f2ef]">{row.ucAmount.toLocaleString("en-IN")} UC</td>
-                        <td className="px-5 py-3 text-xs font-semibold text-[#cbd5e1]">{row.playerUid}{row.playerName ? ` · ${row.playerName}` : ""}</td>
+                      <tr key={row.id} className="hover:bg-[#1c2438]">
+                        <td className="whitespace-nowrap px-5 py-3 text-xs text-[#9aa6bc]">{formatDateTime(row.createdAt)}</td>
+                        <td className="px-5 py-3 font-bold text-[#f2f5fa]">{row.ucAmount.toLocaleString("en-IN")} UC</td>
+                        <td className="px-5 py-3 text-xs font-semibold text-[#c6cfdd]">{row.playerUid}{row.playerName ? ` · ${row.playerName}` : ""}</td>
                         <td className="px-5 py-3"><StatusChip status={row.status} /></td>
-                        <td className="px-5 py-3 text-right font-semibold text-[#f2f2ef]">
+                        <td className="px-5 py-3 text-right font-semibold text-[#f2f5fa]">
                           {formatSignedPoints(row.status === "rejected" ? 0 : -row.pointsCost)}
                         </td>
                       </tr>
@@ -325,25 +325,25 @@ function RedeemDialog({
         aria-modal="true"
         aria-labelledby="redeem-title"
         onClick={(event) => event.stopPropagation()}
-        className="modal-card w-full max-w-md rounded-[2px] border border-white/[.1] bg-[#161719] p-6 shadow-[0_30px_80px_rgba(0,0,0,.3)]"
+        className="modal-card w-full max-w-md rounded-2xl bg-white/[.04] backdrop-blur-xl p-6 shadow-[0_30px_80px_rgba(0,0,0,.3)]"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-[11px] font-semibold text-[#a3ff12]">CONFIRM REDEMPTION</p>
-            <h2 id="redeem-title" className="mt-1 text-xl font-semibold text-[#f2f2ef]">
+            <p className="text-[11px] font-semibold text-[#ffb84d]">CONFIRM REDEMPTION</p>
+            <h2 id="redeem-title" className="mt-1 text-xl font-semibold text-[#f2f5fa]">
               {formatPoints(item.ucAmount)} UC · {formatPoints(item.pointsCost)} points
             </h2>
           </div>
-          <button onClick={onClose} aria-label="Close" className="text-slate-400"><X /></button>
+          <button onClick={onClose} aria-label="Close" className="text-[#9aa6bc]"><X /></button>
         </div>
 
-        <div className="mt-5 rounded-[2px] border border-white/[.1] bg-[#1c1c1e] p-4 text-xs leading-5 text-[#cbd5e1]">
+        <div className="mt-5 rounded-2xl bg-white/[.04] backdrop-blur-xl p-4 text-xs leading-5 text-[#c6cfdd]">
           <div className="flex justify-between"><span>Points now</span><b>{formatPoints(balance)}</b></div>
           <div className="flex justify-between"><span>Points spent</span><b>−{formatPoints(item.pointsCost)}</b></div>
           <div className="mt-2 flex justify-between border-t border-white/[.1] pt-2"><span>Points left</span><b>{formatPoints(remaining)}</b></div>
         </div>
 
-        <label className="mt-5 block text-[11px] font-semibold text-slate-400" htmlFor="redeem-uid">
+        <label className="mt-5 block text-[11px] font-semibold text-[#9aa6bc]" htmlFor="redeem-uid">
           BGMI CHARACTER ID (UID)
         </label>
         <input
@@ -356,12 +356,12 @@ function RedeemDialog({
           className="form-input mt-2"
         />
         <p className="mt-2 min-h-[1.25rem] text-xs font-semibold">
-          {verify === "checking" && <span className="inline-flex items-center gap-1 text-slate-400"><Loader className="animate-spin" /> Checking UID…</span>}
+          {verify === "checking" && <span className="inline-flex items-center gap-1 text-[#9aa6bc]"><Loader className="animate-spin" /> Checking UID…</span>}
           {verify === "verified" && <span className="text-emerald-400">Player found: {playerName}</span>}
-          {(verify === "soft" || verify === "error") && <span className={verify === "error" ? "text-red-400" : "text-amber-400"}>{verifyMessage}</span>}
+          {(verify === "soft" || verify === "error") && <span className={verify === "error" ? "text-[#ff7b7b]" : "text-[#ffb84d]"}>{verifyMessage}</span>}
         </p>
 
-        {formError && <p className="mt-3 rounded-[2px] bg-red-500/10 px-3 py-2 text-xs font-bold text-red-400">{formError}</p>}
+        {formError && <p className="mt-3 rounded-2xl bg-red-500/10 px-3 py-2 text-xs font-bold text-[#ff7b7b]">{formError}</p>}
 
         <div className="mt-6 flex flex-col gap-2 sm:flex-row">
           <button onClick={onClose} className="btn-outline flex-1 justify-center py-3 text-xs font-semibold">CANCEL</button>
@@ -373,7 +373,7 @@ function RedeemDialog({
             {submitting ? <Loader className="animate-spin" /> : null} {submitting ? "REDEEMING…" : "CONFIRM & REDEEM"}
           </button>
         </div>
-        <p className="mt-4 text-center text-[11px] leading-5 text-slate-500">
+        <p className="mt-4 text-center text-[11px] leading-5 text-[#7e8aa0]">
           Points are deducted now. UC is delivered manually to this character ID by our team.
         </p>
       </div>

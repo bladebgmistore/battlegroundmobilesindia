@@ -32,11 +32,11 @@ import {
  * The one accent in a figure is the plate's own light, so nothing glows.
  */
 const tokens = {
-  "--hairline-plate": "#101010",
-  "--hairline-hi": "#f2f2ef",
-  "--hairline-edge": "#8f918a",
-  "--hairline-mid": "color-mix(in oklab, #8f918a 55%, #101010)",
-  "--hairline-lo": "#2a2a2d",
+  "--hairline-plate": "#070b14",
+  "--hairline-hi": "#f2f5fa",
+  "--hairline-edge": "#9aa6bc",
+  "--hairline-mid": "color-mix(in oklab, #9aa6bc 55%, #070b14)",
+  "--hairline-lo": "#2a3450",
 } as CSSProperties;
 
 type Fig = ComponentProps<typeof HVault>;

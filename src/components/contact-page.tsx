@@ -62,26 +62,26 @@ export default function ContactPage() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative block overflow-hidden border border-[#3ddc97]/25 bg-[#161719] p-5 transition-colors hover:border-[#3ddc97]/50"
+                className="group relative block overflow-hidden border border-[#5fe0b0]/25 bg-[#141c2c] p-5 transition-colors hover:border-[#5fe0b0]/50"
               >
-                <span className="absolute -left-px -top-px h-3 w-3 border-l border-t border-[#3ddc97]" />
+                <span className="absolute -left-px -top-px h-3 w-3 border-l border-t border-[#5fe0b0]" />
                 <div className="flex items-start justify-between">
-                  <FaWhatsapp className="text-[26px] text-[#3ddc97]" />
-                  <ArrowUpRight className="text-[15px] text-[#5f625d] transition-[color,background-color,border-color,opacity,transform] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#3ddc97]" />
+                  <FaWhatsapp className="text-[26px] text-[#5fe0b0]" />
+                  <ArrowUpRight className="text-[15px] text-[#7e8aa0] transition-[color,background-color,border-color,opacity,transform] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#5fe0b0]" />
                 </div>
-                <p className="mt-4 font-mono text-[10px] font-bold text-[#3ddc97]">
+                <p className="mt-4 font-mono text-[11px] font-medium text-[#5fe0b0]">
                   Fastest response
                 </p>
-                <h2 className="mt-1.5 font-display text-[17px] font-semibold leading-tight tracking-[-.01em] text-[#f2f2ef]">
+                <h2 className="mt-1.5 font-display text-[17px] font-semibold leading-tight tracking-[-.01em] text-[#f2f5fa]">
                   Official WhatsApp Admin
                 </h2>
-                <p className="mt-1 font-mono text-[12px] text-[#8f918a]">+91 {whatsappNumber}</p>
+                <p className="mt-1 font-mono text-[12px] text-[#9aa6bc]">+91 {whatsappNumber}</p>
               </a>
             )}
 
-            <div className="border border-white/[.1] bg-[#161719]">
+            <div className="bg-white/[.04] backdrop-blur-xl">
               <div className="border-b border-white/[.09] px-4 py-2.5">
-                <span className="text-[11px] font-semibold text-[#8f918a]">
+                <span className="text-[11px] font-semibold text-[#9aa6bc]">
                   Service Details
                 </span>
               </div>
@@ -93,10 +93,10 @@ export default function ContactPage() {
                 const IconComp = Icon as typeof Clock;
                 return (
                   <div key={h as string} className={`flex gap-3 px-4 py-3.5 ${i !== 0 ? "border-t border-white/[.09]" : ""}`}>
-                    <IconComp className="mt-0.5 shrink-0 text-[13px] text-[#a3ff12]" />
+                    <IconComp className="mt-0.5 shrink-0 text-[13px] text-[#ffb84d]" />
                     <div className="min-w-0">
-                      <p className="font-mono text-[10px] font-bold text-[#f2f2ef]">{h as string}</p>
-                      <p className="mt-1 text-[11.5px] leading-5 text-[#8f918a]">{b as string}</p>
+                      <p className="font-mono text-[11px] font-medium text-[#f2f5fa]">{h as string}</p>
+                      <p className="mt-1 text-[11.5px] leading-5 text-[#9aa6bc]">{b as string}</p>
                     </div>
                   </div>
                 );
@@ -105,13 +105,13 @@ export default function ContactPage() {
           </aside>
 
           {/* ── Form ─────────────────────────────────────────── */}
-          <section className="border border-white/[.1] bg-[#161719]">
+          <section className="bg-white/[.04] backdrop-blur-xl">
             <div className="border-b border-white/[.09] px-5 py-4 sm:px-6">
-              <div className="wm-eyebrow"><span>{"//"}</span><span>
-                <span className="text-[#5f625d]">MSG</span>
+              <div className="wm-eyebrow"><span>
+                <span className="text-[#7e8aa0]">MSG</span>
                 Send a message
               </span></div>
-              <h2 className="mt-3 font-sans text-[22px] font-semibold leading-[1.08] tracking-[-.034em] text-[#f2f2ef]">
+              <h2 className="mt-3 font-sans text-[22px] font-semibold leading-[1.08] tracking-[-.034em] text-[#f2f5fa]">
                 What can we help with?
               </h2>
             </div>
@@ -150,15 +150,15 @@ export default function ContactPage() {
                 <motion.div
                   initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center gap-2 border-l-2 border-[#3ddc97] bg-[#3ddc97]/[.07] px-3 py-2.5"
+                  className="flex items-center gap-2 border-l-2 border-[#5fe0b0] bg-[#5fe0b0]/[.07] px-3 py-2.5"
                 >
-                  <CircleCheck className="shrink-0 text-[13px] text-[#3ddc97]" />
-                  <p className="text-[11.5px] text-[#3ddc97]">Message sent to the support inbox.</p>
+                  <CircleCheck className="shrink-0 text-[13px] text-[#5fe0b0]" />
+                  <p className="text-[11.5px] text-[#5fe0b0]">Message sent to the support inbox.</p>
                 </motion.div>
               )}
               {state === "error" && (
-                <div className="border-l-2 border-[#ff5b5b] bg-[#ff5b5b]/[.07] px-3 py-2.5">
-                  <p className="text-[11.5px] text-[#ff5b5b]">
+                <div className="border-l-2 border-[#ff7b7b] bg-[#ff7b7b]/[.07] px-3 py-2.5">
+                  <p className="text-[11.5px] text-[#ff7b7b]">
                     We couldn&apos;t send this message. Please try again in a moment.
                   </p>
                 </div>
@@ -180,9 +180,9 @@ export default function ContactPage() {
 function Field({ label, error, children }: FieldProps) {
   return (
     <label className="grid gap-1.5">
-      <span className="text-[11px] font-semibold text-[#c3c4bf]">{label}</span>
+      <span className="text-[11px] font-semibold text-[#c6cfdd]">{label}</span>
       {children}
-      {error && <span className="font-mono text-[10px] text-[#ff5b5b]">{error}</span>}
+      {error && <span className="font-mono text-[10px] text-[#ff7b7b]">{error}</span>}
     </label>
   );
 }

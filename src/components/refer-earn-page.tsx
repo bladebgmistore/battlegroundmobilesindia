@@ -72,10 +72,10 @@ export default function ReferEarnPage() {
       <SiteHeader />
       <main className="mx-auto max-w-[1400px] px-5 py-12 lg:px-8 lg:py-16">
         {/* ── Hero: link + call to action ─────────────────────────── */}
-        <section className="overflow-hidden rounded-[2px] bg-gradient-to-br from-[#65a30d] via-[#84cc16] to-[#4d7c0f] p-7 text-white shadow-lg lg:p-10">
+        <section className="overflow-hidden rounded-2xl bg-gradient-to-br from-[#5fe0b0] via-[#5fe0b0] to-[#1d3b38] p-7 text-white shadow-lg lg:p-10">
           <div className="grid gap-8 lg:grid-cols-[1.05fr_.95fr] lg:items-center">
             <div>
-              <p className="text-[11px] font-semibold text-[#ffd76a]">REFER &amp; EARN</p>
+              <p className="text-[11px] font-semibold text-[#ffc76e]">REFER &amp; EARN</p>
               <h1 className="mt-3 text-3xl font-semibold tracking-[-.04em] sm:text-4xl">Invite friends. Earn {pct}% in points.</h1>
               <p className="mt-3 max-w-xl text-sm leading-6 text-white/85">
                 Every purchase your friends confirm earns you {pct}% of the amount they paid, credited automatically as points.
@@ -83,13 +83,13 @@ export default function ReferEarnPage() {
               </p>
               <Link
                 href="/rewards"
-                className="mt-6 inline-flex items-center gap-2 rounded-[2px] bg-[#161719] px-5 py-3 text-xs font-semibold text-[#a3ff12] transition hover:bg-[#a3ff12]/[.08]"
+                className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-[#141c2c] px-5 py-3 text-xs font-semibold text-[#ffb84d] transition hover:bg-[#ffb84d]/[.08]"
               >
                 REDEEM IN POINTS STORE <ArrowRight />
               </Link>
             </div>
 
-            <div className="rounded-[2px] border border-white/20 bg-[#161719] p-5">
+            <div className="rounded-2xl border border-white/20 bg-[#141c2c] p-5">
               <p className="text-[11px] font-semibold text-white/70">YOUR REFERRAL LINK</p>
               {data?.referralCode ? (
                 <div className="mt-3 space-y-4">
@@ -106,9 +106,9 @@ export default function ReferEarnPage() {
         </section>
 
         {error && data === null && !loading && (
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-amber-400">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-[#ffb84d]">
             <span>{error}</span>
-            <button onClick={refresh} className="inline-flex items-center gap-1 rounded-[2px] border border-amber-300 px-3 py-1.5 text-[11px] font-semibold">
+            <button onClick={refresh} className="inline-flex items-center gap-1 rounded-2xl border border-amber-300 px-3 py-1.5 text-[11px] font-semibold">
               <RefreshCw /> TRY AGAIN
             </button>
           </div>
@@ -122,13 +122,13 @@ export default function ReferEarnPage() {
             { label: "Points earned", value: stats?.totalEarnedPoints ?? 0, sub: "lifetime commission", icon: Gift },
             { label: "Available points", value: stats?.availablePoints ?? 0, sub: `${formatPoints(stats?.redeemedPoints ?? 0)} redeemed so far`, icon: Award },
           ].map(({ label, value, sub, icon: Icon }) => (
-            <article key={label} className="rounded-[2px] border border-white/[.1] bg-[#161719] p-5 shadow-sm">
+            <article key={label} className="rounded-2xl bg-white/[.04] backdrop-blur-xl p-5 shadow-sm">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-bold text-slate-400">{label}</p>
-                <Icon className="text-lg text-[#a3ff12]" />
+                <p className="text-xs font-bold text-[#9aa6bc]">{label}</p>
+                <Icon className="text-lg text-[#ffb84d]" />
               </div>
-              <p className="mt-4 text-3xl font-semibold tracking-[-.04em] text-[#f2f2ef]">{formatPoints(value)}</p>
-              <p className="mt-1 text-[11px] font-semibold text-slate-400">{sub}</p>
+              <p className="mt-4 text-3xl font-semibold tracking-[-.04em] text-[#f2f5fa]">{formatPoints(value)}</p>
+              <p className="mt-1 text-[11px] font-semibold text-[#9aa6bc]">{sub}</p>
             </article>
           ))}
         </section>
@@ -136,35 +136,35 @@ export default function ReferEarnPage() {
         {/* ── How it works ─────────────────────────────────────────── */}
         <section className="mt-8 grid gap-4 md:grid-cols-3">
           {STEPS.map(({ icon: Icon, title, copy }, index) => (
-            <article key={title} className="rounded-[2px] border border-white/[.1] bg-[#161719] p-6">
+            <article key={title} className="rounded-2xl bg-white/[.04] backdrop-blur-xl p-6">
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-[#a3ff12]">
+                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[#ffb84d]/[.08] text-[#ffb84d]">
                   <Icon />
                 </span>
-                <span className="text-[11px] font-semibold text-slate-500">STEP {index + 1}</span>
+                <span className="text-[11px] font-semibold text-[#7e8aa0]">STEP {index + 1}</span>
               </div>
-              <p className="mt-4 text-sm font-semibold text-[#f2f2ef]">{title}</p>
-              <p className="mt-2 text-xs leading-5 text-slate-400">{copy}</p>
+              <p className="mt-4 text-sm font-semibold text-[#f2f5fa]">{title}</p>
+              <p className="mt-2 text-xs leading-5 text-[#9aa6bc]">{copy}</p>
             </article>
           ))}
         </section>
 
         {/* ── Referred friends ─────────────────────────────────────── */}
-        <section className="mt-8 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#161719]">
-          <div className="flex items-center justify-between border-b border-[#161719] p-5">
-            <h2 className="flex items-center gap-2 font-semibold text-[#f2f2ef]">
-              <Users className="text-[#a3ff12]" /> Your referrals
+        <section className="mt-8 overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl">
+          <div className="flex items-center justify-between border-b border-[#141c2c] p-5">
+            <h2 className="flex items-center gap-2 font-semibold text-[#f2f5fa]">
+              <Users className="text-[#ffb84d]" /> Your referrals
             </h2>
-            <span className="text-[11px] font-bold text-slate-400">{data?.referrals.length ?? 0} SHOWN</span>
+            <span className="text-[11px] font-bold text-[#9aa6bc]">{data?.referrals.length ?? 0} SHOWN</span>
           </div>
           {!data || data.referrals.length === 0 ? (
-            <p className="p-8 text-center text-sm text-slate-400">
+            <p className="p-8 text-center text-sm text-[#9aa6bc]">
               {loading ? "Loading…" : "No referrals yet. Share your link to invite your first friend."}
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[620px] text-left text-sm">
-                <thead className="bg-[#1c1c1e] text-[11px] font-semibold text-slate-400">
+                <thead className="bg-[#1c2438] text-[11px] font-semibold text-[#9aa6bc]">
                   <tr>
                     <th className="px-5 py-3">Friend</th>
                     <th className="px-5 py-3">Joined</th>
@@ -172,15 +172,15 @@ export default function ReferEarnPage() {
                     <th className="px-5 py-3 text-right">Points earned</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#161719]">
+                <tbody className="divide-y divide-[#141c2c]">
                   {data.referrals.map((friend) => (
-                    <tr key={friend.id} className="hover:bg-[#1c1c1e]">
+                    <tr key={friend.id} className="hover:bg-[#1c2438]">
                       <td className="px-5 py-3">
-                        <p className="font-bold text-[#f2f2ef]">{friend.name}</p>
-                        <p className="text-xs text-slate-400">{friend.maskedEmail}</p>
+                        <p className="font-bold text-[#f2f5fa]">{friend.name}</p>
+                        <p className="text-xs text-[#9aa6bc]">{friend.maskedEmail}</p>
                       </td>
-                      <td className="px-5 py-3 text-xs text-slate-400">{formatDateTime(friend.joinedAt)}</td>
-                      <td className="px-5 py-3 text-xs font-bold text-[#cbd5e1]">{friend.purchases}</td>
+                      <td className="px-5 py-3 text-xs text-[#9aa6bc]">{formatDateTime(friend.joinedAt)}</td>
+                      <td className="px-5 py-3 text-xs font-bold text-[#c6cfdd]">{friend.purchases}</td>
                       <td className="px-5 py-3 text-right font-semibold text-emerald-400">{formatSignedPoints(friend.earnedPoints)}</td>
                     </tr>
                   ))}
@@ -191,23 +191,23 @@ export default function ReferEarnPage() {
         </section>
 
         {/* ── Points history ───────────────────────────────────────── */}
-        <section className="mt-8 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#161719]">
-          <div className="flex items-center justify-between border-b border-[#161719] p-5">
-            <h2 className="flex items-center gap-2 font-semibold text-[#f2f2ef]">
-              <Award className="text-[#a3ff12]" /> Points history
+        <section className="mt-8 overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl">
+          <div className="flex items-center justify-between border-b border-[#141c2c] p-5">
+            <h2 className="flex items-center gap-2 font-semibold text-[#f2f5fa]">
+              <Award className="text-[#ffb84d]" /> Points history
             </h2>
-            <button onClick={refresh} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#a3ff12]">
+            <button onClick={refresh} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#ffb84d]">
               <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
             </button>
           </div>
           {!data || data.history.length === 0 ? (
-            <p className="p-8 text-center text-sm text-slate-400">
+            <p className="p-8 text-center text-sm text-[#9aa6bc]">
               {loading ? "Loading…" : "No points activity yet. Commissions and redemptions will appear here."}
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[720px] text-left text-sm">
-                <thead className="bg-[#1c1c1e] text-[11px] font-semibold text-slate-400">
+                <thead className="bg-[#1c2438] text-[11px] font-semibold text-[#9aa6bc]">
                   <tr>
                     <th className="px-5 py-3">Date</th>
                     <th className="px-5 py-3">Activity</th>
@@ -216,16 +216,16 @@ export default function ReferEarnPage() {
                     <th className="px-5 py-3 text-right">Points</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#161719]">
+                <tbody className="divide-y divide-[#141c2c]">
                   {data.history.map((item) => (
-                    <tr key={`${item.kind}-${item.id}`} className="hover:bg-[#1c1c1e]">
-                      <td className="whitespace-nowrap px-5 py-3 text-xs text-slate-400">{formatDateTime(item.createdAt)}</td>
-                      <td className="px-5 py-3 font-bold text-[#f2f2ef]">{item.title}</td>
-                      <td className="px-5 py-3 text-xs text-slate-400">{item.detail}</td>
+                    <tr key={`${item.kind}-${item.id}`} className="hover:bg-[#1c2438]">
+                      <td className="whitespace-nowrap px-5 py-3 text-xs text-[#9aa6bc]">{formatDateTime(item.createdAt)}</td>
+                      <td className="px-5 py-3 font-bold text-[#f2f5fa]">{item.title}</td>
+                      <td className="px-5 py-3 text-xs text-[#9aa6bc]">{item.detail}</td>
                       <td className="px-5 py-3"><StatusChip status={item.status} /></td>
                       <td
                         className={`px-5 py-3 text-right font-semibold ${
- item.points > 0 ? "text-emerald-400" : item.points < 0 ? "text-[#f2f2ef]" : "text-slate-500 line-through"
+ item.points > 0 ? "text-emerald-400" : item.points < 0 ? "text-[#f2f5fa]" : "text-[#7e8aa0] line-through"
  }`}
                       >
                         {formatSignedPoints(item.points)}
@@ -238,7 +238,7 @@ export default function ReferEarnPage() {
           )}
         </section>
 
-        <p className="mt-8 text-center text-[11px] leading-5 text-slate-500">
+        <p className="mt-8 text-center text-[11px] leading-5 text-[#7e8aa0]">
           Commission is credited when an order is confirmed as paid. If the order is cancelled, its commission is reversed.
           Points are not cash and are redeemed only through the Points Store.
         </p>

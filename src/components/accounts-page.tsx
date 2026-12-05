@@ -130,13 +130,13 @@ export default function AccountsPage() {
 
         <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
           {/* ── Filter rail ────────────────────────────────────── */}
-          <div className="border border-white/[.1] bg-[#161719]">
+          <div className="bg-white/[.04] backdrop-blur-xl">
             <div className="flex items-center justify-between border-b border-white/[.09] px-3 py-2">
-              <div className="flex items-center gap-2 text-[11px] font-semibold text-[#8f918a]">
-                <SlidersHorizontal className="text-[11px] text-[#a3ff12]" />
+              <div className="flex items-center gap-2 text-[11px] font-semibold text-[#9aa6bc]">
+                <SlidersHorizontal className="text-[11px] text-[#ffb84d]" />
                 Filters
                 {activeFilters > 0 && (
-                  <span className="bg-[#a3ff12] px-1.5 py-0.5 text-[10px] font-bold text-[#0b1400]">
+                  <span className="bg-[#ffb84d] px-1.5 py-0.5 text-[10px] font-bold text-[#1a1000]">
                     {activeFilters}
                   </span>
                 )}
@@ -146,7 +146,7 @@ export default function AccountsPage() {
                   setQuery("");
                   setMaxPrice(100000);
                 }}
-                className="text-[11px] font-semibold text-[#5f625d] transition-colors hover:text-[#a3ff12]"
+                className="text-[11px] font-semibold text-[#7e8aa0] transition-colors hover:text-[#ffb84d]"
               >
                 Reset
               </button>
@@ -154,19 +154,19 @@ export default function AccountsPage() {
 
             <div className="flex flex-col gap-px bg-white/[.07] md:flex-row">
               {/* search */}
-              <div className="relative flex-1 bg-[#161719]">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[13px] text-[#5f625d]" />
+              <div className="relative flex-1 bg-[#141c2c]">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[13px] text-[#7e8aa0]" />
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search XSUIT, mythic, supercar…"
-                  className="h-12 w-full border-0 bg-transparent pl-10 pr-3 font-mono text-[12px] text-[#f2f2ef] outline-none placeholder:text-[#5f625d]"
+                  className="h-12 w-full border-0 bg-transparent pl-10 pr-3 font-mono text-[12px] text-[#f2f5fa] outline-none placeholder:text-[#7e8aa0]"
                 />
               </div>
 
               {/* price */}
-              <div className="flex items-center gap-3 bg-[#161719] px-3.5 md:w-[300px]">
-                <span className="shrink-0 text-[11px] font-semibold text-[#5f625d]">
+              <div className="flex items-center gap-3 bg-[#141c2c] px-3.5 md:w-[300px]">
+                <span className="shrink-0 text-[11px] font-semibold text-[#7e8aa0]">
                   Max
                 </span>
                 <input
@@ -177,9 +177,9 @@ export default function AccountsPage() {
                   max="100000"
                   step="1000"
                   aria-label="Maximum price"
-                  className="h-1 flex-1 cursor-pointer appearance-none bg-white/15 accent-[#a3ff12] outline-none"
+                  className="h-1 flex-1 cursor-pointer appearance-none bg-white/15 accent-[#ffb84d] outline-none"
                 />
-                <span className="w-[74px] shrink-0 text-right font-mono text-[11px] font-bold text-[#a3ff12]">
+                <span className="w-[74px] shrink-0 text-right font-mono text-[12px] font-medium text-[#ffb84d]">
                   {formatINR(maxPrice)}
                 </span>
               </div>
@@ -188,10 +188,10 @@ export default function AccountsPage() {
 
           {/* ── Result strip ───────────────────────────────────── */}
           <div className="flex items-center justify-between border-x border-b border-white/[.1] px-3 py-2">
-            <p className="font-mono text-[10px] text-[#5f625d]">
-              <span className="text-[#a3ff12]">{String(shown.length).padStart(2, "0")}</span> / {items.length} listings
+            <p className="font-mono text-[10px] text-[#7e8aa0]">
+              <span className="text-[#ffb84d]">{String(shown.length).padStart(2, "0")}</span> / {items.length} listings
             </p>
-            <p className="hidden font-mono text-[10px] text-[#5f625d] sm:block">
+            <p className="hidden font-mono text-[10px] text-[#7e8aa0] sm:block">
               Accounts · No UID Required
             </p>
           </div>
@@ -200,7 +200,7 @@ export default function AccountsPage() {
           {!catalogLoaded ? (
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {Array.from({ length: 8 }).map((_, i) => (
-                <div key={i} className="border border-white/[.09] bg-[#161719]">
+                <div key={i} className="bg-[#141c2c]">
                   <div className="aspect-[4/3] animate-pulse bg-white/[.04]" />
                   <div className="space-y-2 p-3.5">
                     <div className="h-3 w-4/5 animate-pulse bg-white/[.05]" />
@@ -211,11 +211,11 @@ export default function AccountsPage() {
               ))}
             </div>
           ) : error ? (
-            <div className="mt-8 border border-[#ff5b5b]/30 bg-[#ff5b5b]/[.04] p-6">
-              <p className="text-[11px] font-semibold text-[#ff5b5b]">
+            <div className="mt-8 border border-[#ff7b7b]/30 bg-[#ff7b7b]/[.04] p-6">
+              <p className="text-[11px] font-semibold text-[#ff7b7b]">
                 Listings Offline
               </p>
-              <p className="mt-2 text-[13px] leading-6 text-[#c3c4bf]">
+              <p className="mt-2 text-[13px] leading-6 text-[#c6cfdd]">
                 Account listings could not be loaded. This is usually a temporary database connection issue.
               </p>
               <button onClick={() => void refresh()} className="btn-outline mt-4">
@@ -224,10 +224,10 @@ export default function AccountsPage() {
             </div>
           ) : unavailable ? (
             <div className="mt-8 border border-dashed border-white/15 px-6 py-16 text-center">
-              <p className="font-mono text-[11px] font-bold text-[#c3c4bf]">
+              <p className="font-mono text-[12px] font-medium text-[#c6cfdd]">
                 Store temporarily unavailable
               </p>
-              <p className="mt-2 text-[12px] text-[#5f625d]">
+              <p className="mt-2 text-[12px] text-[#7e8aa0]">
                 Please check back soon or contact the official support desk.
               </p>
               <Link href="/" className="btn-primary mt-6">
@@ -246,22 +246,22 @@ export default function AccountsPage() {
                     transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.3), ease: [0.2, 0.7, 0.3, 1] }}
                     className="premium-card gaming-card group flex flex-col overflow-hidden"
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden bg-[#1c1c1e]">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-[#1c2438]">
                       <img
                         src={item.image}
                         alt={item.title}
                         loading="lazy"
                         className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0c0c0c] via-[#0c0c0c]/20 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0a1020] via-[#0a1020]/20 to-transparent" />
 
                       {/* top strip */}
                       <div className="absolute inset-x-0 top-0 flex items-start justify-between p-2.5">
-                        <span className="border border-white/15 bg-[#0c0c0c]/92 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#8f918a]">
+                        <span className="bg-[#0a1020]/92 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#9aa6bc]">
                           {item.id.slice(0, 5).toUpperCase()}
                         </span>
                         {item.badge && (
-                          <span className="bg-[#a3ff12] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#0b1400]">
+                          <span className="bg-[#ffb84d] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#1a1000]">
                             {item.badge}
                           </span>
                         )}
@@ -273,8 +273,8 @@ export default function AccountsPage() {
                           onClick={() => toggleWishlist(item.id)}
                           className={`grid h-7 w-7 place-items-center border transition-colors ${
  liked
- ? "border-[#ff5b5b]/50 bg-[#ff5b5b]/15 text-[#ff5b5b]"
- : "border-white/15 bg-[#0c0c0c]/92 text-[#8f918a] hover:border-[#ff5b5b]/40 hover:text-[#ff5b5b]"
+ ? "border-[#ff7b7b]/50 bg-[#ff7b7b]/15 text-[#ff7b7b]"
+ : "border-white/15 bg-[#0a1020]/92 text-[#9aa6bc] hover:border-[#ff7b7b]/40 hover:text-[#ff7b7b]"
  }`}
                           aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
                         >
@@ -284,18 +284,18 @@ export default function AccountsPage() {
 
                       <button
                         onClick={() => setSelected(item)}
-                        className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 border border-white/15 bg-[#0c0c0c]/95 px-2 py-1.5 font-mono text-[10px] font-bold text-[#c3c4bf] transition-colors hover:border-[#a3ff12]/50 hover:text-[#a3ff12]"
+                        className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 bg-[#0a1020]/95 px-2 py-1.5 font-mono text-[11px] font-medium text-[#c6cfdd] transition-colors hover:border-[#ffb84d]/50 hover:text-[#ffb84d]"
                       >
                         <Maximize2 className="text-[11px]" /> Quick View
                       </button>
 
-                      <div className="absolute bottom-0 right-0 border-l border-t border-white/15 bg-[#0c0c0c]/92 px-2.5 py-1.5">
-                        <PriceTag price={item.price} align="start" priceClass="font-mono text-[14px] font-bold text-[#a3ff12]" />
+                      <div className="absolute bottom-0 right-0 border-l border-t border-white/15 bg-[#0a1020]/92 px-2.5 py-1.5">
+                        <PriceTag price={item.price} align="start" priceClass="font-mono text-[14px] font-bold text-[#ffb84d]" />
                       </div>
                     </div>
 
                     <div className="flex flex-1 flex-col p-3.5">
-                      <h2 className="line-clamp-2 min-h-[36px] text-[13px] font-bold leading-[1.35] text-[#f2f2ef]">
+                      <h2 className="line-clamp-2 min-h-[36px] text-[13px] font-bold leading-[1.35] text-[#f2f5fa]">
                         {item.title}
                       </h2>
 
@@ -303,7 +303,7 @@ export default function AccountsPage() {
                         {item.features.slice(0, 3).map((x) => (
                           <span
                             key={x}
-                            className="line-clamp-1 max-w-full border border-white/[.09] px-1.5 py-0.5 font-mono text-[10px] text-[#8f918a]"
+                            className="line-clamp-1 max-w-full border border-white/[.09] px-1.5 py-0.5 font-mono text-[10px] text-[#9aa6bc]"
                           >
                             {x}
                           </span>
@@ -334,10 +334,10 @@ export default function AccountsPage() {
             </div>
           ) : (
             <div className="mt-8 border border-dashed border-white/15 px-6 py-16 text-center">
-              <p className="font-mono text-[11px] font-bold text-[#c3c4bf]">
+              <p className="font-mono text-[12px] font-medium text-[#c6cfdd]">
                 No listings match
               </p>
-              <p className="mt-2 text-[12px] text-[#5f625d]">
+              <p className="mt-2 text-[12px] text-[#7e8aa0]">
                 Try widening the price filter or searching another collection.
               </p>
               <button
@@ -374,7 +374,7 @@ export default function AccountsPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-[#0c0c0c]/95 p-4"
+            className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-[#0a1020]/95 p-4"
             onMouseDown={() => setSelected(null)}
           >
             <motion.div
@@ -385,14 +385,14 @@ export default function AccountsPage() {
               onMouseDown={(e) => e.stopPropagation()}
               ref={panelRef}
               {...panelProps}
-              className="relative my-auto w-full max-w-5xl border border-white/[.14] bg-[#161719] outline-none"
+              className="relative my-auto w-full max-w-5xl border border-white/[.14] bg-[#141c2c] outline-none"
             >
-              <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#a3ff12]" />
-              <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#a3ff12]" />
+              <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#ffb84d]" />
+              <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#ffb84d]" />
 
               <button
                 onClick={() => setSelected(null)}
-                className="absolute right-3 top-3 z-10 grid h-8 w-8 place-items-center border border-white/15 bg-[#0c0c0c] text-[#c3c4bf] transition-colors hover:border-[#ff5b5b]/50 hover:text-[#ff5b5b]"
+                className="absolute right-3 top-3 z-10 grid h-8 w-8 place-items-center bg-[#0a1020] text-[#c6cfdd] transition-colors hover:border-[#ff7b7b]/50 hover:text-[#ff7b7b]"
                 aria-label="Close"
               >
                 <X />
@@ -401,26 +401,26 @@ export default function AccountsPage() {
               <div className="grid md:grid-cols-[1.05fr_.95fr]">
                 <div className="relative aspect-[4/3] overflow-hidden border-b border-white/[.09] md:aspect-auto md:border-b-0 md:border-r">
                   <img src={selected.image} alt={selected.title} className="absolute inset-0 h-full w-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#161719] via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3 border border-white/15 bg-[#0c0c0c]/90 px-3 py-2">
-                    <p className="font-mono text-[10px] text-[#5f625d]">Price</p>
-                    <PriceTag price={selected.price} align="start" priceClass="mt-0.5 font-display text-[20px] font-semibold text-[#a3ff12]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#141c2c] via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-3 bg-[#0a1020]/90 px-3 py-2">
+                    <p className="font-mono text-[10px] text-[#7e8aa0]">Price</p>
+                    <PriceTag price={selected.price} align="start" priceClass="mt-0.5 font-display text-[20px] font-semibold text-[#ffb84d]" />
                   </div>
                 </div>
 
                 <div className="p-5 sm:p-6">
-                  <div className="flex items-center gap-2 text-[11px] font-semibold text-[#a3ff12]">
-                    <span className="h-px w-5 bg-[#a3ff12]" />
+                  <div className="flex items-center gap-2 text-[11px] font-semibold text-[#ffb84d]">
+                    <span className="h-px w-5 bg-[#ffb84d]" />
                     Account Inventory
                   </div>
-                  <h2 id="quickview-title" className="mt-3 font-sans text-[20px] font-semibold leading-[1.08] tracking-[-.034em] text-[#f2f2ef]">
+                  <h2 id="quickview-title" className="mt-3 font-sans text-[20px] font-semibold leading-[1.08] tracking-[-.034em] text-[#f2f5fa]">
                     {selected.title}
                   </h2>
 
                   <div className="mt-5 border-t border-white/[.09]">
                     {selected.features.map((f) => (
-                      <p key={f} className="flex items-start gap-2 border-b border-white/[.09] py-2 text-[12px] leading-5 text-[#c3c4bf]">
-                        <Check className="mt-0.5 shrink-0 text-[11px] text-[#3ddc97]" />
+                      <p key={f} className="flex items-start gap-2 border-b border-white/[.09] py-2 text-[12px] leading-5 text-[#c6cfdd]">
+                        <Check className="mt-0.5 shrink-0 text-[11px] text-[#5fe0b0]" />
                         {f}
                       </p>
                     ))}

@@ -30,7 +30,7 @@ function MorphingNotify({ onSubmit }: { onSubmit?: (email: string) => void }) {
         layout
         transition={spring}
         className={`relative flex items-center overflow-hidden border ${
- expanded ? "w-full max-w-[340px] border-primary/30 bg-[#1c1c1e] p-1" : "w-auto border-white/10 bg-[#1c1c1e] p-0"
+ expanded ? "w-full max-w-[340px] border-primary/30 bg-[#1c2438] p-1" : "w-auto border-white/10 bg-[#1c2438] p-0"
  }`}
       >
         <AnimatePresence mode="popLayout">
@@ -66,8 +66,8 @@ function MorphingNotify({ onSubmit }: { onSubmit?: (email: string) => void }) {
           layout
           onClick={() => (email ? (onSubmit?.(email), setExpanded(false), setEmail("")) : setExpanded(true))}
           transition={spring}
-          className={`flex items-center justify-center gap-2 whitespace-nowrap font-mono text-[11px] font-bold transition-colors ${
- expanded ? "bg-white px-4 py-2.5 text-black hover:bg-white/90" : "bg-[#1c1c1e] px-5 py-3 text-white hover:bg-[#252529]"
+          className={`flex items-center justify-center gap-2 whitespace-nowrap font-mono text-[12px] font-medium transition-colors ${
+ expanded ? "bg-white px-4 py-2.5 text-black hover:bg-white/90" : "bg-[#1c2438] px-5 py-3 text-white hover:bg-[#1c2438]"
  }`}
         >
           <AnimatePresence mode="popLayout" initial={false}>
@@ -171,7 +171,7 @@ export default function InteractiveBento({ onNotify }: { onNotify?: (email: stri
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#101010] py-24 font-mono md:py-32">
+    <section className="relative overflow-hidden bg-[#070b14] py-24 font-mono md:py-32">
       <div className="absolute left-0 top-0 hidden w-full border-t border-white/5 lg:block" />
 
       <Container className="relative z-10">
@@ -184,9 +184,8 @@ export default function InteractiveBento({ onNotify }: { onNotify?: (email: stri
         >
           <motion.div
             variants={itemVariants}
-            className="text-primary mb-8 inline-flex items-center text-xs font-bold"
+            className="mb-8 inline-flex items-center gap-2 font-mono text-[11px] font-medium text-primary"
           >
-            <span className="mr-3 opacity-70">{"//"}</span>
             Micro-interactions
           </motion.div>
           <motion.div variants={itemVariants}>
@@ -224,7 +223,7 @@ export default function InteractiveBento({ onNotify }: { onNotify?: (email: stri
           {/* accent stat card */}
           <motion.div
             variants={itemVariants}
-            className="group relative hidden h-full w-full border border-primary/25 bg-[#0c0c0c] lg:col-span-1 lg:block"
+            className="group relative hidden h-full w-full border border-primary/25 bg-[#0a1020] lg:col-span-1 lg:block"
           >
             <div className="absolute left-0 top-0 h-2 w-2 border-l border-t border-primary" />
             <div className="absolute right-0 top-0 h-2 w-2 border-r border-t border-primary" />

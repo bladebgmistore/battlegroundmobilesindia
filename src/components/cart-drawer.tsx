@@ -123,7 +123,7 @@ export function CartDrawer() {
                   {items.map((item) => (
                     <li
                       key={item.id}
-                      className="fade-in flex gap-3 rounded-[2px] border border-white/[.1] bg-[#161719] p-3 shadow-sm"
+                      className="fade-in flex gap-3 rounded-[2px] border border-white/[.1] bg-[#161719] p-3"
                     >
                       <div className="h-16 w-16 shrink-0 overflow-hidden rounded-[2px] border border-[#161719] bg-[#1c1c1e]">
                         {item.image ? (

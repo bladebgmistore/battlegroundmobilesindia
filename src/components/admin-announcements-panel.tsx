@@ -155,7 +155,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
                   key={b}
                   type="button"
                   onClick={() => setBadge(b)}
-                  className={`rounded-[2px] border px-3 py-2.5 text-[11px] font-semibold transition ${badge === b ? "border-[#a3ff12]/40 bg-[#a3ff12] text-white shadow-[0_6px_18px_rgba(101,163,13,.25)]" : "border-white/[.1] bg-[#161719] text-slate-400 hover:text-[#f1f5f9]"}`}
+                  className={`rounded-[2px] border px-3 py-2.5 text-[11px] font-semibold transition ${badge === b ? "border-[#a3ff12]/40 bg-[#a3ff12] text-white" : "border-white/[.1] bg-[#161719] text-slate-400 hover:text-[#f1f5f9]"}`}
                 >
                   {b.toUpperCase()}
                 </button>

@@ -16,9 +16,9 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-[#a3ff12] text-[#0b1400] border border-[#a3ff12] shadow-[4px_4px_0_0_rgba(0,0,0,.6)] hover:bg-[#b4ff3d]",
+    "bg-[#a3ff12] text-[#0b1400] border border-[#a3ff12] hover:bg-[#b4ff3d]",
   gold:
-    "bg-[#ffc93c] text-[#2a1d02] border border-[#ffc93c] shadow-[4px_4px_0_0_rgba(0,0,0,.6)] hover:bg-[#ffd66b]",
+    "bg-[#ffc93c] text-[#2a1d02] border border-[#ffc93c] hover:bg-[#ffd66b]",
   outline:
     "border border-white/22 bg-transparent text-[#c3c4bf] hover:border-[#a3ff12] hover:bg-white/[.05] hover:text-[#f2f2ef]",
   ghost: "text-[#8f918a] hover:text-[#f2f2ef] hover:bg-white/[.05]",

@@ -71,13 +71,9 @@ export function GridBackdrop() {
       />
       {/* coarser macro grid for depth */}
       <div className="absolute inset-[-14%] bg-[linear-gradient(rgba(244,244,242,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(244,244,242,.045)_1px,transparent_1px)] bg-[size:230px_230px]" />
-      {/* single acid bleed top-left, single teal bleed bottom-right */}
+      {/* one acid bleed top-left; unslop pass 2 keeps a single hue in the chrome */}
       <motion.div
-        className="absolute -left-40 -top-40 h-[34rem] w-[34rem] bg-[radial-gradient(circle,rgba(200,255,61,.10),transparent_66%)]"
-        style={{ y: bleedY }}
-      />
-      <motion.div
-        className="absolute -bottom-52 -right-40 h-[40rem] w-[40rem] bg-[radial-gradient(circle,rgba(53,230,208,.07),transparent_66%)]"
+        className="absolute -left-40 -top-40 h-[34rem] w-[34rem] bg-[radial-gradient(circle,rgba(163,255,18,.05),transparent_66%)]"
         style={{ y: bleedY }}
       />
       {/* vignette so text always wins */}
@@ -394,7 +390,7 @@ export function SiteFooter() {
           <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:16px_16px]" />
           <div className="relative z-10 flex w-full flex-col items-center justify-between gap-6 px-2 md:flex-row">
             <div className="flex items-center gap-3">
-              <div className="h-2 w-2 animate-pulse rounded-full bg-[#a3ff12] shadow-[0_0_8px_rgba(163,255,18,0.6)]" />
+              <div className="h-2 w-2 animate-pulse rounded-full bg-[#a3ff12]" />
               <span className="font-mono text-xs text-[#a3ff12]">Systems operational</span>
             </div>
 

@@ -129,7 +129,7 @@ export function PipelineVisual() {
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-3">
             <motion.div
-              className="bg-primary h-2 w-2 rounded-full shadow-[0_0_8px_currentColor]"
+              className="bg-primary h-2 w-2 rounded-full"
               initial={{ scale: 0 }}
               whileInView={{ scale: 1 }}
               viewport={{ once: true }}
@@ -140,7 +140,7 @@ export function PipelineVisual() {
 
           <div className="relative mt-2 h-px w-full bg-white/5">
             <motion.div
-              className="bg-primary absolute left-0 top-0 h-full shadow-[0_0_8px_currentColor]"
+              className="bg-primary absolute left-0 top-0 h-full"
               initial={{ width: 0 }}
               whileInView={{ width: "45%" }}
               viewport={{ once: true }}
@@ -156,7 +156,7 @@ export function PipelineVisual() {
               <motion.div
                 key={i}
                 className={`h-[22px] w-1.5 rounded-[2px] ${
- i < 12 ? "bg-primary shadow-[0_0_8px_currentColor]" : "bg-white/10"
+ i < 12 ? "bg-primary" : "bg-white/10"
  }`}
                 initial={{ opacity: 0, scaleY: 0 }}
                 whileInView={{ opacity: 1, scaleY: i < 12 ? 1 : 0.6 }}
@@ -197,7 +197,7 @@ export function HandoverVisual() {
             cx="40"
             cy="90"
             r="3"
-            className="fill-primary drop-shadow-[0_0_6px_currentColor]"
+            className="fill-primary"
             initial={{ scale: 0 }}
             whileInView={{ scale: 1 }}
             viewport={{ once: true }}
@@ -207,7 +207,7 @@ export function HandoverVisual() {
             cx="40"
             cy="130"
             r="3"
-            className="fill-primary drop-shadow-[0_0_6px_currentColor]"
+            className="fill-primary"
             initial={{ scale: 0 }}
             whileInView={{ scale: 1 }}
             viewport={{ once: true }}
@@ -216,7 +216,7 @@ export function HandoverVisual() {
 
           <motion.path
             d={path}
-            className="stroke-primary drop-shadow-[0_0_6px_currentColor]"
+            className="stroke-primary"
             strokeWidth="1.5"
             fill="none"
             initial={{ pathLength: 0 }}
@@ -239,7 +239,7 @@ export function StatusGridVisual() {
         <div className="flex flex-col gap-3">
           <div className="mb-2 flex items-center gap-2">
             <motion.div
-              className="bg-primary h-1.5 w-1.5 rounded-full drop-shadow-[0_0_6px_currentColor]"
+              className="bg-primary h-1.5 w-1.5 rounded-full"
               animate={{ opacity: [1, 0.3, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
             />
@@ -251,7 +251,7 @@ export function StatusGridVisual() {
               <motion.div
                 key={i}
                 className={`h-3 w-3 rounded-[1px] ${
- active.includes(i) ? "bg-primary/80 drop-shadow-[0_0_4px_currentColor]" : "bg-white/5"
+ active.includes(i) ? "bg-primary/80" : "bg-white/5"
  }`}
                 initial={{ opacity: 0, scale: 0.5 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -263,7 +263,7 @@ export function StatusGridVisual() {
 
           <div className="mt-2 h-px w-full bg-white/10" />
           <motion.div
-            className="bg-primary h-px drop-shadow-[0_0_4px_currentColor]"
+            className="bg-primary h-px"
             initial={{ width: 0 }}
             whileInView={{ width: "100%" }}
             viewport={{ once: true }}

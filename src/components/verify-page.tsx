@@ -123,7 +123,7 @@ export default function VerifyPage() {
             </div>
 
             <div className="mt-6 flex flex-col items-center">
-              <div className="rounded-[2px] border border-white/[.1] bg-[#161719] p-4 shadow-[0_10px_36px_rgba(101,163,13,.12)]">
+              <div className="rounded-[2px] border border-white/[.1] bg-[#161719] p-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={qrUrl} alt={`UPI QR for ${formatINR(amount)}`} width={280} height={280} className="h-[280px] w-[280px] object-contain" />
               </div>
@@ -203,7 +203,7 @@ export default function VerifyPage() {
                 {!screenshotUploaded && uploadState !== "error" && <p className="mt-3 text-[11px] leading-4 text-slate-500">Image is auto-compressed under 2 MB in your browser. The <b>I Have Paid</b> button unlocks after a successful upload.</p>}
               </div>
 
-              <button onClick={handlePaid} disabled={!screenshotUploaded || busy || submitted} className={`mt-5 flex w-full items-center justify-center gap-2 rounded-[2px] py-4 text-sm font-semibold tracking-wide transition-[color,background-color,border-color,opacity,transform] duration-300 ${screenshotUploaded ? "bg-[#a3ff12] text-white shadow-[0_10px_26px_rgba(101,163,13,.28)] hover:-translate-y-0.5 hover:bg-[#4d7c0f]" : "cursor-not-allowed bg-white/[.08] text-slate-500"}`}>
+              <button onClick={handlePaid} disabled={!screenshotUploaded || busy || submitted} className={`mt-5 flex w-full items-center justify-center gap-2 rounded-[2px] py-4 text-sm font-semibold tracking-wide transition-[color,background-color,border-color,opacity,transform] duration-300 ${screenshotUploaded ? "bg-[#a3ff12] text-white hover:-translate-y-0.5 hover:bg-[#4d7c0f]" : "cursor-not-allowed bg-white/[.08] text-slate-500"}`}>
                 {busy ? <Loader className="animate-spin text-lg" /> : screenshotUploaded ? <CircleCheck className="text-lg" /> : <Lock className="text-lg" />}
                 {submitted ? "PAYMENT SUBMITTED" : screenshotUploaded ? "I HAVE PAID - SUBMIT" : "UPLOAD SCREENSHOT TO UNLOCK"}
               </button>

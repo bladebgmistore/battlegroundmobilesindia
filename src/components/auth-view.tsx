@@ -58,7 +58,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
           <div className="grid border border-white/[.12] bg-[#161719] lg:grid-cols-[.9fr_1.1fr]">
             {/* ── Left: identity panel ─────────────────────── */}
             <div className="relative hidden flex-col justify-between overflow-hidden border-r border-white/[.09] p-8 lg:flex">
-              <div className="absolute inset-0 bg-[linear-gradient(150deg,rgba(200,255,61,.07),transparent_55%,rgba(53,230,208,.05))]" />
+              <div className="absolute inset-0 bg-[linear-gradient(150deg,rgba(163,255,18,.05),transparent_60%)]" />
               <div className="absolute inset-0 bg-[linear-gradient(rgba(244,244,242,.03)_1px,transparent_1px),linear-gradient(90deg,rgba(244,244,242,.03)_1px,transparent_1px)] bg-[size:38px_38px]" />
               <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#a3ff12]" />
 
@@ -130,7 +130,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
                 href={googleHref}
                 onClick={() => setBusy(true)}
                 aria-busy={busy}
-                className="mt-6 flex w-full items-center justify-center gap-3 border border-white/[.14] bg-[#1c1c1e] px-5 py-3.5 font-mono text-[11px] font-bold text-[#f2f2ef] transition-[color,background-color,border-color,opacity,transform] hover:-translate-y-0.5 hover:border-[#a3ff12]/50 hover:bg-[#1c1c1e] hover:shadow-[4px_4px_0_0_rgba(200,255,61,.15)]"
+                className="mt-6 flex w-full items-center justify-center gap-3 border border-white/[.14] bg-[#1c1c1e] px-5 py-3.5 font-mono text-[11px] font-bold text-[#f2f2ef] transition-[color,background-color,border-color,opacity,transform] hover:-translate-y-0.5 hover:border-[#a3ff12]/50 hover:bg-[#1c1c1e] hover:"
               >
                 <FcGoogle className="text-lg" />
                 {busy ? "Redirecting to Google…" : "Continue with Google"}

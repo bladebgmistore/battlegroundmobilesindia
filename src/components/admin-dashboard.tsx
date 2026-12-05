@@ -562,7 +562,7 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
         </div>
       </header>
       <div className="p-4 sm:p-6 lg:p-8">
-        {notice && <div className="fixed right-4 top-20 z-[60] border-l-2 border-[#a3ff12] bg-[#161719] px-3.5 py-2.5 font-mono text-[11px] font-bold text-[#a3ff12] shadow-[4px_4px_0_0_rgba(0,0,0,.6)]">{notice}</div>}
+        {notice && <div className="fixed right-4 top-20 z-[60] border-l-2 border-[#a3ff12] bg-[#161719] px-3.5 py-2.5 font-mono text-[11px] font-bold text-[#a3ff12]">{notice}</div>}
         {databaseError && (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border border-[#ff5b5b]/30 bg-[#ff5b5b]/[.05] p-3.5">
             <span className="text-[12.5px] text-[#ff5b5b]">{databaseError}</span>
@@ -724,7 +724,7 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
                 <YAxis allowDecimals={false} stroke="#5f625d" tickLine={false} axisLine={false} fontSize={10} />
                 <Tooltip
                   contentStyle={{ background: "#1c1c1e", border: "1px solid rgba(244,244,242,.14)", borderRadius: 2, fontFamily: "monospace", fontSize: 11, color: "#f2f2ef" }}
-                  cursor={{ fill: "rgba(200,255,61,.07)" }}
+                  cursor={{ fill: "rgba(163,255,18,.07)" }}
                 />
                 <Bar dataKey="requests" fill="#a3ff12" radius={[0, 0, 0, 0]} />
               </BarChart>
@@ -1505,8 +1505,8 @@ function SitePanel({ settings, save }: { settings: SettingRow[]; save: (k: strin
         </label>
         <label className="grid gap-2 text-[11px] font-semibold tracking-wide text-slate-400">CHECKOUT BUTTON ACTION
           <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={() => setCheckoutMode("qr")} className={`rounded-none border px-3 py-3 text-xs font-semibold transition ${checkoutMode === "qr" ? "border-[#65a30d] bg-[#65a30d] text-white shadow-[0_6px_18px_rgba(101,163,13,.25)]" : "border-[#2a2a2d] bg-[#101010] text-slate-400 hover:text-[#f1f5f9]"}`}>💳 QR PAYMENT</button>
-            <button type="button" onClick={() => setCheckoutMode("whatsapp")} className={`rounded-none border px-3 py-3 text-xs font-semibold transition ${checkoutMode === "whatsapp" ? "border-[#16a34a] bg-[#16a34a] text-white shadow-[0_6px_18px_rgba(22,163,74,.25)]" : "border-[#2a2a2d] bg-[#101010] text-slate-400 hover:text-[#f1f5f9]"}`}>💬 WHATSAPP</button>
+            <button type="button" onClick={() => setCheckoutMode("qr")} className={`rounded-none border px-3 py-3 text-xs font-semibold transition ${checkoutMode === "qr" ? "border-[#65a30d] bg-[#65a30d] text-white" : "border-[#2a2a2d] bg-[#101010] text-slate-400 hover:text-[#f1f5f9]"}`}>💳 QR PAYMENT</button>
+            <button type="button" onClick={() => setCheckoutMode("whatsapp")} className={`rounded-none border px-3 py-3 text-xs font-semibold transition ${checkoutMode === "whatsapp" ? "border-[#16a34a] bg-[#16a34a] text-white" : "border-[#2a2a2d] bg-[#101010] text-slate-400 hover:text-[#f1f5f9]"}`}>💬 WHATSAPP</button>
           </div>
           <p className="text-[11px] leading-4 text-slate-400">{checkoutMode === "qr" ? "✨ User details ke baad instant UPI QR generate hoga — exact payable amount ke saath. Order auto-save." : "↗️ User details ke baad direct WhatsApp redirect (old flow). QR nahi dikhega."}{!whatsappEnabled && checkoutMode === "whatsapp" ? " WhatsApp channel is currently OFF — checkout automatically uses the QR flow until it is enabled above." : ""}</p>
         </label>

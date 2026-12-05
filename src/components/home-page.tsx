@@ -563,7 +563,7 @@ export default function HomePage() {
                           className="absolute inset-0 h-full w-full object-cover opacity-30 transition duration-700 group-hover:scale-105 group-hover:opacity-45"
                         />
                       ) : (
-                        <span className="absolute inset-0 bg-[linear-gradient(135deg,rgba(200,255,61,.06),transparent_60%)]" />
+                        <span className="absolute inset-0 bg-[linear-gradient(135deg,rgba(163,255,18,.06),transparent_60%)]" />
                       )}
                       <span className="absolute inset-0 bg-gradient-to-t from-[#0c0c0c] via-[#0c0c0c]/70 to-transparent" />
 
@@ -861,7 +861,7 @@ export default function HomePage() {
               <div className="relative overflow-hidden border border-[#a3ff12]/25 px-6 py-10 sm:px-10 sm:py-12">
                 <span className="absolute -left-px -top-px h-5 w-5 border-l border-t border-[#a3ff12]" />
                 <span className="absolute -bottom-px -right-px h-5 w-5 border-b border-r border-[#a3ff12]" />
-                <div className="absolute inset-0 bg-[linear-gradient(110deg,rgba(200,255,61,.07),transparent_50%,rgba(53,230,208,.05))]" />
+                <div className="absolute inset-0 bg-[linear-gradient(110deg,rgba(163,255,18,.06),transparent_55%)]" />
 
                 <div className="relative flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-end">
                   <div>

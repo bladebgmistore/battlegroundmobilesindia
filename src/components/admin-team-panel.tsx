@@ -193,7 +193,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                     onClick={() => setRole(r)}
                     className={`flex items-start gap-3 rounded-[2px] border p-3 text-left transition ${
  role === r
- ? "border-[#a3ff12]/40 bg-[#1c1c1e] shadow-[0_6px_18px_rgba(101,163,13,.12)]"
+ ? "border-[#a3ff12]/40 bg-[#1c1c1e]"
  : "border-white/[.1] bg-[#161719] hover:border-white/[.14]"
  }`}
                   >

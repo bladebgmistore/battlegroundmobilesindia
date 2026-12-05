@@ -107,7 +107,7 @@ export default function VerifyPage() {
       <GridBackdrop />
       <SiteHeader />
       <main className="mx-auto max-w-[1100px] px-5 py-10 lg:px-8 lg:py-14">
-        <Link href="/account" className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[.12em] text-slate-400 transition-colors hover:text-[#f2f2ef]">
+        <Link href="/account" className="inline-flex items-center gap-2 text-[11px] font-semibold text-slate-400 transition-colors hover:text-[#f2f2ef]">
           <ArrowLeft /> BACK TO ORDERS
         </Link>
 
@@ -117,7 +117,7 @@ export default function VerifyPage() {
             <div className="flex items-center gap-3">
               <div className="grid h-10 w-10 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-[#a3ff12]">{isAccount ? <CreditCard className="text-xl" /> : <Zap className="text-xl" />}</div>
               <div>
-                <p className="text-[11px] font-semibold tracking-[.15em] text-[#a3ff12]">{title.toUpperCase()}</p>
+                <p className="text-[11px] font-semibold text-[#a3ff12]">{title.toUpperCase()}</p>
                 <h1 className="text-xl font-semibold text-[#f2f2ef]">{heading} · {formatINR(amount)}</h1>
               </div>
             </div>
@@ -130,7 +130,7 @@ export default function VerifyPage() {
               <p className="mt-4 flex items-center gap-2 rounded-[2px] bg-[#a3ff12]/[.08] px-3 py-1.5 text-[11px] font-semibold tracking-wide text-[#a3ff12]"><Clock /> QR valid for this order • Amount fixed</p>
 
               <div className="mt-6 w-full rounded-[2px] border border-white/[.1] bg-[#1c1c1e] p-4">
-                <p className="text-[11px] font-semibold tracking-[.12em] text-slate-400">UPI ID</p>
+                <p className="text-[11px] font-semibold text-slate-400">UPI ID</p>
                 <div className="mt-2 flex items-center justify-between gap-3">
                   <p className="truncate font-mono text-sm font-semibold text-[#f2f2ef]">{upiId}</p>
                   <button onClick={copyUpi} className="inline-flex items-center gap-1.5 rounded-[2px] border border-white/[.1] bg-[#161719] px-3 py-2 text-[11px] font-semibold text-[#f2f2ef] transition-colors hover:border-[#a3ff12]/40 hover:bg-[#1c1c1e]">
@@ -155,7 +155,7 @@ export default function VerifyPage() {
           {/* Right: details + note + proof */}
           <div className="space-y-5">
             <div className="premium-card slide-up p-6">
-              <p className="text-[11px] font-bold tracking-[.15em] text-[#a3ff12]">ORDER REFERENCE</p>
+              <p className="text-[11px] font-bold text-[#a3ff12]">ORDER REFERENCE</p>
               <h2 className="mt-3 text-2xl font-semibold leading-6 text-[#f2f2ef]">{product}</h2>
               <div className="mt-5 space-y-2.5 rounded-[2px] border border-white/[.1] bg-[#1c1c1e] p-4 text-sm">
                 <div className="flex justify-between"><span className="text-slate-400">Order ID</span><span className="font-mono font-semibold text-[#a3ff12]">{orderCode}</span></div>
@@ -231,7 +231,7 @@ export default function VerifyPage() {
                 Your {title.toLowerCase()} payment of <b className="text-[#f2f2ef]">{formatINR(amount)}</b> for order <b className="text-[#f2f2ef]">{orderCode}</b> has been saved. The amount will be refunded to your UPI within 15–20 minutes.
                 {isAccount && " As soon as the store team approves the request, a brand-new 6-digit OTP appears automatically in My Orders. If you paid before, all earlier payments are refunded within 24 hours."}
               </p>
-              <p className="mt-3 flex items-center justify-center gap-2 text-[11px] font-semibold tracking-[.1em] text-[#a3ff12]"><Loader className="animate-spin" /> TAKING YOU TO MY ORDERS…</p>
+              <p className="mt-3 flex items-center justify-center gap-2 text-[11px] font-semibold text-[#a3ff12]"><Loader className="animate-spin" /> TAKING YOU TO MY ORDERS…</p>
               <Link href="/account" className="btn-primary mt-4 inline-flex w-full justify-center !py-3 text-xs">GO TO MY ORDERS</Link>
             </div>
           </div>

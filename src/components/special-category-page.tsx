@@ -49,7 +49,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
         <div className="mx-auto max-w-[1400px] px-5 pt-10 lg:px-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[.12em] text-slate-400 hover:text-[#f2f2ef]"
+            className="inline-flex items-center gap-2 text-[11px] font-semibold text-slate-400 hover:text-[#f2f2ef]"
           >
             <ArrowLeft /> BACK TO STORE
           </Link>
@@ -98,7 +98,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
                     {item.badge && (
-                      <span className="absolute left-4 top-4 rounded-[2px] bg-[#a3ff12] px-2.5 py-1 text-[10px] font-bold tracking-[.14em] text-white">
+                      <span className="absolute left-4 top-4 rounded-[2px] bg-[#a3ff12] px-2.5 py-1 text-[10px] font-bold text-white">
                         {item.badge}
                       </span>
                     )}
@@ -107,7 +107,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                     </span>
                   </div>
                   <div className="p-5">
-                    <h2 className="text-lg font-semibold tracking-[.02em] text-[#f2f2ef]">{item.title}</h2>
+                    <h2 className="text-lg font-semibold text-[#f2f2ef]">{item.title}</h2>
                     <div className="mt-4 space-y-2">
                       {item.features.map((feature) => (
                         <div
@@ -134,7 +134,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                       />
                       <button
                         onClick={() => buy(item.title, item.price, item.id)}
-                        className="btn-primary group !py-3.5 text-xs tracking-[.1em]"
+                        className="btn-primary group !py-3.5 text-xs"
                       >
                         CHECKOUT <ArrowRight className="text-base transition-transform group-hover:translate-x-1" />
                       </button>
@@ -159,12 +159,12 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                 href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-outline !px-4 !py-2.5 text-[11px] tracking-[.1em]"
+                className="btn-outline !px-4 !py-2.5 text-[11px]"
               >
                 <FaWhatsapp className="text-sm" /> WHATSAPP SUPPORT
               </a>
             ) : (
-              <Link href="/contact" className="btn-outline !px-4 !py-2.5 text-[11px] tracking-[.1em]">
+              <Link href="/contact" className="btn-outline !px-4 !py-2.5 text-[11px]">
                 CONTACT SUPPORT
               </Link>
             )}

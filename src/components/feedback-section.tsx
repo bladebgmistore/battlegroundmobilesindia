@@ -150,7 +150,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-[11px] font-bold tracking-[.22em] text-[#a3ff12]"
+            className="text-[11px] font-bold text-[#a3ff12]"
           >
             PLAYER FEEDBACK
           </motion.p>
@@ -193,7 +193,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-bold tracking-[.1em] text-[#a3ff12]"
+                className="inline-flex items-center gap-2 text-xs font-bold text-[#a3ff12]"
               >
                 <FaWhatsapp className="text-base" /> SPEAK WITH SUPPORT
               </a>
@@ -246,7 +246,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-bold tracking-[.12em] text-slate-400">YOUR RATING</span>
+                    <span className="text-[11px] font-bold text-slate-400">YOUR RATING</span>
                     <div className="flex gap-1">
                       {[1, 2, 3, 4, 5].map((value) => (
                         <button
@@ -330,7 +330,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                   )}
                   <div>
                     <p className="text-xs font-bold text-[#f2f2ef]">{item.name}</p>
-                    <p className="mt-1 text-[10px] font-bold tracking-[.12em] text-[#3ddc97]">VERIFIED BUYER</p>
+                    <p className="mt-1 text-[10px] font-bold text-[#3ddc97]">VERIFIED BUYER</p>
                   </div>
                 </div>
               </motion.article>

@@ -140,7 +140,7 @@ export default function AdminUcOrdersPanel({
           <article key={card.label} className="rounded-[2px] border border-white/[.1] bg-[#161719] p-5">
             <p className="text-xs font-bold text-slate-400">{card.label}</p>
             <p className="mt-3 text-2xl font-semibold tracking-[-.04em] text-[#f1f5f9]">{card.value}</p>
-            <p className="mt-1 flex items-center gap-1.5 text-[10px] font-semibold tracking-[.11em] text-[#a3ff12]">
+            <p className="mt-1 flex items-center gap-1.5 text-[10px] font-semibold text-[#a3ff12]">
               <span className={`h-1.5 w-1.5 rounded-[2px] bg-gradient-to-br ${card.tint}`} /> {card.copy.toUpperCase()}
             </p>
           </article>
@@ -185,7 +185,7 @@ export default function AdminUcOrdersPanel({
         {filtered.length ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1150px] text-left">
-              <thead className="bg-[#1c1c1e] text-[10px] font-semibold tracking-[.13em] text-slate-400">
+              <thead className="bg-[#1c1c1e] text-[10px] font-semibold text-slate-400">
                 <tr>
                   <th className="p-4">REFERENCE</th>
                   <th className="p-4">BUYER</th>
@@ -293,7 +293,7 @@ export default function AdminUcOrdersPanel({
           <div onClick={(event) => event.stopPropagation()} className="modal-card w-full max-w-2xl overflow-hidden rounded-[2px] border border-white/[.1] bg-[#161719] shadow-[0_30px_80px_rgba(0,0,0,.35)]">
             <div className="flex items-center justify-between border-b border-white/[.1] px-5 py-4">
               <div>
-                <p className="text-[11px] font-semibold tracking-[.14em] text-[#a3ff12]">UC PAYMENT RECEIPT</p>
+                <p className="text-[11px] font-semibold text-[#a3ff12]">UC PAYMENT RECEIPT</p>
                 <p className="mt-0.5 font-mono text-sm font-semibold text-[#f1f5f9]">{preview.orderCode} · {formatINR(preview.amount)}</p>
               </div>
               <div className="flex items-center gap-2">

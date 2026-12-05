@@ -163,7 +163,7 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
           <>
             <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[.1] p-4">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold tracking-[.14em] text-[#a3ff12]">TICKET · {active.orderCode}</p>
+                <p className="text-[11px] font-semibold text-[#a3ff12]">TICKET · {active.orderCode}</p>
                 <p className="mt-0.5 truncate text-sm font-semibold text-[#f1f5f9]">
                   {active.productName} — {active.customerName || "Customer"}
                   {active.customerEmail ? <span className="font-medium text-slate-400"> ({active.customerEmail})</span> : null}

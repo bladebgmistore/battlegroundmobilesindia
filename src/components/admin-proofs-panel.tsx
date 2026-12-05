@@ -48,7 +48,7 @@ function PanelHeader({ icon: Icon, title, copy }: { icon: typeof Plus; title: st
     <div>
       <div className="flex items-center gap-2 text-[#a3ff12]">
         <Icon />
-        <p className="text-[11px] font-semibold tracking-[.14em]">MANAGEMENT</p>
+        <p className="text-[11px] font-semibold">MANAGEMENT</p>
       </div>
       <h2 className="mt-3 text-xl font-semibold text-[#f1f5f9]">{title}</h2>
       <p className="mt-2 text-xs leading-5 text-slate-400">{copy}</p>
@@ -304,7 +304,7 @@ export default function AdminProofsPanel() {
               {saving ? "SAVING…" : editingId ? "SAVE CHANGES" : "PUBLISH PROOF"}
             </button>
             {editingId && (
-              <button onClick={resetForm} className="text-[11px] font-semibold tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">
+              <button onClick={resetForm} className="text-[11px] font-semibold text-slate-400 hover:text-[#f1f5f9]">
                 CANCEL EDITING
               </button>
             )}

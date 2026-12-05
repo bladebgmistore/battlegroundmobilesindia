@@ -174,7 +174,7 @@ export default function UcPage() {
                   <div className="mt-5">
                     <p className="font-display text-[clamp(1.75rem,3.4vw,2.4rem)] font-semibold leading-none tracking-[-.04em] text-[#f2f2ef]">
                       {pack.ucAmount.toLocaleString("en-IN")}
-                      <span className="ml-1.5 font-mono text-[11px] font-bold tracking-[.12em] text-[#ffc93c]">UC</span>
+                      <span className="ml-1.5 font-mono text-[11px] font-bold text-[#ffc93c]">UC</span>
                     </p>
                     <p className="mt-1.5 font-mono text-[10px] text-[#5f625d]">
                       Unknown Cash

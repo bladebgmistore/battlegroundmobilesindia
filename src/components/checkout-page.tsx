@@ -317,7 +317,7 @@ export default function CheckoutPage() {
                 </Link>
               </div>
               {authRequired && authedUser && (
-                <p className="mt-4 border-l-2 border-[#ffab3d] bg-[#ffab3d]/[.06] px-3 py-2.5 font-mono text-[11px] leading-4 tracking-[.08em] text-[#ffab3d]">
+                <p className="mt-4 border-l-2 border-[#ffab3d] bg-[#ffab3d]/[.06] px-3 py-2.5 font-mono text-[11px] leading-4 text-[#ffab3d]">
                   Session expired — sign in again to place this order.
                 </p>
               )}
@@ -415,7 +415,7 @@ export default function CheckoutPage() {
                   </div>
 
                   {needsUid && (
-                    <p className="mt-3 border-l-2 border-[#ffc93c] pl-2.5 font-mono text-[10px] leading-4 tracking-[.1em] text-[#ffc93c]">
+                    <p className="mt-3 border-l-2 border-[#ffc93c] pl-2.5 font-mono text-[10px] leading-4 text-[#ffc93c]">
                       Player UID required for this product
                     </p>
                   )}

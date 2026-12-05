@@ -75,7 +75,7 @@ export default function ReferEarnPage() {
         <section className="overflow-hidden rounded-[2px] bg-gradient-to-br from-[#65a30d] via-[#84cc16] to-[#4d7c0f] p-7 text-white shadow-lg lg:p-10">
           <div className="grid gap-8 lg:grid-cols-[1.05fr_.95fr] lg:items-center">
             <div>
-              <p className="text-[11px] font-semibold tracking-[.22em] text-[#ffd76a]">REFER &amp; EARN</p>
+              <p className="text-[11px] font-semibold text-[#ffd76a]">REFER &amp; EARN</p>
               <h1 className="mt-3 text-3xl font-semibold tracking-[-.04em] sm:text-4xl">Invite friends. Earn {pct}% in points.</h1>
               <p className="mt-3 max-w-xl text-sm leading-6 text-white/85">
                 Every purchase your friends confirm earns you {pct}% of the amount they paid, credited automatically as points.
@@ -83,19 +83,19 @@ export default function ReferEarnPage() {
               </p>
               <Link
                 href="/rewards"
-                className="mt-6 inline-flex items-center gap-2 rounded-[2px] bg-[#161719] px-5 py-3 text-xs font-semibold tracking-[.12em] text-[#a3ff12] transition hover:bg-[#a3ff12]/[.08]"
+                className="mt-6 inline-flex items-center gap-2 rounded-[2px] bg-[#161719] px-5 py-3 text-xs font-semibold text-[#a3ff12] transition hover:bg-[#a3ff12]/[.08]"
               >
                 REDEEM IN POINTS STORE <ArrowRight />
               </Link>
             </div>
 
             <div className="rounded-[2px] border border-white/20 bg-[#161719] p-5">
-              <p className="text-[11px] font-semibold tracking-[.18em] text-white/70">YOUR REFERRAL LINK</p>
+              <p className="text-[11px] font-semibold text-white/70">YOUR REFERRAL LINK</p>
               {data?.referralCode ? (
                 <div className="mt-3 space-y-4">
                   <ReferralLinkBox code={data.referralCode} variant="dark" />
                   <p className="text-xs text-white/75">
-                    Your code: <span className="font-semibold tracking-[.15em] text-white">{data.referralCode}</span>
+                    Your code: <span className="font-semibold text-white">{data.referralCode}</span>
                   </p>
                 </div>
               ) : (
@@ -141,7 +141,7 @@ export default function ReferEarnPage() {
                 <span className="grid h-10 w-10 place-items-center rounded-[2px] bg-[#a3ff12]/[.08] text-[#a3ff12]">
                   <Icon />
                 </span>
-                <span className="text-[11px] font-semibold tracking-[.18em] text-slate-500">STEP {index + 1}</span>
+                <span className="text-[11px] font-semibold text-slate-500">STEP {index + 1}</span>
               </div>
               <p className="mt-4 text-sm font-semibold text-[#f2f2ef]">{title}</p>
               <p className="mt-2 text-xs leading-5 text-slate-400">{copy}</p>
@@ -196,7 +196,7 @@ export default function ReferEarnPage() {
             <h2 className="flex items-center gap-2 font-semibold text-[#f2f2ef]">
               <Award className="text-[#a3ff12]" /> Points history
             </h2>
-            <button onClick={refresh} className="inline-flex items-center gap-1 text-[11px] font-semibold tracking-[.12em] text-[#a3ff12]">
+            <button onClick={refresh} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#a3ff12]">
               <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
             </button>
           </div>

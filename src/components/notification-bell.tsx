@@ -187,7 +187,7 @@ export function NotificationBell() {
           <div className="flex items-center justify-between border-b border-[#161719] px-4 py-3">
             <p className="text-sm font-semibold text-[#f2f2ef]">Notifications</p>
             {unreadCount > 0 ? (
-              <button type="button" onClick={() => void markAllRead()} className="inline-flex items-center gap-1 text-[11px] font-semibold tracking-[.08em] text-[#a3ff12] hover:underline">
+              <button type="button" onClick={() => void markAllRead()} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#a3ff12] hover:underline">
                 <CircleCheck /> MARK ALL AS READ
               </button>
             ) : (
@@ -217,7 +217,7 @@ export function NotificationBell() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className={`rounded px-1.5 py-0.5 text-[10px] font-semibold tracking-[.1em] ${chip}`}>{label}</span>
+                        <span className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${chip}`}>{label}</span>
                         {!n.isRead && <span className="h-1.5 w-1.5 rounded-[2px] bg-[#ff5b5b]" aria-label="unread" />}
                         <span className="ml-auto text-[10px] font-bold text-slate-500">{timeAgo(n.createdAt)}</span>
                       </div>
@@ -239,7 +239,7 @@ export function NotificationBell() {
             <span className="text-[11px] font-bold text-slate-500">
               {unreadCount > 0 ? `${unreadCount} unread` : "Inbox zero ✨"}
             </span>
-            <Link href="/account" onClick={() => setOpen(false)} className="inline-flex items-center gap-1 text-[11px] font-semibold tracking-[.08em] text-[#a3ff12] hover:underline">
+            <Link href="/account" onClick={() => setOpen(false)} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#a3ff12] hover:underline">
               <Check /> MY ORDERS
             </Link>
           </div>

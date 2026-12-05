@@ -159,7 +159,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
         <section className="h-fit rounded-[2px] border border-white/[.1] bg-[#161719] p-6">
           <div className="flex items-center gap-2 text-[#a3ff12]">
             <UserPlus />
-            <p className="text-[11px] font-semibold tracking-[.14em]">TEAM MANAGEMENT</p>
+            <p className="text-[11px] font-semibold">TEAM MANAGEMENT</p>
           </div>
           <h2 className="mt-3 text-xl font-semibold text-[#f1f5f9]">Add team member</h2>
           <p className="mt-2 text-xs leading-5 text-slate-400">
@@ -168,7 +168,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
           </p>
 
           <div className="mt-5 grid gap-3">
-            <label className="grid gap-2 text-[11px] font-semibold tracking-[.12em] text-slate-400">
+            <label className="grid gap-2 text-[11px] font-semibold text-slate-400">
               GOOGLE EMAIL
               <input
                 value={email}
@@ -178,13 +178,13 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                 className="admin-input"
               />
             </label>
-            <label className="grid gap-2 text-[11px] font-semibold tracking-[.12em] text-slate-400">
+            <label className="grid gap-2 text-[11px] font-semibold text-slate-400">
               NAME <span className="font-normal normal-case tracking-normal text-slate-500">(optional — Google se auto aa jayega)</span>
               <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Member ka naam" className="admin-input" />
             </label>
 
             <div className="grid gap-2">
-              <p className="text-[11px] font-semibold tracking-[.12em] text-slate-400">ROLE</p>
+              <p className="text-[11px] font-semibold text-slate-400">ROLE</p>
               <div className="grid gap-2">
                 {STAFF_ROLES.map((r) => (
                   <button
@@ -224,7 +224,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
         <section className="h-fit rounded-[2px] border border-white/[.1] bg-[#161719] p-6">
           <div className="flex items-center gap-2 text-[#a3ff12]">
             <ShieldCheck />
-            <p className="text-[11px] font-semibold tracking-[.14em]">PERMISSION GUIDE</p>
+            <p className="text-[11px] font-semibold">PERMISSION GUIDE</p>
           </div>
           <h2 className="mt-3 text-xl font-semibold text-[#f1f5f9]">Kaun kya kar sakta hai</h2>
           <p className="mt-2 text-xs leading-5 text-slate-400">

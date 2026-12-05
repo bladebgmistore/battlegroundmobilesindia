@@ -134,7 +134,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
       <section className="h-fit rounded-[2px] border border-white/[.1] bg-[#161719] p-5">
         <div className="flex items-center gap-2 text-[#a3ff12]">
           <Radio />
-          <p className="text-[11px] font-semibold tracking-[.14em]">BROADCAST</p>
+          <p className="text-[11px] font-semibold">BROADCAST</p>
         </div>
         <h2 className="mt-3 text-xl font-semibold text-[#f1f5f9]">New Announcement</h2>
         <p className="mt-2 text-xs leading-5 text-slate-400">
@@ -142,13 +142,13 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
         </p>
 
         <div className="mt-5 grid gap-3">
-          <label className="grid gap-2 text-[11px] font-semibold tracking-[.12em] text-slate-400">TITLE
+          <label className="grid gap-2 text-[11px] font-semibold text-slate-400">TITLE
             <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Flash Sale this weekend" className="admin-input" maxLength={180} />
           </label>
-          <label className="grid gap-2 text-[11px] font-semibold tracking-[.12em] text-slate-400">MESSAGE
+          <label className="grid gap-2 text-[11px] font-semibold text-slate-400">MESSAGE
             <textarea value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Write the announcement content…" rows={5} className="admin-input resize-none py-3" style={{ height: "auto" }} />
           </label>
-          <label className="grid gap-2 text-[11px] font-semibold tracking-[.12em] text-slate-400">NOTIFICATION TYPE
+          <label className="grid gap-2 text-[11px] font-semibold text-slate-400">NOTIFICATION TYPE
             <div className="grid grid-cols-2 gap-2">
               {BADGES.map((b) => (
                 <button
@@ -162,7 +162,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
               ))}
             </div>
           </label>
-          <label className="grid gap-2 text-[11px] font-semibold tracking-[.12em] text-slate-400">TARGET
+          <label className="grid gap-2 text-[11px] font-semibold text-slate-400">TARGET
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
@@ -181,7 +181,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
             </div>
           </label>
           {target === "user" && (
-            <label className="grid gap-2 text-[11px] font-semibold tracking-[.12em] text-slate-400">SELECT USER
+            <label className="grid gap-2 text-[11px] font-semibold text-slate-400">SELECT USER
               <select value={targetUserId} onChange={(e) => setTargetUserId(e.target.value)} className="admin-input">
                 <option value="">-- Choose a user --</option>
                 {users.map((u) => <option key={u.id} value={u.id}>{u.name} · {u.email}</option>)}

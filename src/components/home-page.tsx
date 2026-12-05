@@ -819,7 +819,7 @@ export default function HomePage() {
                           className="group flex w-full items-start justify-between gap-5 py-4 text-left"
                         >
                           <span className="flex items-start gap-3.5">
-                            <span className="mt-0.5 shrink-0 font-mono text-[10px] font-bold tracking-[.1em] text-[#5f625d]">
+                            <span className="mt-0.5 shrink-0 font-mono text-[10px] font-bold text-[#5f625d]">
                               {String(index + 1).padStart(2, "0")}
                             </span>
                             <span className={`text-[13.5px] font-semibold leading-6 transition-colors ${open ? "text-[#a3ff12]" : "text-[#f2f2ef] group-hover:text-[#a3ff12]"}`}>

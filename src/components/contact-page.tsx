@@ -75,7 +75,7 @@ export default function ContactPage() {
                 <h2 className="mt-1.5 font-display text-[17px] font-semibold leading-tight tracking-[-.01em] text-[#f2f2ef]">
                   Official WhatsApp Admin
                 </h2>
-                <p className="mt-1 font-mono text-[12px] tracking-[.04em] text-[#8f918a]">+91 {whatsappNumber}</p>
+                <p className="mt-1 font-mono text-[12px] text-[#8f918a]">+91 {whatsappNumber}</p>
               </a>
             )}
 

@@ -57,7 +57,7 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
       <div className="rounded-[2px] border border-white/[.1] bg-[#161719] p-6">
         <div className="flex items-center gap-2 text-[#a3ff12]">
           <ShieldCheck />
-          <p className="text-[11px] font-semibold tracking-[.14em]">ACCESS CONTROL</p>
+          <p className="text-[11px] font-semibold">ACCESS CONTROL</p>
         </div>
         <h2 className="mt-3 text-xl font-semibold text-[#f1f5f9]">Google Sign-In only</h2>
         <p className="mt-2 max-w-2xl text-xs leading-5 text-slate-400">

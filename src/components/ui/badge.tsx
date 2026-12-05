@@ -3,12 +3,11 @@
 /** Watermelon UI-inspired badge / chip primitives. */
 import type { ReactNode } from "react";
 
-type Tone = "lime" | "gold" | "cyan" | "success" | "danger" | "neutral";
+type Tone = "lime" | "gold" | "success" | "danger" | "neutral";
 
 const tones: Record<Tone, string> = {
   lime: "border-[#a3ff12]/38 bg-[#a3ff12]/[.1] text-[#a3ff12]",
   gold: "border-[#ffc93c]/35 bg-[#ffc93c]/[.1] text-[#ffc93c]",
-  cyan: "border-[#4dd6ff]/35 bg-[#4dd6ff]/[.1] text-[#4dd6ff]",
   success: "border-[#3ddc97]/32 bg-[#3ddc97]/[.1] text-[#3ddc97]",
   danger: "border-[#ff5b5b]/35 bg-[#ff5b5b]/[.1] text-[#ff5b5b]",
   neutral: "border-white/15 bg-white/[.05] text-[#c3c4bf]",
@@ -27,7 +26,7 @@ export function Badge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 font-mono text-[10px] font-bold tracking-[.16em] ${tones[tone]} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 font-mono text-[10px] font-medium ${tones[tone]} ${className}`}
     >
       {dot && <span className="h-1 w-1 bg-current animate-pulse" />}
       {children}

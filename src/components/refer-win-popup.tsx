@@ -67,7 +67,7 @@ export default function ReferWinPopup() {
           <span className="grid h-12 w-12 place-items-center rounded-[2px] bg-[#161719]/15 text-2xl">
             <Gift />
           </span>
-          <p className="mt-4 text-[11px] font-semibold tracking-[.22em] text-[#ffd76a]">REFER &amp; WIN</p>
+          <p className="mt-4 text-[11px] font-semibold text-[#ffd76a]">REFER &amp; WIN</p>
           <h2 id="refer-win-title" className="mt-1 text-2xl font-semibold tracking-[-.03em]">
             Invite friends, earn points
           </h2>
@@ -78,7 +78,7 @@ export default function ReferWinPopup() {
 
         <div className="space-y-4 p-6">
           <div>
-            <p className="mb-2 text-[11px] font-semibold tracking-[.16em] text-slate-400">YOUR REFERRAL LINK</p>
+            <p className="mb-2 text-[11px] font-semibold text-slate-400">YOUR REFERRAL LINK</p>
             <ReferralLinkBox code={code} />
           </div>
 
@@ -86,14 +86,14 @@ export default function ReferWinPopup() {
             <Link
               href="/refer-earn"
               onClick={close}
-              className="btn-primary flex-1 justify-center py-3 text-xs font-semibold tracking-[.12em]"
+              className="btn-primary flex-1 justify-center py-3 text-xs font-semibold"
             >
               VIEW REFER &amp; EARN <ArrowRight />
             </Link>
             <button
               type="button"
               onClick={close}
-              className="btn-outline flex-1 justify-center py-3 text-xs font-semibold tracking-[.12em]"
+              className="btn-outline flex-1 justify-center py-3 text-xs font-semibold"
             >
               MAYBE LATER
             </button>

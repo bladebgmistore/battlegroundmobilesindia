@@ -178,7 +178,7 @@ export default function WhatsappPrompt() {
           <span className="grid h-12 w-12 place-items-center rounded-[2px] bg-[#161719]/15 text-2xl">
             <FaWhatsapp />
           </span>
-          <p className="mt-4 text-[11px] font-semibold tracking-[.22em] text-[#ffd76a]">
+          <p className="mt-4 text-[11px] font-semibold text-[#ffd76a]">
             {isNewAccount ? "WELCOME TO THE STORE" : "ONE QUICK THING"}
           </p>
           <h2 id="whatsapp-prompt-title" className="mt-1 text-2xl font-semibold tracking-[-.03em]">
@@ -206,7 +206,7 @@ export default function WhatsappPrompt() {
               }}
             >
               <div>
-                <label htmlFor="signup-whatsapp" className="mb-2 block text-[11px] font-semibold tracking-[.14em] text-[#cbd5e1]">
+                <label htmlFor="signup-whatsapp" className="mb-2 block text-[11px] font-semibold text-[#cbd5e1]">
                   ACTIVE WHATSAPP NUMBER
                 </label>
                 <WhatsappInput
@@ -241,14 +241,14 @@ export default function WhatsappPrompt() {
               <button
                 type="submit"
                 disabled={!complete || busy}
-                className="btn-primary w-full justify-center py-3.5 text-xs font-semibold tracking-[.12em] disabled:cursor-not-allowed disabled:opacity-50"
+                className="btn-primary w-full justify-center py-3.5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <MessageCircle /> {busy ? "SAVING…" : "SAVE WHATSAPP NUMBER"}
               </button>
               <button
                 type="button"
                 onClick={() => close(true)}
-                className="w-full text-center text-[11px] font-semibold tracking-[.14em] text-slate-500 transition hover:text-[#f2f2ef]"
+                className="w-full text-center text-[11px] font-semibold text-slate-500 transition hover:text-[#f2f2ef]"
               >
                 SKIP FOR NOW
               </button>

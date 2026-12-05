@@ -152,7 +152,7 @@ export default function VisitorLogsPanel() {
           <div key={label} className="rounded-[2px] border border-white/[.1] bg-[#161719] p-5">
             <div className="flex items-center gap-2 text-[#a3ff12]">
               <Icon />
-              <p className="text-[11px] font-semibold tracking-[.14em]">{label.toUpperCase()}</p>
+              <p className="text-[11px] font-semibold">{label.toUpperCase()}</p>
             </div>
             <p className="mt-3 text-3xl font-semibold text-[#f2f2ef]">{value.toLocaleString("en-IN")}</p>
           </div>
@@ -161,7 +161,7 @@ export default function VisitorLogsPanel() {
 
       {stats?.topPages?.length ? (
         <div className="rounded-[2px] border border-white/[.1] bg-[#161719] p-5">
-          <p className="text-[11px] font-semibold tracking-[.14em] text-[#a3ff12]">MOST VISITED PAGES</p>
+          <p className="text-[11px] font-semibold text-[#a3ff12]">MOST VISITED PAGES</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {stats.topPages.map((item) => (
               <span key={item.pageUrl} className="rounded-[2px] bg-[#1c1c1e] px-3 py-1.5 text-xs font-bold text-[#cbd5e1]">

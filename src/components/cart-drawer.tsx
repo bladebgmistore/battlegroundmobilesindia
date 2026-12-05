@@ -80,7 +80,7 @@ export function CartDrawer() {
                   <ShoppingBag />
                 </span>
                 <div>
-                  <p className="text-[11px] font-bold tracking-[.18em] text-[#a3ff12]">YOUR CART</p>
+                  <p className="text-[11px] font-bold text-[#a3ff12]">YOUR CART</p>
                   <p className="text-sm font-semibold tracking-[-.02em] text-[#f2f2ef]">
                     {count === 0 ? "No items yet" : `${count} item${count === 1 ? "" : "s"}`}
                   </p>
@@ -99,7 +99,7 @@ export function CartDrawer() {
             {/* Items */}
             <div className="grow overflow-y-auto px-5 py-4">
               {!isReady ? (
-                <p className="py-16 text-center text-xs font-bold tracking-[.14em] text-slate-500">LOADING CART…</p>
+                <p className="py-16 text-center text-xs font-bold text-slate-500">LOADING CART…</p>
               ) : items.length === 0 ? (
                 <div className="grid place-items-center gap-3 py-16 text-center">
                   <span className="grid h-16 w-16 place-items-center rounded-[2px] border border-white/[.1] bg-white/[.04] text-2xl text-[#a3ff12]">
@@ -150,7 +150,7 @@ export function CartDrawer() {
                         </div>
 
                         {item.categorySlug ? (
-                          <p className="mt-1 text-[10px] font-bold tracking-[.14em] text-[#a3ff12]">
+                          <p className="mt-1 text-[10px] font-bold text-[#a3ff12]">
                             {item.categorySlug.replace(/-/g, " ").toUpperCase()}
                           </p>
                         ) : null}
@@ -206,7 +206,7 @@ export function CartDrawer() {
                     </div>
                   ) : null}
                   <div className="mt-1 flex items-center justify-between border-t border-white/[.1] pt-2.5">
-                    <span className="text-xs font-bold tracking-[.1em] text-[#cbd5e1]">TOTAL PAYABLE</span>
+                    <span className="text-xs font-bold text-[#cbd5e1]">TOTAL PAYABLE</span>
                     <strong className="text-xl font-semibold tracking-[-.03em] text-[#f2f2ef]">{formatINR(subtotal)}</strong>
                   </div>
                 </div>
@@ -224,14 +224,14 @@ export function CartDrawer() {
                   <button
                     type="button"
                     onClick={closeCart}
-                    className="text-[11px] font-bold tracking-[.12em] text-slate-400 transition hover:text-[#f2f2ef]"
+                    className="text-[11px] font-bold text-slate-400 transition hover:text-[#f2f2ef]"
                   >
                     CONTINUE SHOPPING
                   </button>
                   <button
                     type="button"
                     onClick={clear}
-                    className="text-[11px] font-bold tracking-[.12em] text-[#f87171] transition hover:text-[#8f2020]"
+                    className="text-[11px] font-bold text-[#f87171] transition hover:text-[#8f2020]"
                   >
                     CLEAR CART
                   </button>

@@ -12,7 +12,7 @@ type Variant = "primary" | "gold" | "outline" | "ghost" | "whatsapp" | "proof";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-mono text-[11px] font-bold tracking-[.14em] uppercase select-none disabled:opacity-40 disabled:pointer-events-none rounded-[2px]";
+  "inline-flex items-center justify-center gap-2 font-mono text-[11px] font-medium select-none disabled:opacity-40 disabled:pointer-events-none rounded-[2px]";
 
 const variants: Record<Variant, string> = {
   primary:
@@ -25,7 +25,7 @@ const variants: Record<Variant, string> = {
   whatsapp:
     "border border-[#3ddc97]/50 bg-transparent text-[#3ddc97] hover:border-[#3ddc97] hover:bg-[#3ddc97]/[.12]",
   proof:
-    "border border-[#4dd6ff]/45 bg-transparent text-[#4dd6ff] hover:border-[#4dd6ff] hover:bg-[#4dd6ff]/[.1]",
+    "border border-white/22 bg-transparent text-[#c3c4bf] hover:border-[#a3ff12] hover:text-[#f2f2ef]",
 };
 
 const sizes: Record<Size, string> = {

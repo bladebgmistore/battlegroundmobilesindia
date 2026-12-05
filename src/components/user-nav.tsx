@@ -64,7 +64,7 @@ export function UserNav() {
       <div className="hidden items-center gap-2 sm:flex">
         <Link
           href="/login?next=/dashboard"
-          className="flex items-center gap-1.5 rounded-[2px] border border-white/[.1] bg-[#161719] px-3.5 py-2 text-xs font-semibold tracking-[.08em] text-[#f2f2ef] shadow-sm transition hover:border-[#a3ff12]/40 hover:shadow-md"
+          className="flex items-center gap-1.5 rounded-[2px] border border-white/[.1] bg-[#161719] px-3.5 py-2 text-xs font-semibold text-[#f2f2ef] shadow-sm transition hover:border-[#a3ff12]/40 hover:shadow-md"
         >
           <FcGoogle className="text-base" /> LOGIN
         </Link>
@@ -152,7 +152,7 @@ export function UserMobileAuth() {
   if (!user) {
     return (
       <div className="mt-3 grid gap-2 border-t border-white/[.1] pt-4 lg:hidden">
-        <Link href="/login?next=/dashboard" className="btn-primary flex items-center justify-center gap-2 py-3 text-xs font-semibold tracking-[.12em]">
+        <Link href="/login?next=/dashboard" className="btn-primary flex items-center justify-center gap-2 py-3 text-xs font-semibold">
           <FcGoogle className="text-base" /> SIGN IN TO ACCOUNT
         </Link>
       </div>
@@ -161,14 +161,14 @@ export function UserMobileAuth() {
 
   return (
     <div className="mt-3 grid gap-2 border-t border-white/[.1] pt-4 lg:hidden">
-      <Link href="/dashboard" className="btn-primary flex items-center justify-center gap-2 py-3 text-xs font-semibold tracking-[.12em]">MY DASHBOARD</Link>
-      <Link href="/account" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold tracking-[.12em]">MY ORDERS</Link>
-      <Link href="/refer-earn" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold tracking-[.12em]">REFER &amp; EARN</Link>
-      <Link href="/rewards" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold tracking-[.12em]">POINTS STORE</Link>
+      <Link href="/dashboard" className="btn-primary flex items-center justify-center gap-2 py-3 text-xs font-semibold">MY DASHBOARD</Link>
+      <Link href="/account" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold">MY ORDERS</Link>
+      <Link href="/refer-earn" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold">REFER &amp; EARN</Link>
+      <Link href="/rewards" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold">POINTS STORE</Link>
       {(user.adminAccess ?? user.isOwner) && (
-        <Link href="/admin" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold tracking-[.12em]">ADMIN PANEL</Link>
+        <Link href="/admin" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold">ADMIN PANEL</Link>
       )}
-      <a href="/auth/logout" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold tracking-[.12em] !text-[#f87171]">SIGN OUT</a>
+      <a href="/auth/logout" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold !text-[#f87171]">SIGN OUT</a>
     </div>
   );
 }

@@ -764,7 +764,7 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
             </div>
           ) : (
             <div className="p-6">
-              <p className="text-[11px] font-semibold tracking-[.15em] text-[#65a30d]">OPERATIONS</p>
+              <p className="text-[11px] font-semibold text-[#65a30d]">OPERATIONS</p>
               <h3 className="mt-3 text-lg font-semibold">Storefront status</h3>
               <div className="mt-5 space-y-4">{[["Catalog API", "Operational"], ["Admin session", "Protected"], ["Support channel", "Online"]].map(([a, b]) => <div className="flex items-center justify-between border-b border-[#2a2a2d] pb-3 text-xs" key={a}><span className="text-slate-400">{a}</span><span className="font-bold text-[#65a30d]">{b}</span></div>)}</div>
             </div>
@@ -875,7 +875,7 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
               Publish this category on the storefront
             </label>
             <button onClick={submit} disabled={!form.name.trim()} className="admin-primary disabled:opacity-50">{editingId ? <PenLine /> : <Plus />} {editingId ? "SAVE CATEGORY" : "CREATE CATEGORY"}</button>
-            {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[11px] font-semibold tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
+            {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[11px] font-semibold text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
           </div>
         </section>
 
@@ -1025,7 +1025,7 @@ function ProductsManager({ heading, fixedCategorySlug, products, categories, cre
             {editingId ? <PenLine /> : <Plus />}
             {editingId ? (form.isPublished ? "SAVE PRODUCT" : "SAVE AS DRAFT") : (form.isPublished ? "PUBLISH PRODUCT" : "SAVE DRAFT")}
           </button>
-          {editingId && <button onClick={() => { setEditingId(null); setForm(makeEmpty()); }} className="text-[11px] font-semibold tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
+          {editingId && <button onClick={() => { setEditingId(null); setForm(makeEmpty()); }} className="text-[11px] font-semibold text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
         </div>
       </section>
 
@@ -1132,7 +1132,7 @@ function PagesManager({ pages, create, update, remove }: { pages: StorePage[]; c
             Publish this page
           </label>
           <button onClick={submit} disabled={!form.title.trim()} className="admin-primary disabled:opacity-50">{editingId ? <PenLine /> : <Plus />} {editingId ? "SAVE PAGE" : "CREATE PAGE"}</button>
-          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[11px] font-semibold tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
+          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[11px] font-semibold text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
         </div>
       </section>
 
@@ -1193,7 +1193,7 @@ function UcManager({ packs, create, update, remove }: { packs: UcPackageItem[]; 
             Publish on the live storefront
           </label>
           <button onClick={submit} className="admin-primary">{editingId ? <PenLine /> : <Plus />} {editingId ? "SAVE CHANGES" : "ADD UC PACKAGE"}</button>
-          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[11px] font-semibold tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
+          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[11px] font-semibold text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
         </div>
       </section>
       <section className="overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010]">
@@ -1292,7 +1292,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
         {orders.length ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1360px] text-left">
-              <thead className="bg-[#161719] text-[10px] font-semibold tracking-[.13em] text-slate-400">
+              <thead className="bg-[#161719] text-[10px] font-semibold text-slate-400">
                 <tr>
                   {canDelete && <th className="p-4"><input type="checkbox" checked={allSelected} onChange={toggleAll} /></th>}
                   <th className="p-4">REFERENCE</th>
@@ -1377,7 +1377,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
           <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-2xl overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010] shadow-[0_30px_80px_rgba(0,0,0,.35)]">
             <div className="flex items-center justify-between border-b border-[#2a2a2d] px-5 py-4">
               <div>
-                <p className="text-[11px] font-semibold tracking-[.14em] text-[#65a30d]">PAYMENT SCREENSHOT</p>
+                <p className="text-[11px] font-semibold text-[#65a30d]">PAYMENT SCREENSHOT</p>
                 <p className="mt-0.5 font-mono text-sm font-semibold text-[#f1f5f9]">{preview.orderCode} · {formatINR(preview.amount)}</p>
               </div>
               <div className="flex items-center gap-2">
@@ -1404,7 +1404,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
           <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-lg rounded-none border border-[#2a2a2d] bg-[#101010] p-6 shadow-[0_30px_80px_rgba(0,0,0,.3)]">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-[11px] font-semibold tracking-[.14em] text-[#65a30d]">ACCOUNT CREDENTIALS & OTP</p>
+                <p className="text-[11px] font-semibold text-[#65a30d]">ACCOUNT CREDENTIALS & OTP</p>
                 <p className="mt-1 font-mono text-sm font-semibold text-[#f1f5f9]">{credModal.orderCode}</p>
                 <p className="mt-1 text-xs text-slate-400">{credModal.productName}</p>
               </div>
@@ -1414,18 +1414,18 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
               These credentials are revealed to the buyer together with their <b className="text-[#65a30d]">automatically generated 6-digit OTP</b> once the order is marked <b className="text-[#65a30d]">Payment Confirmed</b> or <b className="text-[#65a30d]">Delivered</b>. You never need to type an OTP — confirming issues one, and approving a &quot;Get New OTP&quot; request in <b className="text-[#65a30d]">Account Orders</b> issues a fresh one.
             </p>
             <div className="mt-5 grid gap-3">
-              <label className="grid gap-2 text-[11px] font-semibold tracking-[.12em] text-slate-400">ACCOUNT LOGIN TYPE
+              <label className="grid gap-2 text-[11px] font-semibold text-slate-400">ACCOUNT LOGIN TYPE
                 <input value={credForm.accountLoginType} onChange={(e) => setCredForm({ ...credForm, accountLoginType: e.target.value })} placeholder="FACEBOOK / GOOGLE / PLAYER ID" className="admin-input" />
               </label>
-              <label className="grid gap-2 text-[11px] font-semibold tracking-[.12em] text-slate-400">MAIL
+              <label className="grid gap-2 text-[11px] font-semibold text-slate-400">MAIL
                 <input value={credForm.accountEmail} onChange={(e) => setCredForm({ ...credForm, accountEmail: e.target.value })} placeholder="Account ID or email" className="admin-input" />
               </label>
-              <label className="grid gap-2 text-[11px] font-semibold tracking-[.12em] text-slate-400">PASSWORD
+              <label className="grid gap-2 text-[11px] font-semibold text-slate-400">PASSWORD
                 <input value={credForm.accountPassword} onChange={(e) => setCredForm({ ...credForm, accountPassword: e.target.value })} placeholder="account password" className="admin-input" />
               </label>
               <div className="rounded-sm border border-[#2a2a2d] bg-[#161719] p-3">
-                <p className="text-[11px] font-semibold tracking-[.12em] text-[#65a30d]">CURRENT ACTIVE OTP (AUTO-GENERATED)</p>
-                <p className="mt-1 font-mono text-xl font-semibold tracking-[.24em] text-[#f1f5f9]">
+                <p className="text-[11px] font-semibold text-[#65a30d]">CURRENT ACTIVE OTP (AUTO-GENERATED)</p>
+                <p className="mt-1 font-mono text-xl font-semibold text-[#f1f5f9]">
                   {credModal.otpCode ?? "—"}
                 </p>
                 <p className="mt-1 text-[11px] leading-4 text-slate-400">
@@ -1525,7 +1525,7 @@ function SitePanel({ settings, save }: { settings: SettingRow[]; save: (k: strin
     <section className="rounded-none border border-[#2a2a2d] bg-[#101010] p-6 xl:col-span-2"><PanelTitle icon={Image} title="Operations" copy="Maintenance & content areas." /><div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><label className="flex flex-1 items-center justify-between rounded-sm border border-[#2a2a2d] bg-[#161719] p-4 cursor-pointer"><span><span className="block text-sm font-semibold text-[#f1f5f9]">Maintenance mode</span><span className="mt-1 block text-xs text-slate-400">Live notice banner across storefront.</span></span><input checked={maintenance} onChange={(e) => { setMaintenance(e.target.checked); save("maintenance_mode", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[#65a30d] cursor-pointer" /></label><p className="text-xs text-slate-500 hidden sm:block">Payment settings upar alag se save hote hain</p></div></section></div>;
 }
 
-function PanelTitle({ icon: Icon, title, copy }: { icon: typeof Plus; title: string; copy: string }) { return <div><div className="flex items-center gap-2 text-[#65a30d]"><Icon /><p className="text-[11px] font-semibold tracking-[.14em]">MANAGEMENT</p></div><h2 className="mt-3 text-xl font-semibold text-[#f1f5f9]">{title}</h2><p className="mt-2 text-xs leading-5 text-slate-400">{copy}</p></div>; }
+function PanelTitle({ icon: Icon, title, copy }: { icon: typeof Plus; title: string; copy: string }) { return <div><div className="flex items-center gap-2 text-[#65a30d]"><Icon /><p className="text-[11px] font-semibold">MANAGEMENT</p></div><h2 className="mt-3 text-xl font-semibold text-[#f1f5f9]">{title}</h2><p className="mt-2 text-xs leading-5 text-slate-400">{copy}</p></div>; }
 function ListHeader({ title, count }: { title: string; count: number }) { return <div className="flex items-center justify-between border-b border-[#2a2a2d] p-5"><h2 className="font-semibold text-[#f1f5f9]">{title}</h2><span className="rounded bg-[#161719] px-2 py-1 text-[11px] font-bold text-slate-400">{count} ITEMS</span></div>; }
 function Empty({ text }: { text: string }) { return <p className="p-9 text-center text-sm text-slate-400">{text}</p>; }
 function Action({ onClick, label, icon: Icon, danger }: { onClick: () => void; label: string; icon: typeof Trash2; danger?: boolean }) { return <button onClick={onClick} className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[10px] font-semibold ${danger ? "border-red-500/30 text-red-400" : "border-[#2a2a2d] text-slate-400"}`}><Icon />{label}</button>; }
@@ -1638,7 +1638,7 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
             <ImageInput value={form.avatar} onChange={(avatar) => setForm({ ...form, avatar })} label="AVATAR IMAGE" />
           </div>
           <button onClick={submit} className="admin-primary">{editingId ? <PenLine /> : <Plus />} {editingId ? "UPDATE FEEDBACK" : "ADD FEEDBACK"}</button>
-          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[11px] font-semibold tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL</button>}
+          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[11px] font-semibold text-slate-400 hover:text-[#f1f5f9]">CANCEL</button>}
         </div>
 
         {counts.pending > 0 && (

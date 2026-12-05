@@ -43,7 +43,7 @@ export function AddToCartButton({
 
   const base = compact
     ? "!py-2 !px-3.5 !text-[11px]"
-    : "!py-3.5 !px-4 text-[11px] tracking-[.1em]";
+    : "!py-3.5 !px-4 text-[11px]";
 
   const skins: Record<string, string> = {
     outline: "btn-outline",

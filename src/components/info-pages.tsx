@@ -136,7 +136,7 @@ function TermsContent() {
               transition={{ duration: 0.4, delay: i * 0.05 }}
               className="grid gap-3 border-b border-white/[.09] py-5 sm:grid-cols-[auto_1fr] sm:gap-6"
             >
-              <span className="font-mono text-[11px] font-bold tracking-[.1em] text-[#a3ff12]/40">
+              <span className="font-mono text-[11px] font-bold text-[#a3ff12]/40">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div>

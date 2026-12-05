@@ -17,6 +17,8 @@ import { addToCart } from "@/lib/fpixel";
 import { navigateToCheckout } from "@/lib/checkout-auth";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 import { SpotlightCard } from "@/components/ui/card";
+import StatsSection from "@/components/landing/stats";
+import InteractiveBento from "@/components/landing/interactive-bento";
 
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Lock, RefreshCw, ShieldCheck, Users, Zap } from "lucide-react";
 
@@ -491,29 +493,10 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* ══ STATS ════════════════════════════════════════════════ */}
-        <section className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
-          <Stagger className="grid grid-cols-2 border-b border-white/[.07] sm:grid-cols-4" gap={0.07}>
-            {[
-              ["12K+", "Trusted Customers"],
-              ["8.6K+", "Orders Delivered"],
-              ["4.9/5", "Player Rating"],
-              ["24/7", "Support Desk"],
-            ].map(([value, label], i) => (
-              <StaggerItem
-                key={label}
-                className={`px-4 py-7 ${i !== 0 ? "border-l border-white/[.07]" : ""} ${i > 1 ? "border-t border-white/[.07] sm:border-t-0" : ""}`}
-              >
-                <p className="font-display text-[clamp(1.35rem,2.6vw,1.9rem)] font-black tracking-[-.03em] text-[#f2f2ef]">
-                  {value}
-                </p>
-                <p className="mt-1.5 font-mono text-[8.5px] font-bold uppercase tracking-[.16em] text-[#5f625d]">
-                  {label}
-                </p>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </section>
+        {/* ══ STATS ════════════════════════════════════════════════
+            Watermelon UI landing/stats.tsx block (MIT) with real store
+            metrics and its counting-number + crosshair frame intact. */}
+        <StatsSection customers="12K+" orders="8.6K+" rating="4.9" listings={totalListings} />
 
         {/* ══ CATALOG INDEX ════════════════════════════════════════ */}
         {categories.length > 0 && (
@@ -754,6 +737,9 @@ export default function HomePage() {
 
         {/* ══ FEEDBACK ═════════════════════════════════════════════ */}
         <FeedbackSection whatsappUrl={whatsappUrl} />
+
+        {/* ══ INTERACTIVE BENTO (Watermelon animated-bento pattern) ══ */}
+        <InteractiveBento />
 
         {/* ══ FAQ ══════════════════════════════════════════════════ */}
         <section className="border-t border-white/[.07] py-16 sm:py-20">

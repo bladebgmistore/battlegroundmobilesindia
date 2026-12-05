@@ -13,12 +13,12 @@
    ════════════════════════════════════════════════════════════════════ */
 
 :root {
-  /* Core surface */
-  --bg: #07070a;
-  --bg-2: #0a0a0f;
-  --panel: #0d0e13;
-  --panel-2: #12131a;
-  --panel-3: #171923;
+  /* Core surface — Watermelon dark: oklch(0.145 0 0) */
+  --bg: #101010;
+  --bg-2: #0c0c0c;
+  --panel: #1c1c1e;
+  --panel-2: #232325;
+  --panel-3: #2c2c2e;
 
   /* Ink */
   --text: #f4f4f2;
@@ -26,8 +26,8 @@
   --text-muted: #8a8c85;
   --text-faint: #5c5e58;
 
-  /* Signal */
-  --accent: #a3ff12;        /* Watermelon acid-lime — primary signal */
+  /* Signal — oklch(76.8% 0.233 130.85), Watermelon's --primary */
+  --accent: #a3ff12;
   --accent-ink: #0b1400;
   --accent-strong: #8ee600;
   --cyan: #4dd6ff;          /* electric sky — secondary */
@@ -597,4 +597,17 @@ img { transition: opacity .3s ease; }
 
 @media (prefers-reduced-motion: reduce) {
   .wm-blur-in { animation: none; }
+}
+
+/* ── Watermelon shadcn token bridge ───────────────────────────────
+   The imported Watermelon blocks use `bg-background`, `text-foreground`,
+   `text-primary`, `border-white/10`, `font-heading`. Map them onto this
+   store's palette so the source components work unmodified. */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-ink);
+  --color-muted-foreground: var(--text-muted);
+  --font-heading: 'Inter', system-ui, sans-serif;
 }

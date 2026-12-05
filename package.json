@@ -17,6 +17,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@hugeicons/core-free-icons": "^4.4.0",
+    "@hugeicons/react": "^1.1.10",
     "@neondatabase/serverless": "^1.1.0",
     "@netlify/plugin-nextjs": "^5.15.13",
     "@types/nodemailer": "^8.0.1",
@@ -25,6 +27,7 @@
     "dotenv": "17.3.1",
     "drizzle-orm": "0.45.2",
     "framer-motion": "^12.43.0",
+    "hugeicons-react": "^0.4.0",
     "lucide-react": "^1.87.0",
     "motion": "^14.14.0",
     "next": "16.2.6",

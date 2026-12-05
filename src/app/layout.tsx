@@ -53,6 +53,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html
       lang="en"
+      className="dark"
       style={
         {
           "--ff-display": "'Inter', system-ui, sans-serif",

@@ -133,3 +133,37 @@ Contrast ≥ 4.5:1 for body, 3:1 for large text and focus rings. Every interacti
 element has a visible `:focus-visible` ring (2px accent, 2px offset, no animation).
 Content is visible with motion disabled. Images carry alt text; decorative figures
 carry `aria-hidden` or a Hairline `label`.
+
+## 9. AURORA GLASS (current theme)
+
+The theme is a night-indigo ground lit by three soft aurora fields, with content
+sitting on frosted glass sheets rather than on outlined boxes.
+
+**Ground and light.** `--bg` `#070b14`, `--bg-deep` `#05070e`. A fixed `body::before`
+paints three wide radial fields (amber, teal, indigo) at low opacity behind
+everything; `overflow-x: clip` keeps them from causing a horizontal scrollbar.
+
+**Palette.** One accent: amber `#ffb84d` (`#ffc76e` strong, `#1a1000` ink on it).
+One brand companion: teal `#7ee3d8`. Success `#5fe0b0`, danger `#ff7b7b`. Ink
+`#f2f5fa`, soft `#c6cfdd`, muted `#9aa6bc`, faint `#7e8aa0`. Panel tints are rgba
+of the same hues. Every hex in `src/` is one of these 27 tokens — no lime, no green
+ramp, no slate ramp.
+
+**Surfaces.** `.glass` and `.premium-card` are rgba(255,255,255,.045/.075) fills with
+`backdrop-filter: blur(22px)`, a hairline inner highlight along the top edge and a
+soft wide shadow. `border` is *not* part of a surface: the fill and the blur make the
+shape. Outlines survive only on inputs, focus rings, dividers (`border-b/t/l/r`) and
+hover affordances. 118 sheet outlines were removed to reach this.
+
+**Shape.** Nothing is square. `--r-xs 8 / sm 12 / md 18 / lg 24 / xl 34 / pill 999`.
+Tailwind side uses `rounded-2xl` (18px) for sheets and `rounded-lg` for small chips;
+`rounded-[2px]`, `rounded-none` and every other arbitrary px radius are gone.
+
+**Type mix.** Fraunces (display, w500–600, tracking `-0.018em`) for headlines and the
+wordmark; Sora (body, w300–500) for prose and navigation; JetBrains Mono (w400–600,
+12–13px) for data, prices and numeric labels. Three families, three jobs — never the
+same family twice in one lockup. No uppercase tracking, no weight above 600, no
+label below 11px.
+
+**Labels.** Numbered, dot-separated: `01 · Catalog`. The `//` eyebrow convention is
+retired sitewide; section counters carry the rhythm instead.

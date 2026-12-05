@@ -184,7 +184,7 @@ export function NotificationBell() {
 
       {open && (
         <div className="absolute right-0 z-50 mt-2 w-[min(22rem,calc(100vw-2.5rem))] overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13] shadow-xl">
-          <div className="flex items-center justify-between border-b border-[#0f1626] px-4 py-3">
+          <div className="flex items-center justify-between border-b border-[#161719] px-4 py-3">
             <p className="text-sm font-extrabold text-[#f2f2ef]">Notifications</p>
             {unreadCount > 0 ? (
               <button type="button" onClick={() => void markAllRead()} className="inline-flex items-center gap-1 text-[10px] font-black tracking-[.08em] text-[#a3ff12] hover:underline">
@@ -235,7 +235,7 @@ export function NotificationBell() {
             )}
           </div>
 
-          <div className="flex items-center justify-between border-t border-[#0f1626] px-4 py-2.5">
+          <div className="flex items-center justify-between border-t border-[#161719] px-4 py-2.5">
             <span className="text-[10px] font-bold text-slate-500">
               {unreadCount > 0 ? `${unreadCount} unread` : "Inbox zero ✨"}
             </span>

@@ -133,7 +133,7 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
 
         {/* ── Recent orders ────────────────────────────────────────── */}
         <section className="mt-8 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13]">
-          <div className="flex items-center justify-between border-b border-[#0f1626] p-5">
+          <div className="flex items-center justify-between border-b border-[#161719] p-5">
             <h2 className="flex items-center gap-2 font-black text-[#f2f2ef]">
               <User className="text-[#a3ff12]" /> Recent orders
             </h2>
@@ -146,7 +146,7 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
               No orders yet — browse the store to place your first order.
             </p>
           ) : (
-            <div className="divide-y divide-[#0f1626]">
+            <div className="divide-y divide-[#161719]">
               {orders.map((order) => (
                 <div key={order.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
                   <div>

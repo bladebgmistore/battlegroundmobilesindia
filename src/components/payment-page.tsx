@@ -191,7 +191,7 @@ export default function PaymentPage() {
                 <div className="flex justify-between"><span className="text-slate-400">Product</span><span className="font-bold text-[#f2f2ef] text-right max-w-[60%] truncate">{product}</span></div>
                 {uid && <div className="flex justify-between"><span className="text-slate-400">BGMI UID</span><span className="font-mono font-black text-[#a3ff12]">{uid}</span></div>}
                 {ign && <div className="flex justify-between"><span className="text-slate-400">Player Name</span><span className="inline-flex items-center gap-1.5 font-black text-[#3ddc97]"><User /> {ign}</span></div>}
-                <div className="my-2 h-px bg-[#1c2536]" />
+                <div className="my-2 h-px bg-[#2a2a2d]" />
                 <div className="flex justify-between"><span className="text-slate-400">Base Price</span><span className="text-[#f2f2ef]">{formatINR(baseAmount)}</span></div>
                 {discount > 0 && <div className="flex justify-between text-[#3ddc97]"><span>Discount ({coupon})</span><span>-{formatINR(discount)}</span></div>}
                 <div className="flex justify-between text-base"><span className="font-bold text-[#f2f2ef]">Payable</span><span className="text-xl font-black text-[#a3ff12]">{formatINR(amount)}</span></div>

@@ -493,7 +493,7 @@ export default function AccountPage() {
                     This store uses <strong>Google Sign-In</strong>. There is no store password to manage — your
                     password, 2-step verification and device security are handled by Google.
                   </p>
-                  <div className="mt-5 divide-y divide-[#0f1626] rounded-[2px] border border-white/[.1]">
+                  <div className="mt-5 divide-y divide-[#161719] rounded-[2px] border border-white/[.1]">
                     <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
                       <span className="flex items-center gap-2 text-[10px] font-black tracking-[.12em] text-slate-400"><Mail /> EMAIL ADDRESS</span>
                       <span className="font-mono text-xs font-bold text-[#f2f2ef]">{user.email || "—"}</span>

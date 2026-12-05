@@ -160,7 +160,7 @@ export default function VerifyPage() {
               <div className="mt-5 space-y-2.5 rounded-[2px] border border-white/[.1] bg-[#12131a] p-4 text-sm">
                 <div className="flex justify-between"><span className="text-slate-400">Order ID</span><span className="font-mono font-black text-[#a3ff12]">{orderCode}</span></div>
                 <div className="flex justify-between"><span className="text-slate-400">Charge type</span><span className="font-bold text-[#f2f2ef]">{title}</span></div>
-                <div className="my-2 h-px bg-[#1c2536]" />
+                <div className="my-2 h-px bg-[#2a2a2d]" />
                 <div className="flex justify-between text-base"><span className="font-bold text-[#f2f2ef]">Payable</span><span className="text-xl font-black text-[#a3ff12]">{formatINR(amount)}</span></div>
               </div>
 

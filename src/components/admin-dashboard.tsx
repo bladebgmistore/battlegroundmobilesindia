@@ -766,7 +766,7 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
             <div className="p-6">
               <p className="text-[10px] font-black tracking-[.15em] text-[#65a30d]">OPERATIONS</p>
               <h3 className="mt-3 text-lg font-black">Storefront status</h3>
-              <div className="mt-5 space-y-4">{[["Catalog API", "Operational"], ["Admin session", "Protected"], ["Support channel", "Online"]].map(([a, b]) => <div className="flex items-center justify-between border-b border-[#1c2536] pb-3 text-xs" key={a}><span className="text-slate-400">{a}</span><span className="font-bold text-[#65a30d]">{b}</span></div>)}</div>
+              <div className="mt-5 space-y-4">{[["Catalog API", "Operational"], ["Admin session", "Protected"], ["Support channel", "Online"]].map(([a, b]) => <div className="flex items-center justify-between border-b border-[#2a2a2d] pb-3 text-xs" key={a}><span className="text-slate-400">{a}</span><span className="font-bold text-[#65a30d]">{b}</span></div>)}</div>
             </div>
           )}
         </section>
@@ -862,7 +862,7 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
   return (
     <div className="space-y-6">
       <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
-        <section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
+        <section className="h-fit rounded-none border border-[#2a2a2d] bg-[#101010] p-5">
           <PanelTitle icon={editingId ? PenLine : Plus} title={editingId ? "Edit Category" : "Add New Category"} copy="Categories become public pages at /category/<slug> and appear in the store navigation automatically." />
           <div className="mt-5 grid gap-3">
             <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value, slug: editingId ? form.slug : normalizeSlug(e.target.value) })} placeholder="Category Name" className="admin-input" />
@@ -870,7 +870,7 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
             <ImageInput value={form.image} onChange={(image) => setForm({ ...form, image })} label="CATEGORY IMAGE / BANNER" />
             <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Public section description" rows={3} className="admin-input resize-none py-3" style={{ height: "auto" }} />
             <input value={form.sortOrder} onChange={(e) => setForm({ ...form, sortOrder: e.target.value })} type="number" placeholder="Catalog order (10, 20, 30...)" className="admin-input" />
-            <label className="flex items-center gap-2 rounded-sm border border-[#1c2536] bg-[#0f1626] px-3 py-2 text-xs font-bold text-[#cbd5e1]">
+            <label className="flex items-center gap-2 rounded-sm border border-[#2a2a2d] bg-[#161719] px-3 py-2 text-xs font-bold text-[#cbd5e1]">
               <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#65a30d]" />
               Publish this category on the storefront
             </label>
@@ -879,19 +879,19 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
           </div>
         </section>
 
-        <section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
+        <section className="overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010]">
           <ListHeader title="Public Categories" count={categories.length} />
-          <div className="divide-y divide-[#1c2536]">
+          <div className="divide-y divide-[#2a2a2d]">
             {categories.length ? categories.map((c) => {
               const published = c.isPublished ?? c.isActive !== false;
               return (
-                <div className={`flex gap-3 p-4 ${canonicalCategorySlug(selectedSlug) === canonicalCategorySlug(c.slug) ? "bg-[#0f1626]" : ""}`} key={c.id}>
+                <div className={`flex gap-3 p-4 ${canonicalCategorySlug(selectedSlug) === canonicalCategorySlug(c.slug) ? "bg-[#161719]" : ""}`} key={c.id}>
                   <img src={c.image || images.logo} alt={c.name} className="h-14 w-14 shrink-0 rounded-sm object-cover" />
                   <div className="min-w-0 grow">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="text-sm font-black text-[#f1f5f9]">{c.name}</p>
-                      <span className="rounded bg-[#0f1626] px-2 py-0.5 text-[9px] text-slate-400">ORDER {c.sortOrder ?? 100}</span>
-                      <span className={`rounded-full border px-2 py-0.5 text-[9px] font-black ${published ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-[#1c2536] bg-[#0f1626] text-slate-400"}`}>{published ? "LIVE" : "HIDDEN"}</span>
+                      <span className="rounded bg-[#161719] px-2 py-0.5 text-[9px] text-slate-400">ORDER {c.sortOrder ?? 100}</span>
+                      <span className={`rounded-full border px-2 py-0.5 text-[9px] font-black ${published ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-[#2a2a2d] bg-[#161719] text-slate-400"}`}>{published ? "LIVE" : "HIDDEN"}</span>
                     </div>
                     <p className="mt-1 font-mono text-xs text-[#65a30d]">{categoryHref(c.slug)}</p>
                     <p className="mt-1 truncate text-xs text-slate-400">{c.description}</p>
@@ -900,7 +900,7 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
                       <Action onClick={() => manageProducts(c.slug)} label="Manage Products" icon={Box} />
                       <Action onClick={() => void togglePublish(c)} label={published ? "Unpublish" : "Publish"} icon={Settings} />
                       <Action onClick={() => remove("category", c.id)} label="Delete" icon={Trash2} danger />
-                      <a href={categoryHref(c.slug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#1c2536] px-2 py-1 text-[9px] font-black text-[#65a30d]">
+                      <a href={categoryHref(c.slug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#2a2a2d] px-2 py-1 text-[9px] font-black text-[#65a30d]">
                         <ExternalLink /> VIEW
                       </a>
                     </div>
@@ -915,7 +915,7 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
       <div ref={productsPanelRef} className="scroll-mt-28">
         {selectedCategory ? (
           selectedCategory.slug === "uc" ? (
-            <div className="rounded-none border border-[#16240f] bg-[#0f1626] p-5 text-sm text-slate-400">
+            <div className="rounded-none border border-[#16240f] bg-[#161719] p-5 text-sm text-slate-400">
               UC products are managed in the dedicated <strong className="text-[#65a30d]">UC Packages</strong> tab. Category name, image, URL and description are edited above.
             </div>
           ) : (
@@ -933,7 +933,7 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
             />
           )
         ) : (
-          <div className="rounded-none border border-dashed border-[#2a3648] bg-[#0b101d]/60 p-10 text-center text-sm text-slate-400">
+          <div className="rounded-none border border-dashed border-[#2a3648] bg-[#101010]/60 p-10 text-center text-sm text-slate-400">
             Create a category first, then use <strong className="text-[#f1f5f9]">Manage Products</strong> to publish listings into it.
           </div>
         )}
@@ -1001,7 +1001,7 @@ function ProductsManager({ heading, fixedCategorySlug, products, categories, cre
 
   return (
     <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
-      <section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
+      <section className="h-fit rounded-none border border-[#2a2a2d] bg-[#101010] p-5">
         <PanelTitle icon={editingId ? PenLine : Plus} title={editingId ? `Edit ${heading} Product` : `Add ${heading} Product`} copy="Published products are returned by /api/store immediately and render on the category page and homepage shelf." />
         <div className="mt-5 grid gap-3">
           {!fixedCategorySlug && (
@@ -1010,14 +1010,14 @@ function ProductsManager({ heading, fixedCategorySlug, products, categories, cre
               {categories.filter((c) => c.slug !== "uc").map((c) => <option key={c.id} value={c.slug}>{c.name}</option>)}
             </select>
           )}
-          {fixedCategorySlug && <div className="rounded-sm border border-[#16240f] bg-[#0f1626] px-3 py-2 text-xs font-bold text-[#65a30d]">Category: {heading} · {categoryHref(fixedCategorySlug)}</div>}
+          {fixedCategorySlug && <div className="rounded-sm border border-[#16240f] bg-[#161719] px-3 py-2 text-xs font-bold text-[#65a30d]">Category: {heading} · {categoryHref(fixedCategorySlug)}</div>}
           <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Product / Deal Title" className="admin-input" />
           <input value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} type="number" placeholder="Price in INR" className="admin-input" />
           <ImageInput value={form.image} onChange={(image) => setForm({ ...form, image })} label="PRODUCT IMAGE" />
           <input value={form.badge} onChange={(e) => setForm({ ...form, badge: e.target.value })} placeholder="Badge Label (example: HOT DEAL)" className="admin-input" />
           <input value={form.sortOrder} onChange={(e) => setForm({ ...form, sortOrder: e.target.value })} type="number" placeholder="Product order" className="admin-input" />
           <textarea value={form.features} onChange={(e) => setForm({ ...form, features: e.target.value })} placeholder="Features — one per line" rows={5} className="admin-input resize-none py-3" style={{ height: "auto" }} />
-          <label className="flex items-center gap-2 rounded-sm border border-[#1c2536] bg-[#0f1626] px-3 py-2 text-xs font-bold text-[#cbd5e1]">
+          <label className="flex items-center gap-2 rounded-sm border border-[#2a2a2d] bg-[#161719] px-3 py-2 text-xs font-bold text-[#cbd5e1]">
             <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#65a30d]" />
             Publish on the live storefront
           </label>
@@ -1029,13 +1029,13 @@ function ProductsManager({ heading, fixedCategorySlug, products, categories, cre
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
+      <section className="overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010]">
         <ListHeader title={`${heading} Deals`} count={products.length} />
-        <div className="divide-y divide-[#1c2536]">
+        <div className="divide-y divide-[#2a2a2d]">
           {products.length ? products.map((p) => {
             const published = p.isPublished ?? p.isActive !== false;
             return (
-              <div className={`flex gap-3 p-4 ${published ? "" : "bg-[#0f1626]"}`} key={p.id}>
+              <div className={`flex gap-3 p-4 ${published ? "" : "bg-[#161719]"}`} key={p.id}>
                 <img src={p.image || images.logo} alt={p.title} className="h-16 w-16 shrink-0 rounded-sm object-cover" />
                 <div className="min-w-0 grow">
                   <div className="flex flex-wrap items-center gap-2">
@@ -1049,7 +1049,7 @@ function ProductsManager({ heading, fixedCategorySlug, products, categories, cre
                     <Action onClick={() => startEdit(p)} label="Edit" icon={PenLine} />
                     <Action onClick={() => void togglePublish(p)} label={published ? "Unpublish" : "Publish"} icon={Settings} />
                     <Action onClick={() => remove("product", p.id)} label="Delete" icon={Trash2} danger />
-                    <a href={categoryHref(p.categorySlug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#1c2536] px-2 py-1 text-[9px] font-black text-[#65a30d]">
+                    <a href={categoryHref(p.categorySlug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#2a2a2d] px-2 py-1 text-[9px] font-black text-[#65a30d]">
                       <ExternalLink /> VIEW
                     </a>
                   </div>
@@ -1114,20 +1114,20 @@ function PagesManager({ pages, create, update, remove }: { pages: StorePage[]; c
 
   return (
     <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
-      <section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
+      <section className="h-fit rounded-none border border-[#2a2a2d] bg-[#101010] p-5">
         <PanelTitle icon={editingId ? PenLine : Plus} title={editingId ? "Edit Page" : "Create Page"} copy="Pages get their own clean route at /pages/<slug>. They never appear as a product category." />
         <div className="mt-5 grid gap-3">
           <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value, slug: editingId ? form.slug : normalizeSlug(e.target.value) })} placeholder="Page title (example: Delivery Policy)" className="admin-input" />
           <input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="URL slug (example: delivery-policy)" className="admin-input" />
-          <div className="rounded-sm border border-[#16240f] bg-[#0f1626] px-3 py-2 font-mono text-[11px] font-bold text-[#65a30d]">/pages/{normalizeSlug(form.slug || form.title) || "page-slug"}</div>
+          <div className="rounded-sm border border-[#16240f] bg-[#161719] px-3 py-2 font-mono text-[11px] font-bold text-[#65a30d]">/pages/{normalizeSlug(form.slug || form.title) || "page-slug"}</div>
           <ImageInput value={form.image} onChange={(image) => setForm({ ...form, image })} label="PAGE HEADER IMAGE (OPTIONAL)" />
           <textarea value={form.content} onChange={(e) => setForm({ ...form, content: e.target.value })} placeholder="Page content — separate paragraphs with a blank line" rows={8} className="admin-input resize-none py-3" style={{ height: "auto" }} />
           <input value={form.sortOrder} onChange={(e) => setForm({ ...form, sortOrder: e.target.value })} type="number" placeholder="Navigation order" className="admin-input" />
-          <label className="flex items-center gap-2 rounded-sm border border-[#1c2536] bg-[#0f1626] px-3 py-2 text-xs font-bold text-[#cbd5e1]">
+          <label className="flex items-center gap-2 rounded-sm border border-[#2a2a2d] bg-[#161719] px-3 py-2 text-xs font-bold text-[#cbd5e1]">
             <input type="checkbox" checked={form.showInNav} onChange={(e) => setForm({ ...form, showInNav: e.target.checked })} className="accent-[#65a30d]" />
             Show this page in the store header and footer
           </label>
-          <label className="flex items-center gap-2 rounded-sm border border-[#1c2536] bg-[#0f1626] px-3 py-2 text-xs font-bold text-[#cbd5e1]">
+          <label className="flex items-center gap-2 rounded-sm border border-[#2a2a2d] bg-[#161719] px-3 py-2 text-xs font-bold text-[#cbd5e1]">
             <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#65a30d]" />
             Publish this page
           </label>
@@ -1136,18 +1136,18 @@ function PagesManager({ pages, create, update, remove }: { pages: StorePage[]; c
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
+      <section className="overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010]">
         <ListHeader title="Website Pages" count={pages.length} />
-        <div className="divide-y divide-[#1c2536]">
+        <div className="divide-y divide-[#2a2a2d]">
           {pages.length ? pages.map((page) => {
             const published = page.isPublished ?? page.isActive !== false;
             return (
-              <div className={`flex gap-3 p-4 ${published ? "" : "bg-[#0f1626]"}`} key={page.id}>
+              <div className={`flex gap-3 p-4 ${published ? "" : "bg-[#161719]"}`} key={page.id}>
                 <div className="min-w-0 grow">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="truncate text-sm font-black text-[#f1f5f9]">{page.title}</p>
                     <span className={`rounded-full border px-2 py-0.5 text-[9px] font-black ${published ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-amber-500/30 bg-amber-500/10 text-amber-400"}`}>{published ? "LIVE" : "DRAFT"}</span>
-                    {page.showInNav && <span className="rounded-full border border-[#16240f] bg-[#0f1626] px-2 py-0.5 text-[9px] font-black text-[#65a30d]">IN NAV</span>}
+                    {page.showInNav && <span className="rounded-full border border-[#16240f] bg-[#161719] px-2 py-0.5 text-[9px] font-black text-[#65a30d]">IN NAV</span>}
                   </div>
                   <p className="mt-1 font-mono text-xs text-[#65a30d]">{pageHref(page.slug)}</p>
                   <p className="mt-1 line-clamp-2 text-xs text-slate-400">{page.content || "No content yet."}</p>
@@ -1155,7 +1155,7 @@ function PagesManager({ pages, create, update, remove }: { pages: StorePage[]; c
                     <Action onClick={() => startEdit(page)} label="Edit" icon={PenLine} />
                     <Action onClick={() => void togglePublish(page)} label={published ? "Unpublish" : "Publish"} icon={Settings} />
                     <Action onClick={() => remove("page", page.id)} label="Delete" icon={Trash2} danger />
-                    <a href={pageHref(page.slug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#1c2536] px-2 py-1 text-[9px] font-black text-[#65a30d]">
+                    <a href={pageHref(page.slug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded border border-[#2a2a2d] px-2 py-1 text-[9px] font-black text-[#65a30d]">
                       <ExternalLink /> VIEW
                     </a>
                   </div>
@@ -1182,13 +1182,13 @@ function UcManager({ packs, create, update, remove }: { packs: UcPackageItem[]; 
 
   return (
     <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
-      <section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
+      <section className="h-fit rounded-none border border-[#2a2a2d] bg-[#101010] p-5">
         <PanelTitle icon={editingId ? PenLine : Plus} title={editingId ? "Edit UC package" : "Add UC package"} copy="A published package becomes visible in the UC store immediately." />
         <div className="mt-5 grid gap-3">
           <input value={form.ucAmount} onChange={(e) => setForm({ ...form, ucAmount: e.target.value })} type="number" placeholder="UC quantity" className="admin-input" />
           <input value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} type="number" placeholder="Price in INR" className="admin-input" />
           <input value={form.bonusLabel} onChange={(e) => setForm({ ...form, bonusLabel: e.target.value })} placeholder="Badge label (e.g. BEST VALUE)" className="admin-input" />
-          <label className="flex items-center gap-2 rounded-sm border border-[#1c2536] bg-[#0f1626] px-3 py-2 text-xs font-bold text-[#cbd5e1]">
+          <label className="flex items-center gap-2 rounded-sm border border-[#2a2a2d] bg-[#161719] px-3 py-2 text-xs font-bold text-[#cbd5e1]">
             <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#65a30d]" />
             Publish on the live storefront
           </label>
@@ -1196,13 +1196,13 @@ function UcManager({ packs, create, update, remove }: { packs: UcPackageItem[]; 
           {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[10px] font-black tracking-[.12em] text-slate-400 hover:text-[#f1f5f9]">CANCEL EDITING</button>}
         </div>
       </section>
-      <section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
+      <section className="overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010]">
         <ListHeader title="UC packages" count={packs.length} />
-        <div className="divide-y divide-[#1c2536]">
+        <div className="divide-y divide-[#2a2a2d]">
           {packs.length ? packs.map((p) => {
             const published = p.isPublished ?? p.isActive !== false;
             return (
-              <div className={`flex flex-wrap items-center justify-between gap-3 p-4 ${published ? "" : "bg-[#0f1626]"}`} key={p.id}>
+              <div className={`flex flex-wrap items-center justify-between gap-3 p-4 ${published ? "" : "bg-[#161719]"}`} key={p.id}>
                 <div>
                   <p className="text-sm font-black text-[#f1f5f9]">{p.ucAmount.toLocaleString("en-IN")} UC</p>
                   <p className="mt-1 text-xs font-bold text-[#65a30d]">{formatINR(p.price)} · {p.bonusLabel ?? "STANDARD"} · {published ? "LIVE" : "DRAFT"}</p>
@@ -1231,7 +1231,7 @@ function CouponManager({ coupons, create, update, remove }: { coupons: Coupon[];
     const ok = await create("coupon", { ...form, discountValue: Number(form.discountValue), usageLimit: form.usageLimit ? Number(form.usageLimit) : null });
     if (ok) setForm(empty);
   };
-  return <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]"><section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-5"><PanelTitle icon={Gift} title="Create coupon" copy="Users can apply coupon codes on the checkout page." /><div className="mt-5 grid gap-3"><input value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} placeholder="Coupon code" className="admin-input" /><div className="grid grid-cols-2 gap-3"><input value={form.discountValue} onChange={(e) => setForm({ ...form, discountValue: e.target.value })} type="number" placeholder="Discount" className="admin-input" /><select value={form.discountType} onChange={(e) => setForm({ ...form, discountType: e.target.value })} className="admin-input"><option value="percent">Percent %</option><option value="flat">Flat INR</option></select></div><input value={form.usageLimit} onChange={(e) => setForm({ ...form, usageLimit: e.target.value })} type="number" placeholder="Usage limit (optional)" className="admin-input" /><input value={form.expiresAt} onChange={(e) => setForm({ ...form, expiresAt: e.target.value })} type="date" className="admin-input" /><button onClick={add} className="admin-primary"><Plus /> CREATE COUPON</button></div></section><section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]"><ListHeader title="Active coupons" count={coupons.length} /><div className="divide-y divide-[#1c2536]">{coupons.length ? coupons.map((c) => <div className="flex flex-wrap items-center justify-between gap-3 p-4" key={c.id}><div><p className="font-mono text-sm font-black text-[#65a30d]">{c.code}</p><p className="mt-1 text-xs text-slate-400">{c.discountValue}{c.discountType === "percent" ? "%" : " INR"} off · {c.usageCount}/{c.usageLimit ?? "∞"} used · {c.expiresAt ? `expires ${new Date(c.expiresAt).toLocaleDateString("en-IN")}` : "no expiry"} · {c.isActive ? "Enabled" : "Disabled"}</p></div><div className="flex gap-2"><Action onClick={() => update("coupon", c.id, { discountType: c.discountType, discountValue: c.discountValue, usageLimit: c.usageLimit, expiresAt: c.expiresAt, isActive: !c.isActive })} label={c.isActive ? "Disable" : "Enable"} icon={Settings} /><Action onClick={() => remove("coupon", c.id)} label="Delete" icon={Trash2} danger /></div></div>) : <Empty text="No promotion coupons created." />}</div></section></div>;
+  return <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]"><section className="h-fit rounded-none border border-[#2a2a2d] bg-[#101010] p-5"><PanelTitle icon={Gift} title="Create coupon" copy="Users can apply coupon codes on the checkout page." /><div className="mt-5 grid gap-3"><input value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} placeholder="Coupon code" className="admin-input" /><div className="grid grid-cols-2 gap-3"><input value={form.discountValue} onChange={(e) => setForm({ ...form, discountValue: e.target.value })} type="number" placeholder="Discount" className="admin-input" /><select value={form.discountType} onChange={(e) => setForm({ ...form, discountType: e.target.value })} className="admin-input"><option value="percent">Percent %</option><option value="flat">Flat INR</option></select></div><input value={form.usageLimit} onChange={(e) => setForm({ ...form, usageLimit: e.target.value })} type="number" placeholder="Usage limit (optional)" className="admin-input" /><input value={form.expiresAt} onChange={(e) => setForm({ ...form, expiresAt: e.target.value })} type="date" className="admin-input" /><button onClick={add} className="admin-primary"><Plus /> CREATE COUPON</button></div></section><section className="overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010]"><ListHeader title="Active coupons" count={coupons.length} /><div className="divide-y divide-[#2a2a2d]">{coupons.length ? coupons.map((c) => <div className="flex flex-wrap items-center justify-between gap-3 p-4" key={c.id}><div><p className="font-mono text-sm font-black text-[#65a30d]">{c.code}</p><p className="mt-1 text-xs text-slate-400">{c.discountValue}{c.discountType === "percent" ? "%" : " INR"} off · {c.usageCount}/{c.usageLimit ?? "∞"} used · {c.expiresAt ? `expires ${new Date(c.expiresAt).toLocaleDateString("en-IN")}` : "no expiry"} · {c.isActive ? "Enabled" : "Disabled"}</p></div><div className="flex gap-2"><Action onClick={() => update("coupon", c.id, { discountType: c.discountType, discountValue: c.discountValue, usageLimit: c.usageLimit, expiresAt: c.expiresAt, isActive: !c.isActive })} label={c.isActive ? "Disable" : "Enable"} icon={Settings} /><Action onClick={() => remove("coupon", c.id)} label="Delete" icon={Trash2} danger /></div></div>) : <Empty text="No promotion coupons created." />}</div></section></div>;
 }
 
 const ORDER_STATUSES = ["awaiting_contact", "payment_review", "payment_confirmed", "delivered", "cancelled"];
@@ -1272,18 +1272,18 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
 
   return (
     <>
-      <section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
-        <div className="flex items-center justify-between border-b border-[#1c2536] p-5">
+      <section className="overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010]">
+        <div className="flex items-center justify-between border-b border-[#2a2a2d] p-5">
           <div>
             <h2 className="font-black text-[#f1f5f9]">Order requests</h2>
             <p className="mt-1 text-xs text-slate-400">Full order details with player identity, buyer IP trace & payment proof.</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="rounded bg-[#0f1626] px-2 py-1 text-[10px] font-bold text-slate-400">{orders.length} ITEMS</span>
+            <span className="rounded bg-[#161719] px-2 py-1 text-[10px] font-bold text-slate-400">{orders.length} ITEMS</span>
             {canDelete ? (
               <button disabled={!selected.length} onClick={deleteSelected} className="rounded border border-red-500/30 px-3 py-2 text-[10px] font-black text-red-400 transition-colors hover:bg-red-500/10 disabled:opacity-40">DELETE SELECTED ({selected.length})</button>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded border border-[#1c2536] px-3 py-2 text-[9px] font-black text-slate-500" title="Only the owner can delete orders">
+              <span className="inline-flex items-center gap-1 rounded border border-[#2a2a2d] px-3 py-2 text-[9px] font-black text-slate-500" title="Only the owner can delete orders">
                 <Lock /> DELETE: OWNER ONLY
               </span>
             )}
@@ -1292,7 +1292,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
         {orders.length ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1360px] text-left">
-              <thead className="bg-[#0f1626] text-[9px] font-black tracking-[.13em] text-slate-400">
+              <thead className="bg-[#161719] text-[9px] font-black tracking-[.13em] text-slate-400">
                 <tr>
                   {canDelete && <th className="p-4"><input type="checkbox" checked={allSelected} onChange={toggleAll} /></th>}
                   <th className="p-4">REFERENCE</th>
@@ -1306,9 +1306,9 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
                   <th className="p-4">STATUS</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1c2536]">
+              <tbody className="divide-y divide-[#2a2a2d]">
                 {orders.map((o) => (
-                  <tr key={o.id} className={`text-xs transition-colors ${selected.includes(o.id) ? 'bg-[#16240f]' : 'hover:bg-[#0f1626]'}`}>
+                  <tr key={o.id} className={`text-xs transition-colors ${selected.includes(o.id) ? 'bg-[#16240f]' : 'hover:bg-[#161719]'}`}>
                     {canDelete && <td className="p-4"><input type="checkbox" checked={selected.includes(o.id)} onChange={() => toggle(o.id)} /></td>}
                     <td className="p-4 font-mono font-bold text-[#65a30d]">{o.orderCode}</td>
                     <td className="p-4 text-slate-400">
@@ -1336,12 +1336,12 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
                     <td className="p-4 text-[#f1f5f9]"><p>Original: {formatINR(o.originalAmount ?? o.amount)}</p><p className="text-[#65a30d]">Discount: {formatINR(o.discountAmount ?? 0)}</p><p className="font-black">Final: {formatINR(o.amount)}</p></td>
                     <td className="p-4">
                       {o.paymentScreenshot ? (
-                        <button onClick={() => setPreview(o)} className="group relative block overflow-hidden rounded-sm border border-[#1c2536] transition-transform hover:scale-105" title="Click to preview full screenshot">
+                        <button onClick={() => setPreview(o)} className="group relative block overflow-hidden rounded-sm border border-[#2a2a2d] transition-transform hover:scale-105" title="Click to preview full screenshot">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={o.paymentScreenshot} alt={`Payment proof ${o.orderCode}`} className="h-14 w-14 object-cover" />
                           <span className="absolute inset-0 grid place-items-center bg-white/[.07]/0 text-white opacity-0 transition-all group-hover:bg-white/[.07]/40 group-hover:opacity-100"><Eye /></span>
                         </button>
-                      ) : <span className="rounded bg-[#0f1626] px-2 py-1 text-[9px] font-black text-slate-500">NO PROOF</span>}
+                      ) : <span className="rounded bg-[#161719] px-2 py-1 text-[9px] font-black text-slate-500">NO PROOF</span>}
                     </td>
                     <td className="p-4">
                       <div className="flex flex-col gap-2">
@@ -1374,22 +1374,22 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
 
       {preview?.paymentScreenshot && (
         <div className="modal-overlay fixed inset-0 z-[80] grid place-items-center bg-black/70 p-4 backdrop-blur-sm" onClick={() => setPreview(null)}>
-          <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-2xl overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d] shadow-[0_30px_80px_rgba(0,0,0,.35)]">
-            <div className="flex items-center justify-between border-b border-[#1c2536] px-5 py-4">
+          <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-2xl overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010] shadow-[0_30px_80px_rgba(0,0,0,.35)]">
+            <div className="flex items-center justify-between border-b border-[#2a2a2d] px-5 py-4">
               <div>
                 <p className="text-[10px] font-black tracking-[.14em] text-[#65a30d]">PAYMENT SCREENSHOT</p>
                 <p className="mt-0.5 font-mono text-sm font-black text-[#f1f5f9]">{preview.orderCode} · {formatINR(preview.amount)}</p>
               </div>
               <div className="flex items-center gap-2">
-                <a href={preview.paymentScreenshot} download={`payment-${preview.orderCode}.jpg`} className="inline-flex items-center gap-1.5 rounded-sm border border-[#1c2536] px-3 py-2 text-[10px] font-black text-[#65a30d] transition-colors hover:bg-[#0f1626]"><Download /> DOWNLOAD</a>
-                <button onClick={() => setPreview(null)} aria-label="Close preview" className="grid h-9 w-9 place-items-center rounded-sm border border-[#1c2536] text-slate-400 transition-colors hover:bg-[#0f1626] hover:text-[#f1f5f9]"><X /></button>
+                <a href={preview.paymentScreenshot} download={`payment-${preview.orderCode}.jpg`} className="inline-flex items-center gap-1.5 rounded-sm border border-[#2a2a2d] px-3 py-2 text-[10px] font-black text-[#65a30d] transition-colors hover:bg-[#161719]"><Download /> DOWNLOAD</a>
+                <button onClick={() => setPreview(null)} aria-label="Close preview" className="grid h-9 w-9 place-items-center rounded-sm border border-[#2a2a2d] text-slate-400 transition-colors hover:bg-[#161719] hover:text-[#f1f5f9]"><X /></button>
               </div>
             </div>
-            <div className="max-h-[70vh] overflow-auto bg-[#0f1626] p-4">
+            <div className="max-h-[70vh] overflow-auto bg-[#161719] p-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={preview.paymentScreenshot} alt={`Full payment proof for ${preview.orderCode}`} className="mx-auto max-h-[64vh] rounded-none border border-[#1c2536] object-contain" />
+              <img src={preview.paymentScreenshot} alt={`Full payment proof for ${preview.orderCode}`} className="mx-auto max-h-[64vh] rounded-none border border-[#2a2a2d] object-contain" />
             </div>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[#1c2536] px-5 py-3 text-[11px] text-slate-400">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[#2a2a2d] px-5 py-3 text-[11px] text-slate-400">
               <span><b className="text-[#f1f5f9]">{preview.customerName}</b> · {preview.customerWhatsapp}</span>
               {preview.playerUid && <span>UID: <b className="font-mono text-[#65a30d]">{preview.playerUid}</b>{preview.playerName ? ` (${preview.playerName})` : ""}</span>}
               {preview.buyerIp && <span className="inline-flex items-center gap-1"><MapPin className="text-[#65a30d]" /> {preview.buyerIp}{location(preview) ? ` · ${location(preview)}` : ""}</span>}
@@ -1401,16 +1401,16 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
       {/* Deliver + set account credentials */}
       {credModal && (
         <div className="modal-overlay fixed inset-0 z-[90] grid place-items-center bg-black/60 p-4 backdrop-blur-sm" onClick={() => setCredModal(null)}>
-          <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-lg rounded-none border border-[#1c2536] bg-[#0b101d] p-6 shadow-[0_30px_80px_rgba(0,0,0,.3)]">
+          <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-lg rounded-none border border-[#2a2a2d] bg-[#101010] p-6 shadow-[0_30px_80px_rgba(0,0,0,.3)]">
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-[10px] font-black tracking-[.14em] text-[#65a30d]">ACCOUNT CREDENTIALS & OTP</p>
                 <p className="mt-1 font-mono text-sm font-black text-[#f1f5f9]">{credModal.orderCode}</p>
                 <p className="mt-1 text-xs text-slate-400">{credModal.productName}</p>
               </div>
-              <button onClick={() => setCredModal(null)} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-sm border border-[#1c2536] text-slate-400 transition-colors hover:bg-[#0f1626] hover:text-[#f1f5f9]"><X /></button>
+              <button onClick={() => setCredModal(null)} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-sm border border-[#2a2a2d] text-slate-400 transition-colors hover:bg-[#161719] hover:text-[#f1f5f9]"><X /></button>
             </div>
-            <p className="mt-4 rounded-sm border border-[#1c2536] bg-[#0f1626] px-3 py-2 text-[11px] leading-5 text-slate-400">
+            <p className="mt-4 rounded-sm border border-[#2a2a2d] bg-[#161719] px-3 py-2 text-[11px] leading-5 text-slate-400">
               These credentials are revealed to the buyer together with their <b className="text-[#65a30d]">automatically generated 6-digit OTP</b> once the order is marked <b className="text-[#65a30d]">Payment Confirmed</b> or <b className="text-[#65a30d]">Delivered</b>. You never need to type an OTP — confirming issues one, and approving a &quot;Get New OTP&quot; request in <b className="text-[#65a30d]">Account Orders</b> issues a fresh one.
             </p>
             <div className="mt-5 grid gap-3">
@@ -1423,7 +1423,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
               <label className="grid gap-2 text-[10px] font-black tracking-[.12em] text-slate-400">PASSWORD
                 <input value={credForm.accountPassword} onChange={(e) => setCredForm({ ...credForm, accountPassword: e.target.value })} placeholder="account password" className="admin-input" />
               </label>
-              <div className="rounded-sm border border-[#1c2536] bg-[#0f1626] p-3">
+              <div className="rounded-sm border border-[#2a2a2d] bg-[#161719] p-3">
                 <p className="text-[10px] font-black tracking-[.12em] text-[#65a30d]">CURRENT ACTIVE OTP (AUTO-GENERATED)</p>
                 <p className="mt-1 font-mono text-xl font-black tracking-[.24em] text-[#f1f5f9]">
                   {credModal.otpCode ?? "—"}
@@ -1438,7 +1438,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
             <div className="mt-5 flex flex-wrap gap-2">
               <button onClick={() => { deliver(credModal.id, credForm); setCredModal(null); }} className="admin-primary flex-[1.2]"><KeyRound /> CONFIRM & SAVE</button>
               <button onClick={() => { deliver(credModal.id, credForm, "delivered"); setCredModal(null); }} className="rounded-none border border-[#0e9f6e]/40 px-4 py-3 text-[10px] font-black text-[#0e9f6e] transition-colors hover:bg-[#0e9f6e] hover:text-white">MARK DELIVERED</button>
-              <button onClick={() => { updateCreds(credModal.id, credForm); setCredModal(null); }} className="rounded-none border border-[#1c2536] px-4 py-3 text-[10px] font-black text-slate-400 transition-colors hover:bg-[#0f1626] hover:text-[#f1f5f9]">SAVE ONLY (no status)</button>
+              <button onClick={() => { updateCreds(credModal.id, credForm); setCredModal(null); }} className="rounded-none border border-[#2a2a2d] px-4 py-3 text-[10px] font-black text-slate-400 transition-colors hover:bg-[#161719] hover:text-[#f1f5f9]">SAVE ONLY (no status)</button>
             </div>
           </div>
         </div>
@@ -1450,7 +1450,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
 function MessagePanel({ messages, refresh }: { messages: Message[]; refresh: () => void }) {
   const { whatsappEnabled } = useStoreSettings();
   const read = async (id: string) => { await fetch("/api/admin/management", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messageId: id, markRead: true }) }); refresh(); };
-  return <section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]"><ListHeader title="Customer inbox" count={messages.length} /><div className="divide-y divide-[#1c2536]">{messages.length ? messages.map((m) => <article key={m.id} className={`p-5 ${!m.isRead ? "bg-[#0f1626]" : ""}`}><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-sm font-black text-[#f1f5f9]">{m.name} <span className="ml-2 text-xs font-medium text-slate-400">{m.whatsapp}</span></p><p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">{m.message}</p></div><div className="flex items-center gap-3">{whatsappEnabled && <a href={`https://wa.me/91${m.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="text-[#65a30d]" title="Reply on WhatsApp"><FaWhatsapp /></a>}{!m.isRead && <button onClick={() => read(m.id)} className="rounded border border-[#1c2536] px-2 py-1 text-[9px] font-black text-slate-400">MARK READ</button>}</div></div></article>) : <Empty text="The customer inbox is clear." />}</div></section>;
+  return <section className="overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010]"><ListHeader title="Customer inbox" count={messages.length} /><div className="divide-y divide-[#2a2a2d]">{messages.length ? messages.map((m) => <article key={m.id} className={`p-5 ${!m.isRead ? "bg-[#161719]" : ""}`}><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-sm font-black text-[#f1f5f9]">{m.name} <span className="ml-2 text-xs font-medium text-slate-400">{m.whatsapp}</span></p><p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">{m.message}</p></div><div className="flex items-center gap-3">{whatsappEnabled && <a href={`https://wa.me/91${m.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="text-[#65a30d]" title="Reply on WhatsApp"><FaWhatsapp /></a>}{!m.isRead && <button onClick={() => read(m.id)} className="rounded border border-[#2a2a2d] px-2 py-1 text-[9px] font-black text-slate-400">MARK READ</button>}</div></div></article>) : <Empty text="The customer inbox is clear." />}</div></section>;
 }
 
 function SitePanel({ settings, save }: { settings: SettingRow[]; save: (k: string, v: unknown) => void }) {
@@ -1474,30 +1474,30 @@ function SitePanel({ settings, save }: { settings: SettingRow[]; save: (k: strin
   const upiPreview = `upi://pay?pa=${encodeURIComponent(upiId || "battlegroundstore@upi")}&pn=${encodeURIComponent("Battleground Mobile India Store")}&am=100&cu=INR`;
   const qrPreview = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiPreview)}`;
   return <div className="grid gap-5 xl:grid-cols-2">
-    <section className="rounded-none border border-[#1c2536] bg-[#0b101d] p-6"><PanelTitle icon={LayoutDashboard} title="Homepage & contact" copy="Public headline, WhatsApp channel & socials. Change reflects instantly on site." />
+    <section className="rounded-none border border-[#2a2a2d] bg-[#101010] p-6"><PanelTitle icon={LayoutDashboard} title="Homepage & contact" copy="Public headline, WhatsApp channel & socials. Change reflects instantly on site." />
 <div className="mt-5 grid gap-3"><input value={hero} onChange={(e) => setHero(e.target.value)} className="admin-input" placeholder="Homepage headline" />
-<label className="flex items-center justify-between rounded-sm border border-[#1c2536] bg-[#0f1626] p-4 cursor-pointer"><span><span className="block text-sm font-black text-[#f1f5f9]">WhatsApp contact channel</span><span className="mt-1 block text-xs text-slate-400">While OFF, every WhatsApp button, icon & link stays hidden site-wide (session / QR connection toggle).</span></span><input checked={whatsappEnabled} onChange={(e) => { setWhatsappEnabled(e.target.checked); save("whatsapp_enabled", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[#16a34a] cursor-pointer" /></label>
+<label className="flex items-center justify-between rounded-sm border border-[#2a2a2d] bg-[#161719] p-4 cursor-pointer"><span><span className="block text-sm font-black text-[#f1f5f9]">WhatsApp contact channel</span><span className="mt-1 block text-xs text-slate-400">While OFF, every WhatsApp button, icon & link stays hidden site-wide (session / QR connection toggle).</span></span><input checked={whatsappEnabled} onChange={(e) => { setWhatsappEnabled(e.target.checked); save("whatsapp_enabled", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[#16a34a] cursor-pointer" /></label>
 <input value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className="admin-input" placeholder="WhatsApp number (10-digit)" disabled={!whatsappEnabled} /><ImageInput value={logo} onChange={setLogo} label="SITE LOGO (header + footer) — PNG transparency supported" placeholder="Logo URL or upload a PNG/JPG logo" transparent square maxDimension={512} /><input value={instagram} onChange={(e) => setInstagram(e.target.value)} className="admin-input" placeholder="Instagram URL" /><input value={youtube} onChange={(e) => setYoutube(e.target.value)} className="admin-input" placeholder="YouTube URL" /><button onClick={() => { save("homepage_headline", hero); save("whatsapp_number", whatsapp); save("logo_url", logo); save("instagram_url", instagram); save("youtube_url", youtube); }} className="admin-primary"><Settings /> SAVE PUBLIC SETTINGS</button></div></section>
-    <section className="rounded-none border border-[#1c2536] bg-[#0b101d] p-6">
+    <section className="rounded-none border border-[#2a2a2d] bg-[#101010] p-6">
       <PanelTitle icon={Star} title="Browser favicon (separate from logo)" copy="Tab icon alag image se set hota hai — logo se independent. Square PNG (512x512 ya 256x256) best rehta hai, transparency bhi support hai." />
       <div className="mt-5 grid gap-3">
         <ImageInput value={favicon} onChange={setFavicon} label="FAVICON IMAGE (PNG / JPG / SVG)" placeholder="Favicon URL or upload a PNG" transparent square maxDimension={256} />
-        <div className="flex items-center gap-3 rounded-sm border border-[#1c2536] bg-[#0f1626] p-3">
+        <div className="flex items-center gap-3 rounded-sm border border-[#2a2a2d] bg-[#161719] p-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={favicon || "/api/favicon"} alt="Favicon preview" className="h-8 w-8 rounded border border-[#1c2536] bg-[#0b101d] object-contain p-0.5" />
+          <img src={favicon || "/api/favicon"} alt="Favicon preview" className="h-8 w-8 rounded border border-[#2a2a2d] bg-[#101010] object-contain p-0.5" />
           <p className="text-[11px] leading-4 text-slate-400">
             {favicon ? "Yeh image browser tab me dikhegi." : "Abhi koi alag favicon set nahi hai — fallback me site logo use ho raha hai."}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button onClick={() => save("favicon_url", favicon)} className="admin-primary"><Settings /> SAVE FAVICON</button>
-          {favicon && <button onClick={() => { setFavicon(""); save("favicon_url", ""); }} className="rounded-sm border border-[#1c2536] px-4 py-3 text-[10px] font-black text-slate-400 hover:text-[#f1f5f9]">RESET TO LOGO</button>}
+          {favicon && <button onClick={() => { setFavicon(""); save("favicon_url", ""); }} className="rounded-sm border border-[#2a2a2d] px-4 py-3 text-[10px] font-black text-slate-400 hover:text-[#f1f5f9]">RESET TO LOGO</button>}
         </div>
         <p className="text-[10px] leading-4 text-slate-500">Tip: favicon update karne ke baad browser tab ko hard-refresh karein (Ctrl+Shift+R) — browsers icon 5 min cache karte hain.</p>
       </div>
     </section>
-    <section className="rounded-none border border-[#1c2536] bg-[#0b101d] p-6"><PanelTitle icon={Image} title="Featured Drop (hero card)" copy="Homepage hero image ke upar wala badge — label, title aur image yahi se change hote hain." /><div className="mt-5 grid gap-3"><label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">SMALL LABEL <span className="font-normal normal-case tracking-normal text-slate-500">(default: FEATURED DROP)</span><input value={featuredLabel} onChange={(e) => setFeaturedLabel(e.target.value)} className="admin-input" placeholder="FEATURED DROP" /></label><label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">BIG TITLE <span className="font-normal normal-case tracking-normal text-slate-500">(default: ELITE INVENTORY)</span><input value={featuredTitle} onChange={(e) => setFeaturedTitle(e.target.value)} className="admin-input" placeholder="ELITE INVENTORY" /></label><ImageInput value={featuredImage} onChange={setFeaturedImage} label="HERO IMAGE (khaali chhoda to pehli category ki image dikhegi)" placeholder="Image URL or upload image" /><button onClick={() => { save("featured_drop_label", featuredLabel); save("featured_drop_title", featuredTitle); save("featured_drop_image", featuredImage); }} className="admin-primary"><Settings /> SAVE FEATURED DROP</button></div></section>
-    <section className="rounded-none border border-[#16240f] bg-gradient-to-br from-[#0f1626] to-[#0b101d] p-6">
+    <section className="rounded-none border border-[#2a2a2d] bg-[#101010] p-6"><PanelTitle icon={Image} title="Featured Drop (hero card)" copy="Homepage hero image ke upar wala badge — label, title aur image yahi se change hote hain." /><div className="mt-5 grid gap-3"><label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">SMALL LABEL <span className="font-normal normal-case tracking-normal text-slate-500">(default: FEATURED DROP)</span><input value={featuredLabel} onChange={(e) => setFeaturedLabel(e.target.value)} className="admin-input" placeholder="FEATURED DROP" /></label><label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">BIG TITLE <span className="font-normal normal-case tracking-normal text-slate-500">(default: ELITE INVENTORY)</span><input value={featuredTitle} onChange={(e) => setFeaturedTitle(e.target.value)} className="admin-input" placeholder="ELITE INVENTORY" /></label><ImageInput value={featuredImage} onChange={setFeaturedImage} label="HERO IMAGE (khaali chhoda to pehli category ki image dikhegi)" placeholder="Image URL or upload image" /><button onClick={() => { save("featured_drop_label", featuredLabel); save("featured_drop_title", featuredTitle); save("featured_drop_image", featuredImage); }} className="admin-primary"><Settings /> SAVE FEATURED DROP</button></div></section>
+    <section className="rounded-none border border-[#16240f] bg-gradient-to-br from-[#161719] to-[#101010] p-6">
       <PanelTitle icon={Gift} title="Payment & Checkout Control" copy="Control Checkout button behaviour & UPI QR. Premium glassmorphism panel." />
       <div className="mt-5 grid gap-4">
         <label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">UPI ID <span className="font-normal normal-case tracking-normal text-slate-500">QR isi se generate hoga</span>
@@ -1505,14 +1505,14 @@ function SitePanel({ settings, save }: { settings: SettingRow[]; save: (k: strin
         </label>
         <label className="grid gap-2 text-[10px] font-black tracking-wide text-slate-400">CHECKOUT BUTTON ACTION
           <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={() => setCheckoutMode("qr")} className={`rounded-none border px-3 py-3 text-xs font-black transition ${checkoutMode === "qr" ? "border-[#65a30d] bg-[#65a30d] text-white shadow-[0_6px_18px_rgba(101,163,13,.25)]" : "border-[#1c2536] bg-[#0b101d] text-slate-400 hover:text-[#f1f5f9]"}`}>💳 QR PAYMENT</button>
-            <button type="button" onClick={() => setCheckoutMode("whatsapp")} className={`rounded-none border px-3 py-3 text-xs font-black transition ${checkoutMode === "whatsapp" ? "border-[#16a34a] bg-[#16a34a] text-white shadow-[0_6px_18px_rgba(22,163,74,.25)]" : "border-[#1c2536] bg-[#0b101d] text-slate-400 hover:text-[#f1f5f9]"}`}>💬 WHATSAPP</button>
+            <button type="button" onClick={() => setCheckoutMode("qr")} className={`rounded-none border px-3 py-3 text-xs font-black transition ${checkoutMode === "qr" ? "border-[#65a30d] bg-[#65a30d] text-white shadow-[0_6px_18px_rgba(101,163,13,.25)]" : "border-[#2a2a2d] bg-[#101010] text-slate-400 hover:text-[#f1f5f9]"}`}>💳 QR PAYMENT</button>
+            <button type="button" onClick={() => setCheckoutMode("whatsapp")} className={`rounded-none border px-3 py-3 text-xs font-black transition ${checkoutMode === "whatsapp" ? "border-[#16a34a] bg-[#16a34a] text-white shadow-[0_6px_18px_rgba(22,163,74,.25)]" : "border-[#2a2a2d] bg-[#101010] text-slate-400 hover:text-[#f1f5f9]"}`}>💬 WHATSAPP</button>
           </div>
           <p className="text-[10px] leading-4 text-slate-400">{checkoutMode === "qr" ? "✨ User details ke baad instant UPI QR generate hoga — exact payable amount ke saath. Order auto-save." : "↗️ User details ke baad direct WhatsApp redirect (old flow). QR nahi dikhega."}{!whatsappEnabled && checkoutMode === "whatsapp" ? " WhatsApp channel is currently OFF — checkout automatically uses the QR flow until it is enabled above." : ""}</p>
         </label>
-        <div className="flex gap-3 rounded-none border border-[#1c2536] bg-[#0f1626] p-4 items-center">
+        <div className="flex gap-3 rounded-none border border-[#2a2a2d] bg-[#161719] p-4 items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={qrPreview} alt="UPI QR preview" width={80} height={80} className="h-20 w-20 rounded-sm bg-[#0b101d] p-1 shrink-0" />
+          <img src={qrPreview} alt="UPI QR preview" width={80} height={80} className="h-20 w-20 rounded-sm bg-[#101010] p-1 shrink-0" />
           <div className="min-w-0">
             <p className="text-[10px] font-black tracking-widest text-[#65a30d]">QR PREVIEW</p>
             <p className="mt-1 truncate font-mono text-xs font-black text-[#f1f5f9]">{upiId || "—"}</p>
@@ -1522,13 +1522,13 @@ function SitePanel({ settings, save }: { settings: SettingRow[]; save: (k: strin
         <button onClick={() => { save("upi_id", upiId); save("checkout_mode", checkoutMode); }} className="admin-primary w-full justify-center"><Settings /> SAVE PAYMENT SETTINGS</button>
       </div>
     </section>
-    <section className="rounded-none border border-[#1c2536] bg-[#0b101d] p-6 xl:col-span-2"><PanelTitle icon={Image} title="Operations" copy="Maintenance & content areas." /><div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><label className="flex flex-1 items-center justify-between rounded-sm border border-[#1c2536] bg-[#0f1626] p-4 cursor-pointer"><span><span className="block text-sm font-black text-[#f1f5f9]">Maintenance mode</span><span className="mt-1 block text-xs text-slate-400">Live notice banner across storefront.</span></span><input checked={maintenance} onChange={(e) => { setMaintenance(e.target.checked); save("maintenance_mode", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[#65a30d] cursor-pointer" /></label><p className="text-xs text-slate-500 hidden sm:block">Payment settings upar alag se save hote hain</p></div></section></div>;
+    <section className="rounded-none border border-[#2a2a2d] bg-[#101010] p-6 xl:col-span-2"><PanelTitle icon={Image} title="Operations" copy="Maintenance & content areas." /><div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><label className="flex flex-1 items-center justify-between rounded-sm border border-[#2a2a2d] bg-[#161719] p-4 cursor-pointer"><span><span className="block text-sm font-black text-[#f1f5f9]">Maintenance mode</span><span className="mt-1 block text-xs text-slate-400">Live notice banner across storefront.</span></span><input checked={maintenance} onChange={(e) => { setMaintenance(e.target.checked); save("maintenance_mode", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[#65a30d] cursor-pointer" /></label><p className="text-xs text-slate-500 hidden sm:block">Payment settings upar alag se save hote hain</p></div></section></div>;
 }
 
 function PanelTitle({ icon: Icon, title, copy }: { icon: typeof Plus; title: string; copy: string }) { return <div><div className="flex items-center gap-2 text-[#65a30d]"><Icon /><p className="text-[10px] font-black tracking-[.14em]">MANAGEMENT</p></div><h2 className="mt-3 text-xl font-black text-[#f1f5f9]">{title}</h2><p className="mt-2 text-xs leading-5 text-slate-400">{copy}</p></div>; }
-function ListHeader({ title, count }: { title: string; count: number }) { return <div className="flex items-center justify-between border-b border-[#1c2536] p-5"><h2 className="font-black text-[#f1f5f9]">{title}</h2><span className="rounded bg-[#0f1626] px-2 py-1 text-[10px] font-bold text-slate-400">{count} ITEMS</span></div>; }
+function ListHeader({ title, count }: { title: string; count: number }) { return <div className="flex items-center justify-between border-b border-[#2a2a2d] p-5"><h2 className="font-black text-[#f1f5f9]">{title}</h2><span className="rounded bg-[#161719] px-2 py-1 text-[10px] font-bold text-slate-400">{count} ITEMS</span></div>; }
 function Empty({ text }: { text: string }) { return <p className="p-9 text-center text-sm text-slate-400">{text}</p>; }
-function Action({ onClick, label, icon: Icon, danger }: { onClick: () => void; label: string; icon: typeof Trash2; danger?: boolean }) { return <button onClick={onClick} className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[9px] font-black ${danger ? "border-red-500/30 text-red-400" : "border-[#1c2536] text-slate-400"}`}><Icon />{label}</button>; }
+function Action({ onClick, label, icon: Icon, danger }: { onClick: () => void; label: string; icon: typeof Trash2; danger?: boolean }) { return <button onClick={onClick} className={`inline-flex items-center gap-1 rounded border px-2 py-1 text-[9px] font-black ${danger ? "border-red-500/30 text-red-400" : "border-[#2a2a2d] text-slate-400"}`}><Icon />{label}</button>; }
 
 function FeedbacksManager({ create, update, remove, onCountsChange }: { create: CatalogMutation; update: CatalogUpdate; remove: CatalogDelete; onCountsChange?: (pending: number) => void }) {
   type FeedbackItem = {
@@ -1628,7 +1628,7 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
 
   return (
     <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
-      <section className="h-fit rounded-none border border-[#1c2536] bg-[#0b101d] p-5">
+      <section className="h-fit rounded-none border border-[#2a2a2d] bg-[#101010] p-5">
         <PanelTitle icon={editingId ? PenLine : Plus} title={editingId ? "Edit Feedback" : "Add Player Feedback"} copy="Yahan se khud review add karein (turant live). Players ke submit kiye reviews right side me approval ke liye aate hain." />
         <div className="mt-5 grid gap-3">
           <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Player name" className="admin-input" />
@@ -1649,22 +1649,22 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
         )}
       </section>
 
-      <section className="overflow-hidden rounded-none border border-[#1c2536] bg-[#0b101d]">
-        <div className="flex flex-wrap items-center gap-2 border-b border-[#1c2536] p-4">
+      <section className="overflow-hidden rounded-none border border-[#2a2a2d] bg-[#101010]">
+        <div className="flex flex-wrap items-center gap-2 border-b border-[#2a2a2d] p-4">
           <h2 className="mr-auto font-black text-[#f1f5f9]">Player Feedbacks</h2>
           {([["pending", "Pending"], ["approved", "Live"], ["rejected", "Denied"], ["all", "All"]] as const).map(([key, label]) => (
             <button
               key={key}
               onClick={() => setTab(key)}
               className={`rounded-full border px-3 py-1.5 text-[10px] font-black transition ${
-                tab === key ? "border-[#65a30d] bg-[#65a30d] text-white" : "border-[#1c2536] bg-[#0b101d] text-slate-400 hover:text-[#f1f5f9]"
+                tab === key ? "border-[#65a30d] bg-[#65a30d] text-white" : "border-[#2a2a2d] bg-[#101010] text-slate-400 hover:text-[#f1f5f9]"
               }`}
             >
               {label} ({counts[key]})
             </button>
           ))}
         </div>
-        <div className="divide-y divide-[#1c2536]">
+        <div className="divide-y divide-[#2a2a2d]">
           {visible.length ? visible.map((f) => {
             const status = statusOf(f);
             return (
@@ -1678,7 +1678,7 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
                     <p className="text-sm font-black text-[#f1f5f9]">{f.name}</p>
                     <span className="text-[#f4b400]">{"★".repeat(Math.max(1, Math.min(5, f.rating || 5)))}</span>
                     <span className={`rounded-full border px-2 py-0.5 text-[9px] font-black uppercase ${STATUS_STYLE[status]}`}>{status}</span>
-                    {f.isActive === false && <span className="rounded-full border border-[#1c2536] px-2 py-0.5 text-[9px] font-black text-slate-400">HIDDEN</span>}
+                    {f.isActive === false && <span className="rounded-full border border-[#2a2a2d] px-2 py-0.5 text-[9px] font-black text-slate-400">HIDDEN</span>}
                   </div>
                   <p className="mt-1 text-xs leading-5 text-slate-400">{f.review}</p>
                   {(f.submittedByEmail || f.createdAt) && (

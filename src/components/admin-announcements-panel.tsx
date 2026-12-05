@@ -204,7 +204,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
           </div>
           <span className="rounded bg-[#12131a] px-2 py-1 text-[10px] font-bold text-slate-400">{announcements.length} TOTAL</span>
         </div>
-        <div className="max-h-[70vh] divide-y divide-[#1c2536] overflow-y-auto">
+        <div className="max-h-[70vh] divide-y divide-[#2a2a2d] overflow-y-auto">
           {announcements.length ? announcements.map((a) => (
             <article key={a.id} className="p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">

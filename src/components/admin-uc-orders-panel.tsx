@@ -196,7 +196,7 @@ export default function AdminUcOrdersPanel({
                   <th className="p-4">STATUS</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1c2536]">
+              <tbody className="divide-y divide-[#2a2a2d]">
                 {filtered.map((order) => (
                   <tr key={order.id} className="align-top text-xs transition hover:bg-[#12131a]">
                     <td className="p-4">

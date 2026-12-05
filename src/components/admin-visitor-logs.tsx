@@ -235,7 +235,7 @@ export default function VisitorLogsPanel() {
                   <th className="px-4 py-3">Timestamp</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#0f1626]">
+              <tbody className="divide-y divide-[#161719]">
                 {logs.map((log, index) => (
                   <tr key={log.id} className="hover:bg-[#12131a]">
                     <td className="px-4 py-3 text-xs text-slate-500">{page * PAGE_SIZE + index + 1}</td>

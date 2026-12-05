@@ -14,7 +14,44 @@ import { useStoreCatalog } from "@/lib/use-store-catalog";
 import { addToCart, viewContent } from "@/lib/fpixel";
 import { navigateToCheckout } from "@/lib/checkout-auth";
 
-import { ArrowLeft, Check, Copy, Maximize2, RefreshCw, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowLeft, Check, Clock, Copy, Fingerprint, Maximize2, RefreshCw, Search, ShieldCheck, SlidersHorizontal, X } from "lucide-react";
+import FeaturesBlock, { type Feature } from "@/components/landing/features";
+import { RadarVisual, HandoverVisual, StatusGridVisual, PipelineVisual } from "@/components/landing/feature-visuals";
+
+/**
+ * Account-buying pillars — the Watermelon features bento, scoped to the
+ * questions an account buyer asks before paying for an inventory.
+ */
+const ACCOUNT_FEATURES: Feature[] = [
+  {
+    title: "Inspected before listing",
+    body: "Level, rank, mythic sets, gun skins and linked socials are read off the account and published as-is. No marketing rewrite.",
+    icon: ShieldCheck,
+    span: "lg:col-span-3",
+    visual: RadarVisual,
+  },
+  {
+    title: "Ownership handed over clean",
+    body: "Email, recovery and linked-login changes happen with the team on the call, step by step, before the order is closed.",
+    icon: Fingerprint,
+    span: "lg:col-span-2",
+    visual: HandoverVisual,
+  },
+  {
+    title: "One buyer per account",
+    body: "An account is locked to a single order the moment payment is confirmed, so the same inventory cannot be resold.",
+    icon: Clock,
+    span: "lg:col-span-2",
+    visual: PipelineVisual,
+  },
+  {
+    title: "Full record kept",
+    body: "Handover notes, screenshots and the delivery log stay attached to the order and remain readable from your dashboard.",
+    icon: Check,
+    span: "lg:col-span-3",
+    visual: StatusGridVisual,
+  },
+];
 
 export default function AccountsPage() {
   const router = useRouter();
@@ -306,6 +343,17 @@ export default function AccountsPage() {
               </button>
             </div>
           )}
+
+          {/* ── Trust bento (Watermelon features block) ─────────── */}
+          <FeaturesBlock
+            eyebrow="Before you buy"
+            heading={
+              <>
+                An account is a <span className="text-primary">handover</span>, not a download
+              </>
+            }
+            items={ACCOUNT_FEATURES}
+          />
         </section>
       </main>
       <SiteFooter />

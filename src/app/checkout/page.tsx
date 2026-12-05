@@ -25,7 +25,7 @@ export default async function Page({
   }
 
   return (
-    <Suspense fallback={<main className="grid min-h-screen place-items-center bg-[#0f1626] text-xs font-black tracking-[.14em] text-[#65a30d]">LOADING CHECKOUT…</main>}>
+    <Suspense fallback={<main className="grid min-h-screen place-items-center bg-[#161719] text-xs font-black tracking-[.14em] text-[#65a30d]">LOADING CHECKOUT…</main>}>
       <CheckoutPage />
     </Suspense>
   );

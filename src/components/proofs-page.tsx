@@ -246,7 +246,7 @@ export default function ProofsPage() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
               onClick={(event) => event.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-2xl overflow-hidden rounded-[2px] border border-white/20 bg-[#0b1f33] shadow-2xl"
+              className="relative max-h-[90vh] w-full max-w-2xl overflow-hidden rounded-[2px] border border-white/20 bg-[#161719] shadow-2xl"
             >
               <button
                 type="button"

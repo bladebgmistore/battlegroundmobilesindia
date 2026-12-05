@@ -162,7 +162,7 @@ export default function RewardsPage() {
 
           {/* ── My redemptions ───────────────────────────────────── */}
           <section className="mt-12 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13]">
-            <div className="flex items-center justify-between border-b border-[#0f1626] p-5">
+            <div className="flex items-center justify-between border-b border-[#161719] p-5">
               <h2 className="font-black text-[#f2f2ef]">My redemptions</h2>
               <span className="text-[10px] font-bold text-slate-400">{redemptions.length} REQUESTS</span>
             </div>
@@ -182,7 +182,7 @@ export default function RewardsPage() {
                       <th className="px-5 py-3 text-right">Points</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#0f1626]">
+                  <tbody className="divide-y divide-[#161719]">
                     {redemptions.map((row) => (
                       <tr key={row.id} className="hover:bg-[#12131a]">
                         <td className="whitespace-nowrap px-5 py-3 text-xs text-slate-400">{formatDateTime(row.createdAt)}</td>

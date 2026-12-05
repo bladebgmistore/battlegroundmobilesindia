@@ -71,7 +71,7 @@ export function ImageInput({
             className={`grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-[2px] border border-white/[.1] ${square ? "bg-[#0d0e13]" : ""}`}
             style={{
               backgroundImage:
-                "linear-gradient(45deg,#0f1626 25%,transparent 25%),linear-gradient(-45deg,#0f1626 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#0f1626 75%),linear-gradient(-45deg,transparent 75%,#0f1626 75%)",
+                "linear-gradient(45deg,#161719 25%,transparent 25%),linear-gradient(-45deg,#161719 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#161719 75%),linear-gradient(-45deg,transparent 75%,#161719 75%)",
               backgroundSize: "10px 10px",
               backgroundPosition: "0 0,0 5px,5px -5px,-5px 0",
             }}

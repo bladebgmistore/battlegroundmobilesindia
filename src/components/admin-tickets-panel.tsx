@@ -126,7 +126,7 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
             </button>
           </div>
         </div>
-        <div className="max-h-[70vh] divide-y divide-[#1c2536] overflow-y-auto">
+        <div className="max-h-[70vh] divide-y divide-[#2a2a2d] overflow-y-auto">
           {tickets.length ? tickets.map((t) => (
             <button
               key={t.id}

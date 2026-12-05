@@ -15,7 +15,7 @@ import { RadarVisual, PipelineVisual, HandoverVisual, StatusGridVisual } from ".
  * layout now carries this store's four trust pillars.
  */
 
-type Feature = {
+export type Feature = {
   title: string;
   body: string;
   icon: typeof ShieldCheck;
@@ -23,7 +23,7 @@ type Feature = {
   visual: () => React.ReactElement;
 };
 
-const FEATURES: Feature[] = [
+export const FEATURES: Feature[] = [
   {
     title: "Verified handover",
     body: "Every account is checked before it reaches the store. Inventory, level and linked-skin details are published exactly as inspected.",
@@ -54,7 +54,18 @@ const FEATURES: Feature[] = [
   },
 ];
 
-export default function Features() {
+export default function Features({
+  eyebrow = "Why buy here",
+  heading,
+  items = FEATURES,
+}: {
+  /** Mono eyebrow label prefixed with `//`. */
+  eyebrow?: string;
+  /** Heading JSX; defaults to the store trust headline. */
+  heading?: React.ReactNode;
+  /** Pillar cards — defaults to the store's four trust pillars. */
+  items?: Feature[];
+} = {}) {
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.2 } },
@@ -81,11 +92,15 @@ export default function Features() {
             className="text-primary mb-8 inline-flex items-center text-xs font-bold uppercase tracking-widest"
           >
             <span className="mr-3 opacity-70">{"//"}</span>
-            Why buy here
+            {eyebrow}
           </motion.div>
           <motion.div variants={itemVariants}>
             <Heading as="h2" variant="big" className="text-balance text-foreground font-sans">
-              Built on <span className="text-primary">control</span>, not luck
+              {heading ?? (
+                <>
+                  Built on <span className="text-primary">control</span>, not luck
+                </>
+              )}
             </Heading>
           </motion.div>
         </motion.div>
@@ -97,7 +112,7 @@ export default function Features() {
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
         >
-          {FEATURES.map(({ title, body, icon: Icon, span, visual: Visual }) => (
+          {items.map(({ title, body, icon: Icon, span, visual: Visual }) => (
             <motion.article
               key={title}
               variants={itemVariants}

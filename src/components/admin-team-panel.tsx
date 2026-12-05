@@ -286,7 +286,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
         )}
 
         {/* Owner row (from env — not editable) */}
-        <div className="divide-y divide-[#0f1626]">
+        <div className="divide-y divide-[#161719]">
           <div className="flex flex-wrap items-center gap-3 bg-[#12131a] p-4">
             <span className="grid h-10 w-10 place-items-center rounded-[2px] bg-[#a3ff12] text-sm font-black text-white">
               {ownerEmail?.[0]?.toUpperCase() ?? "O"}

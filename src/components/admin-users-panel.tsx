@@ -95,7 +95,7 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
                   <th className="px-4 py-3">Last login</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#0f1626]">
+              <tbody className="divide-y divide-[#161719]">
                 {users.map((user) => (
                   <tr key={user.id} className="hover:bg-[#12131a]">
                     <td className="flex items-center gap-3 px-4 py-3">

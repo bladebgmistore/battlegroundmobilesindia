@@ -95,7 +95,7 @@ export function UserNav() {
         <>
           <div className="fixed inset-0 z-30" onClick={close} />
           <div className="absolute right-0 z-40 mt-2 w-60 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13] shadow-xl">
-            <div className="border-b border-[#0f1626] px-4 py-3">
+            <div className="border-b border-[#161719] px-4 py-3">
               <p className="text-sm font-extrabold text-[#f2f2ef]">{user.name}</p>
               <p className="mt-0.5 truncate text-xs text-slate-400">{user.email}</p>
             </div>
@@ -116,7 +116,7 @@ export function UserNav() {
                 <ShieldCheck /> Admin Panel
               </Link>
             )}
-            <a href="/auth/logout" className="flex w-full items-center gap-3 border-t border-[#0f1626] px-4 py-3 text-start text-sm text-[#f87171] hover:bg-red-500/10">
+            <a href="/auth/logout" className="flex w-full items-center gap-3 border-t border-[#161719] px-4 py-3 text-start text-sm text-[#f87171] hover:bg-red-500/10">
               <LogOut /> Sign Out
             </a>
           </div>

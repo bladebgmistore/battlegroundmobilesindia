@@ -334,7 +334,7 @@ export default function AdminProofsPanel() {
           </div>
         )}
 
-        <div className="divide-y divide-[#1c2536]">
+        <div className="divide-y divide-[#2a2a2d]">
           {loading && proofs.length === 0 ? (
             <div className="p-8 text-center text-xs font-bold text-slate-400">Loading proofs…</div>
           ) : proofs.length === 0 ? (

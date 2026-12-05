@@ -125,7 +125,7 @@ export function CartDrawer() {
                       key={item.id}
                       className="fade-in flex gap-3 rounded-[2px] border border-white/[.1] bg-[#0d0e13] p-3 shadow-sm"
                     >
-                      <div className="h-16 w-16 shrink-0 overflow-hidden rounded-[2px] border border-[#0f1626] bg-[#12131a]">
+                      <div className="h-16 w-16 shrink-0 overflow-hidden rounded-[2px] border border-[#161719] bg-[#12131a]">
                         {item.image ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={item.image} alt="" className="h-full w-full object-cover" />

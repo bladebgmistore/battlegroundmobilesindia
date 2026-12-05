@@ -13,7 +13,44 @@ import { useStoreSettings } from "@/lib/use-store-settings";
 import { addToCart } from "@/lib/fpixel";
 import { navigateToCheckout } from "@/lib/checkout-auth";
 
-import { ArrowLeft, ArrowRight, RefreshCw, ShieldCheck, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, Layers, RefreshCw, ShieldCheck, Wallet, Zap } from "lucide-react";
+import FeaturesBlock, { type Feature } from "@/components/landing/features";
+import { PipelineVisual, StatusGridVisual, RadarVisual, HandoverVisual } from "@/components/landing/feature-visuals";
+
+/**
+ * UC purchase pillars — same Watermelon bento used on the landing page, but
+ * scoped to what a UC buyer actually needs to know before paying.
+ */
+const UC_FEATURES: Feature[] = [
+  {
+    title: "UID delivered, not guessed",
+    body: "The player UID you enter at checkout is the one the team loads against. It is re-read on the order before any credit is issued.",
+    icon: ShieldCheck,
+    span: "lg:col-span-3",
+    visual: PipelineVisual,
+  },
+  {
+    title: "Bonus tiers honoured",
+    body: "Where a bundle carries a first-recharge or bonus label, that label is printed on the order and honoured exactly as listed.",
+    icon: Wallet,
+    span: "lg:col-span-2",
+    visual: RadarVisual,
+  },
+  {
+    title: "GB region only",
+    body: "UC packs are for India-region BGMI accounts. Cross-region UIDs are refused before payment instead of after.",
+    icon: Layers,
+    span: "lg:col-span-2",
+    visual: HandoverVisual,
+  },
+  {
+    title: "Proof attached to every order",
+    body: "Credit screenshot and payment proof stay on the order record, so a dispute can be settled from your dashboard.",
+    icon: Clock,
+    span: "lg:col-span-3",
+    visual: StatusGridVisual,
+  },
+];
 
 export default function UcPage() {
   const router = useRouter();
@@ -171,6 +208,17 @@ export default function UcPage() {
               ))}
             </div>
           )}
+
+          {/* ── Trust bento (Watermelon features block) ─────────── */}
+          <FeaturesBlock
+            eyebrow="Before you pay"
+            heading={
+              <>
+                UC that lands on <span className="text-primary">your</span> UID
+              </>
+            }
+            items={UC_FEATURES}
+          />
 
           {/* ── Process steps ──────────────────────────────────── */}
           <div className="mt-12 border border-white/[.1] bg-[#0d0e13]">

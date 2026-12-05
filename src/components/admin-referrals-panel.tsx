@@ -286,7 +286,7 @@ export default function AdminReferralsPanel() {
                     <th className="px-4 py-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#0f1626]">
+                <tbody className="divide-y divide-[#161719]">
                   {redemptions.map((row) => (
                     <tr key={row.id} className="align-top hover:bg-[#12131a]">
                       <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-400">{formatDateTime(row.createdAt)}</td>
@@ -370,7 +370,7 @@ export default function AdminReferralsPanel() {
                     <th className="px-4 py-3 text-right">Points credited</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#0f1626]">
+                <tbody className="divide-y divide-[#161719]">
                   {overview.referrals.map((row) => (
                     <tr key={row.referredId} className="hover:bg-[#12131a]">
                       <td className="px-4 py-3">
@@ -420,7 +420,7 @@ export default function AdminReferralsPanel() {
                     <th className="px-4 py-3">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#0f1626]">
+                <tbody className="divide-y divide-[#161719]">
                   {overview.commissions.map((row) => (
                     <tr key={row.id} className="hover:bg-[#12131a]">
                       <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-400">{formatDateTime(row.createdAt)}</td>
@@ -515,7 +515,7 @@ export default function AdminReferralsPanel() {
                       <th className="px-4 py-3 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#0f1626]">
+                  <tbody className="divide-y divide-[#161719]">
                     {items.map((item) => (
                       <tr key={item.id} className={`hover:bg-[#12131a] ${editingId === item.id ? "bg-[#22d3ee]/10" : ""}`}>
                         <td className="px-4 py-3">

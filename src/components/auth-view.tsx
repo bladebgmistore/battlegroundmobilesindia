@@ -129,7 +129,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
                 href={googleHref}
                 onClick={() => setBusy(true)}
                 aria-busy={busy}
-                className="mt-6 flex w-full items-center justify-center gap-3 border border-white/[.14] bg-[#12131a] px-5 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[.14em] text-[#f2f2ef] transition-all hover:-translate-y-0.5 hover:border-[#a3ff12]/50 hover:bg-[#171923] hover:shadow-[4px_4px_0_0_rgba(200,255,61,.15)]"
+                className="mt-6 flex w-full items-center justify-center gap-3 border border-white/[.14] bg-[#12131a] px-5 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[.14em] text-[#f2f2ef] transition-all hover:-translate-y-0.5 hover:border-[#a3ff12]/50 hover:bg-[#1c1c1e] hover:shadow-[4px_4px_0_0_rgba(200,255,61,.15)]"
               >
                 <FcGoogle className="text-lg" />
                 {busy ? "Redirecting to Google…" : "Continue with Google"}

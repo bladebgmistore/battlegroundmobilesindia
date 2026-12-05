@@ -236,7 +236,7 @@ export default function AdminAccountOrdersPanel({
         </div>
 
         {filtered.length ? (
-          <div className="divide-y divide-[#1c2536]">
+          <div className="divide-y divide-[#2a2a2d]">
             {filtered.map((order) => {
               const request = order.otpRequestStatus ?? "none";
               const showPassword = Boolean(revealed[order.id]);

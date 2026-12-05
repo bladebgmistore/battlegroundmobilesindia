@@ -151,7 +151,7 @@ export default function ReferEarnPage() {
 
         {/* ── Referred friends ─────────────────────────────────────── */}
         <section className="mt-8 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13]">
-          <div className="flex items-center justify-between border-b border-[#0f1626] p-5">
+          <div className="flex items-center justify-between border-b border-[#161719] p-5">
             <h2 className="flex items-center gap-2 font-black text-[#f2f2ef]">
               <Users className="text-[#a3ff12]" /> Your referrals
             </h2>
@@ -172,7 +172,7 @@ export default function ReferEarnPage() {
                     <th className="px-5 py-3 text-right">Points earned</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#0f1626]">
+                <tbody className="divide-y divide-[#161719]">
                   {data.referrals.map((friend) => (
                     <tr key={friend.id} className="hover:bg-[#12131a]">
                       <td className="px-5 py-3">
@@ -192,7 +192,7 @@ export default function ReferEarnPage() {
 
         {/* ── Points history ───────────────────────────────────────── */}
         <section className="mt-8 overflow-hidden rounded-[2px] border border-white/[.1] bg-[#0d0e13]">
-          <div className="flex items-center justify-between border-b border-[#0f1626] p-5">
+          <div className="flex items-center justify-between border-b border-[#161719] p-5">
             <h2 className="flex items-center gap-2 font-black text-[#f2f2ef]">
               <Award className="text-[#a3ff12]" /> Points history
             </h2>
@@ -216,7 +216,7 @@ export default function ReferEarnPage() {
                     <th className="px-5 py-3 text-right">Points</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#0f1626]">
+                <tbody className="divide-y divide-[#161719]">
                   {data.history.map((item) => (
                     <tr key={`${item.kind}-${item.id}`} className="hover:bg-[#12131a]">
                       <td className="whitespace-nowrap px-5 py-3 text-xs text-slate-400">{formatDateTime(item.createdAt)}</td>

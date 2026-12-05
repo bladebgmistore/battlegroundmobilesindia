@@ -19,6 +19,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 import { SpotlightCard } from "@/components/ui/card";
 import StatsSection from "@/components/landing/stats";
 import InteractiveBento from "@/components/landing/interactive-bento";
+import FeaturesBlock from "@/components/landing/features";
 
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Lock, RefreshCw, ShieldCheck, Users, Zap } from "lucide-react";
 
@@ -497,6 +498,9 @@ export default function HomePage() {
             Watermelon UI landing/stats.tsx block (MIT) with real store
             metrics and its counting-number + crosshair frame intact. */}
         <StatsSection customers="12K+" orders="8.6K+" rating="4.9" listings={totalListings} />
+
+        {/* ══ FEATURES (Watermelon features.tsx bento) ═════════════ */}
+        <FeaturesBlock />
 
         {/* ══ CATALOG INDEX ════════════════════════════════════════ */}
         {categories.length > 0 && (

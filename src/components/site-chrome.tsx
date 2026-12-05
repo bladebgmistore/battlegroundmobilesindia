@@ -267,46 +267,56 @@ export function SiteFooter() {
   );
   const footerPages = useMemo(() => buildPageNav(pages), [pages]);
 
+  /**
+   * Footer — adapted from Watermelon UI (src/components/landing/footer.tsx,
+   * MIT, © WatermelonCorp): edge crosshairs, `//` mono column labels,
+   * the segmented loading bar strip, and the dot-grid band.
+   */
   return (
-    <footer className="relative mt-24 border-t border-white/[.09] bg-[#0a0a0f]">
-      {/* top rule with corner ticks */}
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
-        <div className="grid gap-10 py-14 lg:grid-cols-[1.5fr_.8fr_.8fr_.8fr]">
-          {/* brand block */}
-          <div>
-            <div className="flex items-center gap-3">
-              <span className="grid h-9 w-9 place-items-center overflow-hidden border border-white/15 bg-[#0d0e13]">
-                <img src={settings.logo_url || images.logo} alt="" className="h-full w-full object-cover" />
-              </span>
-              <span className="font-display text-[12px] font-black uppercase leading-none tracking-[.1em] text-[#f2f2ef]">
-                Battlegrounds
-                <br />
-                <span className="text-[#a3ff12]">Mobile India</span>
-              </span>
+    <footer className="relative mt-24 overflow-hidden border-t border-white/5 bg-[#101010] font-mono">
+      {/* edge crosshairs */}
+      <div className="pointer-events-none absolute left-0 top-0 h-8 w-8">
+        <div className="absolute left-4 top-0 h-full w-px bg-white/10" />
+        <div className="absolute left-0 top-4 h-px w-full bg-white/10" />
+      </div>
+      <div className="pointer-events-none absolute right-0 top-0 h-8 w-8">
+        <div className="absolute right-4 top-0 h-full w-px bg-white/10" />
+        <div className="absolute right-0 top-4 h-px w-full bg-white/10" />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pb-12 pt-20 md:px-8 lg:px-12 xl:px-16">
+        <div className="relative grid grid-cols-1 gap-12 border-b border-white/5 pb-16 lg:grid-cols-12 lg:gap-8">
+          {/* brand + CTA */}
+          <div className="flex flex-col items-start pr-0 lg:col-span-5 lg:pr-8">
+            <div className="mb-6 flex items-center gap-2 font-mono text-xs tracking-widest text-[#a3ff12]">
+              <span className="opacity-70">{"//"}</span> BGMI STORE
             </div>
-            <p className="mt-5 max-w-sm text-[13px] leading-6 text-[#8f918a]">
-              A premium digital marketplace for the BGMI community. Detailed listings, guided
-              handovers, and {whatsappEnabled ? "direct WhatsApp support" : "order-based support"}.
+            <h3 className="mb-6 text-balance font-sans text-3xl font-extrabold tracking-[-.035em] text-[#f2f2ef] md:text-[44px] md:leading-[1.05]">
+              Play the game,
+              <br className="hidden lg:block" /> skip the grind
+            </h3>
+            <p className="mb-8 max-w-md text-pretty text-sm leading-relaxed text-white/50">
+              Premium BGMI accounts and UC with clear inventories, guided handovers and a
+              support desk that answers. {whatsappEnabled ? "WhatsApp support is live." : "Order-based support is live."}
             </p>
-            <div className="mt-5 flex items-start gap-2.5 border-l border-white/15 pl-3">
-              <ShieldCheck className="mt-0.5 shrink-0 text-[13px] text-[#8f918a]" />
-              <p className="font-mono text-[9px] uppercase leading-4 tracking-[.1em] text-[#5f625d]">
-                Independent marketplace.
-                <br />
-                Not affiliated with Krafton or BGMI.
-              </p>
-            </div>
+            <Link
+              href="/how-to-buy"
+              className="inline-flex w-fit items-center justify-center bg-[#a3ff12] px-8 py-4 text-xs font-bold uppercase tracking-widest text-[#0b1400] transition-colors hover:bg-[#b4ff3d] active:scale-[0.96]"
+            >
+              How to buy <ArrowUpRight className="ml-2 h-4 w-4" />
+            </Link>
+
             {(settings.instagram_url || settings.youtube_url) && (
-              <div className="mt-6 flex gap-2">
+              <div className="mt-8 flex gap-2">
                 {settings.instagram_url && (
                   <a
                     href={settings.instagram_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="InstagramIcon"
-                    className="grid h-8 w-8 place-items-center border border-white/12 text-[#8f918a] transition-colors hover:border-[#a3ff12]/50 hover:text-[#a3ff12]"
+                    aria-label="Instagram"
+                    className="grid h-10 w-10 place-items-center border border-white/10 text-white/50 transition-colors hover:bg-white/5 hover:text-white"
                   >
-                    <InstagramIcon className="text-[13px]" />
+                    <InstagramIcon className="text-sm" />
                   </a>
                 )}
                 {settings.youtube_url && (
@@ -315,105 +325,112 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="YouTube"
-                    className="grid h-8 w-8 place-items-center border border-white/12 text-[#8f918a] transition-colors hover:border-[#a3ff12]/50 hover:text-[#a3ff12]"
+                    className="grid h-10 w-10 place-items-center border border-white/10 text-white/50 transition-colors hover:bg-white/5 hover:text-white"
                   >
-                    <YoutubeIcon className="text-[13px]" />
+                    <YoutubeIcon className="text-sm" />
                   </a>
                 )}
               </div>
             )}
           </div>
 
-          {/* catalog */}
-          <div>
-            <p className="font-mono text-[9px] font-bold uppercase tracking-[.22em] text-[#a3ff12]">
-              Catalog
-            </p>
-            <div className="mt-5 grid gap-2.5">
+          {/* link columns */}
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:col-span-7 lg:pl-8">
+            <div className="flex flex-col gap-4">
+              <div className="mb-1 flex gap-2 font-mono text-xs tracking-widest text-[#a3ff12]">
+                <span className="opacity-70">{"//"}</span> CATALOG
+              </div>
               {footerCategories.map((item) => (
-                <Link
-                  key={item.slug}
-                  href={item.href}
-                  className="group flex items-center gap-1.5 text-[13px] text-[#8f918a] transition-colors hover:text-[#f2f2ef]"
-                >
-                  <span className="h-px w-0 bg-[#a3ff12] transition-all group-hover:w-3" />
+                <Link key={item.slug} href={item.href} className="text-sm text-white/50 transition-colors hover:text-white">
                   {item.label}
                 </Link>
               ))}
-              <Link href="/how-to-buy" className="group flex items-center gap-1.5 text-[13px] text-[#8f918a] transition-colors hover:text-[#f2f2ef]">
-                <span className="h-px w-0 bg-[#a3ff12] transition-all group-hover:w-3" />
-                How to Buy
+              <Link href="/proofs" className="text-sm text-white/50 transition-colors hover:text-white">
+                Verified proofs
               </Link>
             </div>
-          </div>
 
-          {/* pages */}
-          <div>
-            <p className="font-mono text-[9px] font-bold uppercase tracking-[.22em] text-[#a3ff12]">
-              Company
-            </p>
-            <div className="mt-5 grid gap-2.5">
+            <div className="flex flex-col gap-4">
+              <div className="mb-1 flex gap-2 font-mono text-xs tracking-widest text-[#a3ff12]">
+                <span className="opacity-70">{"//"}</span> COMPANY
+              </div>
               {footerPages.map((item) => (
-                <Link
-                  key={item.slug}
-                  href={item.href}
-                  className="group flex items-center gap-1.5 text-[13px] text-[#8f918a] transition-colors hover:text-[#f2f2ef]"
-                >
-                  <span className="h-px w-0 bg-[#a3ff12] transition-all group-hover:w-3" />
+                <Link key={item.slug} href={item.href} className="text-sm text-white/50 transition-colors hover:text-white">
                   {item.label}
                 </Link>
               ))}
-              <Link href="/proofs" className="group flex items-center gap-1.5 text-[13px] text-[#8f918a] transition-colors hover:text-[#f2f2ef]">
-                <span className="h-px w-0 bg-[#a3ff12] transition-all group-hover:w-3" />
-                Verified Proofs
+              <Link href="/refer-earn" className="text-sm text-white/50 transition-colors hover:text-white">
+                Refer &amp; earn
               </Link>
-              <Link href="/refer-earn" className="group flex items-center gap-1.5 text-[13px] text-[#8f918a] transition-colors hover:text-[#f2f2ef]">
-                <span className="h-px w-0 bg-[#a3ff12] transition-all group-hover:w-3" />
-                Refer &amp; Earn
+              <Link href="/how-to-buy" className="text-sm text-white/50 transition-colors hover:text-white">
+                How to buy
+              </Link>
+            </div>
+
+            <div className="col-span-2 flex flex-col gap-4 md:col-span-1">
+              <div className="mb-1 flex gap-2 font-mono text-xs tracking-widest text-[#a3ff12]">
+                <span className="opacity-70">{"//"}</span> LEGAL
+              </div>
+              <Link href="/terms" className="text-sm text-white/50 transition-colors hover:text-white">
+                Terms
+              </Link>
+              <Link href="/refund-policy" className="text-sm text-white/50 transition-colors hover:text-white">
+                Refunds
+              </Link>
+              <Link href="/contact" className="text-sm text-white/50 transition-colors hover:text-white">
+                Contact
+              </Link>
+              <Link href="/admin" className="inline-flex items-center gap-1 text-sm text-white/50 transition-colors hover:text-white">
+                Admin <ArrowUpRight className="h-3 w-3" />
               </Link>
             </div>
           </div>
 
-          {/* legal */}
-          <div>
-            <p className="font-mono text-[9px] font-bold uppercase tracking-[.22em] text-[#a3ff12]">
-              Legal &amp; Help
-            </p>
-            <div className="mt-5 grid gap-2.5">
-              {[
-                ["Terms & Conditions", "/terms"],
-                ["Refund Policy", "/refund-policy"],
-                ["Contact Support", "/contact"],
-                ["Admin Access", "/admin"],
-              ].map(([label, href]) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className="group flex items-center gap-1.5 text-[13px] text-[#8f918a] transition-colors hover:text-[#f2f2ef]"
-                >
-                  <span className="h-px w-0 bg-[#a3ff12] transition-all group-hover:w-3" />
-                  {label}
-                  {label === "Admin Access" && (
-                    <ArrowUpRight className="text-[10px] opacity-0 transition-opacity group-hover:opacity-100" />
-                  )}
-                </Link>
+          <div className="absolute bottom-0 left-[41.666%] top-0 hidden w-px bg-white/5 lg:block" />
+        </div>
+
+        {/* dot-grid strip with segmented loading bar */}
+        <div className="relative flex flex-col items-center justify-between gap-6 overflow-hidden border-b border-white/5 py-6 md:flex-row">
+          <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:16px_16px]" />
+          <div className="relative z-10 flex w-full flex-col items-center justify-between gap-6 px-2 md:flex-row">
+            <div className="flex items-center gap-3">
+              <div className="h-2 w-2 animate-pulse rounded-full bg-[#a3ff12] shadow-[0_0_8px_rgba(163,255,18,0.6)]" />
+              <span className="font-mono text-xs uppercase tracking-widest text-[#a3ff12]">Systems operational</span>
+            </div>
+
+            <div className="hidden items-center gap-[2px] opacity-80 lg:flex">
+              {Array.from({ length: 30 }).map((_, i) => (
+                <div key={i} className={`h-4 w-1.5 ${i < 12 ? "bg-[#a3ff12]" : "bg-white/10"}`} />
               ))}
             </div>
+
+            <div className="font-mono text-xs tracking-widest text-[#a3ff12]">[ BGMI STORE ]</div>
           </div>
         </div>
 
-        {/* bottom bar — data strip */}
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/[.09] py-5 sm:flex-row">
-          <p className="font-mono text-[9px] uppercase tracking-[.16em] text-[#5f625d]">
-            © {new Date().getFullYear()} Battlegrounds Mobile India Store
-          </p>
-          <div className="flex items-center gap-4 font-mono text-[9px] uppercase tracking-[.16em] text-[#5f625d]">
-            <span className="flex items-center gap-1.5">
-              <span className="h-1 w-1 animate-pulse bg-[#3ddc97]" />
-              Systems Operational
-            </span>
+        {/* bottom row */}
+        <div className="flex flex-col items-start justify-between gap-6 pt-10 xl:flex-row xl:items-center">
+          <div className="flex w-full flex-col gap-6 md:flex-row md:items-center md:gap-10 xl:w-auto">
+            <div className="flex items-center gap-3">
+              <span className="grid h-8 w-8 place-items-center overflow-hidden border border-white/10">
+                <img src={settings.logo_url || images.logo} alt="" className="h-full w-full object-cover" />
+              </span>
+              <span className="font-sans text-lg font-bold tracking-tight text-white/90">Battlegrounds Mobile India</span>
+            </div>
+            <div className="flex items-start gap-2.5 border-l border-white/10 pl-3">
+              <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/30" />
+              <p className="font-mono text-[10px] uppercase leading-4 tracking-[.1em] text-white/30">
+                Independent marketplace.
+                <br />
+                Not affiliated with Krafton or BGMI.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[.14em] text-white/30">
+            <span>© {new Date().getFullYear()} BGMI Store</span>
             <span className="hidden sm:inline">·</span>
-            <span className="hidden sm:inline">Community Marketplace</span>
+            <span className="hidden sm:inline">Community marketplace</span>
           </div>
         </div>
       </div>
@@ -422,8 +439,8 @@ export function SiteFooter() {
 }
 
 /**
- * PageTitle — briefing header for every interior page.
- * Index number + hairline + oversized editorial headline.
+ * PageTitle — briefing header for interior pages.
+ * Watermelon `{"//"}` mono eyebrow + Inter extrabold headline.
  */
 export function PageTitle({
   eyebrow,
@@ -437,14 +454,14 @@ export function PageTitle({
   index?: string;
 }) {
   return (
-    <section className="relative mx-auto max-w-[1400px] px-4 pb-10 pt-14 sm:px-6 lg:px-10 lg:pt-20">
+    <section className="relative mx-auto max-w-[1440px] px-4 pb-10 pt-14 sm:px-6 lg:px-12 lg:pt-20 xl:px-16">
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="wm-eyebrow">
-          <span>{"//"}</span>
+        <div className="inline-flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-widest text-[#a3ff12]">
+          <span className="opacity-70">{"//"}</span>
           {index && <span className="text-white/25">{index}</span>}
           {eyebrow}
         </div>
@@ -454,7 +471,7 @@ export function PageTitle({
         initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.07, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-5 max-w-4xl font-sans text-[clamp(2.1rem,5vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-.04em] text-[#f2f2ef]"
+        className="mt-5 max-w-4xl text-balance font-sans text-[clamp(2.1rem,5vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-.04em] text-[#f2f2ef]"
       >
         {title}
       </motion.h1>
@@ -463,7 +480,7 @@ export function PageTitle({
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-5 max-w-2xl text-pretty text-[15px] leading-7 text-white/50"
+        className="mt-5 max-w-2xl text-pretty font-mono text-sm leading-7 text-white/50"
       >
         {copy}
       </motion.p>

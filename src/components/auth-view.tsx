@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { FcGoogle } from "react-icons/fc";
-import { GridBackdrop } from "@/components/site-chrome";
+import { GridBackdrop, SiteHeader } from "@/components/site-chrome";
 import { images } from "@/lib/store-data";
 import { safeAuthRedirect } from "@/lib/auth-redirect";
 
@@ -38,19 +38,20 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
   return (
     <>
       <GridBackdrop />
-      <main className="relative flex min-h-screen w-full items-center justify-center px-4 py-10">
+      <SiteHeader />
+      <main className="relative flex min-h-[calc(100vh-4rem)] w-full items-center justify-center px-4 py-16">
         <div className="w-full max-w-4xl">
-          {/* top bar */}
+          {/* status line — quiet chrome, one live dot, no badge */}
           <div className="mb-5 flex items-center justify-between">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-[10.5px] font-semibold text-[#5f625d] transition-colors hover:text-[#f2f2ef]"
+              className="inline-flex items-center gap-2 font-mono text-[11px] text-[#8f918a] transition-colors hover:text-[#f2f2ef]"
             >
-              <ArrowLeft /> Back to store
+              <ArrowLeft className="h-3.5 w-3.5" /> Back to store
             </Link>
-            <span className="flex items-center gap-1.5 border border-[#3ddc97]/30 bg-[#3ddc97]/[.07] px-2 py-1 font-mono text-[8.5px] font-bold text-[#3ddc97]">
-              <span className="h-1 w-1 animate-pulse rounded-full bg-[#3ddc97]" />
-              Secure sign-in
+            <span className="flex items-center gap-1.5 font-mono text-[11px] text-[#3ddc97]">
+              <span className="h-1 w-1 rounded-full bg-[#3ddc97]" />
+              secure sign-in
             </span>
           </div>
 

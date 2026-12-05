@@ -20,6 +20,7 @@ import { SpotlightCard } from "@/components/ui/card";
 import StatsSection from "@/components/landing/stats";
 import InteractiveBento from "@/components/landing/interactive-bento";
 import FeaturesBlock from "@/components/landing/features";
+import { VaultFigure } from "@/components/hairline/figures";
 
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Lock, RefreshCw, ShieldCheck, Users, Zap } from "lucide-react";
 
@@ -326,9 +327,10 @@ export default function HomePage() {
           </div>
 
           <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10">
+            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
             <motion.div
               style={{ y: heroCopyY, opacity: heroCopyOpacity }}
-              className="mx-auto flex max-w-4xl flex-col items-center text-center"
+              className="flex max-w-[36rem] flex-col items-start text-left lg:col-span-7"
               initial="hidden"
               animate="visible"
               variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.11, delayChildren: 0.12 } } }}
@@ -336,9 +338,9 @@ export default function HomePage() {
               {/* badge */}
               <motion.div
                 variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] } } }}
-                className="mb-9 inline-flex items-center gap-2 border border-white/10 bg-white/[.03] px-4 py-1.5 font-mono text-[11px] font-bold text-[#a3ff12] backdrop-blur-sm"
+                className="mb-8 inline-flex items-center gap-2 border border-[#a3ff12]/25 px-3 py-1.5 font-mono text-[11px] font-medium text-[#a3ff12]"
               >
-                <span className="h-1.5 w-1.5 animate-pulse bg-[#3ddc97]" />
+                <span className="h-1.5 w-1.5 bg-[#3ddc97]" />
                 Live inventory · {totalListings} listings
               </motion.div>
 
@@ -398,14 +400,13 @@ export default function HomePage() {
               {/* social-proof strip */}
               <motion.div
                 variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.8 } } }}
-                className="mt-14 flex flex-col items-center gap-4"
+                className="mt-12 flex flex-col items-start gap-3"
               >
                 <div className="flex items-center gap-3 font-mono text-[10.5px] text-white/35">
-                  <span className="h-px w-8 bg-white/12" />
+                  <span className="h-px w-6 bg-white/12" />
                   Trusted by the BGMI community
-                  <span className="h-px w-8 bg-white/12" />
                 </div>
-                <div className="flex flex-wrap items-center justify-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
                   {["12K+ players", "8.6K+ orders", "Guided handover"].map((stat) => (
                     <span
                       key={stat}
@@ -417,6 +418,40 @@ export default function HomePage() {
                 </div>
               </motion.div>
             </motion.div>
+
+            {/* ── instrument column: the account safe, wired to the pointer ── */}
+            <div className="relative hidden lg:col-span-5 lg:block">
+              <div className="wm-corners relative border border-white/[.08] bg-[#0c0c0c]">
+                <span className="wm-corner-bl" />
+                <span className="wm-corner-br" />
+                <div className="flex items-center justify-between border-b border-white/[.08] px-4 py-2.5">
+                  <span className="font-mono text-[10px] font-medium text-[#8f918a]">
+                    intake · live
+                  </span>
+                  <span className="font-mono text-[10px] font-medium text-[#a3ff12]">
+                    {totalListings.toString().padStart(3, "0")} held
+                  </span>
+                </div>
+                <VaultFigure
+                  className="h-[380px] w-full"
+                  label="An account safe whose door follows the pointer"
+                  intensity={0.6}
+                />
+                <div className="grid grid-cols-3 divide-x divide-white/[.08] border-t border-white/[.08]">
+                  {[
+                    ["inspected", "every listing"],
+                    ["handover", "guided"],
+                    ["record", "kept"],
+                  ].map(([k, v]) => (
+                    <div key={k} className="px-3 py-3">
+                      <p className="font-mono text-[9px] text-[#5f625d]">{k}</p>
+                      <p className="mt-0.5 font-mono text-[10.5px] font-medium text-[#c3c4bf]">{v}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            </div>
 
             {/* ── product collage (replaces the 3D stage) ─────────── */}
             {collage.length > 0 && (

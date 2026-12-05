@@ -241,7 +241,7 @@ export function StatusGridVisual() {
             <motion.div
               className="bg-primary h-1.5 w-1.5 rounded-full"
               animate={{ opacity: [1, 0.3, 1] }}
-              transition={{ duration: 2, repeat: Infinity }}
+              transition={{ duration: 2, repeat: 0 }}
             />
             <span className="font-mono text-[10px] text-white/40">Sys.Ready</span>
           </div>

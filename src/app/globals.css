@@ -408,41 +408,9 @@ select.form-input option { background: var(--panel-2); color: var(--text); }
 .animate-marquee { animation: marquee 34s linear infinite; }
 .animate-marquee:hover { animation-play-state: paused; }
 
-@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-.animate-float { animation: floatY 6s ease-in-out infinite; }
-
-@keyframes ringPulse {
-  0% { box-shadow: 0 0 0 0 rgba(94,234,212,.38); }
-  70% { box-shadow: 0 0 0 12px rgba(163,255,18,0); }
-  100% { box-shadow: 0 0 0 0 rgba(163,255,18,0); }
-}
-.animate-ring-pulse { animation: ringPulse 2.6s ease-out infinite; }
-
-/* Legacy glow classes kept but toned down to a signal, not a neon blob */
-.hero-glow { animation: glowPulse 7s ease-in-out infinite; }
-@keyframes glowPulse { 0%,100% { opacity: .35; } 50% { opacity: .7; } }
-
-.animated-bg-mesh {
-  background:
-    radial-gradient(circle at 16% 18%, rgba(94, 234, 212, .055), transparent 30%),
-    radial-gradient(circle at 82% 30%, rgba(53, 230, 208, .05), transparent 28%),
-    radial-gradient(circle at 46% 84%, rgba(255, 194, 51, .04), transparent 34%);
-  animation: bgMeshDrift 22s ease-in-out infinite alternate;
-}
-.animated-bg-scan {
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0 3px,
-    rgba(255, 255, 255, .014) 3px 4px
-  );
-}
-@keyframes bgMeshDrift {
-  0% { transform: translate3d(-1%, -1%, 0) scale(1); opacity: .8; }
-  100% { transform: translate3d(2%, 2%, 0) scale(1.05); opacity: 1; }
-}
-
-.text-glow-lime { text-shadow: 0 0 20px rgba(94, 234, 212, .35); }
-.text-glow-gold { text-shadow: 0 0 20px rgba(255, 194, 51, .4); }
+/* Decorative float, ring-pulse, glow and mesh-drift loops were removed:
+   they reported no state and broke Hallmark Floor 7 / unslop pass 9.
+   The marquee above stays — it carries content and pauses on hover. */
 .text-gradient-lime {
   background: linear-gradient(96deg, #f0fdfa 0%, #5eead4 55%, #7dd3fc 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;

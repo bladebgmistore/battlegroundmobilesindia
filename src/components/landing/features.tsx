@@ -4,7 +4,6 @@ import { motion, type Variants } from "motion/react";
 import { ShieldCheck, Wallet, Layers, Clock } from "lucide-react";
 import Container from "./container";
 import Heading from "./heading";
-import { RadarVisual, PipelineVisual, HandoverVisual, StatusGridVisual } from "./feature-visuals";
 import { VaultFigure, RelayFigure, LockersFigure, FormatFigure } from "@/components/hairline/figures";
 
 /**

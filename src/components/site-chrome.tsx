@@ -171,25 +171,32 @@ export function SiteHeader() {
           </Link>
 
           {/* ── Desktop nav ── */}
-          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main navigation">
-            {navLinks.slice(0, 8).map(([label, href]) => {
-              const active = pathname === href;
+          {/* The nav is a single glass capsule: links sit inside one tinted
+              track and the active item is a lit pill that springs between
+              them, instead of eight loose words drifting on the header. */}
+          <nav
+            className="hidden items-center gap-0.5 rounded-full bg-white/[.035] p-1 ring-1 ring-white/[.06] backdrop-blur-xl lg:flex"
+            aria-label="Main navigation"
+          >
+            {navLinks.slice(0, 7).map(([label, href]) => {
+              const active = pathname === href || (href !== "/" && pathname.startsWith(href));
               return (
                 <Link
                   key={href}
                   href={href}
-                  className={`relative rounded-lg px-3 py-2 text-[13px] font-medium tracking-[-0.01em] transition-colors ${
- active ? "text-[#8fdcff]" : "text-[#9aa6bc] hover:text-[#f2f5fa]"
+                  aria-current={active ? "page" : undefined}
+                  className={`relative rounded-full px-3.5 py-1.5 text-[13px] font-medium tracking-[-0.005em] transition-colors duration-200 ${
+ active ? "text-[#03141d]" : "text-[#9aa6bc] hover:text-[#f2f5fa]"
  }`}
                 >
-                  {label}
                   {active && (
                     <motion.span
-                      layoutId="nav-underline"
-                      className="absolute inset-x-2 -bottom-px h-px bg-[#8fdcff]"
+                      layoutId="nav-pill"
+                      className="absolute inset-0 -z-10 rounded-full bg-[linear-gradient(180deg,rgba(182,236,255,.95),rgba(143,220,255,.8))] shadow-[inset_0_1px_0_rgba(255,255,255,.6)]"
                       transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     />
                   )}
+                  {label}
                 </Link>
               );
             })}
@@ -205,7 +212,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="grid h-10 w-10 place-items-center border border-white/10 text-[#c6cfdd] transition-colors hover:bg-white/5 hover:text-[#f2f5fa] lg:hidden"
+              className="grid h-10 w-10 place-items-center rounded-full bg-white/[.04] text-[#c6cfdd] ring-1 ring-white/[.08] backdrop-blur-xl transition-colors hover:bg-white/[.08] hover:text-[#f2f5fa] lg:hidden"
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
             >
@@ -387,33 +394,14 @@ export function SiteFooter() {
           <div className="absolute bottom-0 left-[41.666%] top-0 hidden w-px bg-white/5 lg:block" />
         </div>
 
-        {/* dot-grid strip with segmented loading bar */}
-        <div className="relative flex flex-col items-center justify-between gap-6 overflow-hidden border-b border-white/5 py-6 md:flex-row">
-          <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:16px_16px]" />
-          <div className="relative z-10 flex w-full flex-col items-center justify-between gap-6 px-2 md:flex-row">
-            <div className="flex items-center gap-3">
-              <div className="h-2 w-2 animate-pulse rounded-full bg-[#8fdcff]" />
-              <span className="text-xs text-[#8fdcff]">Systems operational</span>
-            </div>
-
-            <div className="hidden items-center gap-[2px] opacity-80 lg:flex">
-              {Array.from({ length: 30 }).map((_, i) => (
-                <div key={i} className={`h-4 w-1.5 ${i < 12 ? "bg-[#8fdcff]" : "bg-white/10"}`} />
-              ))}
-            </div>
-
-            <div className="text-[13px] font-medium text-[#8fdcff]">Battleground Official India Store</div>
-          </div>
-        </div>
-
         {/* bottom row */}
         <div className="flex flex-col items-start justify-between gap-6 pt-10 xl:flex-row xl:items-center">
           <div className="flex w-full flex-col gap-6 md:flex-row md:items-center md:gap-10 xl:w-auto">
             <div className="flex items-center gap-3">
-              <span className="grid h-8 w-8 place-items-center overflow-hidden border border-white/10">
+              <span className="grid h-8 w-8 place-items-center overflow-hidden rounded-full ring-1 ring-white/[.08]">
                 <img src={settings.logo_url || images.logo} alt="" className="h-full w-full object-cover" />
               </span>
-              <span className="font-sans text-lg font-bold tracking-tight text-white/90">Battlegrounds Mobile India</span>
+              <span className="text-[15px] font-semibold tracking-[-0.01em] text-[#f2f5fa]">Battleground Official India Store</span>
             </div>
             <div className="flex items-start gap-2.5 border-l border-white/10 pl-3">
               <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/30" />

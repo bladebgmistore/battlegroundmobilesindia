@@ -23,9 +23,10 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { Features, type FeatureItem } from "@/components/sections/features";
 import { ProductGrid, type ProductRow } from "@/components/sections/product-grid";
 import { Stats } from "@/components/sections/stats";
+import { Reviews } from "@/components/sections/reviews";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { categoryHref, isVisible } from "@/lib/catalog";
-import { formatINR } from "@/lib/store-data";
+import { formatINR, reviews } from "@/lib/store-data";
 import { useStoreCatalog } from "@/lib/use-store-catalog";
 
 const PILLARS: FeatureItem[] = [
@@ -128,6 +129,8 @@ export default function HomePage({ initialShelf = [] }: { initialShelf?: ShelfIt
             items={rows}
             emptyLabel={loading ? "Loading the shelf…" : "Nothing published yet — check back shortly."}
           />
+
+          <Reviews reviews={reviews} />
 
           <Features
             heading="What buying here actually involves"

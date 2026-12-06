@@ -13,7 +13,6 @@ import HeroSection, { type HeroSectionProps } from "@/components/ui/hero-section
 import { Layers, Package, Sparkles } from "lucide-react";
 
 export const heroDemoData: HeroSectionProps = {
-  index: "01",
   eyebrow: "Verified handover",
   title: (
     <>

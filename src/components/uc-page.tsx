@@ -66,7 +66,6 @@ export default function UcPage() {
       <SiteHeader />
       <main>
         <PageTitle
-          index="02"
           eyebrow="BGMI UC PURCHASE"
           title={category?.name ?? "BGMI UC Purchase"}
           copy={category?.description || "Live UC packages are loaded directly from the admin database."}
@@ -89,7 +88,7 @@ export default function UcPage() {
  i === 2 ? "lg:border-l lg:border-white/[.09]" : ""
  }`}
               >
-                <Icon className="mt-0.5 shrink-0 text-[12px] text-[#ffb84d]" />
+                <Icon className="mt-0.5 shrink-0 text-[12px] text-[#8fdcff]" />
                 <div className="min-w-0">
                   <p className="font-mono text-[11px] text-[#7e8aa0]">{label}</p>
                   <p className="mt-0.5 truncate font-mono text-[12px] font-medium text-[#c6cfdd]">
@@ -104,7 +103,7 @@ export default function UcPage() {
           {!catalogLoaded ? (
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="bg-[#141c2c] p-5">
+                <div key={i} className="bg-[#0f1826] p-5">
                   <div className="h-8 w-2/3 animate-pulse bg-white/[.05]" />
                   <div className="mt-4 h-2 w-1/3 animate-pulse bg-white/[.04]" />
                   <div className="mt-6 h-10 w-full animate-pulse bg-white/[.05]" />
@@ -151,10 +150,10 @@ export default function UcPage() {
                   className="premium-card gaming-card group relative flex flex-col overflow-hidden p-5"
                 >
                   {/* gold hairline accent for UC */}
-                  <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#7ee3d8] via-[#7ee3d8]/40 to-transparent" />
+                  <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#7fb6ff] via-[#7fb6ff]/40 to-transparent" />
 
                   <div className="flex items-start justify-between gap-3">
-                    <span className="font-mono text-[11px] font-medium text-[#7ee3d8]">
+                    <span className="font-mono text-[11px] font-medium text-[#7fb6ff]">
                       {pack.bonusLabel ?? "UC Bundle"}
                     </span>
                     <span className="font-mono text-[11px] text-[#7e8aa0]">
@@ -165,7 +164,7 @@ export default function UcPage() {
                   <div className="mt-5">
                     <p className="font-display text-[clamp(1.75rem,3.4vw,2.4rem)] font-semibold leading-none tracking-[-.04em] text-[#f2f5fa]">
                       {pack.ucAmount.toLocaleString("en-IN")}
-                      <span className="ml-1.5 font-mono text-[12px] font-medium text-[#7ee3d8]">UC</span>
+                      <span className="ml-1.5 font-mono text-[12px] font-medium text-[#7fb6ff]">UC</span>
                     </p>
                     <p className="mt-1.5 font-mono text-[11px] text-[#7e8aa0]">
                       Unknown Cash
@@ -213,7 +212,7 @@ export default function UcPage() {
                 ["03", "Complete Payment", "Pay, upload proof, and track approval in your dashboard."],
               ].map(([no, title, copy]) => (
                 <div key={no} className="p-4">
-                  <p className="font-display text-[24px] font-semibold leading-none tracking-[-.04em] text-[#ffb84d]/25">{no}</p>
+                  <p className="font-display text-[24px] font-semibold leading-none tracking-[-.04em] text-[#8fdcff]/25">{no}</p>
                   <p className="mt-2 font-mono text-[11px] font-medium text-[#f2f5fa]">{title}</p>
                   <p className="mt-1.5 text-[12px] leading-5 text-[#9aa6bc]">{copy}</p>
                 </div>
@@ -242,7 +241,7 @@ export default function UcPage() {
         </section>
 
         {/* ── Trust bento (Watermelon features block) ─────────── */}
-        <Features index="03" eyebrow="Before you pay" heading="UC buying, without the guesswork" items={UC_FEATURES} />
+        <Features eyebrow="Before you pay" heading="UC buying, without the guesswork" items={UC_FEATURES} />
       </main>
       <SiteFooter />
     </>

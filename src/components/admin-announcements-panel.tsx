@@ -21,7 +21,7 @@ type TargetUser = { id: string; email: string; name: string };
 const BADGES = ["General", "Offer", "Urgent Maintenance", "Update"] as const;
 
 const BADGE_STYLE: Record<string, string> = {
-  General: "border-white/[.1] bg-[#1c2438] text-[#9aa6bc]",
+  General: "border-white/[.1] bg-[#16202f] text-[#9aa6bc]",
   Offer: "border-pink-200 bg-pink-50 text-pink-600",
   "Urgent Maintenance": "border-red-500/30 bg-red-500/10 text-[#ff7b7b]",
   Update: "border-indigo-200 bg-indigo-50 text-indigo-600",
@@ -132,7 +132,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
     <div className="grid gap-5 xl:grid-cols-[.8fr_1.2fr]">
       {/* Composer */}
       <section className="h-fit rounded-2xl bg-white/[.04] backdrop-blur-xl p-5">
-        <div className="flex items-center gap-2 text-[#ffb84d]">
+        <div className="flex items-center gap-2 text-[#8fdcff]">
           <Radio />
           <p className="text-[11px] font-semibold">BROADCAST</p>
         </div>
@@ -155,7 +155,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
                   key={b}
                   type="button"
                   onClick={() => setBadge(b)}
-                  className={`rounded-2xl border px-3 py-2.5 text-[11px] font-semibold transition ${badge === b ? "border-[#ffb84d]/40 bg-[#ffb84d] text-[#1a1000]" : "border-white/[.1] bg-[#141c2c] text-[#9aa6bc] hover:text-[#f2f5fa]"}`}
+                  className={`rounded-2xl border px-3 py-2.5 text-[11px] font-semibold transition ${badge === b ? "border-[#8fdcff]/40 bg-[#8fdcff] text-[#03141d]" : "border-white/[.1] bg-[#0f1826] text-[#9aa6bc] hover:text-[#f2f5fa]"}`}
                 >
                   {b.toUpperCase()}
                 </button>
@@ -167,14 +167,14 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
               <button
                 type="button"
                 onClick={() => setTarget("all")}
-                className={`inline-flex items-center justify-center gap-1.5 rounded-2xl border px-3 py-2.5 text-[11px] font-semibold transition ${target === "all" ? "border-[#ffb84d]/40 bg-[#ffb84d] text-[#1a1000]" : "border-white/[.1] bg-[#141c2c] text-[#9aa6bc] hover:text-[#f2f5fa]"}`}
+                className={`inline-flex items-center justify-center gap-1.5 rounded-2xl border px-3 py-2.5 text-[11px] font-semibold transition ${target === "all" ? "border-[#8fdcff]/40 bg-[#8fdcff] text-[#03141d]" : "border-white/[.1] bg-[#0f1826] text-[#9aa6bc] hover:text-[#f2f5fa]"}`}
               >
                 <Users /> ALL USERS
               </button>
               <button
                 type="button"
                 onClick={() => setTarget("user")}
-                className={`rounded-2xl border px-3 py-2.5 text-[11px] font-semibold transition ${target === "user" ? "border-[#ffb84d]/40 bg-[#ffb84d] text-[#1a1000]" : "border-white/[.1] bg-[#141c2c] text-[#9aa6bc] hover:text-[#f2f5fa]"}`}
+                className={`rounded-2xl border px-3 py-2.5 text-[11px] font-semibold transition ${target === "user" ? "border-[#8fdcff]/40 bg-[#8fdcff] text-[#03141d]" : "border-white/[.1] bg-[#0f1826] text-[#9aa6bc] hover:text-[#f2f5fa]"}`}
               >
                 SPECIFIC USER
               </button>
@@ -202,18 +202,18 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
             <h2 className="font-semibold text-[#f2f5fa]">Announcement Log</h2>
             <p className="mt-1 text-xs text-[#9aa6bc]">Everything published so far</p>
           </div>
-          <span className="rounded-xl bg-[#1c2438] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">{announcements.length} TOTAL</span>
+          <span className="rounded-xl bg-[#16202f] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">{announcements.length} TOTAL</span>
         </div>
-        <div className="max-h-[70vh] divide-y divide-[#2a3450] overflow-y-auto">
+        <div className="max-h-[70vh] divide-y divide-[#22303f] overflow-y-auto">
           {announcements.length ? announcements.map((a) => (
             <article key={a.id} className="p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="grid h-8 w-8 place-items-center rounded-2xl bg-[#ffb84d]/[.08] text-[#ffb84d]"><Bell /></span>
+                    <span className="grid h-8 w-8 place-items-center rounded-2xl bg-[#8fdcff]/[.08] text-[#8fdcff]"><Bell /></span>
                     <p className="text-sm font-semibold text-[#f2f5fa]">{a.title}</p>
                     <span className={`rounded-2xl border px-2 py-0.5 text-[11px] font-semibold ${BADGE_STYLE[a.badge] ?? BADGE_STYLE.General}`}>{a.badge}</span>
-                    <span className={`inline-flex items-center gap-1 rounded-2xl border px-2 py-0.5 text-[11px] font-semibold ${a.target === "all" ? "border-[#ffb84d] bg-[#ffb84d]/[.08] text-[#ffb84d]" : "border-white/[.1] bg-[#1c2438] text-[#9aa6bc]"}`}>
+                    <span className={`inline-flex items-center gap-1 rounded-2xl border px-2 py-0.5 text-[11px] font-semibold ${a.target === "all" ? "border-[#8fdcff] bg-[#8fdcff]/[.08] text-[#8fdcff]" : "border-white/[.1] bg-[#16202f] text-[#9aa6bc]"}`}>
                       <Users /> {a.target === "all" ? "ALL USERS" : a.targetEmail ?? "SPECIFIC USER"}
                     </span>
                   </div>

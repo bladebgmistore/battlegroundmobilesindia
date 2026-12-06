@@ -150,7 +150,7 @@ export default function VisitorLogsPanel() {
       <div className="grid gap-4 sm:grid-cols-3">
         {cards.map(({ label, value, icon: Icon }) => (
           <div key={label} className="rounded-2xl bg-white/[.04] backdrop-blur-xl p-5">
-            <div className="flex items-center gap-2 text-[#ffb84d]">
+            <div className="flex items-center gap-2 text-[#8fdcff]">
               <Icon />
               <p className="text-[11px] font-semibold">{label.toUpperCase()}</p>
             </div>
@@ -161,11 +161,11 @@ export default function VisitorLogsPanel() {
 
       {stats?.topPages?.length ? (
         <div className="rounded-2xl bg-white/[.04] backdrop-blur-xl p-5">
-          <p className="text-[11px] font-semibold text-[#ffb84d]">MOST VISITED PAGES</p>
+          <p className="text-[11px] font-semibold text-[#8fdcff]">MOST VISITED PAGES</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {stats.topPages.map((item) => (
-              <span key={item.pageUrl} className="rounded-2xl bg-[#1c2438] px-3 py-1.5 text-xs font-bold text-[#c6cfdd]">
-                {item.pageUrl} <span className="text-[#ffb84d]">· {item.views}</span>
+              <span key={item.pageUrl} className="rounded-2xl bg-[#16202f] px-3 py-1.5 text-xs font-bold text-[#c6cfdd]">
+                {item.pageUrl} <span className="text-[#8fdcff]">· {item.views}</span>
               </span>
             ))}
           </div>
@@ -224,7 +224,7 @@ export default function VisitorLogsPanel() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-left text-sm">
-              <thead className="bg-[#1c2438] text-[11px] font-semibold text-[#9aa6bc]">
+              <thead className="bg-[#16202f] text-[11px] font-semibold text-[#9aa6bc]">
                 <tr>
                   <th className="px-4 py-3">#</th>
                   <th className="px-4 py-3">User</th>
@@ -235,16 +235,16 @@ export default function VisitorLogsPanel() {
                   <th className="px-4 py-3">Timestamp</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#141c2c]">
+              <tbody className="divide-y divide-[#0f1826]">
                 {logs.map((log, index) => (
-                  <tr key={log.id} className="hover:bg-[#1c2438]">
+                  <tr key={log.id} className="hover:bg-[#16202f]">
                     <td className="px-4 py-3 text-xs text-[#7e8aa0]">{page * PAGE_SIZE + index + 1}</td>
                     <td className="px-4 py-3 font-bold text-[#f2f5fa]">{log.userName ?? "Guest"}</td>
                     <td className="px-4 py-3 text-xs text-[#c6cfdd]">
-                      {log.userEmail ?? <span className="rounded-xl bg-[#1c2438] px-2 py-1 text-[11px] font-semibold text-[#7e8aa0]">NOT SIGNED IN</span>}
+                      {log.userEmail ?? <span className="rounded-xl bg-[#16202f] px-2 py-1 text-[11px] font-semibold text-[#7e8aa0]">NOT SIGNED IN</span>}
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-[#c6cfdd]">{log.ipAddress ?? "—"}</td>
-                    <td className="px-4 py-3 text-xs font-semibold text-[#ffb84d]">{log.pageUrl}</td>
+                    <td className="px-4 py-3 text-xs font-semibold text-[#8fdcff]">{log.pageUrl}</td>
                     <td className="px-4 py-3 text-xs text-[#9aa6bc]">{deviceOf(log.userAgent)}</td>
                     <td className="px-4 py-3 whitespace-nowrap text-xs text-[#9aa6bc]">{formatWhen(log.createdAt)}</td>
                   </tr>

@@ -28,23 +28,23 @@ const base =
 
 const variants: Record<Variant, string> = {
   default:
-    "bg-[#ffb84d] text-[#1a1000] hover:bg-[#ffc76e] focus-visible:ring-2 focus-visible:ring-[#ffb84d]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070b14]",
+    "bg-[#8fdcff] text-[#03141d] hover:bg-[#b6ecff] focus-visible:ring-2 focus-visible:ring-[#8fdcff]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060a12]",
   primary:
-    "bg-[#ffb84d] text-[#1a1000] border border-[#ffb84d] hover:bg-[#ffc76e] focus-visible:ring-2 focus-visible:ring-[#ffb84d]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070b14]",
+    "bg-[#8fdcff] text-[#03141d] border border-[#8fdcff] hover:bg-[#b6ecff] focus-visible:ring-2 focus-visible:ring-[#8fdcff]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060a12]",
   gold:
-    "bg-[#7ee3d8] text-[#2a3450] border border-[#7ee3d8] hover:bg-[#ffc76e]",
+    "bg-[#7fb6ff] text-[#22303f] border border-[#7fb6ff] hover:bg-[#b6ecff]",
   secondary:
-    "bg-[#7ee3d8] text-[#071018] hover:bg-[#9af0e6] focus-visible:ring-2 focus-visible:ring-[#7ee3d8]/60",
+    "bg-[#7fb6ff] text-[#071018] hover:bg-[#a8ccff] focus-visible:ring-2 focus-visible:ring-[#7fb6ff]/60",
   outline:
-    "border border-white/22 bg-transparent text-[#c6cfdd] hover:border-[#ffb84d] hover:bg-white/[.05] hover:text-[#f2f5fa] focus-visible:ring-2 focus-visible:ring-[#ffb84d]/60",
+    "border border-white/22 bg-transparent text-[#c6cfdd] hover:border-[#8fdcff] hover:bg-white/[.05] hover:text-[#f2f5fa] focus-visible:ring-2 focus-visible:ring-[#8fdcff]/60",
   ghost: "text-[#9aa6bc] hover:text-[#f2f5fa] hover:bg-white/[.05] focus-visible:ring-2 focus-visible:ring-white/25",
-  link: "text-[#ffb84d] underline-offset-4 hover:underline",
+  link: "text-[#8fdcff] underline-offset-4 hover:underline",
   destructive:
     "bg-[#ff7b7b] text-[#1a0a0a] hover:bg-[#ff9b9b] focus-visible:ring-2 focus-visible:ring-[#ff7b7b]/60",
   whatsapp:
-    "border border-[#5fe0b0]/50 bg-transparent text-[#5fe0b0] hover:border-[#5fe0b0] hover:bg-[#5fe0b0]/[.12]",
+    "border border-[#6ee7c4]/50 bg-transparent text-[#6ee7c4] hover:border-[#6ee7c4] hover:bg-[#6ee7c4]/[.12]",
   proof:
-    "border border-white/22 bg-transparent text-[#c6cfdd] hover:border-[#ffb84d] hover:text-[#f2f5fa]",
+    "border border-white/22 bg-transparent text-[#c6cfdd] hover:border-[#8fdcff] hover:text-[#f2f5fa]",
 };
 
 const sizes: Record<Size, string> = {
@@ -135,7 +135,7 @@ export function ButtonLink({
         whileTap={{ x: 2, y: 2 }}
         whileHover={{ x: -2, y: -2 }}
         transition={{ type: "spring", stiffness: 600, damping: 28 }}
-        className={`${cls} focus-visible:ring-2 focus-visible:ring-[#ffb84d]/60`}
+        className={`${cls} focus-visible:ring-2 focus-visible:ring-[#8fdcff]/60`}
       >
         {children}
       </motion.a>

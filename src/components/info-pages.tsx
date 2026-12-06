@@ -94,7 +94,7 @@ function HowContent() {
               className="group relative grid gap-3 border-b border-white/[.09] py-6 sm:grid-cols-[auto_1fr] sm:gap-6"
             >
               <div className="flex items-start gap-3">
-                <span className="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-semibold leading-none tracking-[-.05em] text-[#ffb84d]/25 transition-colors group-hover:text-[#ffb84d]/50">
+                <span className="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-semibold leading-none tracking-[-.05em] text-[#8fdcff]/25 transition-colors group-hover:text-[#8fdcff]/50">
                   {number}
                 </span>
               </div>
@@ -148,7 +148,7 @@ function TermsContent() {
               transition={{ duration: 0.4, delay: i * 0.05 }}
               className="grid gap-3 border-b border-white/[.09] py-5 sm:grid-cols-[auto_1fr] sm:gap-6"
             >
-              <span className="font-mono text-[12px] font-medium text-[#ffb84d]/40">
+              <span className="font-mono text-[12px] font-medium text-[#8fdcff]/40">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div>
@@ -168,7 +168,7 @@ function TermsContent() {
 function RefundContent() {
   return (
     <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
-      <div className="relative overflow-hidden border border-[#ff7b7b]/25 bg-[#141c2c] p-6 sm:p-8">
+      <div className="relative overflow-hidden border border-[#ff7b7b]/25 bg-[#0f1826] p-6 sm:p-8">
         <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#ff7b7b]" />
         <span className="absolute inset-0 bg-[linear-gradient(115deg,rgba(255,91,91,.06),transparent_55%)]" />
         <div className="relative">
@@ -228,7 +228,7 @@ function Rules() {
  i > 1 ? "md:border-t md:border-white/[.09]" : ""
  } ${i === 2 ? "md:border-l-0" : ""}`}
           >
-            <Check className="mt-0.5 shrink-0 text-[11px] text-[#ffb84d]" />
+            <Check className="mt-0.5 shrink-0 text-[11px] text-[#8fdcff]" />
             {rule}
           </p>
         ))}
@@ -239,7 +239,7 @@ function Rules() {
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 text-[11px] font-semibold text-[#ffb84d] transition-colors hover:text-[#f2f5fa]"
+            className="group inline-flex items-center gap-2 text-[11px] font-semibold text-[#8fdcff] transition-colors hover:text-[#f2f5fa]"
           >
             <FaWhatsapp className="text-[13px]" /> Ask support a question
             <ArrowUpRight className="text-[11px] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

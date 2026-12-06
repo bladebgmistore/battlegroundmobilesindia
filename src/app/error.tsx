@@ -26,11 +26,11 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
     <main className="relative grid min-h-screen place-items-center overflow-hidden px-4 text-center">
       <GridBackdrop />
       <div className="relative w-full max-w-md">
-        <div className="mx-auto grid h-14 w-14 place-items-center border border-[#ffb84d]/35 bg-[#ffb84d]/[.08]">
-          <TriangleAlert className="text-xl text-[#ffb84d]" />
+        <div className="mx-auto grid h-14 w-14 place-items-center border border-[#8fdcff]/35 bg-[#8fdcff]/[.08]">
+          <TriangleAlert className="text-xl text-[#8fdcff]" />
         </div>
 
-        <p className="mt-5 text-[11px] font-semibold text-[#ffb84d]">
+        <p className="mt-5 text-[11px] font-semibold text-[#8fdcff]">
           Something went wrong
         </p>
         <h1 className="mt-2.5 font-display text-[clamp(1.7rem,5vw,2.4rem)] font-bold leading-[1.02] tracking-[-.01em] text-[#f2f5fa]">
@@ -42,7 +42,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         </p>
 
         {isDev && (
-          <pre className="mt-4 max-h-32 overflow-auto border border-white/10 bg-[#141c2c] p-3 text-left font-mono text-[11px] leading-4 text-[#ff9b9b]">
+          <pre className="mt-4 max-h-32 overflow-auto border border-white/10 bg-[#0f1826] p-3 text-left font-mono text-[11px] leading-4 text-[#ff9b9b]">
             {error.message}
           </pre>
         )}
@@ -57,11 +57,11 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-[#7e8aa0]">
-          <Link href="/accounts" className="transition-colors hover:text-[#ffb84d]">Accounts</Link>
+          <Link href="/accounts" className="transition-colors hover:text-[#8fdcff]">Accounts</Link>
           <span aria-hidden>·</span>
-          <Link href="/uc-purchase" className="transition-colors hover:text-[#ffb84d]">UC store</Link>
+          <Link href="/uc-purchase" className="transition-colors hover:text-[#8fdcff]">UC store</Link>
           <span aria-hidden>·</span>
-          <Link href="/contact" className="transition-colors hover:text-[#ffb84d]">Support</Link>
+          <Link href="/contact" className="transition-colors hover:text-[#8fdcff]">Support</Link>
         </div>
       </div>
     </main>

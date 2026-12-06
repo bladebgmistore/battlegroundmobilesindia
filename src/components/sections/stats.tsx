@@ -11,31 +11,27 @@ export interface StatItem {
 }
 
 export function Stats({
-  index = "03",
   eyebrow = "At a glance",
   items,
   className = "",
 }: {
-  index?: string;
   eyebrow?: string;
   items: StatItem[];
   className?: string;
 }) {
   return (
     <section className={`mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 ${className}`}>
-      <section className="relative overflow-hidden rounded-[26px] bg-white/[.028] px-6 py-8 backdrop-blur-xl sm:px-10 sm:py-10">
+      <section className="lift relative overflow-hidden rounded-[26px] bg-white/[.028] px-6 py-8 backdrop-blur-xl sm:px-10 sm:py-10">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 70% 120% at 0% 0%, rgba(255,184,77,.09), transparent 60%), radial-gradient(ellipse 60% 120% at 100% 100%, rgba(126,227,216,.07), transparent 60%)",
+              "radial-gradient(ellipse 70% 120% at 0% 0%, rgba(143,220,255,.09), transparent 60%), radial-gradient(ellipse 60% 120% at 100% 100%, rgba(126,227,216,.07), transparent 60%)",
           }}
         />
         <div className="relative">
           <p className="flex items-center gap-2 font-mono text-[11px] font-medium text-[#9aa6bc]">
-            <span className="text-[#ffb84d]">{index}</span>
-            <span aria-hidden className="h-px w-5 bg-white/20" />
             {eyebrow}
           </p>
 

@@ -130,7 +130,7 @@ export default function SupportPage() {
         {loading ? (
           <div className="grid flex-1 place-items-center py-24">
             <div className="flex items-center gap-2.5 bg-white/[.04] backdrop-blur-xl px-4 py-3">
-              <RefreshCw className="animate-spin text-[#ffb84d]" />
+              <RefreshCw className="animate-spin text-[#8fdcff]" />
               <span className="text-[11px] font-semibold text-[#9aa6bc]">
                 Opening your support ticket…
               </span>
@@ -150,7 +150,7 @@ export default function SupportPage() {
             <header className="border-b border-white/[.09]">
               <div className="flex flex-wrap items-start justify-between gap-3 px-4 py-3.5 sm:px-5">
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold text-[#ffb84d]">
+                  <p className="text-[11px] font-semibold text-[#8fdcff]">
                     Support Ticket · {ticket.orderCode}
                   </p>
                   <h1 className="mt-1.5 flex items-center gap-2 font-sans text-[17px] font-bold leading-[1.15] tracking-[-.026em] text-[#f2f5fa]">

@@ -164,21 +164,21 @@ export default function WhatsappPrompt() {
         onClick={(event) => event.stopPropagation()}
         className="my-auto w-full max-w-md overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl shadow-[0_30px_80px_rgba(0,0,0,.3)]"
       >
-        <div className="relative bg-gradient-to-br from-[#5fe0b0] to-[#5fe0b0] p-6 text-white">
+        <div className="relative bg-gradient-to-br from-[#6ee7c4] to-[#6ee7c4] p-6 text-white">
           {!saved && (
             <button
               type="button"
               onClick={() => close(true)}
               aria-label="Close"
-              className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-2xl bg-[#141c2c]/15 transition hover:bg-[#141c2c]/25"
+              className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-2xl bg-[#0f1826]/15 transition hover:bg-[#0f1826]/25"
             >
               <X />
             </button>
           )}
-          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#141c2c]/15 text-2xl">
+          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#0f1826]/15 text-2xl">
             <FaWhatsapp />
           </span>
-          <p className="mt-4 text-[11px] font-semibold text-[#ffc76e]">
+          <p className="mt-4 text-[11px] font-semibold text-[#b6ecff]">
             {isNewAccount ? "WELCOME TO THE STORE" : "ONE QUICK THING"}
           </p>
           <h2 id="whatsapp-prompt-title" className="mt-1 text-2xl font-semibold tracking-[-.03em]">
@@ -193,9 +193,9 @@ export default function WhatsappPrompt() {
         <div className="space-y-4 p-6">
           {saved ? (
             <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center">
-              <CircleCheck className="mx-auto text-2xl text-[#5fe0b0]" />
+              <CircleCheck className="mx-auto text-2xl text-[#6ee7c4]" />
               <p className="mt-2 text-sm font-semibold text-[#f2f5fa]">WhatsApp number saved</p>
-              <p className="mt-1 font-mono text-sm font-bold text-[#5fe0b0]">{saved}</p>
+              <p className="mt-1 font-mono text-sm font-bold text-[#6ee7c4]">{saved}</p>
             </div>
           ) : (
             <form
@@ -220,13 +220,13 @@ export default function WhatsappPrompt() {
                 <p
                   aria-live="polite"
                   className={`mt-2 flex items-start gap-1.5 text-[11px] leading-4 ${
- complete ? "font-bold text-[#5fe0b0]" : "text-[#9aa6bc]"
+ complete ? "font-bold text-[#6ee7c4]" : "text-[#9aa6bc]"
  }`}
                 >
                   {complete ? (
                     <CircleCheck className="mt-0.5 shrink-0" />
                   ) : (
-                    <CircleAlert className="mt-0.5 shrink-0 text-[#ffb84d]" />
+                    <CircleAlert className="mt-0.5 shrink-0 text-[#8fdcff]" />
                   )}
                   <span>{hint}</span>
                 </p>

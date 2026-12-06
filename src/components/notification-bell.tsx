@@ -20,14 +20,14 @@ export type UserNotification = {
 };
 
 const TYPE_META: Record<string, { label: string; className: string; icon: typeof Bell }> = {
-  order_update: { label: "ORDER", className: "bg-[#ffb84d]/[.08] text-[#ffb84d]", icon: Package },
-  support_reply: { label: "SUPPORT", className: "bg-[#0b2f2b] text-[#5fe0b0]", icon: MessageSquare },
-  announcement: { label: "NEWS", className: "bg-[#2a3450] text-[#ffc76e]", icon: Radio },
+  order_update: { label: "ORDER", className: "bg-[#8fdcff]/[.08] text-[#8fdcff]", icon: Package },
+  support_reply: { label: "SUPPORT", className: "bg-[#122a3e] text-[#6ee7c4]", icon: MessageSquare },
+  announcement: { label: "NEWS", className: "bg-[#22303f] text-[#b6ecff]", icon: Radio },
 };
 
 const BADGE_META: Record<string, string> = {
-  "General": "bg-[#1c2438] text-[#9aa6bc]",
-  "Offer": "bg-[#7ee3d8]/12 text-[#7ee3d8]",
+  "General": "bg-[#16202f] text-[#9aa6bc]",
+  "Offer": "bg-[#7fb6ff]/12 text-[#7fb6ff]",
   "Urgent Maintenance": "bg-[#ff7b7b]/12 text-[#ff7b7b]",
   "Update": "bg-white/[.06] text-[#c6cfdd]",
 };
@@ -160,7 +160,7 @@ export function NotificationBell() {
   if (signedIn === false) return null;
   if (signedIn === null) {
     return (
-      <span className="grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] text-[#dfe6f0]" aria-hidden>
+      <span className="grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] text-[#e2ecf5]" aria-hidden>
         <Bell />
       </span>
     );
@@ -172,7 +172,7 @@ export function NotificationBell() {
         type="button"
         onClick={toggle}
         aria-label="Notifications"
-        className="relative grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl text-[#c6cfdd] transition hover:border-[#ffb84d]/40 hover:text-[#ffb84d]"
+        className="relative grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl text-[#c6cfdd] transition hover:border-[#8fdcff]/40 hover:text-[#8fdcff]"
       >
         <Bell />
         {unreadCount > 0 && (
@@ -184,10 +184,10 @@ export function NotificationBell() {
 
       {open && (
         <div className="absolute right-0 z-50 mt-2 w-[min(22rem,calc(100vw-2.5rem))] overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl shadow-xl">
-          <div className="flex items-center justify-between border-b border-[#141c2c] px-4 py-3">
+          <div className="flex items-center justify-between border-b border-[#0f1826] px-4 py-3">
             <p className="text-sm font-semibold text-[#f2f5fa]">Notifications</p>
             {unreadCount > 0 ? (
-              <button type="button" onClick={() => void markAllRead()} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#ffb84d] hover:underline">
+              <button type="button" onClick={() => void markAllRead()} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8fdcff] hover:underline">
                 <CircleCheck /> MARK ALL AS READ
               </button>
             ) : (
@@ -200,19 +200,19 @@ export function NotificationBell() {
               <p className="p-6 text-center text-xs font-bold text-[#7e8aa0]">Loading…</p>
             ) : notifications.length === 0 ? (
               <div className="p-8 text-center">
-                <Bell className="mx-auto text-2xl text-[#dfe6f0]" />
+                <Bell className="mx-auto text-2xl text-[#e2ecf5]" />
                 <p className="mt-2 text-xs font-bold text-[#9aa6bc]">No notifications yet</p>
                 <p className="mt-1 text-[11px] text-[#7e8aa0]">Order updates, support replies and announcements appear here.</p>
               </div>
             ) : (
               notifications.map((n) => {
-                const meta = TYPE_META[n.type] ?? { label: "INFO", className: "bg-[#1c2438] text-[#9aa6bc]", icon: Bell };
+                const meta = TYPE_META[n.type] ?? { label: "INFO", className: "bg-[#16202f] text-[#9aa6bc]", icon: Bell };
                 const Icon = meta.icon;
                 const chip = n.type === "announcement" && n.badge ? BADGE_META[n.badge] ?? BADGE_META.General : meta.className;
                 const label = n.type === "announcement" && n.badge ? n.badge.toUpperCase() : meta.label;
                 const inner = (
-                  <div className={`flex gap-3 px-4 py-3 transition hover:bg-[#1c2438] ${n.isRead ? "" : "bg-[#1c2438]"}`}>
-                    <span className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-2xl ${meta.className.replace(/bg-\[[^\]]+\]\s*/, "bg-[#1c2438] ")} text-[#ffb84d]`}>
+                  <div className={`flex gap-3 px-4 py-3 transition hover:bg-[#16202f] ${n.isRead ? "" : "bg-[#16202f]"}`}>
+                    <span className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-2xl ${meta.className.replace(/bg-\[[^\]]+\]\s*/, "bg-[#16202f] ")} text-[#8fdcff]`}>
                       <Icon className="text-sm" />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -235,11 +235,11 @@ export function NotificationBell() {
             )}
           </div>
 
-          <div className="flex items-center justify-between border-t border-[#141c2c] px-4 py-2.5">
+          <div className="flex items-center justify-between border-t border-[#0f1826] px-4 py-2.5">
             <span className="text-[11px] font-bold text-[#7e8aa0]">
               {unreadCount > 0 ? `${unreadCount} unread` : "Nothing unread"}
             </span>
-            <Link href="/account" onClick={() => setOpen(false)} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#ffb84d] hover:underline">
+            <Link href="/account" onClick={() => setOpen(false)} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8fdcff] hover:underline">
               <Check /> MY ORDERS
             </Link>
           </div>

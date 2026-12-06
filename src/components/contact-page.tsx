@@ -44,7 +44,6 @@ export default function ContactPage() {
       <SiteHeader />
       <main>
         <PageTitle
-          index="07"
           eyebrow="CONTACT SUPPORT"
           title="Here when the match matters."
           copy={
@@ -62,14 +61,14 @@ export default function ContactPage() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative block overflow-hidden border border-[#5fe0b0]/25 bg-[#141c2c] p-5 transition-colors hover:border-[#5fe0b0]/50"
+                className="group relative block overflow-hidden border border-[#6ee7c4]/25 bg-[#0f1826] p-5 transition-colors hover:border-[#6ee7c4]/50"
               >
-                <span className="absolute -left-px -top-px h-3 w-3 border-l border-t border-[#5fe0b0]" />
+                <span className="absolute -left-px -top-px h-3 w-3 border-l border-t border-[#6ee7c4]" />
                 <div className="flex items-start justify-between">
-                  <FaWhatsapp className="text-[26px] text-[#5fe0b0]" />
-                  <ArrowUpRight className="text-[15px] text-[#7e8aa0] transition-[color,background-color,border-color,opacity,transform] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#5fe0b0]" />
+                  <FaWhatsapp className="text-[26px] text-[#6ee7c4]" />
+                  <ArrowUpRight className="text-[15px] text-[#7e8aa0] transition-[color,background-color,border-color,opacity,transform] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#6ee7c4]" />
                 </div>
-                <p className="mt-4 font-mono text-[11px] font-medium text-[#5fe0b0]">
+                <p className="mt-4 font-mono text-[11px] font-medium text-[#6ee7c4]">
                   Fastest response
                 </p>
                 <h2 className="mt-1.5 font-display text-[17px] font-semibold leading-tight tracking-[-.01em] text-[#f2f5fa]">
@@ -93,7 +92,7 @@ export default function ContactPage() {
                 const IconComp = Icon as typeof Clock;
                 return (
                   <div key={h as string} className={`flex gap-3 px-4 py-3.5 ${i !== 0 ? "border-t border-white/[.09]" : ""}`}>
-                    <IconComp className="mt-0.5 shrink-0 text-[13px] text-[#ffb84d]" />
+                    <IconComp className="mt-0.5 shrink-0 text-[13px] text-[#8fdcff]" />
                     <div className="min-w-0">
                       <p className="font-mono text-[11px] font-medium text-[#f2f5fa]">{h as string}</p>
                       <p className="mt-1 text-[11.5px] leading-5 text-[#9aa6bc]">{b as string}</p>
@@ -150,10 +149,10 @@ export default function ContactPage() {
                 <motion.div
                   initial={false}
                   animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center gap-2 border-l-2 border-[#5fe0b0] bg-[#5fe0b0]/[.07] px-3 py-2.5"
+                  className="flex items-center gap-2 border-l-2 border-[#6ee7c4] bg-[#6ee7c4]/[.07] px-3 py-2.5"
                 >
-                  <CircleCheck className="shrink-0 text-[13px] text-[#5fe0b0]" />
-                  <p className="text-[11.5px] text-[#5fe0b0]">Message sent to the support inbox.</p>
+                  <CircleCheck className="shrink-0 text-[13px] text-[#6ee7c4]" />
+                  <p className="text-[11.5px] text-[#6ee7c4]">Message sent to the support inbox.</p>
                 </motion.div>
               )}
               {state === "error" && (

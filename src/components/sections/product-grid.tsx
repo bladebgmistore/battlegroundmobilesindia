@@ -22,14 +22,12 @@ export interface ProductRow {
 }
 
 export function ProductGrid({
-  index = "04",
   eyebrow = "Live inventory",
   heading,
   items,
   emptyLabel = "No listings in this collection yet.",
   className = "",
 }: {
-  index?: string;
   eyebrow?: string;
   heading?: string;
   items: ProductRow[];
@@ -41,8 +39,6 @@ export function ProductGrid({
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-white/[.07] pb-5">
         <div className="flex flex-col gap-2">
           <p className="flex items-center gap-2 font-mono text-[11px] font-medium text-[#9aa6bc]">
-            <span className="text-[#ffb84d]">{index}</span>
-            <span aria-hidden className="h-px w-5 bg-white/20" />
             {eyebrow}
           </p>
           {heading && (
@@ -52,7 +48,7 @@ export function ProductGrid({
           )}
         </div>
         <span className="font-mono text-[11px] tabular-nums text-[#7e8aa0]">
-          {String(items.length).padStart(2, "0")} items
+          {items.length} items
         </span>
       </div>
 
@@ -62,10 +58,10 @@ export function ProductGrid({
         <ul className="divide-y divide-white/[.06]">
           {items.map((item) => (
             <li key={item.id}>
-              <div className="group flex items-center gap-4 py-4">
+              <div className="group flex items-center gap-4 rounded-2xl px-2 py-4 transition-colors duration-300 hover:bg-white/[.025]">
                 <Link
                   href={item.href}
-                  className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-[#141c2c] ring-1 ring-white/[.07] sm:h-[72px] sm:w-[72px]"
+                  className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-[#0f1826] ring-1 ring-white/[.07] transition-shadow duration-300 group-hover:ring-[#8fdcff]/35 sm:h-[72px] sm:w-[72px]"
                 >
                   {item.image ? (
                     <img
@@ -86,12 +82,12 @@ export function ProductGrid({
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       href={item.href}
-                      className="truncate font-display text-[15px] font-semibold tracking-[-0.01em] text-[#f2f5fa] transition-colors hover:text-[#ffb84d]"
+                      className="truncate font-display text-[15px] font-semibold tracking-[-0.01em] text-[#f2f5fa] transition-colors hover:text-[#8fdcff]"
                     >
                       {item.title}
                     </Link>
                     {item.badge && (
-                      <span className="rounded-full bg-[#ffb84d]/[.1] px-2 py-0.5 font-mono text-[10.5px] font-medium text-[#ffb84d]">
+                      <span className="rounded-full bg-[#8fdcff]/[.1] px-2 py-0.5 font-mono text-[10.5px] font-medium text-[#8fdcff]">
                         {item.badge}
                       </span>
                     )}

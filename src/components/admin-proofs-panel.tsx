@@ -46,7 +46,7 @@ const deliveredLabel = (iso: string | null) => {
 function PanelHeader({ icon: Icon, title, copy }: { icon: typeof Plus; title: string; copy: string }) {
   return (
     <div>
-      <div className="flex items-center gap-2 text-[#ffb84d]">
+      <div className="flex items-center gap-2 text-[#8fdcff]">
         <Icon />
         <p className="text-[11px] font-semibold">MANAGEMENT</p>
       </div>
@@ -66,7 +66,7 @@ function Action({ onClick, label, icon: Icon, danger = false }: { onClick: () =>
       className={`grid h-8 w-8 place-items-center rounded-2xl border text-sm transition ${
  danger
  ? "border-red-500/30 text-[#ff7b7b] hover:bg-red-500/10"
- : "border-white/[.1] text-[#9aa6bc] hover:border-[#ffb84d]/40 hover:text-[#ffb84d]"
+ : "border-white/[.1] text-[#9aa6bc] hover:border-[#8fdcff]/40 hover:text-[#8fdcff]"
  }`}
     >
       <Icon />
@@ -245,7 +245,7 @@ export default function AdminProofsPanel() {
               <button
                 type="button"
                 onClick={() => setForm({ ...form, orderCode: generateOrderCode() })}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/[.04] backdrop-blur-xl px-3 text-[11px] font-semibold text-[#ffb84d] hover:bg-[#1c2438]"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/[.04] backdrop-blur-xl px-3 text-[11px] font-semibold text-[#8fdcff] hover:bg-[#16202f]"
               >
                 <Shuffle /> RANDOM
               </button>
@@ -294,7 +294,7 @@ export default function AdminProofsPanel() {
               type="checkbox"
               checked={form.isActive}
               onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
-              className="h-4 w-4 accent-[#5fe0b0]"
+              className="h-4 w-4 accent-[#6ee7c4]"
             />
             VISIBLE ON /proofs (uncheck to hide without deleting)
           </label>
@@ -322,7 +322,7 @@ export default function AdminProofsPanel() {
           <button
             type="button"
             onClick={load}
-            className="inline-flex items-center gap-2 rounded-2xl border border-white/[.08] px-3 py-2 text-[11px] font-semibold text-[#ffb84d] transition hover:bg-[#1c2438]"
+            className="inline-flex items-center gap-2 rounded-2xl border border-white/[.08] px-3 py-2 text-[11px] font-semibold text-[#8fdcff] transition hover:bg-[#16202f]"
           >
             <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
           </button>
@@ -334,14 +334,14 @@ export default function AdminProofsPanel() {
           </div>
         )}
 
-        <div className="divide-y divide-[#2a3450]">
+        <div className="divide-y divide-[#22303f]">
           {loading && proofs.length === 0 ? (
             <div className="p-8 text-center text-xs font-bold text-[#9aa6bc]">Loading proofs…</div>
           ) : proofs.length === 0 ? (
             <div className="p-8 text-center text-xs font-bold text-[#9aa6bc]">No proofs yet — publish the first verified delivery on the left.</div>
           ) : (
             proofs.map((proof) => (
-              <div key={proof.id} className={`flex flex-wrap items-center gap-4 p-4 ${proof.isActive ? "" : "bg-[#1c2438] opacity-75"}`}>
+              <div key={proof.id} className={`flex flex-wrap items-center gap-4 p-4 ${proof.isActive ? "" : "bg-[#16202f] opacity-75"}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={proof.proofImage || PLACEHOLDER_PROOF_IMAGE}
@@ -351,17 +351,17 @@ export default function AdminProofsPanel() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-semibold text-[#f2f5fa]">{proof.customerName}</p>
-                    <span className="rounded-xl bg-[#ffb84d]/[.08] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#ffb84d]">{proof.orderCode}</span>
+                    <span className="rounded-xl bg-[#8fdcff]/[.08] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#8fdcff]">{proof.orderCode}</span>
                     {proof.isActive ? (
                       <span className="inline-flex items-center gap-1 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-400">
                         <CircleCheck /> Visible
                       </span>
                     ) : (
-                      <span className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-[#ffb84d]">Hidden</span>
+                      <span className="rounded-2xl border border-[#8fdcff]/30 bg-[#8fdcff]/10 px-2 py-0.5 text-[11px] font-semibold text-[#8fdcff]">Hidden</span>
                     )}
                   </div>
                   <p className="mt-1 truncate text-xs font-medium text-[#9aa6bc]">{proof.productTitle}</p>
-                  <p className="mt-1 text-[11px] font-bold text-[#ffb84d]">
+                  <p className="mt-1 text-[11px] font-bold text-[#8fdcff]">
                     {formatINR(proof.amount)} · {deliveredLabel(proof.deliveredAt)}
                   </p>
                 </div>

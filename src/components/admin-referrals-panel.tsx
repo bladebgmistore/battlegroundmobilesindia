@@ -204,7 +204,7 @@ export default function AdminReferralsPanel() {
           <article key={label} className="rounded-2xl bg-white/[.04] backdrop-blur-xl p-5">
             <div className="flex items-start justify-between">
               <p className="text-xs font-bold text-[#9aa6bc]">{label}</p>
-              <Icon className="text-[#ffb84d]" />
+              <Icon className="text-[#8fdcff]" />
             </div>
             <p className="mt-3 text-3xl font-semibold tracking-[-.04em] text-[#f2f5fa]">{value}</p>
             <p className="mt-1 text-[11px] font-bold text-[#7e8aa0]">{sub.toUpperCase()}</p>
@@ -228,12 +228,12 @@ export default function AdminReferralsPanel() {
               key={id}
               onClick={() => setTab(id)}
               className={`inline-flex items-center gap-2 rounded-2xl border px-4 py-2.5 text-[11px] font-semibold transition ${
- active ? "border-[#ffb84d]/40 bg-[#ffb84d] text-[#1a1000]" : "border-white/[.1] bg-[#141c2c] text-[#c6cfdd] hover:border-[#ffb84d]/40"
+ active ? "border-[#8fdcff]/40 bg-[#8fdcff] text-[#03141d]" : "border-white/[.1] bg-[#0f1826] text-[#c6cfdd] hover:border-[#8fdcff]/40"
  }`}
             >
               <Icon /> {label.toUpperCase()}
               {badge > 0 && (
-                <span className={`rounded-2xl px-1.5 text-[11px] ${active ? "bg-[#141c2c] text-[#ffb84d]" : "bg-amber-400 text-[#2a1f08]"}`}>{badge}</span>
+                <span className={`rounded-2xl px-1.5 text-[11px] ${active ? "bg-[#0f1826] text-[#8fdcff]" : "bg-[#b6ecff] text-[#2a1f08]"}`}>{badge}</span>
               )}
             </button>
           );
@@ -259,7 +259,7 @@ export default function AdminReferralsPanel() {
                     key={item}
                     onClick={() => setFilter(item)}
                     className={`rounded-2xl border px-3 py-2 text-[11px] font-semibold ${
- filter === item ? "border-[#ffb84d]/40 bg-[#ffb84d]/[.08] text-[#ffb84d]" : "border-white/[.1] text-[#9aa6bc]"
+ filter === item ? "border-[#8fdcff]/40 bg-[#8fdcff]/[.08] text-[#8fdcff]" : "border-white/[.1] text-[#9aa6bc]"
  }`}
                   >
                     {item.toUpperCase()} · {count}
@@ -274,7 +274,7 @@ export default function AdminReferralsPanel() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1020px] text-left text-sm">
-                <thead className="bg-[#1c2438] text-[11px] font-semibold text-[#9aa6bc]">
+                <thead className="bg-[#16202f] text-[11px] font-semibold text-[#9aa6bc]">
                   <tr>
                     <th className="px-4 py-3">Requested</th>
                     <th className="px-4 py-3">Customer</th>
@@ -286,9 +286,9 @@ export default function AdminReferralsPanel() {
                     <th className="px-4 py-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#141c2c]">
+                <tbody className="divide-y divide-[#0f1826]">
                   {redemptions.map((row) => (
-                    <tr key={row.id} className="align-top hover:bg-[#1c2438]">
+                    <tr key={row.id} className="align-top hover:bg-[#16202f]">
                       <td className="whitespace-nowrap px-4 py-3 text-xs text-[#9aa6bc]">{formatDateTime(row.createdAt)}</td>
                       <td className="px-4 py-3">
                         <p className="font-bold text-[#f2f5fa]">{row.userName || "—"}</p>
@@ -323,7 +323,7 @@ export default function AdminReferralsPanel() {
                             <button
                               disabled={busyId === row.id}
                               onClick={() => void act(row.id, "completed")}
-                              className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-[#5fe0b0]/40 px-2 py-1.5 text-[11px] font-semibold text-[#5fe0b0] hover:bg-[#5fe0b0] hover:text-[#1a1000] disabled:opacity-50"
+                              className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-[#6ee7c4]/40 px-2 py-1.5 text-[11px] font-semibold text-[#6ee7c4] hover:bg-[#6ee7c4] hover:text-[#03141d] disabled:opacity-50"
                             >
                               <CircleCheck /> COMPLETED
                             </button>
@@ -360,7 +360,7 @@ export default function AdminReferralsPanel() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[900px] text-left text-sm">
-                <thead className="bg-[#1c2438] text-[11px] font-semibold text-[#9aa6bc]">
+                <thead className="bg-[#16202f] text-[11px] font-semibold text-[#9aa6bc]">
                   <tr>
                     <th className="px-4 py-3">Friend (referred)</th>
                     <th className="px-4 py-3">Referred by</th>
@@ -370,9 +370,9 @@ export default function AdminReferralsPanel() {
                     <th className="px-4 py-3 text-right">Points credited</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#141c2c]">
+                <tbody className="divide-y divide-[#0f1826]">
                   {overview.referrals.map((row) => (
-                    <tr key={row.referredId} className="hover:bg-[#1c2438]">
+                    <tr key={row.referredId} className="hover:bg-[#16202f]">
                       <td className="px-4 py-3">
                         <p className="font-bold text-[#f2f5fa]">{row.referredName}</p>
                         <p className="text-[11px] text-[#9aa6bc]">{row.referredEmail}</p>
@@ -381,7 +381,7 @@ export default function AdminReferralsPanel() {
                         <p className="font-bold text-[#f2f5fa]">{row.referrerName}</p>
                         <p className="text-[11px] text-[#9aa6bc]">{row.referrerEmail}</p>
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs font-bold text-[#ffb84d]">{row.referrerCode ?? "—"}</td>
+                      <td className="px-4 py-3 font-mono text-xs font-bold text-[#8fdcff]">{row.referrerCode ?? "—"}</td>
                       <td className="whitespace-nowrap px-4 py-3 text-xs text-[#9aa6bc]">{formatDateTime(row.joinedAt)}</td>
                       <td className="px-4 py-3 text-right font-bold text-[#c6cfdd]">{row.purchases}</td>
                       <td className="px-4 py-3 text-right font-semibold text-emerald-400">{formatSignedPoints(row.earnedPoints)}</td>
@@ -408,7 +408,7 @@ export default function AdminReferralsPanel() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1000px] text-left text-sm">
-                <thead className="bg-[#1c2438] text-[11px] font-semibold text-[#9aa6bc]">
+                <thead className="bg-[#16202f] text-[11px] font-semibold text-[#9aa6bc]">
                   <tr>
                     <th className="px-4 py-3">Date</th>
                     <th className="px-4 py-3">Order</th>
@@ -420,9 +420,9 @@ export default function AdminReferralsPanel() {
                     <th className="px-4 py-3">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#141c2c]">
+                <tbody className="divide-y divide-[#0f1826]">
                   {overview.commissions.map((row) => (
-                    <tr key={row.id} className="hover:bg-[#1c2438]">
+                    <tr key={row.id} className="hover:bg-[#16202f]">
                       <td className="whitespace-nowrap px-4 py-3 text-xs text-[#9aa6bc]">{formatDateTime(row.createdAt)}</td>
                       <td className="px-4 py-3 font-mono text-xs font-bold text-[#f2f5fa]">#{row.orderCode}</td>
                       <td className="px-4 py-3">
@@ -506,7 +506,7 @@ export default function AdminReferralsPanel() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="bg-[#1c2438] text-[11px] font-semibold text-[#9aa6bc]">
+                  <thead className="bg-[#16202f] text-[11px] font-semibold text-[#9aa6bc]">
                     <tr>
                       <th className="px-4 py-3">Reward</th>
                       <th className="px-4 py-3 text-right">UC</th>
@@ -515,9 +515,9 @@ export default function AdminReferralsPanel() {
                       <th className="px-4 py-3 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#141c2c]">
+                  <tbody className="divide-y divide-[#0f1826]">
                     {items.map((item) => (
-                      <tr key={item.id} className={`hover:bg-[#1c2438] ${editingId === item.id ? "bg-[#7ee3d8]/10" : ""}`}>
+                      <tr key={item.id} className={`hover:bg-[#16202f] ${editingId === item.id ? "bg-[#7fb6ff]/10" : ""}`}>
                         <td className="px-4 py-3">
                           <p className="font-bold text-[#f2f5fa]">{item.title}</p>
                           <p className="text-[11px] text-[#9aa6bc]">{item.badge ?? "no badge"} · sort {item.sortOrder}</p>
@@ -525,7 +525,7 @@ export default function AdminReferralsPanel() {
                         <td className="px-4 py-3 text-right font-bold text-[#c6cfdd]">{formatPoints(item.ucAmount)}</td>
                         <td className="px-4 py-3 text-right font-semibold text-[#f2f5fa]">{formatPoints(item.pointsCost)}</td>
                         <td className="px-4 py-3">
-                          <button onClick={() => void toggleItem(item)} className={`rounded-2xl border px-2 py-1 text-[11px] font-semibold ${item.isActive ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-white/[.1] bg-[#1c2438] text-[#9aa6bc]"}`}>
+                          <button onClick={() => void toggleItem(item)} className={`rounded-2xl border px-2 py-1 text-[11px] font-semibold ${item.isActive ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-white/[.1] bg-[#16202f] text-[#9aa6bc]"}`}>
                             {item.isActive ? "VISIBLE" : "HIDDEN"}
                           </button>
                         </td>

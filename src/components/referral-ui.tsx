@@ -21,14 +21,14 @@ export function formatDateTime(value: string | null | undefined): string {
 const STATUS_STYLE: Record<string, { label: string; className: string; icon: typeof Clock }> = {
   credited: { label: "CREDITED", className: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30", icon: CircleCheck },
   reversed: { label: "REVERSED", className: "bg-red-500/10 text-[#ff7b7b] border-red-500/30", icon: CircleX },
-  pending: { label: "PENDING", className: "bg-amber-500/10 text-[#ffb84d] border-amber-500/30", icon: Clock },
+  pending: { label: "PENDING", className: "bg-[#8fdcff]/10 text-[#8fdcff] border-[#8fdcff]/30", icon: Clock },
   completed: { label: "COMPLETED", className: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30", icon: CircleCheck },
   rejected: { label: "REFUNDED", className: "bg-red-500/10 text-[#ff7b7b] border-red-500/30", icon: CircleX },
 };
 
 /** Coloured status pill used by the dashboard, the points store and the admin panel. */
 export function StatusChip({ status }: { status: string }) {
-  const style = STATUS_STYLE[status] ?? { label: status.toUpperCase(), className: "bg-[#1c2438] text-[#9aa6bc] border-white/[.1]", icon: Clock };
+  const style = STATUS_STYLE[status] ?? { label: status.toUpperCase(), className: "bg-[#16202f] text-[#9aa6bc] border-white/[.1]", icon: Clock };
   const Icon = style.icon;
   return (
     <span className={`inline-flex items-center gap-1 rounded-2xl border px-2 py-1 text-[11px] font-semibold ${style.className}`}>

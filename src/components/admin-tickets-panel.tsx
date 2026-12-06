@@ -120,22 +120,22 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
             <p className="mt-1 text-xs text-[#9aa6bc]">Live order-based customer chats</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="rounded-xl bg-[#1c2438] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">{tickets.length} OPEN</span>
-            <button onClick={() => void load()} className="grid h-8 w-8 place-items-center rounded-2xl border border-white/[.08] text-[#9aa6bc] transition hover:text-[#ffb84d]" title="Refresh">
+            <span className="rounded-xl bg-[#16202f] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">{tickets.length} OPEN</span>
+            <button onClick={() => void load()} className="grid h-8 w-8 place-items-center rounded-2xl border border-white/[.08] text-[#9aa6bc] transition hover:text-[#8fdcff]" title="Refresh">
               <RefreshCw className={loading ? "animate-spin" : ""} />
             </button>
           </div>
         </div>
-        <div className="max-h-[70vh] divide-y divide-[#2a3450] overflow-y-auto">
+        <div className="max-h-[70vh] divide-y divide-[#22303f] overflow-y-auto">
           {tickets.length ? tickets.map((t) => (
             <button
               key={t.id}
               onClick={() => setActiveId(t.id)}
-              className={`block w-full p-4 text-left transition ${activeId === t.id ? "bg-[#ffb84d]/[.08]" : "hover:bg-[#1c2438]"} ${t.unreadCount > 0 ? "bg-[#1c2438]" : ""}`}
+              className={`block w-full p-4 text-left transition ${activeId === t.id ? "bg-[#8fdcff]/[.08]" : "hover:bg-[#16202f]"} ${t.unreadCount > 0 ? "bg-[#16202f]" : ""}`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="font-mono text-xs font-semibold text-[#ffb84d]">{t.orderCode}</p>
+                  <p className="font-mono text-xs font-semibold text-[#8fdcff]">{t.orderCode}</p>
                   <p className="mt-0.5 truncate text-sm font-bold text-[#f2f5fa]">{t.customerName || "Customer"}</p>
                   <p className="truncate text-[11px] text-[#9aa6bc]">{t.customerEmail ?? ""}</p>
                 </div>
@@ -163,7 +163,7 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
           <>
             <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[.1] p-4">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold text-[#ffb84d]">TICKET · {active.orderCode}</p>
+                <p className="text-[11px] font-semibold text-[#8fdcff]">TICKET · {active.orderCode}</p>
                 <p className="mt-0.5 truncate text-sm font-semibold text-[#f2f5fa]">
                   {active.productName} — {active.customerName || "Customer"}
                   {active.customerEmail ? <span className="font-medium text-[#9aa6bc]"> ({active.customerEmail})</span> : null}
@@ -197,10 +197,10 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
           </>
         ) : (
           <div className="p-10 text-center">
-            <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#ffb84d]/[.08] text-2xl text-[#ffb84d]"><MessageSquare /></span>
+            <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#8fdcff]/[.08] text-2xl text-[#8fdcff]"><MessageSquare /></span>
             <p className="mt-4 text-sm font-semibold text-[#f2f5fa]">Select a ticket to open the chat</p>
             <p className="mt-1 text-xs text-[#9aa6bc]">Customer tickets from &quot;Chat with Admin&quot; appear here in real time.</p>
-            <p className="mt-4 inline-flex items-center gap-1.5 rounded-2xl border border-[#7ee3d8]/25 bg-[#7ee3d8]/10 px-3 py-1.5 text-[11px] font-bold text-[#5fe0b0]">
+            <p className="mt-4 inline-flex items-center gap-1.5 rounded-2xl border border-[#7fb6ff]/25 bg-[#7fb6ff]/10 px-3 py-1.5 text-[11px] font-bold text-[#6ee7c4]">
               <CircleCheck /> Resolved tickets are permanently deleted from both dashboards
             </p>
           </div>

@@ -33,7 +33,7 @@ const SheetOverlay = React.forwardRef<
   <SheetPrimitive.Overlay
     className={cn(
       "fixed inset-0 z-50",
-      "bg-[#05070e]/70 backdrop-blur-sm",
+      "bg-[#04070c]/70 backdrop-blur-sm",
       "data-[state=open]:animate-in data-[state=closed]:animate-out",
       "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
       className,
@@ -47,7 +47,7 @@ SheetOverlay.displayName = SheetPrimitive.Overlay.displayName;
 const sheetVariants = cva(
   [
     "fixed z-50 flex flex-col gap-4 p-6",
-    "bg-[#0d1524]/92 text-[#f2f5fa] backdrop-blur-xl",
+    "bg-[#0b1420]/92 text-[#f2f5fa] backdrop-blur-xl",
     "shadow-[0_24px_80px_-20px_rgba(0,0,0,.85)]",
     "transition ease-in-out",
     "data-[state=open]:animate-in data-[state=closed]:animate-out",
@@ -83,7 +83,7 @@ const SheetContent = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Con
             "absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full",
             "text-[#9aa6bc] transition-colors",
             "hover:bg-white/[.06] hover:text-[#f2f5fa]",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffb84d]/60",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8fdcff]/60",
           )}
         >
           <X className="h-4 w-4" />

@@ -22,6 +22,7 @@
  * Import path follows this repo's convention: `@/components/ui/acme-hero`.
  */
 import { ArrowRight, FingerprintIcon, Menu, Zap } from "lucide-react";
+import { images } from "@/lib/store-data";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
@@ -91,11 +92,22 @@ export function AcmeHero({
           aria-label="Primary"
         >
           <div className="flex min-w-0 items-center gap-7">
-            <Link href="/" className="group flex shrink-0 items-baseline gap-1.5">
-              <span className="font-display text-[17px] font-semibold leading-none tracking-[-0.02em] text-[#f2f5fa] transition-colors group-hover:text-[#ffb84d]">
-                BGMI
+            <Link href="/" className="group flex shrink-0 items-center gap-2.5">
+              <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-[11px] bg-[#0f1826] ring-1 ring-white/[.08] transition-shadow duration-300 group-hover:ring-[#8fdcff]/45">
+                <img src={images.logo} alt="" className="h-full w-full object-cover" />
               </span>
-              <span className="font-mono text-[11px] font-medium leading-none text-[#9aa6bc]">Store</span>
+              <span className="flex flex-col leading-none">
+                <span className="font-display text-[15px] leading-[1.05] text-[#f2f5fa] transition-colors group-hover:text-[#8fdcff]">
+                  Battleground
+                </span>
+                <span className="mt-0.5 flex items-baseline gap-1">
+                  <span className="text-[9.5px] font-medium uppercase leading-none tracking-[0.14em] text-[#8fdcff]">
+                    BGMI
+                  </span>
+                  <span className="h-px w-2.5 bg-[#8fdcff]/40" aria-hidden />
+                  <span className="text-[9.5px] leading-none text-[#9aa6bc]">Store</span>
+                </span>
+              </span>
             </Link>
 
             <div className="hidden items-center gap-1 md:flex">
@@ -128,7 +140,7 @@ export function AcmeHero({
               <SheetTrigger asChild>
                 <button
                   type="button"
-                  className="grid h-9 w-9 place-items-center rounded-full text-[#9aa6bc] transition-colors hover:bg-white/[.06] hover:text-[#f2f5fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffb84d]/60 md:hidden"
+                  className="grid h-9 w-9 place-items-center rounded-full text-[#9aa6bc] transition-colors hover:bg-white/[.06] hover:text-[#f2f5fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8fdcff]/60 md:hidden"
                   aria-label="Open menu"
                 >
                   <Menu className="h-4 w-4" />
@@ -181,7 +193,7 @@ export function AcmeHero({
               >
                 Accounts, UC and care
                 <br />
-                <span className="text-[#ffb84d]">handled end to end</span>
+                <span className="text-[#8fdcff]">handled end to end</span>
               </motion.h1>
             )}
 
@@ -205,24 +217,24 @@ export function AcmeHero({
               <Button asChild variant="outline" size="lg" className="rounded-full px-7">
                 <Link href={secondaryAction.href}>
                   {secondaryAction.label}
-                  <Zap className="h-3.5 w-3.5 text-[#7ee3d8]" />
+                  <Zap className="h-3.5 w-3.5 text-[#7fb6ff]" />
                 </Link>
               </Button>
             </motion.div>
 
             {/* quiet proof strip — a rule-separated row, not three boxes */}
             <motion.div {...rise(0.24)} className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-2">
-              <span className="font-mono text-[11.5px] font-medium text-[#7ee3d8]">Verified listings</span>
+              <span className="font-mono text-[11.5px] font-medium text-[#7fb6ff]">Verified listings</span>
               <span aria-hidden className="h-3 w-px bg-white/15" />
               <span className="font-mono text-[11.5px] font-medium text-[#7e8aa0]">Guided handover</span>
               <span aria-hidden className="h-3 w-px bg-white/15" />
-              <span className="font-mono text-[11.5px] font-medium text-[#7ee3d8]">48h replacement</span>
+              <span className="font-mono text-[11.5px] font-medium text-[#7fb6ff]">48h replacement</span>
             </motion.div>
 
             {/* product shot in a glass bezel */}
             <motion.div {...rise(0.3, 30)} className="mt-6 w-full">
               <div className="glass relative overflow-hidden rounded-[26px] /* bezel */ p-2">
-                <div className="relative overflow-hidden rounded-[20px] /* frame */ bg-[#0d1524]">
+                <div className="relative overflow-hidden rounded-[20px] /* frame */ bg-[#0b1420]">
                   {previewSrc ? (
                     <img
                       src={previewSrc}
@@ -238,7 +250,7 @@ export function AcmeHero({
                   <div
                     aria-hidden
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
-                    style={{ background: "linear-gradient(to top, #070b14, transparent)" }}
+                    style={{ background: "linear-gradient(to top, #060a12, transparent)" }}
                   />
                 </div>
               </div>
@@ -260,7 +272,7 @@ function PreviewPlaceholder() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255,184,77,.16), transparent 70%), radial-gradient(ellipse 50% 60% at 85% 90%, rgba(126,227,216,.12), transparent 70%)",
+            "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(143,220,255,.16), transparent 70%), radial-gradient(ellipse 50% 60% at 85% 90%, rgba(126,227,216,.12), transparent 70%)",
         }}
       />
       <div className="relative grid h-full grid-cols-3 gap-3 p-5 sm:gap-4 sm:p-7">
@@ -270,14 +282,14 @@ function PreviewPlaceholder() {
             className="flex flex-col justify-end overflow-hidden rounded-2xl border border-white/[.06] bg-white/[.03] p-3 backdrop-blur-sm"
             style={{ opacity: 1 - i * 0.12 }}
           >
-            <div className="mb-2 h-1.5 w-8 rounded-full bg-[#ffb84d]/50" />
+            <div className="mb-2 h-1.5 w-8 rounded-full bg-[#8fdcff]/50" />
             <div className="h-2 w-3/4 rounded-full bg-white/15" />
             <div className="mt-1.5 h-2 w-1/2 rounded-full bg-white/10" />
           </div>
         ))}
       </div>
       <div className="absolute inset-x-5 bottom-4 flex items-center gap-2 sm:inset-x-7">
-        <FingerprintIcon className="h-3.5 w-3.5 text-[#ffb84d]" />
+        <FingerprintIcon className="h-3.5 w-3.5 text-[#8fdcff]" />
         <span className="font-mono text-[11px] text-[#7e8aa0]">Live inventory · updated from admin</span>
       </div>
     </div>

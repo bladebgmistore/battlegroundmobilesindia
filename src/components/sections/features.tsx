@@ -16,13 +16,11 @@ export interface FeatureItem {
 }
 
 export function Features({
-  index = "02",
   eyebrow = "What you get",
   heading,
   items,
   className = "",
 }: {
-  index?: string;
   eyebrow?: string;
   heading?: string;
   items: FeatureItem[];
@@ -32,8 +30,6 @@ export function Features({
     <section className={`mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 ${className}`}>
       <div className="flex flex-col gap-2 border-b border-white/[.07] pb-6">
         <p className="flex items-center gap-2 font-mono text-[11px] font-medium text-[#9aa6bc]">
-          <span className="text-[#ffb84d]">{index}</span>
-          <span aria-hidden className="h-px w-5 bg-white/20" />
           {eyebrow}
         </p>
         {heading && (
@@ -45,12 +41,9 @@ export function Features({
 
       <ul className="divide-y divide-white/[.06]">
         {items.map((item, i) => (
-          <li key={item.title} className="group flex flex-col gap-3 py-6 sm:flex-row sm:gap-8">
+          <li key={item.title} className="group flex flex-col gap-3 rounded-2xl px-2 py-6 transition-colors duration-300 hover:bg-white/[.02] sm:flex-row sm:gap-8">
             <div className="flex items-center gap-3 sm:w-56 sm:shrink-0">
-              <span className="font-mono text-[11px] font-medium tabular-nums text-[#7e8aa0]">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/[.035] text-[#ffb84d] ring-1 ring-white/[.06] transition-colors group-hover:bg-[#ffb84d]/[.08]">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/[.035] text-[#8fdcff] ring-1 ring-white/[.06] transition-[background-color,box-shadow,transform] duration-300 group-hover:-translate-y-0.5 group-hover:bg-[#8fdcff]/[.1] group-hover:shadow-[0_0_0_4px_rgba(143,220,255,.06)]">
                 <item.icon className="h-4 w-4" strokeWidth={1.6} />
               </span>
               <span className="font-display text-[15px] font-semibold tracking-[-0.01em] text-[#f2f5fa] sm:hidden">

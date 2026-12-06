@@ -80,7 +80,7 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main className="pb-24">
+      <main id="main-content" className="pb-24">
         <AcmeHero
           links={[
             { label: "Accounts", href: "/accounts" },
@@ -122,7 +122,7 @@ export default function HomePage() {
             secondary={{ label: "Talk to support", href: "/support" }}
           >
             <p className="flex items-center gap-2 font-mono text-[11px] text-[#7e8aa0]">
-              <Clock className="h-3.5 w-3.5 text-[#7ee3d8]" />
+              <Clock className="h-3.5 w-3.5 text-[#7fb6ff]" />
               Replies during support hours, usually within the hour
             </p>
           </CtaBand>

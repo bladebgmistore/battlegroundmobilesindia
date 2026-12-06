@@ -56,17 +56,19 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       className="dark"
       style={
         {
-          "--ff-display": "'Fraunces', Georgia, serif",
+          "--ff-display": "'Instrument Serif', Georgia, serif",
           "--ff-mono": "'JetBrains Mono', ui-monospace, monospace",
         } as React.CSSProperties
       }
     >
       <head>
+        <meta name="theme-color" content="#060a12" />
+        <meta name="color-scheme" content="dark" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Sora:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         />
         <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
         <style

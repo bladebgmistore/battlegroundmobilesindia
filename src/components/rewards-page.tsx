@@ -66,7 +66,6 @@ export default function RewardsPage() {
       <SiteHeader />
       <main>
         <PageTitle
-          index="04"
           eyebrow="POINTS STORE"
           title="Redeem points for UC"
           copy="Turn your referral points into UC. Pick a package, enter your BGMI character ID and our team delivers the UC to that account."
@@ -76,7 +75,7 @@ export default function RewardsPage() {
           {/* ── Balance ──────────────────────────────────────────── */}
           <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
             <div className="premium-card flex flex-wrap items-center gap-6 rounded-2xl bg-white/[.04] backdrop-blur-xl p-6">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#2a3450] text-2xl text-[#e8a33a]">
+              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#22303f] text-2xl text-[#6cc4ef]">
                 <FaBolt />
               </span>
               <div>
@@ -102,9 +101,9 @@ export default function RewardsPage() {
             </div>
           )}
           {error && (
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-bold text-[#ffb84d]">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#8fdcff]/30 bg-[#8fdcff]/10 px-4 py-3 text-xs font-bold text-[#8fdcff]">
               <span>{error}</span>
-              <button onClick={refresh} className="inline-flex items-center gap-1 rounded-2xl border border-amber-300 px-3 py-1.5 text-[11px] font-semibold">
+              <button onClick={refresh} className="inline-flex items-center gap-1 rounded-2xl border border-[#8fdcff] px-3 py-1.5 text-[11px] font-semibold">
                 <RefreshCw /> TRY AGAIN
               </button>
             </div>
@@ -115,7 +114,7 @@ export default function RewardsPage() {
             {loading && items.length === 0 ? (
               <div className="grid place-items-center py-20"><div className="spinner" /></div>
             ) : items.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-white/[.12] bg-[#141c2c]/60 py-20 text-center">
+              <div className="rounded-2xl border border-dashed border-white/[.12] bg-[#0f1826]/60 py-20 text-center">
                 <p className="text-lg font-semibold text-[#f2f5fa]">No rewards are live right now.</p>
                 <p className="mt-2 text-sm text-[#9aa6bc]">Check back soon — new UC packages are added regularly.</p>
               </div>
@@ -127,14 +126,14 @@ export default function RewardsPage() {
                   return (
                     <article key={item.id} className="premium-card gaming-card group p-6">
                       <div className="flex items-start justify-between">
-                        <span className="rounded-xl bg-[#ffb84d]/[.08] px-2 py-1 text-[11px] font-bold text-[#ffb84d]">
+                        <span className="rounded-xl bg-[#8fdcff]/[.08] px-2 py-1 text-[11px] font-bold text-[#8fdcff]">
                           {item.badge ?? "UC REWARD"}
                         </span>
-                        <FaBolt className="text-2xl text-[#7ee3d8]" />
+                        <FaBolt className="text-2xl text-[#7fb6ff]" />
                       </div>
                       <div className="mt-6">
                         <p className="text-4xl font-semibold tracking-[-.06em] text-[#f2f5fa]">
-                          {formatPoints(item.ucAmount)} <span className="text-lg text-[#ffb84d]">UC</span>
+                          {formatPoints(item.ucAmount)} <span className="text-lg text-[#8fdcff]">UC</span>
                         </p>
                         <p className="mt-1 text-xs font-bold text-[#9aa6bc]">{item.title}</p>
                       </div>
@@ -148,7 +147,7 @@ export default function RewardsPage() {
                             REDEEM <ArrowRight />
                           </button>
                         ) : (
-                          <span className="rounded-2xl bg-[#1c2438] px-3 py-2 text-[11px] font-semibold text-[#9aa6bc]">
+                          <span className="rounded-2xl bg-[#16202f] px-3 py-2 text-[11px] font-semibold text-[#9aa6bc]">
                             NEED {formatPoints(missing)} MORE
                           </span>
                         )}
@@ -162,7 +161,7 @@ export default function RewardsPage() {
 
           {/* ── My redemptions ───────────────────────────────────── */}
           <section className="mt-12 overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl">
-            <div className="flex items-center justify-between border-b border-[#141c2c] p-5">
+            <div className="flex items-center justify-between border-b border-[#0f1826] p-5">
               <h2 className="font-semibold text-[#f2f5fa]">My redemptions</h2>
               <span className="text-[11px] font-bold text-[#9aa6bc]">{redemptions.length} REQUESTS</span>
             </div>
@@ -173,7 +172,7 @@ export default function RewardsPage() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="bg-[#1c2438] text-[11px] font-semibold text-[#9aa6bc]">
+                  <thead className="bg-[#16202f] text-[11px] font-semibold text-[#9aa6bc]">
                     <tr>
                       <th className="px-5 py-3">Requested</th>
                       <th className="px-5 py-3">Reward</th>
@@ -182,9 +181,9 @@ export default function RewardsPage() {
                       <th className="px-5 py-3 text-right">Points</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#141c2c]">
+                  <tbody className="divide-y divide-[#0f1826]">
                     {redemptions.map((row) => (
-                      <tr key={row.id} className="hover:bg-[#1c2438]">
+                      <tr key={row.id} className="hover:bg-[#16202f]">
                         <td className="whitespace-nowrap px-5 py-3 text-xs text-[#9aa6bc]">{formatDateTime(row.createdAt)}</td>
                         <td className="px-5 py-3 font-bold text-[#f2f5fa]">{row.ucAmount.toLocaleString("en-IN")} UC</td>
                         <td className="px-5 py-3 text-xs font-semibold text-[#c6cfdd]">{row.playerUid}{row.playerName ? ` · ${row.playerName}` : ""}</td>
@@ -329,7 +328,7 @@ function RedeemDialog({
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-[11px] font-semibold text-[#ffb84d]">CONFIRM REDEMPTION</p>
+            <p className="text-[11px] font-semibold text-[#8fdcff]">CONFIRM REDEMPTION</p>
             <h2 id="redeem-title" className="mt-1 text-xl font-semibold text-[#f2f5fa]">
               {formatPoints(item.ucAmount)} UC · {formatPoints(item.pointsCost)} points
             </h2>
@@ -358,7 +357,7 @@ function RedeemDialog({
         <p className="mt-2 min-h-[1.25rem] text-xs font-semibold">
           {verify === "checking" && <span className="inline-flex items-center gap-1 text-[#9aa6bc]"><Loader className="animate-spin" /> Checking UID…</span>}
           {verify === "verified" && <span className="text-emerald-400">Player found: {playerName}</span>}
-          {(verify === "soft" || verify === "error") && <span className={verify === "error" ? "text-[#ff7b7b]" : "text-[#ffb84d]"}>{verifyMessage}</span>}
+          {(verify === "soft" || verify === "error") && <span className={verify === "error" ? "text-[#ff7b7b]" : "text-[#8fdcff]"}>{verifyMessage}</span>}
         </p>
 
         {formError && <p className="mt-3 rounded-2xl bg-red-500/10 px-3 py-2 text-xs font-bold text-[#ff7b7b]">{formError}</p>}

@@ -55,19 +55,19 @@ export default function ReferWinPopup() {
         onClick={(event) => event.stopPropagation()}
         className="modal-card w-full max-w-md overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl shadow-[0_30px_80px_rgba(0,0,0,.3)]"
       >
-        <div className="relative bg-gradient-to-br from-[#5fe0b0] to-[#5fe0b0] p-6 text-white">
+        <div className="relative bg-gradient-to-br from-[#6ee7c4] to-[#6ee7c4] p-6 text-white">
           <button
             type="button"
             onClick={close}
             aria-label="Close"
-            className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-2xl bg-[#141c2c]/15 text-white transition hover:bg-[#141c2c]/25"
+            className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-2xl bg-[#0f1826]/15 text-white transition hover:bg-[#0f1826]/25"
           >
             <X />
           </button>
-          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#141c2c]/15 text-2xl">
+          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#0f1826]/15 text-2xl">
             <Gift />
           </span>
-          <p className="mt-4 text-[11px] font-semibold text-[#ffc76e]">REFER &amp; WIN</p>
+          <p className="mt-4 text-[11px] font-semibold text-[#b6ecff]">REFER &amp; WIN</p>
           <h2 id="refer-win-title" className="mt-1 text-2xl font-semibold tracking-[-.03em]">
             Invite friends, earn points
           </h2>

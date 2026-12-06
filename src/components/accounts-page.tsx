@@ -129,7 +129,6 @@ export default function AccountsPage() {
       <SiteHeader />
       <main>
         <HeroSection
-          index="01"
           eyebrow="Premium account store"
           title={
             <>
@@ -153,10 +152,10 @@ export default function AccountsPage() {
           <div className="bg-white/[.04] backdrop-blur-xl">
             <div className="flex items-center justify-between border-b border-white/[.09] px-3 py-2">
               <div className="flex items-center gap-2 text-[11px] font-semibold text-[#9aa6bc]">
-                <SlidersHorizontal className="text-[11px] text-[#ffb84d]" />
+                <SlidersHorizontal className="text-[11px] text-[#8fdcff]" />
                 Filters
                 {activeFilters > 0 && (
-                  <span className="bg-[#ffb84d] px-1.5 py-0.5 text-[11px] font-bold text-[#1a1000]">
+                  <span className="bg-[#8fdcff] px-1.5 py-0.5 text-[11px] font-bold text-[#03141d]">
                     {activeFilters}
                   </span>
                 )}
@@ -166,7 +165,7 @@ export default function AccountsPage() {
                   setQuery("");
                   setMaxPrice(100000);
                 }}
-                className="text-[11px] font-semibold text-[#7e8aa0] transition-colors hover:text-[#ffb84d]"
+                className="text-[11px] font-semibold text-[#7e8aa0] transition-colors hover:text-[#8fdcff]"
               >
                 Reset
               </button>
@@ -174,7 +173,7 @@ export default function AccountsPage() {
 
             <div className="flex flex-col gap-px bg-white/[.07] md:flex-row">
               {/* search */}
-              <div className="relative flex-1 bg-[#141c2c]">
+              <div className="relative flex-1 bg-[#0f1826]">
                 <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[13px] text-[#7e8aa0]" />
                 <input
                   value={query}
@@ -185,7 +184,7 @@ export default function AccountsPage() {
               </div>
 
               {/* price */}
-              <div className="flex items-center gap-3 bg-[#141c2c] px-3.5 md:w-[300px]">
+              <div className="flex items-center gap-3 bg-[#0f1826] px-3.5 md:w-[300px]">
                 <span className="shrink-0 text-[11px] font-semibold text-[#7e8aa0]">
                   Max
                 </span>
@@ -197,9 +196,9 @@ export default function AccountsPage() {
                   max="100000"
                   step="1000"
                   aria-label="Maximum price"
-                  className="h-1 flex-1 cursor-pointer appearance-none bg-white/15 accent-[#ffb84d] outline-none"
+                  className="h-1 flex-1 cursor-pointer appearance-none bg-white/15 accent-[#8fdcff] outline-none"
                 />
-                <span className="w-[74px] shrink-0 text-right font-mono text-[12px] font-medium text-[#ffb84d]">
+                <span className="w-[74px] shrink-0 text-right font-mono text-[12px] font-medium text-[#8fdcff]">
                   {formatINR(maxPrice)}
                 </span>
               </div>
@@ -209,7 +208,7 @@ export default function AccountsPage() {
           {/* ── Result strip ───────────────────────────────────── */}
           <div className="flex items-center justify-between border-x border-b border-white/[.1] px-3 py-2">
             <p className="font-mono text-[11px] text-[#7e8aa0]">
-              <span className="text-[#ffb84d]">{String(shown.length).padStart(2, "0")}</span> / {items.length} listings
+              <span className="text-[#8fdcff]">{String(shown.length).padStart(2, "0")}</span> / {items.length} listings
             </p>
             <p className="hidden font-mono text-[11px] text-[#7e8aa0] sm:block">
               Accounts · No UID Required
@@ -220,7 +219,7 @@ export default function AccountsPage() {
           {!catalogLoaded ? (
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {Array.from({ length: 8 }).map((_, i) => (
-                <div key={i} className="bg-[#141c2c]">
+                <div key={i} className="bg-[#0f1826]">
                   <div className="aspect-[4/3] animate-pulse bg-white/[.04]" />
                   <div className="space-y-2 p-3.5">
                     <div className="h-3 w-4/5 animate-pulse bg-white/[.05]" />
@@ -266,22 +265,22 @@ export default function AccountsPage() {
                     transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.3), ease: [0.2, 0.7, 0.3, 1] }}
                     className="premium-card gaming-card group flex flex-col overflow-hidden"
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden bg-[#1c2438]">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-[#16202f]">
                       <img
                         src={item.image}
                         alt={item.title}
                         loading="lazy"
                         className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0a1020] via-[#0a1020]/20 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#080e18] via-[#080e18]/20 to-transparent" />
 
                       {/* top strip */}
                       <div className="absolute inset-x-0 top-0 flex items-start justify-between p-2.5">
-                        <span className="bg-[#0a1020]/92 px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#9aa6bc]">
+                        <span className="bg-[#080e18]/92 px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#9aa6bc]">
                           {item.id.slice(0, 5).toUpperCase()}
                         </span>
                         {item.badge && (
-                          <span className="bg-[#ffb84d] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#1a1000]">
+                          <span className="bg-[#8fdcff] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#03141d]">
                             {item.badge}
                           </span>
                         )}
@@ -294,7 +293,7 @@ export default function AccountsPage() {
                           className={`grid h-7 w-7 place-items-center border transition-colors ${
  liked
  ? "border-[#ff7b7b]/50 bg-[#ff7b7b]/15 text-[#ff7b7b]"
- : "border-white/15 bg-[#0a1020]/92 text-[#9aa6bc] hover:border-[#ff7b7b]/40 hover:text-[#ff7b7b]"
+ : "border-white/15 bg-[#080e18]/92 text-[#9aa6bc] hover:border-[#ff7b7b]/40 hover:text-[#ff7b7b]"
  }`}
                           aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
                         >
@@ -304,13 +303,13 @@ export default function AccountsPage() {
 
                       <button
                         onClick={() => setSelected(item)}
-                        className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 bg-[#0a1020]/95 px-2 py-1.5 font-mono text-[11px] font-medium text-[#c6cfdd] transition-colors hover:border-[#ffb84d]/50 hover:text-[#ffb84d]"
+                        className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 bg-[#080e18]/95 px-2 py-1.5 font-mono text-[11px] font-medium text-[#c6cfdd] transition-colors hover:border-[#8fdcff]/50 hover:text-[#8fdcff]"
                       >
                         <Maximize2 className="text-[11px]" /> Quick View
                       </button>
 
-                      <div className="absolute bottom-0 right-0 border-l border-t border-white/15 bg-[#0a1020]/92 px-2.5 py-1.5">
-                        <PriceTag price={item.price} align="start" priceClass="font-mono text-[14px] font-bold text-[#ffb84d]" />
+                      <div className="absolute bottom-0 right-0 border-l border-t border-white/15 bg-[#080e18]/92 px-2.5 py-1.5">
+                        <PriceTag price={item.price} align="start" priceClass="font-mono text-[14px] font-bold text-[#8fdcff]" />
                       </div>
                     </div>
 
@@ -375,7 +374,6 @@ export default function AccountsPage() {
         </section>
 
         <Features
-          index="02"
           eyebrow="Before you buy"
           heading="An account is a handover, not a download"
           items={ACCOUNT_FEATURES}
@@ -390,7 +388,7 @@ export default function AccountsPage() {
             initial={false}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-[#0a1020]/95 p-4"
+            className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-[#080e18]/95 p-4"
             onMouseDown={() => setSelected(null)}
           >
             <motion.div
@@ -401,14 +399,14 @@ export default function AccountsPage() {
               onMouseDown={(e) => e.stopPropagation()}
               ref={panelRef}
               {...panelProps}
-              className="relative my-auto w-full max-w-5xl border border-white/[.14] bg-[#141c2c] outline-none"
+              className="relative my-auto w-full max-w-5xl border border-white/[.14] bg-[#0f1826] outline-none"
             >
-              <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#ffb84d]" />
-              <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#ffb84d]" />
+              <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#8fdcff]" />
+              <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#8fdcff]" />
 
               <button
                 onClick={() => setSelected(null)}
-                className="absolute right-3 top-3 z-10 grid h-8 w-8 place-items-center bg-[#0a1020] text-[#c6cfdd] transition-colors hover:border-[#ff7b7b]/50 hover:text-[#ff7b7b]"
+                className="absolute right-3 top-3 z-10 grid h-8 w-8 place-items-center bg-[#080e18] text-[#c6cfdd] transition-colors hover:border-[#ff7b7b]/50 hover:text-[#ff7b7b]"
                 aria-label="Close"
               >
                 <X />
@@ -417,16 +415,16 @@ export default function AccountsPage() {
               <div className="grid md:grid-cols-[1.05fr_.95fr]">
                 <div className="relative aspect-[4/3] overflow-hidden border-b border-white/[.09] md:aspect-auto md:border-b-0 md:border-r">
                   <img src={selected.image} alt={selected.title} className="absolute inset-0 h-full w-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#141c2c] via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3 bg-[#0a1020]/90 px-3 py-2">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0f1826] via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-3 bg-[#080e18]/90 px-3 py-2">
                     <p className="font-mono text-[11px] text-[#7e8aa0]">Price</p>
-                    <PriceTag price={selected.price} align="start" priceClass="mt-0.5 font-display text-[20px] font-semibold text-[#ffb84d]" />
+                    <PriceTag price={selected.price} align="start" priceClass="mt-0.5 font-display text-[20px] font-semibold text-[#8fdcff]" />
                   </div>
                 </div>
 
                 <div className="p-5 sm:p-6">
-                  <div className="flex items-center gap-2 text-[11px] font-semibold text-[#ffb84d]">
-                    <span className="h-px w-5 bg-[#ffb84d]" />
+                  <div className="flex items-center gap-2 text-[11px] font-semibold text-[#8fdcff]">
+                    <span className="h-px w-5 bg-[#8fdcff]" />
                     Account Inventory
                   </div>
                   <h2 id="quickview-title" className="mt-3 font-sans text-[20px] font-semibold leading-[1.08] tracking-[-.034em] text-[#f2f5fa]">
@@ -436,7 +434,7 @@ export default function AccountsPage() {
                   <div className="mt-5 border-t border-white/[.09]">
                     {selected.features.map((f) => (
                       <p key={f} className="flex items-start gap-2 border-b border-white/[.09] py-2 text-[12px] leading-5 text-[#c6cfdd]">
-                        <Check className="mt-0.5 shrink-0 text-[11px] text-[#5fe0b0]" />
+                        <Check className="mt-0.5 shrink-0 text-[11px] text-[#6ee7c4]" />
                         {f}
                       </p>
                     ))}

@@ -154,7 +154,7 @@ export default function UcPage() {
               {packs.map((pack, index) => (
                 <motion.article
                   key={pack.id}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: Math.min(index * 0.045, 0.3), ease: [0.2, 0.7, 0.3, 1] }}
                   className="premium-card gaming-card group relative flex flex-col overflow-hidden p-5"

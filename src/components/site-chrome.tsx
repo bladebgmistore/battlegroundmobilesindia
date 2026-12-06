@@ -66,14 +66,14 @@ export function GridBackdrop() {
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#0a1020]">
       {/* fine technical grid */}
       <motion.div
-        className="absolute inset-[-14%] bg-[linear-gradient(rgba(244,244,242,.028)_1px,transparent_1px),linear-gradient(90deg,rgba(244,244,242,.028)_1px,transparent_1px)] bg-[size:46px_46px]"
+        className="absolute inset-[-14%] bg-[linear-gradient(rgba(242,245,250,.028)_1px,transparent_1px),linear-gradient(90deg,rgba(242,245,250,.028)_1px,transparent_1px)] bg-[size:46px_46px]"
         style={{ y: gridY }}
       />
       {/* coarser macro grid for depth */}
-      <div className="absolute inset-[-14%] bg-[linear-gradient(rgba(244,244,242,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(244,244,242,.045)_1px,transparent_1px)] bg-[size:230px_230px]" />
+      <div className="absolute inset-[-14%] bg-[linear-gradient(rgba(242,245,250,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(242,245,250,.045)_1px,transparent_1px)] bg-[size:230px_230px]" />
       {/* one acid bleed top-left; unslop pass 2 keeps a single hue in the chrome */}
       <motion.div
-        className="absolute -left-40 -top-40 h-[34rem] w-[34rem] bg-[radial-gradient(circle,rgba(163,255,18,.05),transparent_66%)]"
+        className="absolute -left-40 -top-40 h-[34rem] w-[34rem] bg-[radial-gradient(circle,rgba(255,184,77,.05),transparent_66%)]"
         style={{ y: bleedY }}
       />
       {/* vignette so text always wins */}
@@ -454,31 +454,34 @@ export function PageTitle({
 }) {
   return (
     <section className="relative mx-auto max-w-[1440px] px-4 pb-10 pt-14 sm:px-6 lg:px-12 lg:pt-20 xl:px-16">
+      {/* initial={false} keeps the page title in the server HTML. A page's
+          headline is not a decoration that may arrive late. */}
       <motion.div
-        initial={{ opacity: 0, y: 14 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="inline-flex items-center gap-3 font-mono text-xs font-bold text-[#ffb84d]">
+        <div className="inline-flex items-center gap-2.5 font-mono text-[12px] font-medium text-[#ffb84d]">
           {index && <span className="text-white/25">{index}</span>}
+          <span aria-hidden className="h-px w-5 bg-white/20" />
           {eyebrow}
         </div>
       </motion.div>
 
       <motion.h1
-        initial={{ opacity: 0, y: 18 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.07, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-5 max-w-4xl text-balance font-sans text-[clamp(2.1rem,5vw,3.6rem)] font-semibold leading-[1.02] tracking-[-.04em] text-[#f2f5fa]"
+        className="mt-5 max-w-4xl text-balance font-display text-[clamp(2.1rem,5vw,3.6rem)] font-semibold leading-[1.02] tracking-[-.028em] text-[#f2f5fa]"
       >
         {title}
       </motion.h1>
 
       <motion.p
-        initial={{ opacity: 0, y: 16 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-5 max-w-2xl text-pretty font-mono text-sm leading-7 text-white/50"
+        className="mt-5 max-w-2xl text-pretty text-[15px] leading-7 text-[#9aa6bc]"
       >
         {copy}
       </motion.p>

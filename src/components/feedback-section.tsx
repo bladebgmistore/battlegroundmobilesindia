@@ -147,7 +147,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
       <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
         <div data-aos="fade-right" data-aos-delay="80">
           <motion.p
-            initial={{ opacity: 0, y: 10 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-[11px] font-bold text-[#ffb84d]"
@@ -155,7 +155,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
             PLAYER FEEDBACK
           </motion.p>
           <motion.h2
-            initial={{ opacity: 0, y: 14 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.05 }}
@@ -204,7 +204,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
           <AnimatePresence>
             {done && (
               <motion.div
-                initial={{ opacity: 0, y: -8, height: 0 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0, height: "auto" }}
                 exit={{ opacity: 0, y: -8, height: 0 }}
                 className="mt-4 overflow-hidden"
@@ -223,7 +223,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
               <motion.form
                 id="feedback"
                 onSubmit={submit}
-                initial={{ opacity: 0, height: 0, y: -8 }}
+                initial={false}
                 animate={{ opacity: 1, height: "auto", y: 0 }}
                 exit={{ opacity: 0, height: 0, y: -8 }}
                 transition={{ duration: 0.28 }}
@@ -309,7 +309,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                 key={item.id || item.name || index}
                 layout
                 variants={cardVariants}
-                initial={{ opacity: 0, x: 46, y: 18, scale: 0.96 }}
+                initial={false}
                 animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                 exit={{ opacity: 0, x: -46, y: -8, scale: 0.94 }}
                 transition={{ type: "spring", stiffness: 230, damping: 26, delay: index * 0.04 }}

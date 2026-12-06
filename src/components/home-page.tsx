@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState, useMemo } from "react";
+import { useMounted } from "@/lib/use-mounted";
 import { FaWhatsapp } from "react-icons/fa";
 import { faqs, formatINR, Product, Category } from "@/lib/store-data";
 import { categoryHref, categoryLabel, isVisible } from "@/lib/catalog";
@@ -218,7 +219,27 @@ function CategoryBlock({ category, products, index }: { category: Category; prod
    ══════════════════════════════════════════════════════════════════ */
 const ROTATING_WORDS = ["accounts", "UC top-ups", "rare sets", "the grind"] as const;
 
+
+/* ── Mount-aware entrance ──────────────────────────────────────────────
+   framer-motion writes `initial` into the server HTML. A `hidden` variant
+   that starts at opacity 0 therefore ships an invisible hero to anyone
+   without JS. These builders return a no-op hidden state until the client
+   has mounted, so the first paint is always readable. */
+function useHeroVariants() {
+  const mounted = useMounted();
+  const rise = (y: number, duration = 0.85) => ({
+    hidden: mounted ? { opacity: 0, y } : { opacity: 1, y: 0 },
+    visible: { opacity: 1, y: 0, transition: { duration, ease: [0.16, 1, 0.3, 1] as const } },
+  });
+  const fade = (duration = 0.8) => ({
+    hidden: mounted ? { opacity: 0 } : { opacity: 1 },
+    visible: { opacity: 1, transition: { duration } },
+  });
+  return { rise, fade };
+}
+
 export default function HomePage() {
+  const { rise, fade } = useHeroVariants();
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
   const [rotatingWord, setRotatingWord] = useState(0);
   const { whatsapp: whatsappUrl, whatsappEnabled, settings } = useStoreSettings();
@@ -302,7 +323,7 @@ export default function HomePage() {
             className="pointer-events-none absolute left-1/2 top-1/2 h-[400px] w-[600px] -translate-x-1/2 -translate-y-[60%]"
             style={{
               background:
-                "radial-gradient(ellipse at center, rgba(163,255,18,.07) 0%, rgba(163,255,18,.02) 40%, transparent 70%)",
+                "radial-gradient(ellipse at center, rgba(255,184,77,.07) 0%, rgba(255,184,77,.02) 40%, transparent 70%)",
             }}
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -333,11 +354,11 @@ export default function HomePage() {
               className="flex max-w-[36rem] flex-col items-start text-left lg:col-span-7"
               initial="hidden"
               animate="visible"
-              variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.11, delayChildren: 0.12 } } }}
+              variants={fade()}
             >
               {/* badge */}
               <motion.div
-                variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] } } }}
+                variants={rise(18)}
                 className="mb-8 inline-flex items-center gap-2 border border-[#ffb84d]/25 px-3 py-1.5 font-mono text-[11px] font-medium text-[#ffb84d]"
               >
                 <span className="h-1.5 w-1.5 bg-[#5fe0b0]" />
@@ -346,7 +367,7 @@ export default function HomePage() {
 
               {/* headline with rotating word */}
               <motion.h1
-                variants={{ hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } } }}
+                variants={rise(22, 0.9)}
                 className="font-sans text-[clamp(2.5rem,7.4vw,5.6rem)] font-semibold leading-[.94] tracking-[-.045em] text-[#f2f5fa]"
               >
                 Everything for
@@ -369,7 +390,7 @@ export default function HomePage() {
 
               {/* subheading */}
               <motion.p
-                variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] } } }}
+                variants={rise(18)}
                 className="mb-10 mt-7 max-w-2xl text-pretty text-[15px] leading-7 text-white/50 sm:text-base"
               >
                 Premium BGMI accounts, UC packages and limited-edition sets — with clear
@@ -378,7 +399,7 @@ export default function HomePage() {
 
               {/* CTAs */}
               <motion.div
-                variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] } } }}
+                variants={rise(18)}
                 className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
               >
                 <Link
@@ -399,7 +420,7 @@ export default function HomePage() {
 
               {/* social-proof strip */}
               <motion.div
-                variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.8 } } }}
+                variants={fade()}
                 className="mt-12 flex flex-col items-start gap-3"
               >
                 <div className="flex items-center gap-3 font-mono text-[11px] text-white/35">
@@ -563,7 +584,7 @@ export default function HomePage() {
                           className="absolute inset-0 h-full w-full object-cover opacity-30 transition duration-700 group-hover:scale-105 group-hover:opacity-45"
                         />
                       ) : (
-                        <span className="absolute inset-0 bg-[linear-gradient(135deg,rgba(163,255,18,.06),transparent_60%)]" />
+                        <span className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,184,77,.06),transparent_60%)]" />
                       )}
                       <span className="absolute inset-0 bg-gradient-to-t from-[#0a1020] via-[#0a1020]/70 to-transparent" />
 
@@ -671,7 +692,7 @@ export default function HomePage() {
                   <div className="relative h-full min-h-[260px] overflow-hidden border border-[#7ee3d8]/25 bg-[#141c2c]">
                     <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#7ee3d8]" />
                     <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#7ee3d8]" />
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(255,201,60,.045),transparent_70%)]" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,rgba(255,184,77,.045),transparent_70%)]" />
 
                     {/* UC denomination ladder — the real product, no render */}
                     <div className="relative flex h-full min-h-[260px] flex-col justify-center gap-1.5 p-6">
@@ -860,7 +881,7 @@ export default function HomePage() {
               <div className="relative overflow-hidden border border-[#ffb84d]/25 px-6 py-10 sm:px-10 sm:py-12">
                 <span className="absolute -left-px -top-px h-5 w-5 border-l border-t border-[#ffb84d]" />
                 <span className="absolute -bottom-px -right-px h-5 w-5 border-b border-r border-[#ffb84d]" />
-                <div className="absolute inset-0 bg-[linear-gradient(110deg,rgba(163,255,18,.06),transparent_55%)]" />
+                <div className="absolute inset-0 bg-[linear-gradient(110deg,rgba(255,184,77,.06),transparent_55%)]" />
 
                 <div className="relative flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-end">
                   <div>

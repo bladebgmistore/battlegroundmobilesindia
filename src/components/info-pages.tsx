@@ -73,7 +73,7 @@ function HowContent() {
           {steps.map(([number, heading, body], i) => (
             <motion.div
               key={number}
-              initial={{ opacity: 0, y: 14 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.45, delay: i * 0.06, ease: [0.2, 0.7, 0.3, 1] }}
@@ -128,7 +128,7 @@ function TermsContent() {
           ].map(([h, b], i) => (
             <motion.article
               key={h}
-              initial={{ opacity: 0, y: 12 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.4, delay: i * 0.05 }}

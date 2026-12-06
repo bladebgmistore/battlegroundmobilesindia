@@ -37,7 +37,7 @@ function MorphingNotify({ onSubmit }: { onSubmit?: (email: string) => void }) {
           {expanded && (
             <motion.div
               key="input"
-              initial={{ opacity: 0, x: -10 }}
+              initial={false}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0 }}
               transition={spring}
@@ -75,7 +75,7 @@ function MorphingNotify({ onSubmit }: { onSubmit?: (email: string) => void }) {
               <motion.span
                 key="bell"
                 layout
-                initial={{ opacity: 0, scale: 0, filter: "blur(4px)" }}
+                initial={false}
                 animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
                 exit={{ opacity: 0, scale: 0, filter: "blur(4px)" }}
                 transition={spring}
@@ -114,7 +114,7 @@ function UcPicker() {
           <AnimatePresence mode="wait">
             <motion.p
               key={TIERS[index]}
-              initial={{ opacity: 0, y: 6 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.16 }}
@@ -178,7 +178,7 @@ export default function InteractiveBento({ onNotify }: { onNotify?: (email: stri
         <motion.div
           className="mb-12 flex flex-col items-start text-left md:items-center md:text-center"
           variants={containerVariants}
-          initial="hidden"
+          initial={false}
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
         >
@@ -204,7 +204,7 @@ export default function InteractiveBento({ onNotify }: { onNotify?: (email: stri
         <motion.div
           className="grid auto-rows-[380px] grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
           variants={containerVariants}
-          initial="hidden"
+          initial={false}
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
         >
@@ -231,7 +231,7 @@ export default function InteractiveBento({ onNotify }: { onNotify?: (email: stri
             <div className="absolute bottom-0 right-0 h-2 w-2 border-b border-r border-primary" />
 
             <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden p-6">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(163,255,18,0.1)_1px,transparent_1px)] bg-[size:12px_12px] opacity-20 transition-opacity duration-500 group-hover:opacity-40" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,184,77,0.1)_1px,transparent_1px)] bg-[size:12px_12px] opacity-20 transition-opacity duration-500 group-hover:opacity-40" />
               <div className="relative z-10 flex flex-col items-center text-center">
                 <div className="mb-3 font-mono text-5xl font-bold tabular-nums tracking-tighter text-foreground lg:text-6xl">
                   24/7

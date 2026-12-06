@@ -58,8 +58,8 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
           <div className="grid border border-white/[.12] bg-[#141c2c] lg:grid-cols-[.9fr_1.1fr]">
             {/* ── Left: identity panel ─────────────────────── */}
             <div className="relative hidden flex-col justify-between overflow-hidden border-r border-white/[.09] p-8 lg:flex">
-              <div className="absolute inset-0 bg-[linear-gradient(150deg,rgba(163,255,18,.05),transparent_60%)]" />
-              <div className="absolute inset-0 bg-[linear-gradient(rgba(244,244,242,.03)_1px,transparent_1px),linear-gradient(90deg,rgba(244,244,242,.03)_1px,transparent_1px)] bg-[size:38px_38px]" />
+              <div className="absolute inset-0 bg-[linear-gradient(150deg,rgba(255,184,77,.05),transparent_60%)]" />
+              <div className="absolute inset-0 bg-[linear-gradient(rgba(242,245,250,.03)_1px,transparent_1px),linear-gradient(90deg,rgba(242,245,250,.03)_1px,transparent_1px)] bg-[size:38px_38px]" />
               <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#ffb84d]" />
 
               <div className="relative">

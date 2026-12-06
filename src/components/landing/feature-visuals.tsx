@@ -108,7 +108,7 @@ export function RadarVisual() {
                 cy={y}
                 r="1.5"
                 fill="rgba(255,255,255,0.6)"
-                initial={{ opacity: 0, scale: 0 }}
+                initial={false}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.8 + pseudoDelay * 0.5, duration: 0.5 }}
@@ -158,7 +158,7 @@ export function PipelineVisual() {
                 className={`h-[22px] w-1.5 rounded-2xl ${
  i < 12 ? "bg-primary" : "bg-white/10"
  }`}
-                initial={{ opacity: 0, scaleY: 0 }}
+                initial={false}
                 whileInView={{ opacity: 1, scaleY: i < 12 ? 1 : 0.6 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: 0.2 + i * 0.015, ease: "easeOut" }}
@@ -169,7 +169,7 @@ export function PipelineVisual() {
           <motion.div
             className="h-10 w-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08)_1px,transparent_1px)]"
             style={{ ...MASK, backgroundSize: "12px 12px" }}
-            initial={{ opacity: 0 }}
+            initial={false}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.8, duration: 1 }}
@@ -253,7 +253,7 @@ export function StatusGridVisual() {
                 className={`h-3 w-3 rounded-lg ${
  active.includes(i) ? "bg-primary/80" : "bg-white/5"
  }`}
-                initial={{ opacity: 0, scale: 0.5 }}
+                initial={false}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.3, delay: i * 0.03 }}

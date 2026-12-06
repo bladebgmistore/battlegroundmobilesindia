@@ -148,7 +148,7 @@ export default function ContactPage() {
 
               {state === "success" && (
                 <motion.div
-                  initial={{ opacity: 0, y: -6 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
                   className="flex items-center gap-2 border-l-2 border-[#5fe0b0] bg-[#5fe0b0]/[.07] px-3 py-2.5"
                 >

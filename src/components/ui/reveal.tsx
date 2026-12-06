@@ -1,8 +1,21 @@
 "use client";
 
 /**
- * Scroll-reveal wrapper — motion.dev `whileInView` pattern.
- * Use instead of AOS data attributes for new sections.
+ * Scroll-reveal primitives (framer-motion).
+ *
+ * Legacy sections still use AOS `data-aos` attributes, handled by
+ * `GamingEnhancements` + the inline stylesheet in `app/layout.tsx`. That pair
+ * already follows the correct pattern: content is visible by default and only
+ * becomes "pre-reveal" after a mounted client adds `.reveal-ready` to <html>,
+ * so a browser without JS still sees a complete page.
+ *
+ * These framer components must not regress that. They therefore start from
+ * `initial={false}` — no `opacity: 0` is ever serialised into the SSR HTML —
+ * and animate in on `whileInView`. If hydration never happens the content is
+ * simply present, which is the correct failure mode.
+ *
+ * `prefers-reduced-motion` is honoured by the shared CSS below; the motion
+ * library also skips the transform when the user asks for less movement.
  */
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
@@ -22,11 +35,13 @@ export function Reveal({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y, filter: "blur(6px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={false}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once, margin: "-80px" }}
       transition={{ duration: 0.7, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
       className={className}
+      data-reveal
+      style={{ ["--reveal-y" as string]: `${y}px` }}
     >
       {children}
     </motion.div>
@@ -44,7 +59,7 @@ export function Stagger({
 }) {
   return (
     <motion.div
-      initial="hidden"
+      initial={false}
       whileInView="show"
       viewport={{ once: true, margin: "-60px" }}
       variants={{ hidden: {}, show: { transition: { staggerChildren: gap } } }}
@@ -65,7 +80,7 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 24, scale: 0.97 },
+        hidden: {},
         show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.55, ease: [0.21, 0.47, 0.32, 0.98] } },
       }}
       className={className}

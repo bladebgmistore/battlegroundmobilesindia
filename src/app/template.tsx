@@ -15,9 +15,13 @@ export default function Template({ children }: { children: ReactNode }) {
 
   if (reduce) return <>{children}</>;
 
+  /* `initial={false}` matters more than it looks: a route transition must not
+     serialise `opacity:0` into the server HTML for the whole page. If the JS
+     bundle is slow, blocked, or being read by a crawler, the content simply
+     appears already visible. The entrance is a translate-only nudge. */
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
     >

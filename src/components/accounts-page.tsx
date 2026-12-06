@@ -270,7 +270,7 @@ export default function AccountsPage() {
                 return (
                   <motion.article
                     key={item.id}
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.3), ease: [0.2, 0.7, 0.3, 1] }}
                     className="premium-card gaming-card group flex flex-col overflow-hidden"
@@ -400,7 +400,7 @@ export default function AccountsPage() {
       <AnimatePresence>
         {selected && (
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-[#0a1020]/95 p-4"

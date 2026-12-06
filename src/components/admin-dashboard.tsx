@@ -722,8 +722,8 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
                 <XAxis dataKey="day" stroke="#7e8aa0" tickLine={false} axisLine={false} fontSize={10} />
                 <YAxis allowDecimals={false} stroke="#7e8aa0" tickLine={false} axisLine={false} fontSize={10} />
                 <Tooltip
-                  contentStyle={{ background: "#1c2438", border: "1px solid rgba(244,244,242,.14)", borderRadius: 2, fontFamily: "monospace", fontSize: 11, color: "#f2f5fa" }}
-                  cursor={{ fill: "rgba(163,255,18,.07)" }}
+                  contentStyle={{ background: "#1c2438", border: "1px solid rgba(242,245,250,.14)", borderRadius: 2, fontFamily: "monospace", fontSize: 11, color: "#f2f5fa" }}
+                  cursor={{ fill: "rgba(255,184,77,.07)" }}
                 />
                 <Bar dataKey="requests" fill="#ffb84d" radius={[0, 0, 0, 0]} />
               </BarChart>

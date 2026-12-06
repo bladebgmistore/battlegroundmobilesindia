@@ -71,11 +71,11 @@ export function WhatsappInput({
 
   return (
     <div
-      className={`flex items-stretch overflow-hidden rounded-xl border bg-[#060a12] transition focus-within:border-[#6ee7c4] ${
+      className={`flex items-stretch overflow-hidden rounded-xl border bg-white/[.03] transition focus-within:border-[#6ee7c4] ${
  invalid ? "border-red-300" : "border-[#22303f]"
  } ${disabled ? "opacity-60" : ""} ${className}`}
     >
-      <div className="relative flex shrink-0 items-center border-r border-[#22303f] bg-[#0f1826]">
+      <div className="relative flex shrink-0 items-center border-r border-[#22303f] bg-white/[.045]">
         <span aria-hidden="true" className="pl-3 text-base leading-none">{country.flag}</span>
         <select
           aria-label="Country calling code"

@@ -45,19 +45,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!category) {
     return {
-      title: "Premium Store Category | Battleground Mobile India Store",
+      title: "Premium Store Category | Battleground Official India Store",
       description: "Browse premium BGMI category products with guided handovers.",
     };
   }
 
   return {
-    title: `${category.name} | Battleground Mobile India Store`,
+    title: `${category.name} | Battleground Official India Store`,
     description:
       category.description ||
       `Browse ${category.name} listings with live availability, verified details and guided delivery.`,
     alternates: { canonical: `/category/${category.slug}` },
     openGraph: {
-      title: `${category.name} | Battleground Mobile India Store`,
+      title: `${category.name} | Battleground Official India Store`,
       description: category.description || `Browse ${category.name} listings.`,
       images: category.image ? [category.image] : undefined,
     },

@@ -5,7 +5,7 @@ import { requireSession } from "@/lib/auth";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Support Chat | Battleground Mobile India Store",
+  title: "Support Chat | Battleground Official India Store",
   robots: { index: false, follow: false },
 };
 

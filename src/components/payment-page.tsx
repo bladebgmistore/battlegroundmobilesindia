@@ -155,7 +155,7 @@ export default function PaymentPage() {
                 <p className="text-[11px] font-semibold text-[#9aa6bc]">UPI ID</p>
                 <div className="mt-2 flex items-center justify-between gap-3">
                   <p className="truncate text-sm font-semibold text-[#f2f5fa]">{upiId}</p>
-                  <button onClick={copyUpi} className="inline-flex items-center gap-1.5 rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl px-3 py-2 text-[11px] font-semibold text-[#f2f5fa] transition-colors hover:border-[#8fdcff]/40 hover:bg-[#16202f]">
+                  <button onClick={copyUpi} className="inline-flex items-center gap-1.5 rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl px-3 py-2 text-[11px] font-semibold text-[#f2f5fa] transition-colors hover:border-[#8fdcff]/40 hover:bg-white/[.045]">
                     <Copy /> {copied ? "COPIED" : "COPY"}
                   </button>
                 </div>
@@ -191,7 +191,7 @@ export default function PaymentPage() {
                 <div className="flex justify-between"><span className="text-[#9aa6bc]">Product</span><span className="font-bold text-[#f2f5fa] text-right max-w-[60%] truncate">{product}</span></div>
                 {uid && <div className="flex justify-between"><span className="text-[#9aa6bc]">BGMI UID</span><span className="font-semibold text-[#8fdcff]">{uid}</span></div>}
                 {ign && <div className="flex justify-between"><span className="text-[#9aa6bc]">Player Name</span><span className="inline-flex items-center gap-1.5 font-semibold text-[#6ee7c4]"><User /> {ign}</span></div>}
-                <div className="my-2 h-px bg-[#22303f]" />
+                <div className="my-2 h-px bg-white/[.06] backdrop-blur-xl" />
                 <div className="flex justify-between"><span className="text-[#9aa6bc]">Base Price</span><span className="text-[#f2f5fa]">{formatINR(baseAmount)}</span></div>
                 {discount > 0 && <div className="flex justify-between text-[#6ee7c4]"><span>Discount ({coupon})</span><span>-{formatINR(discount)}</span></div>}
                 <div className="flex justify-between text-base"><span className="font-bold text-[#f2f5fa]">Payable</span><span className="text-xl font-semibold text-[#8fdcff]">{formatINR(amount)}</span></div>
@@ -230,7 +230,7 @@ export default function PaymentPage() {
               </div>
 
               {/* Screenshot upload — REQUIRED to unlock the paid button */}
-              <div className={`mt-5 rounded-2xl border p-4 transition-colors duration-300 ${screenshotUploaded ? "border-[#16293d] bg-[#122a3e]" : "border-white/[.1] bg-[#0f1826]"}`}>
+              <div className={`mt-5 rounded-2xl border p-4 transition-colors duration-300 ${screenshotUploaded ? "border-[#16293d] bg-[#122a3e]" : "border-white/[.1] bg-white/[.045]"}`}>
                 <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#8fdcff]">
                   <Upload /> UPLOAD PAYMENT SCREENSHOT <span className="text-[#ff7b7b]">*REQUIRED</span>
                 </p>
@@ -239,7 +239,7 @@ export default function PaymentPage() {
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img src={screenshot} alt="Payment screenshot preview" className="fade-in h-16 w-16 rounded-2xl border border-white/[.08] object-cover" />
                   )}
-                  <label className={`inline-flex cursor-pointer items-center gap-2 rounded-2xl border px-4 py-3 text-xs font-bold transition-[color,background-color,border-color,opacity,transform] duration-200 ${uploadState === "compressing" || uploadState === "uploading" ? "border-white/[.1] bg-[#16202f] text-[#7e8aa0]" : "border-white/[.1] text-[#8fdcff] hover:border-[#8fdcff]/40 hover:bg-[#16202f]"}`}>
+                  <label className={`inline-flex cursor-pointer items-center gap-2 rounded-2xl border px-4 py-3 text-xs font-bold transition-[color,background-color,border-color,opacity,transform] duration-200 ${uploadState === "compressing" || uploadState === "uploading" ? "border-white/[.1] bg-white/[.045] text-[#7e8aa0]" : "border-white/[.1] text-[#8fdcff] hover:border-[#8fdcff]/40 hover:bg-white/[.045]"}`}>
                     {uploadState === "compressing" || uploadState === "uploading" ? <Loader className="animate-spin" /> : <Upload />}
                     {uploadState === "compressing" ? "COMPRESSING…" : uploadState === "uploading" ? "UPLOADING…" : screenshotUploaded ? "CHANGE IMAGE" : "CHOOSE IMAGE"}
                     <input
@@ -299,7 +299,7 @@ export default function PaymentPage() {
         {showPaidModal && (
           <div className="modal-overlay fixed inset-0 z-50 grid place-items-center bg-black/60 p-4 backdrop-blur-sm" onClick={() => setShowPaidModal(false)}>
             <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-md rounded-2xl bg-white/[.04] backdrop-blur-xl p-6 text-center shadow-[0_30px_80px_rgba(0,0,0,.25)]">
-              <button onClick={() => setShowPaidModal(false)} aria-label="Close" className="ml-auto grid h-8 w-8 place-items-center rounded-2xl text-[#7e8aa0] transition-colors hover:bg-[#16202f] hover:text-[#f2f5fa]"><X /></button>
+              <button onClick={() => setShowPaidModal(false)} aria-label="Close" className="ml-auto grid h-8 w-8 place-items-center rounded-2xl text-[#7e8aa0] transition-colors hover:bg-white/[.045] hover:text-[#f2f5fa]"><X /></button>
               <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#6ee7c4]/12 text-2xl text-[#6ee7c4]"><CircleCheck /></div>
               <h3 className="mt-4 text-xl font-semibold text-[#f2f5fa]">
                 {isUcOrder ? "Order Confirmed!" : "Payment Noted!"}
@@ -310,7 +310,7 @@ export default function PaymentPage() {
                   : <>Your order <b className="text-[#f2f5fa]">{orderCode}</b> for <b className="text-[#f2f5fa]">{formatINR(amount)}</b> has been saved with your payment screenshot. Admin verification will happen shortly before delivery.</>}
               </p>
               {isUcOrder && (
-                <p className="mt-3 rounded-2xl border border-[#22303f] bg-[#16202f] px-3 py-2 text-[11px] leading-5 text-[#8fdcff]">
+                <p className="mt-3 rounded-2xl border border-[#22303f] bg-white/[.045] px-3 py-2 text-[11px] leading-5 text-[#8fdcff]">
                   Your UC will be credited to Player ID <b className="font-mono">{uid || "—"}</b>. Keep an eye on WhatsApp for the delivery update.
                 </p>
               )}

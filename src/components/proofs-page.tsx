@@ -125,11 +125,11 @@ export default function ProofsPage() {
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {Array.from({ length: 8 }).map((_, index) => (
                 <div key={index} className="premium-card overflow-hidden rounded-2xl">
-                  <div className="aspect-[4/3] animate-pulse bg-[#16202f]" />
+                  <div className="aspect-[4/3] animate-pulse bg-white/[.045]" />
                   <div className="space-y-3 p-5">
-                    <div className="h-4 w-2/3 animate-pulse rounded-xl bg-[#16202f]" />
-                    <div className="h-3 w-full animate-pulse rounded-xl bg-[#16202f]" />
-                    <div className="h-3 w-5/6 animate-pulse rounded-xl bg-[#16202f]" />
+                    <div className="h-4 w-2/3 animate-pulse rounded-xl bg-white/[.045]" />
+                    <div className="h-3 w-full animate-pulse rounded-xl bg-white/[.045]" />
+                    <div className="h-3 w-5/6 animate-pulse rounded-xl bg-white/[.045]" />
                   </div>
                 </div>
               ))}
@@ -162,7 +162,7 @@ export default function ProofsPage() {
                   <button
                     type="button"
                     onClick={() => setLightbox(proof)}
-                    className="relative aspect-[4/3] overflow-hidden bg-[#16202f] text-left"
+                    className="relative aspect-[4/3] overflow-hidden bg-white/[.045] text-left"
                     aria-label={`View proof image for order ${proof.orderCode}`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -175,7 +175,7 @@ export default function ProofsPage() {
                     <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-2xl bg-[#6ee7c4] px-2 py-1 text-[11px] font-semibold text-[#c6cfdd] shadow">
                       <CircleCheck /> VERIFIED
                     </span>
-                    <span className="absolute right-3 top-3 rounded-2xl bg-[#0f1826]/95 px-2 py-1 text-[11px] font-semibold text-[#8fdcff] shadow">
+                    <span className="absolute right-3 top-3 rounded-2xl bg-white/[.045]/95 px-2 py-1 text-[11px] font-semibold text-[#8fdcff] shadow">
                       {proof.orderCode}
                     </span>
                     <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-2xl bg-black/80 px-2 py-1 text-[11px] font-medium text-[#c6cfdd]">
@@ -245,7 +245,7 @@ export default function ProofsPage() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
               onClick={(event) => event.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-2xl overflow-hidden rounded-2xl border border-white/20 bg-[#0f1826] shadow-2xl"
+              className="glass relative max-h-[90vh] w-full max-w-2xl overflow-hidden rounded-2xl border border-white/20 shadow-2xl"
             >
               <button
                 type="button"

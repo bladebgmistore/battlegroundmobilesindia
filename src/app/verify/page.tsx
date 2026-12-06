@@ -1,7 +1,7 @@
 import VerifyPage from "@/components/verify-page";
 import { Suspense } from "react";
 
-export const metadata = { title: "Verification Payment | Battleground India Store" };
+export const metadata = { title: "Verification Payment | Battleground Official India Store" };
 
 export default function Page() {
   return (

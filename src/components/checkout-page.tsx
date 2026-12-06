@@ -296,7 +296,7 @@ export default function CheckoutPage() {
           </div>
         ) : checkoutLocked ? (
           <section className="mx-auto max-w-md">
-            <div className="border border-white/[.12] bg-[#0f1826] p-7 sm:p-9">
+            <div className="glass relative p-7 sm:p-9">
               <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#8fdcff]" />
               <div className="grid h-11 w-11 place-items-center border border-[#8fdcff]/35 bg-[#8fdcff]/[.08] text-[#8fdcff]">
                 <Lock />

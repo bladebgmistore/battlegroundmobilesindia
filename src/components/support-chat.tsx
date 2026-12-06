@@ -186,7 +186,7 @@ export function SupportChat({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {/* Messages */}
-      <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-[#16202f] p-4">
+      <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-white/[.045] p-4">
         {!loaded ? (
           <p className="py-10 text-center text-xs font-bold text-[#7e8aa0]">Loading conversation…</p>
         ) : messages.length === 0 ? (
@@ -207,7 +207,7 @@ export function SupportChat({
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={m.attachment} alt={m.attachmentName ?? "Attachment"} className="max-h-64 rounded-2xl border border-white/20 object-contain" />
                       ) : (
-                        <a href={m.attachment ?? "#"} download={m.attachmentName ?? "attachment"} className={`inline-flex items-center gap-2 rounded-2xl px-3 py-2 text-xs font-bold ${mine ? "bg-[#0f1826]/15 text-white" : "bg-[#16202f] text-[#8fdcff]"}`}>
+                        <a href={m.attachment ?? "#"} download={m.attachmentName ?? "attachment"} className={`inline-flex items-center gap-2 rounded-2xl px-3 py-2 text-xs font-bold ${mine ? "bg-white/[.045]/15 text-white" : "bg-white/[.045] text-[#8fdcff]"}`}>
                           <Download /> {m.attachmentName ?? "Download file"}
                         </a>
                       )}
@@ -226,7 +226,7 @@ export function SupportChat({
       </div>
 
       {/* Composer */}
-      <div className="border-t border-white/[.1] bg-[#0f1826] p-3">
+      <div className="border-t border-white/[.1] bg-white/[.045] p-3">
         {attachment && (
           <div className="mb-2 flex items-center gap-3 rounded-2xl bg-white/[.04] backdrop-blur-xl p-2">
             {/^data:image\//.test(attachment.dataUrl) ? (

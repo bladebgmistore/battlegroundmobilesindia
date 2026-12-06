@@ -6,8 +6,8 @@ import { safeAuthRedirect } from "@/lib/auth-redirect";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Player Sign In | Battleground Mobile India Store",
-  description: "Sign in to your BGMI Store player account securely with Google.",
+  title: "Player Sign In | Battleground Official India Store",
+  description: "Sign in to your Battleground Official India Store player account securely with Google.",
   robots: { index: false, follow: false },
 };
 

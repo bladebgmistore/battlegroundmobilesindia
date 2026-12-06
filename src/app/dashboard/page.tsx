@@ -5,7 +5,7 @@ import { ROLE_OWNER, isAdminAreaRole } from "@/lib/rbac";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "My Dashboard | Battleground Mobile India Store",
+  title: "My Dashboard | Battleground Official India Store",
   robots: { index: false, follow: false },
 };
 

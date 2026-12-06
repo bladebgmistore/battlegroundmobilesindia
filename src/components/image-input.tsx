@@ -58,7 +58,7 @@ export function ImageInput({
           placeholder={placeholder}
           className="admin-input"
         />
-        <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl px-4 py-3 text-[11px] font-semibold text-[#8fdcff] hover:bg-[#16202f]">
+        <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl px-4 py-3 text-[11px] font-semibold text-[#8fdcff] hover:bg-white/[.045]">
           <Upload /> {busy ? "UPLOADING" : "UPLOAD"}
           <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon,image/*" className="hidden" onChange={(e) => void upload(e.target.files?.[0])} />
         </label>
@@ -68,7 +68,7 @@ export function ImageInput({
         <div className="mt-1 flex items-center gap-3 rounded-2xl bg-white/[.04] backdrop-blur-xl p-2">
           {/* Checkerboard so transparent PNGs are obvious */}
           <span
-            className={`grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-2xl border border-white/[.08] ${square ? "bg-[#0f1826]" : ""}`}
+            className={`glass relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-2xl ${square ? "" : ""}`}
             style={{
               backgroundImage:
                 "linear-gradient(45deg,#0f1826 25%,transparent 25%),linear-gradient(-45deg,#0f1826 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#0f1826 75%),linear-gradient(-45deg,transparent 75%,#0f1826 75%)",

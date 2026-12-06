@@ -164,7 +164,7 @@ export default function VisitorLogsPanel() {
           <p className="text-[11px] font-semibold text-[#8fdcff]">MOST VISITED PAGES</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {stats.topPages.map((item) => (
-              <span key={item.pageUrl} className="rounded-2xl bg-[#16202f] px-3 py-1.5 text-xs font-bold text-[#c6cfdd]">
+              <span key={item.pageUrl} className="rounded-2xl bg-white/[.045] px-3 py-1.5 text-xs font-bold text-[#c6cfdd]">
                 {item.pageUrl} <span className="text-[#8fdcff]">· {item.views}</span>
               </span>
             ))}
@@ -224,7 +224,7 @@ export default function VisitorLogsPanel() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-left text-sm">
-              <thead className="bg-[#16202f] text-[11px] font-semibold text-[#9aa6bc]">
+              <thead className="bg-white/[.045] text-[11px] font-semibold text-[#9aa6bc]">
                 <tr>
                   <th className="px-4 py-3">#</th>
                   <th className="px-4 py-3">User</th>
@@ -237,11 +237,11 @@ export default function VisitorLogsPanel() {
               </thead>
               <tbody className="divide-y divide-[#0f1826]">
                 {logs.map((log, index) => (
-                  <tr key={log.id} className="hover:bg-[#16202f]">
+                  <tr key={log.id} className="hover:bg-white/[.045]">
                     <td className="px-4 py-3 text-xs text-[#7e8aa0]">{page * PAGE_SIZE + index + 1}</td>
                     <td className="px-4 py-3 font-bold text-[#f2f5fa]">{log.userName ?? "Guest"}</td>
                     <td className="px-4 py-3 text-xs text-[#c6cfdd]">
-                      {log.userEmail ?? <span className="rounded-xl bg-[#16202f] px-2 py-1 text-[11px] font-semibold text-[#7e8aa0]">NOT SIGNED IN</span>}
+                      {log.userEmail ?? <span className="rounded-xl bg-white/[.045] px-2 py-1 text-[11px] font-semibold text-[#7e8aa0]">NOT SIGNED IN</span>}
                     </td>
                     <td className="px-4 py-3 text-xs text-[#c6cfdd]">{log.ipAddress ?? "—"}</td>
                     <td className="px-4 py-3 text-xs font-semibold text-[#8fdcff]">{log.pageUrl}</td>

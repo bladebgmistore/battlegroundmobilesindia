@@ -61,7 +61,7 @@ export function ProductGrid({
               <div className="group flex items-center gap-4 rounded-2xl px-2 py-4 transition-colors duration-300 hover:bg-white/[.025]">
                 <Link
                   href={item.href}
-                  className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-[#0f1826] ring-1 ring-white/[.07] transition-shadow duration-300 group-hover:ring-[#8fdcff]/35 sm:h-[72px] sm:w-[72px]"
+                  className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-white/[.045] ring-1 ring-white/[.07] transition-shadow duration-300 group-hover:ring-[#8fdcff]/35 sm:h-[72px] sm:w-[72px]"
                 >
                   {item.image ? (
                     <img

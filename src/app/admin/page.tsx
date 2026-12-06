@@ -4,7 +4,7 @@ import { requireAdminArea } from "@/lib/auth";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Admin Panel | Battleground Mobile India Store",
+  title: "Admin Panel | Battleground Official India Store",
   robots: { index: false, follow: false },
 };
 

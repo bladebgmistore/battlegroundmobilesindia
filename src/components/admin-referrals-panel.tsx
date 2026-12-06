@@ -228,12 +228,12 @@ export default function AdminReferralsPanel() {
               key={id}
               onClick={() => setTab(id)}
               className={`inline-flex items-center gap-2 rounded-2xl border px-4 py-2.5 text-[11px] font-semibold transition ${
- active ? "border-[#8fdcff]/40 bg-[#8fdcff] text-[#03141d]" : "border-white/[.1] bg-[#0f1826] text-[#c6cfdd] hover:border-[#8fdcff]/40"
+ active ? "border-[#8fdcff]/40 bg-[#8fdcff] text-[#03141d]" : "border-white/[.1] bg-white/[.045] text-[#c6cfdd] hover:border-[#8fdcff]/40"
  }`}
             >
               <Icon /> {label.toUpperCase()}
               {badge > 0 && (
-                <span className={`rounded-2xl px-1.5 text-[11px] ${active ? "bg-[#0f1826] text-[#8fdcff]" : "bg-[#b6ecff] text-[#2a1f08]"}`}>{badge}</span>
+                <span className={`rounded-2xl px-1.5 text-[11px] ${active ? "bg-white/[.045] text-[#8fdcff]" : "bg-[#b6ecff] text-[#2a1f08]"}`}>{badge}</span>
               )}
             </button>
           );
@@ -274,7 +274,7 @@ export default function AdminReferralsPanel() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1020px] text-left text-sm">
-                <thead className="bg-[#16202f] text-[11px] font-semibold text-[#9aa6bc]">
+                <thead className="bg-white/[.045] text-[11px] font-semibold text-[#9aa6bc]">
                   <tr>
                     <th className="px-4 py-3">Requested</th>
                     <th className="px-4 py-3">Customer</th>
@@ -288,7 +288,7 @@ export default function AdminReferralsPanel() {
                 </thead>
                 <tbody className="divide-y divide-[#0f1826]">
                   {redemptions.map((row) => (
-                    <tr key={row.id} className="align-top hover:bg-[#16202f]">
+                    <tr key={row.id} className="align-top hover:bg-white/[.045]">
                       <td className="whitespace-nowrap px-4 py-3 text-xs text-[#9aa6bc]">{formatDateTime(row.createdAt)}</td>
                       <td className="px-4 py-3">
                         <p className="font-bold text-[#f2f5fa]">{row.userName || "—"}</p>
@@ -360,7 +360,7 @@ export default function AdminReferralsPanel() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[900px] text-left text-sm">
-                <thead className="bg-[#16202f] text-[11px] font-semibold text-[#9aa6bc]">
+                <thead className="bg-white/[.045] text-[11px] font-semibold text-[#9aa6bc]">
                   <tr>
                     <th className="px-4 py-3">Friend (referred)</th>
                     <th className="px-4 py-3">Referred by</th>
@@ -372,7 +372,7 @@ export default function AdminReferralsPanel() {
                 </thead>
                 <tbody className="divide-y divide-[#0f1826]">
                   {overview.referrals.map((row) => (
-                    <tr key={row.referredId} className="hover:bg-[#16202f]">
+                    <tr key={row.referredId} className="hover:bg-white/[.045]">
                       <td className="px-4 py-3">
                         <p className="font-bold text-[#f2f5fa]">{row.referredName}</p>
                         <p className="text-[11px] text-[#9aa6bc]">{row.referredEmail}</p>
@@ -408,7 +408,7 @@ export default function AdminReferralsPanel() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1000px] text-left text-sm">
-                <thead className="bg-[#16202f] text-[11px] font-semibold text-[#9aa6bc]">
+                <thead className="bg-white/[.045] text-[11px] font-semibold text-[#9aa6bc]">
                   <tr>
                     <th className="px-4 py-3">Date</th>
                     <th className="px-4 py-3">Order</th>
@@ -422,7 +422,7 @@ export default function AdminReferralsPanel() {
                 </thead>
                 <tbody className="divide-y divide-[#0f1826]">
                   {overview.commissions.map((row) => (
-                    <tr key={row.id} className="hover:bg-[#16202f]">
+                    <tr key={row.id} className="hover:bg-white/[.045]">
                       <td className="whitespace-nowrap px-4 py-3 text-xs text-[#9aa6bc]">{formatDateTime(row.createdAt)}</td>
                       <td className="px-4 py-3 text-xs font-bold text-[#f2f5fa]">#{row.orderCode}</td>
                       <td className="px-4 py-3">
@@ -506,7 +506,7 @@ export default function AdminReferralsPanel() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="bg-[#16202f] text-[11px] font-semibold text-[#9aa6bc]">
+                  <thead className="bg-white/[.045] text-[11px] font-semibold text-[#9aa6bc]">
                     <tr>
                       <th className="px-4 py-3">Reward</th>
                       <th className="px-4 py-3 text-right">UC</th>
@@ -517,7 +517,7 @@ export default function AdminReferralsPanel() {
                   </thead>
                   <tbody className="divide-y divide-[#0f1826]">
                     {items.map((item) => (
-                      <tr key={item.id} className={`hover:bg-[#16202f] ${editingId === item.id ? "bg-[#7fb6ff]/10" : ""}`}>
+                      <tr key={item.id} className={`hover:bg-white/[.045] ${editingId === item.id ? "bg-[#7fb6ff]/10" : ""}`}>
                         <td className="px-4 py-3">
                           <p className="font-bold text-[#f2f5fa]">{item.title}</p>
                           <p className="text-[11px] text-[#9aa6bc]">{item.badge ?? "no badge"} · sort {item.sortOrder}</p>
@@ -525,7 +525,7 @@ export default function AdminReferralsPanel() {
                         <td className="px-4 py-3 text-right font-bold text-[#c6cfdd]">{formatPoints(item.ucAmount)}</td>
                         <td className="px-4 py-3 text-right font-semibold text-[#f2f5fa]">{formatPoints(item.pointsCost)}</td>
                         <td className="px-4 py-3">
-                          <button onClick={() => void toggleItem(item)} className={`rounded-2xl border px-2 py-1 text-[11px] font-semibold ${item.isActive ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-white/[.1] bg-[#16202f] text-[#9aa6bc]"}`}>
+                          <button onClick={() => void toggleItem(item)} className={`rounded-2xl border px-2 py-1 text-[11px] font-semibold ${item.isActive ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-white/[.1] bg-white/[.045] text-[#9aa6bc]"}`}>
                             {item.isActive ? "VISIBLE" : "HIDDEN"}
                           </button>
                         </td>

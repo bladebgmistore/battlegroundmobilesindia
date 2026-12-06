@@ -83,13 +83,13 @@ export default function ReferEarnPage() {
               </p>
               <Link
                 href="/rewards"
-                className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-[#0f1826] px-5 py-3 text-xs font-semibold text-[#8fdcff] transition hover:bg-[#8fdcff]/[.08]"
+                className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-white/[.045] px-5 py-3 text-xs font-semibold text-[#8fdcff] transition hover:bg-[#8fdcff]/[.08]"
               >
                 REDEEM IN POINTS STORE <ArrowRight />
               </Link>
             </div>
 
-            <div className="rounded-2xl border border-white/20 bg-[#0f1826] p-5">
+            <div className="glass relative rounded-2xl border border-white/20 p-5">
               <p className="text-[11px] font-semibold text-white/70">YOUR REFERRAL LINK</p>
               {data?.referralCode ? (
                 <div className="mt-3 space-y-4">
@@ -164,7 +164,7 @@ export default function ReferEarnPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[620px] text-left text-sm">
-                <thead className="bg-[#16202f] text-[11px] font-semibold text-[#9aa6bc]">
+                <thead className="bg-white/[.045] text-[11px] font-semibold text-[#9aa6bc]">
                   <tr>
                     <th className="px-5 py-3">Friend</th>
                     <th className="px-5 py-3">Joined</th>
@@ -174,7 +174,7 @@ export default function ReferEarnPage() {
                 </thead>
                 <tbody className="divide-y divide-[#0f1826]">
                   {data.referrals.map((friend) => (
-                    <tr key={friend.id} className="hover:bg-[#16202f]">
+                    <tr key={friend.id} className="hover:bg-white/[.045]">
                       <td className="px-5 py-3">
                         <p className="font-bold text-[#f2f5fa]">{friend.name}</p>
                         <p className="text-xs text-[#9aa6bc]">{friend.maskedEmail}</p>
@@ -207,7 +207,7 @@ export default function ReferEarnPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[720px] text-left text-sm">
-                <thead className="bg-[#16202f] text-[11px] font-semibold text-[#9aa6bc]">
+                <thead className="bg-white/[.045] text-[11px] font-semibold text-[#9aa6bc]">
                   <tr>
                     <th className="px-5 py-3">Date</th>
                     <th className="px-5 py-3">Activity</th>
@@ -218,7 +218,7 @@ export default function ReferEarnPage() {
                 </thead>
                 <tbody className="divide-y divide-[#0f1826]">
                   {data.history.map((item) => (
-                    <tr key={`${item.kind}-${item.id}`} className="hover:bg-[#16202f]">
+                    <tr key={`${item.kind}-${item.id}`} className="hover:bg-white/[.045]">
                       <td className="whitespace-nowrap px-5 py-3 text-xs text-[#9aa6bc]">{formatDateTime(item.createdAt)}</td>
                       <td className="px-5 py-3 font-bold text-[#f2f5fa]">{item.title}</td>
                       <td className="px-5 py-3 text-xs text-[#9aa6bc]">{item.detail}</td>

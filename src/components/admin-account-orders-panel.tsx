@@ -228,7 +228,7 @@ export default function AdminAccountOrdersPanel({
               <option value="rejected">REJECTED</option>
               <option value="none">NO REQUEST</option>
             </select>
-            <span className="rounded-xl bg-[#16202f] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">{filtered.length} ORDERS</span>
+            <span className="rounded-xl bg-white/[.045] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">{filtered.length} ORDERS</span>
             <button onClick={() => void load()} className="grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] text-[#9aa6bc] transition hover:text-[#8fdcff]" title="Refresh">
               <RefreshCw className={loading ? "animate-spin" : ""} />
             </button>
@@ -255,7 +255,7 @@ export default function AdminAccountOrdersPanel({
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`rounded-2xl border px-2.5 py-1 text-[11px] font-semibold ${STATUS_STYLE[order.status] ?? "border-white/[.1] bg-[#16202f] text-[#9aa6bc]"}`}>
+                      <span className={`rounded-2xl border px-2.5 py-1 text-[11px] font-semibold ${STATUS_STYLE[order.status] ?? "border-white/[.1] bg-white/[.045] text-[#9aa6bc]"}`}>
                         {label(order.status)}
                       </span>
                       <span className={`rounded-2xl border px-2.5 py-1 text-[11px] font-semibold ${REQUEST_STYLE[request] ?? REQUEST_STYLE.none}`}>
@@ -416,7 +416,7 @@ export default function AdminAccountOrdersPanel({
                 <p className="mt-1 text-sm font-semibold text-[#f2f5fa]">{editing.orderCode}</p>
                 <p className="mt-1 text-xs text-[#9aa6bc]">{editing.productName}</p>
               </div>
-              <button onClick={() => setEditing(null)} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] text-[#9aa6bc] transition hover:bg-[#16202f] hover:text-[#f2f5fa]"><X /></button>
+              <button onClick={() => setEditing(null)} aria-label="Close" className="glass relative grid h-9 w-9 place-items-center rounded-2xl text-[#9aa6bc] transition hover:hover:text-[#f2f5fa]"><X /></button>
             </div>
             <p className="mt-4 rounded-2xl bg-white/[.04] backdrop-blur-xl px-3 py-2 text-[11px] leading-5 text-[#9aa6bc]">
               Saved credentials are revealed to the buyer (with their auto-generated OTP) as soon as the order is payment-confirmed or delivered.
@@ -453,7 +453,7 @@ export default function AdminAccountOrdersPanel({
                   setEditing(null);
                   void patchOrder(order, form, `Credentials saved for ${order.orderCode}.`);
                 }}
-                className="rounded-2xl border border-white/[.08] px-4 py-3 text-[11px] font-semibold text-[#9aa6bc] transition hover:bg-[#16202f] hover:text-[#f2f5fa]"
+                className="glass relative rounded-2xl px-4 py-3 text-[11px] font-semibold text-[#9aa6bc] transition hover:hover:text-[#f2f5fa]"
               >
                 SAVE ONLY
               </button>

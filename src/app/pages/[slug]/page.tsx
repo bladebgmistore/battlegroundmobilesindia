@@ -71,11 +71,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const page = await getStorePage(normalizeSlug(slug));
 
   if (!page) {
-    return { title: "Page not found | Battleground Mobile India Store", robots: { index: false, follow: false } };
+    return { title: "Page not found | Battleground Official India Store", robots: { index: false, follow: false } };
   }
 
   return {
-    title: `${page.title} | Battleground Mobile India Store`,
+    title: `${page.title} | Battleground Official India Store`,
     description: page.content.replace(/\s+/g, " ").trim().slice(0, 160) || `${page.title} — store information.`,
     alternates: { canonical: `/pages/${page.slug}` },
   };

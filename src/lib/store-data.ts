@@ -358,7 +358,7 @@ export const buildWhatsappUrl = (number: string, text?: string) => {
 export const whatsappUrl = buildWhatsappUrl(DEFAULT_WHATSAPP_NUMBER);
 
 export function buildUpiUrl(opts: { upiId: string; amount: number; orderCode: string; productName: string; payeeName?: string }) {
-  const payee = opts.payeeName || "Battleground Mobile India Store";
+  const payee = opts.payeeName || "Battleground Official India Store";
   const note = `Order ${opts.orderCode} - ${opts.productName}`.slice(0, 80);
   const params = new URLSearchParams({
     pa: opts.upiId,

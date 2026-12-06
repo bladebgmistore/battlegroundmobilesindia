@@ -245,7 +245,7 @@ export default function AdminProofsPanel() {
               <button
                 type="button"
                 onClick={() => setForm({ ...form, orderCode: generateOrderCode() })}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/[.04] backdrop-blur-xl px-3 text-[11px] font-semibold text-[#8fdcff] hover:bg-[#16202f]"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/[.04] backdrop-blur-xl px-3 text-[11px] font-semibold text-[#8fdcff] hover:bg-white/[.045]"
               >
                 <Shuffle /> RANDOM
               </button>
@@ -322,7 +322,7 @@ export default function AdminProofsPanel() {
           <button
             type="button"
             onClick={load}
-            className="inline-flex items-center gap-2 rounded-2xl border border-white/[.08] px-3 py-2 text-[11px] font-semibold text-[#8fdcff] transition hover:bg-[#16202f]"
+            className="glass relative inline-flex items-center gap-2 rounded-2xl px-3 py-2 text-[11px] font-semibold text-[#8fdcff] transition hover:"
           >
             <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
           </button>
@@ -341,7 +341,7 @@ export default function AdminProofsPanel() {
             <div className="p-8 text-center text-xs font-bold text-[#9aa6bc]">No proofs yet — publish the first verified delivery on the left.</div>
           ) : (
             proofs.map((proof) => (
-              <div key={proof.id} className={`flex flex-wrap items-center gap-4 p-4 ${proof.isActive ? "" : "bg-[#16202f] opacity-75"}`}>
+              <div key={proof.id} className={`flex flex-wrap items-center gap-4 p-4 ${proof.isActive ? "" : "bg-white/[.045] opacity-75"}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={proof.proofImage || PLACEHOLDER_PROOF_IMAGE}

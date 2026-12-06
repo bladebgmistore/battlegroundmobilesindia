@@ -170,12 +170,12 @@ export default function WhatsappPrompt() {
               type="button"
               onClick={() => close(true)}
               aria-label="Close"
-              className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-2xl bg-[#0f1826]/15 transition hover:bg-[#0f1826]/25"
+              className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-2xl bg-white/[.045]/15 transition hover:bg-white/[.045]/25"
             >
               <X />
             </button>
           )}
-          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#0f1826]/15 text-2xl">
+          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/[.045]/15 text-2xl">
             <FaWhatsapp />
           </span>
           <p className="mt-4 text-[11px] font-semibold text-[#b6ecff]">

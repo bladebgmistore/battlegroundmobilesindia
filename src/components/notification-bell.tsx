@@ -211,8 +211,8 @@ export function NotificationBell() {
                 const chip = n.type === "announcement" && n.badge ? BADGE_META[n.badge] ?? BADGE_META.General : meta.className;
                 const label = n.type === "announcement" && n.badge ? n.badge.toUpperCase() : meta.label;
                 const inner = (
-                  <div className={`flex gap-3 px-4 py-3 transition hover:bg-[#16202f] ${n.isRead ? "" : "bg-[#16202f]"}`}>
-                    <span className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-2xl ${meta.className.replace(/bg-\[[^\]]+\]\s*/, "bg-[#16202f] ")} text-[#8fdcff]`}>
+                  <div className={`flex gap-3 px-4 py-3 transition hover:bg-white/[.045] ${n.isRead ? "" : "bg-white/[.045]"}`}>
+                    <span className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-2xl ${meta.className.replace(/bg-\[[^\]]+\]\s*/, "bg-white/[.045] ")} text-[#8fdcff]`}>
                       <Icon className="text-sm" />
                     </span>
                     <div className="min-w-0 flex-1">

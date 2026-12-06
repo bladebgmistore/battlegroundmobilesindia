@@ -58,7 +58,7 @@ const DEFAULT_LINKS: AcmeHeroLink[] = [
 ];
 
 export function AcmeHero({
-  brand = "BGMI Store",
+  brand = "Battleground Official India Store",
   links = DEFAULT_LINKS,
   title,
   subtitle,
@@ -93,7 +93,7 @@ export function AcmeHero({
         >
           <div className="flex min-w-0 items-center gap-7">
             <Link href="/" className="group flex shrink-0 items-center gap-2.5">
-              <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-[11px] bg-[#0f1826] ring-1 ring-white/[.08] transition-shadow duration-300 group-hover:ring-[#8fdcff]/45">
+              <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-[11px] bg-white/[.045] ring-1 ring-white/[.08] transition-shadow duration-300 group-hover:ring-[#8fdcff]/45">
                 <img src={images.logo} alt="" className="h-full w-full object-cover" />
               </span>
               <span className="flex flex-col leading-none">
@@ -234,7 +234,7 @@ export function AcmeHero({
             {/* product shot in a glass bezel */}
             <motion.div {...rise(0.3, 30)} className="mt-6 w-full">
               <div className="glass relative overflow-hidden rounded-[26px] /* bezel */ p-2">
-                <div className="relative overflow-hidden rounded-[20px] /* frame */ bg-[#0b1420]">
+                <div className="relative overflow-hidden rounded-[20px] /* frame */ bg-white/[.05]">
                   {previewSrc ? (
                     <img
                       src={previewSrc}
@@ -279,7 +279,7 @@ function PreviewPlaceholder() {
         {[0, 1, 2].map((i) => (
           <div
             key={i}
-            className="flex flex-col justify-end overflow-hidden rounded-2xl border border-white/[.06] bg-white/[.03] p-3 backdrop-blur-sm"
+            className="glass relative flex flex-col justify-end overflow-hidden rounded-2xl p-3"
             style={{ opacity: 1 - i * 0.12 }}
           >
             <div className="mb-2 h-1.5 w-8 rounded-full bg-[#8fdcff]/50" />

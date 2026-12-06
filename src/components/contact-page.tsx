@@ -61,7 +61,7 @@ export default function ContactPage() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative block overflow-hidden border border-[#6ee7c4]/25 bg-[#0f1826] p-5 transition-colors hover:border-[#6ee7c4]/50"
+                className="group relative block overflow-hidden border border-[#6ee7c4]/25 bg-white/[.045] p-5 transition-colors hover:border-[#6ee7c4]/50"
               >
                 <span className="absolute -left-px -top-px h-3 w-3 border-l border-t border-[#6ee7c4]" />
                 <div className="flex items-start justify-between">

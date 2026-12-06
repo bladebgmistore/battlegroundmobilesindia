@@ -42,7 +42,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         </p>
 
         {isDev && (
-          <pre className="mt-4 max-h-32 overflow-auto border border-white/10 bg-[#0f1826] p-3 text-left text-[11px] leading-4 text-[#ff9b9b]">
+          <pre className="glass relative mt-4 max-h-32 overflow-auto border border-white/10 p-3 text-left text-[11px] leading-4 text-[#ff9b9b]">
             {error.message}
           </pre>
         )}

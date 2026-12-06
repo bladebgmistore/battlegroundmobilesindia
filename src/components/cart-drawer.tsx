@@ -58,7 +58,7 @@ export function CartDrawer() {
             ref={panelRef}
             {...panelProps}
             aria-label="Shopping cart"
-            className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-white/[.1] bg-[#0f1826] shadow-2xl outline-none"
+            className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-white/[.1] bg-white/[.045] shadow-2xl outline-none"
           >
             {/* Header */}
             <header className="flex items-center justify-between gap-3 border-b border-white/[.1] px-5 py-4">
@@ -112,7 +112,7 @@ export function CartDrawer() {
                       key={item.id}
                       className="fade-in flex gap-3 rounded-2xl bg-white/[.04] backdrop-blur-xl p-3"
                     >
-                      <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-[#0f1826] bg-[#16202f]">
+                      <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-[#0f1826] bg-white/[.045]">
                         {item.image ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={item.image} alt="" className="h-full w-full object-cover" />
@@ -180,7 +180,7 @@ export function CartDrawer() {
 
             {/* Footer / totals */}
             {isReady && items.length > 0 ? (
-              <footer className="border-t border-white/[.1] bg-[#16202f] px-5 py-4">
+              <footer className="border-t border-white/[.1] bg-white/[.045] px-5 py-4">
                 <div className="grid gap-1.5">
                   <div className="flex items-center justify-between text-xs text-[#9aa6bc]">
                     <span>Subtotal ({count} item{count === 1 ? "" : "s"})</span>

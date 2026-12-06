@@ -75,7 +75,7 @@ export default function RewardsPage() {
           {/* ── Balance ──────────────────────────────────────────── */}
           <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
             <div className="premium-card flex flex-wrap items-center gap-6 rounded-2xl bg-white/[.04] backdrop-blur-xl p-6">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#22303f] text-2xl text-[#6cc4ef]">
+              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white/[.06] backdrop-blur-xl text-2xl text-[#6cc4ef]">
                 <FaBolt />
               </span>
               <div>
@@ -114,7 +114,7 @@ export default function RewardsPage() {
             {loading && items.length === 0 ? (
               <div className="grid place-items-center py-20"><div className="spinner" /></div>
             ) : items.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-white/[.12] bg-[#0f1826]/60 py-20 text-center">
+              <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.045]/60 py-20 text-center">
                 <p className="text-lg font-semibold text-[#f2f5fa]">No rewards are live right now.</p>
                 <p className="mt-2 text-sm text-[#9aa6bc]">Check back soon — new UC packages are added regularly.</p>
               </div>
@@ -147,7 +147,7 @@ export default function RewardsPage() {
                             REDEEM <ArrowRight />
                           </button>
                         ) : (
-                          <span className="rounded-2xl bg-[#16202f] px-3 py-2 text-[11px] font-semibold text-[#9aa6bc]">
+                          <span className="rounded-2xl bg-white/[.045] px-3 py-2 text-[11px] font-semibold text-[#9aa6bc]">
                             NEED {formatPoints(missing)} MORE
                           </span>
                         )}
@@ -172,7 +172,7 @@ export default function RewardsPage() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="bg-[#16202f] text-[11px] font-semibold text-[#9aa6bc]">
+                  <thead className="bg-white/[.045] text-[11px] font-semibold text-[#9aa6bc]">
                     <tr>
                       <th className="px-5 py-3">Requested</th>
                       <th className="px-5 py-3">Reward</th>
@@ -183,7 +183,7 @@ export default function RewardsPage() {
                   </thead>
                   <tbody className="divide-y divide-[#0f1826]">
                     {redemptions.map((row) => (
-                      <tr key={row.id} className="hover:bg-[#16202f]">
+                      <tr key={row.id} className="hover:bg-white/[.045]">
                         <td className="whitespace-nowrap px-5 py-3 text-xs text-[#9aa6bc]">{formatDateTime(row.createdAt)}</td>
                         <td className="px-5 py-3 font-bold text-[#f2f5fa]">{row.ucAmount.toLocaleString("en-IN")} UC</td>
                         <td className="px-5 py-3 text-xs font-semibold text-[#c6cfdd]">{row.playerUid}{row.playerName ? ` · ${row.playerName}` : ""}</td>

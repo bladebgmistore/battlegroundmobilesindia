@@ -63,7 +63,7 @@ export function GridBackdrop() {
   const bleedY = useTransform(scrollY, [0, 1400], [0, 60]);
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#080e18]">
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-white/[.035]">
       {/* fine technical grid */}
       <motion.div
         className="absolute inset-[-14%] bg-[linear-gradient(rgba(242,245,250,.028)_1px,transparent_1px),linear-gradient(90deg,rgba(242,245,250,.028)_1px,transparent_1px)] bg-[size:46px_46px]"
@@ -148,28 +148,24 @@ export function SiteHeader() {
         transition={{ duration: 0.5, ease: [0.2, 0.7, 0.3, 1] }}
         className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
  scrolled
- ? "border-white/[.09] bg-[#080e18]/92 backdrop-blur-xl"
- : "border-transparent bg-[#080e18]/60 backdrop-blur-md"
+ ? "border-white/[.09] bg-white/[.035]/92 backdrop-blur-xl"
+ : "border-transparent bg-white/[.035]/60 backdrop-blur-md"
  }`}
       >
         <div className="mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
           {/* ── Wordmark ── */}
-          <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label="Battleground Mobile India Store home">
-            <span className="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-[14px] bg-[#0f1826] ring-1 ring-white/[.08] transition-shadow duration-300 group-hover:ring-[#8fdcff]/45 group-hover:shadow-[0_0_0_4px_rgba(143,220,255,.08)]">
+          <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label="Battleground Official India Store home">
+            <span className="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-[14px] bg-white/[.045] ring-1 ring-white/[.08] transition-shadow duration-300 group-hover:ring-[#8fdcff]/45 group-hover:shadow-[0_0_0_4px_rgba(143,220,255,.08)]">
               <img src={logoUrl || images.logo} alt="" className="h-full w-full object-cover" />
             </span>
             <span className="flex flex-col justify-center leading-none">
-              <span className="font-sans text-[17px] font-normal leading-[1.05] tracking-[0.005em] text-[#f2f5fa] transition-colors group-hover:text-[#8fdcff]">
-                Battleground
+              <span className="text-[15px] font-semibold leading-[1.12] tracking-[-0.012em] text-[#f2f5fa] transition-colors group-hover:text-[#8fdcff]">
+                Battleground Official
               </span>
-              <span className="mt-0.5 flex items-baseline gap-1.5">
-                <span className="text-[11px] font-medium leading-none tracking-[0.14em] text-[#8fdcff] uppercase">
-                  BGMI
-                </span>
-                <span className="h-px w-3 bg-[#8fdcff]/40" aria-hidden />
-                <span className="text-[11px] font-normal leading-none tracking-[0.02em] text-[#9aa6bc]">
-                  Store
-                </span>
+              <span className="mt-1 flex items-baseline gap-1.5">
+                <span className="text-[11px] font-medium leading-none text-[#8fdcff]">India Store</span>
+                <span className="h-px w-3 bg-[#8fdcff]/35" aria-hidden />
+                <span className="text-[11px] leading-none text-[#7e8aa0]">BGMI</span>
               </span>
             </span>
           </Link>
@@ -228,26 +224,23 @@ export function SiteHeader() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.28, ease: [0.2, 0.7, 0.3, 1] }}
-              className="overflow-hidden border-t border-white/[.09] bg-[#080e18] lg:hidden"
+              className="overflow-hidden border-t border-white/[.08] bg-white/[.04] backdrop-blur-2xl lg:hidden"
             >
               <div className="px-4 py-4 sm:px-6">
                 <div className="mb-3 flex justify-end sm:hidden">
                   <NotificationBell />
                 </div>
                 <nav className="grid" aria-label="Mobile navigation">
-                  {navLinks.map(([label, href], index) => (
+                  {navLinks.map(([label, href]) => (
                     <Link
                       onClick={() => setIsOpen(false)}
                       key={href}
                       href={href}
-                      className={`group flex items-center justify-between border-b border-white/[.06] py-3.5 text-[12px] font-medium transition-colors ${
+                      className={`group flex items-center justify-between rounded-xl px-2 py-3.5 text-[13px] font-medium transition-colors hover:bg-white/[.05] ${
  pathname === href ? "text-[#8fdcff]" : "text-[#c6cfdd]"
  }`}
                     >
-                      <span className="flex items-center gap-3">
-                        <span className="text-[11px] text-[#7e8aa0]">{String(index + 1).padStart(2, "0")}</span>
-                        {label}
-                      </span>
+                      <span className="flex items-center gap-3">{label}</span>
                       <ChevronRight className="text-[#7e8aa0] transition-transform group-hover:translate-x-0.5" />
                     </Link>
                   ))}
@@ -280,7 +273,7 @@ export function SiteFooter() {
    * the segmented loading bar strip, and the dot-grid band.
    */
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-white/5 bg-[#060a12]">
+    <footer className="relative mt-24 overflow-hidden border-t border-white/5 bg-white/[.03]">
       {/* edge crosshairs */}
       <div className="pointer-events-none absolute left-0 top-0 h-8 w-8">
         <div className="absolute left-4 top-0 h-full w-px bg-white/10" />
@@ -295,7 +288,7 @@ export function SiteFooter() {
         <div className="relative grid grid-cols-1 gap-12 border-b border-white/5 pb-16 lg:grid-cols-12 lg:gap-8">
           {/* brand + CTA */}
           <div className="flex flex-col items-start pr-0 lg:col-span-5 lg:pr-8">
-            <div className="mb-6 text-[13px] font-medium text-[#8fdcff]">BGMI Store</div>
+            <div className="mb-6 text-[13px] font-medium text-[#8fdcff]">Battleground Official India Store</div>
             <h3 className="mb-6 text-balance font-sans text-3xl font-semibold tracking-[-.035em] text-[#f2f5fa] md:text-[44px] md:leading-[1.05]">
               Play the game,
               <br className="hidden lg:block" /> skip the grind
@@ -409,7 +402,7 @@ export function SiteFooter() {
               ))}
             </div>
 
-            <div className="text-[13px] font-medium text-[#8fdcff]">BGMI Store</div>
+            <div className="text-[13px] font-medium text-[#8fdcff]">Battleground Official India Store</div>
           </div>
         </div>
 
@@ -433,7 +426,7 @@ export function SiteFooter() {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] text-white/30">
-            <span>© {new Date().getFullYear()} BGMI Store</span>
+            <span>© {new Date().getFullYear()} Battleground Official India Store</span>
             <span className="hidden sm:inline">·</span>
             <span className="hidden sm:inline">Community marketplace</span>
           </div>

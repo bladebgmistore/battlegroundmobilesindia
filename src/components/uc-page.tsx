@@ -103,7 +103,7 @@ export default function UcPage() {
           {!catalogLoaded ? (
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="bg-[#0f1826] p-5">
+                <div key={i} className="bg-white/[.045] p-5">
                   <div className="h-8 w-2/3 animate-pulse bg-white/[.05]" />
                   <div className="mt-4 h-2 w-1/3 animate-pulse bg-white/[.04]" />
                   <div className="mt-6 h-10 w-full animate-pulse bg-white/[.05]" />

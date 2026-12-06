@@ -155,7 +155,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
                   key={b}
                   type="button"
                   onClick={() => setBadge(b)}
-                  className={`rounded-2xl border px-3 py-2.5 text-[11px] font-semibold transition ${badge === b ? "border-[#8fdcff]/40 bg-[#8fdcff] text-[#03141d]" : "border-white/[.1] bg-[#0f1826] text-[#9aa6bc] hover:text-[#f2f5fa]"}`}
+                  className={`rounded-2xl border px-3 py-2.5 text-[11px] font-semibold transition ${badge === b ? "border-[#8fdcff]/40 bg-[#8fdcff] text-[#03141d]" : "border-white/[.1] bg-white/[.045] text-[#9aa6bc] hover:text-[#f2f5fa]"}`}
                 >
                   {b.toUpperCase()}
                 </button>
@@ -167,14 +167,14 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
               <button
                 type="button"
                 onClick={() => setTarget("all")}
-                className={`inline-flex items-center justify-center gap-1.5 rounded-2xl border px-3 py-2.5 text-[11px] font-semibold transition ${target === "all" ? "border-[#8fdcff]/40 bg-[#8fdcff] text-[#03141d]" : "border-white/[.1] bg-[#0f1826] text-[#9aa6bc] hover:text-[#f2f5fa]"}`}
+                className={`inline-flex items-center justify-center gap-1.5 rounded-2xl border px-3 py-2.5 text-[11px] font-semibold transition ${target === "all" ? "border-[#8fdcff]/40 bg-[#8fdcff] text-[#03141d]" : "border-white/[.1] bg-white/[.045] text-[#9aa6bc] hover:text-[#f2f5fa]"}`}
               >
                 <Users /> ALL USERS
               </button>
               <button
                 type="button"
                 onClick={() => setTarget("user")}
-                className={`rounded-2xl border px-3 py-2.5 text-[11px] font-semibold transition ${target === "user" ? "border-[#8fdcff]/40 bg-[#8fdcff] text-[#03141d]" : "border-white/[.1] bg-[#0f1826] text-[#9aa6bc] hover:text-[#f2f5fa]"}`}
+                className={`rounded-2xl border px-3 py-2.5 text-[11px] font-semibold transition ${target === "user" ? "border-[#8fdcff]/40 bg-[#8fdcff] text-[#03141d]" : "border-white/[.1] bg-white/[.045] text-[#9aa6bc] hover:text-[#f2f5fa]"}`}
               >
                 SPECIFIC USER
               </button>
@@ -202,7 +202,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
             <h2 className="font-semibold text-[#f2f5fa]">Announcement Log</h2>
             <p className="mt-1 text-xs text-[#9aa6bc]">Everything published so far</p>
           </div>
-          <span className="rounded-xl bg-[#16202f] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">{announcements.length} TOTAL</span>
+          <span className="rounded-xl bg-white/[.045] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">{announcements.length} TOTAL</span>
         </div>
         <div className="max-h-[70vh] divide-y divide-[#22303f] overflow-y-auto">
           {announcements.length ? announcements.map((a) => (
@@ -213,7 +213,7 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
                     <span className="grid h-8 w-8 place-items-center rounded-2xl bg-[#8fdcff]/[.08] text-[#8fdcff]"><Bell /></span>
                     <p className="text-sm font-semibold text-[#f2f5fa]">{a.title}</p>
                     <span className={`rounded-2xl border px-2 py-0.5 text-[11px] font-semibold ${BADGE_STYLE[a.badge] ?? BADGE_STYLE.General}`}>{a.badge}</span>
-                    <span className={`inline-flex items-center gap-1 rounded-2xl border px-2 py-0.5 text-[11px] font-semibold ${a.target === "all" ? "border-[#8fdcff] bg-[#8fdcff]/[.08] text-[#8fdcff]" : "border-white/[.1] bg-[#16202f] text-[#9aa6bc]"}`}>
+                    <span className={`inline-flex items-center gap-1 rounded-2xl border px-2 py-0.5 text-[11px] font-semibold ${a.target === "all" ? "border-[#8fdcff] bg-[#8fdcff]/[.08] text-[#8fdcff]" : "border-white/[.1] bg-white/[.045] text-[#9aa6bc]"}`}>
                       <Users /> {a.target === "all" ? "ALL USERS" : a.targetEmail ?? "SPECIFIC USER"}
                     </span>
                   </div>

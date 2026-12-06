@@ -4,7 +4,7 @@ import { requireSession } from "@/lib/auth";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Refer & Earn | Battleground Mobile India Store",
+  title: "Refer & Earn | Battleground Official India Store",
   robots: { index: false, follow: false },
 };
 

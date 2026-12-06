@@ -120,7 +120,7 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
             <p className="mt-1 text-xs text-[#9aa6bc]">Live order-based customer chats</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="rounded-xl bg-[#16202f] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">{tickets.length} OPEN</span>
+            <span className="rounded-xl bg-white/[.045] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">{tickets.length} OPEN</span>
             <button onClick={() => void load()} className="grid h-8 w-8 place-items-center rounded-2xl border border-white/[.08] text-[#9aa6bc] transition hover:text-[#8fdcff]" title="Refresh">
               <RefreshCw className={loading ? "animate-spin" : ""} />
             </button>
@@ -131,7 +131,7 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
             <button
               key={t.id}
               onClick={() => setActiveId(t.id)}
-              className={`block w-full p-4 text-left transition ${activeId === t.id ? "bg-[#8fdcff]/[.08]" : "hover:bg-[#16202f]"} ${t.unreadCount > 0 ? "bg-[#16202f]" : ""}`}
+              className={`block w-full p-4 text-left transition ${activeId === t.id ? "bg-[#8fdcff]/[.08]" : "hover:bg-white/[.045]"} ${t.unreadCount > 0 ? "bg-white/[.045]" : ""}`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">

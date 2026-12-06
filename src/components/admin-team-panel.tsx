@@ -193,8 +193,8 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                     onClick={() => setRole(r)}
                     className={`flex items-start gap-3 rounded-2xl border p-3 text-left transition ${
  role === r
- ? "border-[#8fdcff]/40 bg-[#16202f]"
- : "border-white/[.1] bg-[#0f1826] hover:border-white/[.14]"
+ ? "border-[#8fdcff]/40 bg-white/[.045]"
+ : "border-white/[.1] bg-white/[.045] hover:border-white/[.14]"
  }`}
                   >
                     <span className={`mt-0.5 rounded-2xl px-2 py-1 text-[11px] font-semibold ${ROLE_META[r].badge}`}>
@@ -211,10 +211,10 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
             </button>
           </div>
 
-          <div className="mt-5 flex items-start gap-2 rounded-2xl border border-[#22303f] bg-[#16202f] p-3 text-[11px] leading-4 text-[#9aa6bc]">
+          <div className="mt-5 flex items-start gap-2 rounded-2xl border border-[#22303f] bg-white/[.045] p-3 text-[11px] leading-4 text-[#9aa6bc]">
             <Info className="mt-0.5 shrink-0 text-[#8fdcff]" />
             <span>
-              <b className="text-[#8fdcff]">Owner</b> role sirf <code className="rounded-xl bg-[#0f1826] px-1">OWNER_EMAIL</code>{" "}
+              <b className="text-[#8fdcff]">Owner</b> role sirf <code className="rounded-xl bg-white/[.045] px-1">OWNER_EMAIL</code>{" "}
               env variable se aata hai ({ownerEmail}) — yahan se change nahi ho sakta, taaki site kabhi lock na ho.
             </span>
           </div>
@@ -261,7 +261,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
             <Users className="text-[#8fdcff]" /> Team members
           </h2>
           <div className="flex items-center gap-2">
-            <span className="rounded-xl bg-[#16202f] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">
+            <span className="rounded-xl bg-white/[.045] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">
               {members.length} MEMBERS
             </span>
             <button
@@ -287,7 +287,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
 
         {/* Owner row (from env — not editable) */}
         <div className="divide-y divide-[#0f1826]">
-          <div className="flex flex-wrap items-center gap-3 bg-[#16202f] p-4">
+          <div className="flex flex-wrap items-center gap-3 bg-white/[.045] p-4">
             <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[#8fdcff] text-sm font-semibold text-[#03141d]">
               {ownerEmail?.[0]?.toUpperCase() ?? "O"}
             </span>
@@ -346,7 +346,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                   title="Change role"
                 >
                   {STAFF_ROLES.map((r) => (
-                    <option key={r} value={r} className="bg-[#0f1826] text-[#f2f5fa]">
+                    <option key={r} value={r} className="bg-white/[.045] text-[#f2f5fa]">
                       {ROLE_META[r].label.toUpperCase()}
                     </option>
                   ))}

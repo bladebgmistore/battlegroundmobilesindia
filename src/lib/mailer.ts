@@ -25,9 +25,9 @@ export async function sendOtpEmail(to: string, otp: string, username: string) {
   });
 
   await transporter.sendMail({
-    from: process.env.OTP_FROM ?? `Battleground India Store <${user}>`,
+    from: process.env.OTP_FROM ?? `Battleground Official India Store <${user}>`,
     to,
-    subject: "Your admin password reset OTP - Battleground India Store",
+    subject: "Your admin password reset OTP - Battleground Official India Store",
     text: `Hi ${username},\n\nYour password reset OTP is: ${otp}\nIt is valid for 10 minutes.\n\nIf you did not request this, please ignore this email.`,
     html: `<div style="margin:0;padding:24px;background:#eef1f6;font-family:Arial,sans-serif">
       <div style="max-width:420px;margin:0 auto;background:#ffffff;border:1px solid #dbe2ec;border-radius:14px;padding:28px;color:#0f172a;box-shadow:0 10px 30px rgba(15,40,70,.06)">

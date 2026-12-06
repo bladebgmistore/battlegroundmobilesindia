@@ -106,7 +106,7 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
             </p>
             <Link
               href="/admin"
-              className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-[#0f1826] px-5 py-3 text-xs font-semibold text-[#8fdcff]"
+              className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-white/[.045] px-5 py-3 text-xs font-semibold text-[#8fdcff]"
             >
               GO TO ADMIN <ArrowRight />
             </Link>

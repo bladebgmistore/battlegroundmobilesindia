@@ -149,7 +149,7 @@ function TermsContent() {
 function RefundContent() {
   return (
     <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
-      <div className="relative overflow-hidden border border-[#ff7b7b]/25 bg-[#0f1826] p-6 sm:p-8">
+      <div className="relative overflow-hidden border border-[#ff7b7b]/25 bg-white/[.045] p-6 sm:p-8">
         <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#ff7b7b]" />
         <span className="absolute inset-0 bg-[linear-gradient(115deg,rgba(255,91,91,.06),transparent_55%)]" />
         <div className="relative">

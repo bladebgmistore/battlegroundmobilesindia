@@ -26,19 +26,19 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   metadataBase: new URL("https://battlegroundmobileindiastore.netlify.app"),
   title: {
-    default: "Battleground Mobile India Store",
-    template: "%s | Battleground Mobile India Store",
+    default: "Battleground Official India Store",
+    template: "%s | Battleground Official India Store",
   },
   description:
     "Premium BGMI accounts and UC packages with detailed listings, guided delivery, and dedicated order-based support.",
-  keywords: ["BGMI accounts", "BGMI UC", "Battleground Mobile India Store", "gaming marketplace", "BGMI store"],
+  keywords: ["BGMI accounts", "BGMI UC", "Battleground Official India Store", "gaming marketplace", "BGMI store"],
   icons: {
     icon: "/api/favicon",
     shortcut: "/api/favicon",
     apple: "/api/favicon",
   },
   openGraph: {
-    title: "Battleground Mobile India Store",
+    title: "Battleground Official India Store",
     description: "Premium digital marketplace for the BGMI community.",
     type: "website",
     locale: "en_IN",

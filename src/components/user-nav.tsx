@@ -99,20 +99,20 @@ export function UserNav() {
               <p className="text-sm font-semibold text-[#f2f5fa]">{user.name}</p>
               <p className="mt-0.5 truncate text-xs text-[#9aa6bc]">{user.email}</p>
             </div>
-            <Link href="/dashboard" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#c6cfdd] hover:bg-[#16202f]">
+            <Link href="/dashboard" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#c6cfdd] hover:bg-white/[.045]">
               <LayoutGrid className="text-[#8fdcff]" /> My Dashboard
             </Link>
-            <Link href="/account" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#c6cfdd] hover:bg-[#16202f]">
+            <Link href="/account" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#c6cfdd] hover:bg-white/[.045]">
               <Package className="text-[#8fdcff]" /> My Orders
             </Link>
-            <Link href="/refer-earn" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#c6cfdd] hover:bg-[#16202f]">
+            <Link href="/refer-earn" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#c6cfdd] hover:bg-white/[.045]">
               <Gift className="text-[#8fdcff]" /> Refer &amp; Earn
             </Link>
-            <Link href="/rewards" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#c6cfdd] hover:bg-[#16202f]">
+            <Link href="/rewards" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#c6cfdd] hover:bg-white/[.045]">
               <Award className="text-[#8fdcff]" /> Points Store
             </Link>
             {(user.adminAccess ?? user.isOwner) && (
-              <Link href="/admin" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm font-bold text-[#8fdcff] hover:bg-[#16202f]">
+              <Link href="/admin" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm font-bold text-[#8fdcff] hover:bg-white/[.045]">
                 <ShieldCheck /> Admin Panel
               </Link>
             )}

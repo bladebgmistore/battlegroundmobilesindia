@@ -55,7 +55,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
             </span>
           </div>
 
-          <div className="grid border border-white/[.12] bg-[#0f1826] lg:grid-cols-[.9fr_1.1fr]">
+          <div className="glass relative grid lg:grid-cols-[.9fr_1.1fr]">
             {/* ── Left: identity panel ─────────────────────── */}
             <div className="relative hidden flex-col justify-between overflow-hidden border-r border-white/[.09] p-8 lg:flex">
               <div className="absolute inset-0 bg-[linear-gradient(150deg,rgba(143,220,255,.05),transparent_60%)]" />
@@ -64,7 +64,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
 
               <div className="relative">
                 <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center overflow-hidden bg-[#080e18]">
+                  <span className="grid h-10 w-10 place-items-center overflow-hidden bg-white/[.035]">
                     <img src={images.logo} alt="" className="h-full w-full object-cover" />
                   </span>
                   <div>
@@ -130,7 +130,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
                 href={googleHref}
                 onClick={() => setBusy(true)}
                 aria-busy={busy}
-                className="mt-6 flex w-full items-center justify-center gap-3 border border-white/[.14] bg-[#16202f] px-5 py-3.5 text-[12px] font-medium text-[#f2f5fa] transition-[color,background-color,border-color,opacity,transform] hover:-translate-y-0.5 hover:border-[#8fdcff]/50 hover:bg-[#16202f] hover:"
+                className="mt-6 flex w-full items-center justify-center gap-3 border border-white/[.14] bg-white/[.045] px-5 py-3.5 text-[12px] font-medium text-[#f2f5fa] transition-[color,background-color,border-color,opacity,transform] hover:-translate-y-0.5 hover:border-[#8fdcff]/50 hover:bg-white/[.045] hover:"
               >
                 <FcGoogle className="text-lg" />
                 {busy ? "Redirecting to Google…" : "Continue with Google"}
@@ -150,7 +150,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
           </div>
 
           {/* ── Trust strip — Watermelon mono labels + crosshair ticks ── */}
-          <div className="mt-5 grid grid-cols-1 bg-[#0f1826] sm:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 bg-white/[.045] sm:grid-cols-3">
             {[
               ["//", "Verified catalog", "Every listing is DB-backed"],
               ["//", "Guided handover", "Team walks the transfer"],

@@ -83,7 +83,7 @@ function OtpAction({ order }: { order: Order }) {
   };
 
   return (
-    <div className="mt-4 rounded-2xl border border-[#22303f] bg-[#0f1826] p-4">
+    <div className="mt-4 rounded-2xl border border-[#22303f] bg-white/[.045] p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-1.5 text-xs font-semibold text-[#8fdcff]"><KeyRound /> ACCOUNT OTP</p>
         {otpReady && (
@@ -102,7 +102,7 @@ function OtpAction({ order }: { order: Order }) {
           </p>
         </div>
       ) : pending ? (
-        <div className="mt-3 rounded-2xl border border-[#2a1f08] bg-[#22303f] p-3">
+        <div className="mt-3 rounded-2xl border border-[#2a1f08] bg-white/[.06] backdrop-blur-xl p-3">
           <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#b6ecff]"><Clock /> OTP REQUEST PENDING APPROVAL</p>
           <p className="mt-1.5 text-[11px] leading-4 text-[#b6ecff]">
             Your verification payment is confirmed. As soon as the admin approves this request a brand-new 6-digit OTP is generated here automatically.
@@ -324,13 +324,13 @@ export default function AccountPage() {
           <aside className="premium-card h-fit p-2">
             <button
               onClick={() => setActiveTab("orders")}
-              className={`flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-bold transition ${activeTab === "orders" ? "bg-[#8fdcff] text-[#03141d]" : "text-[#c6cfdd] hover:bg-[#16202f]"}`}
+              className={`flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-bold transition ${activeTab === "orders" ? "bg-[#8fdcff] text-[#03141d]" : "text-[#c6cfdd] hover:bg-white/[.045]"}`}
             >
               <Package /> My Orders <ChevronRight className="ml-auto" />
             </button>
             <button
               onClick={() => setActiveTab("profile")}
-              className={`mt-1 flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-bold transition ${activeTab === "profile" ? "bg-[#8fdcff] text-[#03141d]" : "text-[#c6cfdd] hover:bg-[#16202f]"}`}
+              className={`mt-1 flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-bold transition ${activeTab === "profile" ? "bg-[#8fdcff] text-[#03141d]" : "text-[#c6cfdd] hover:bg-white/[.045]"}`}
             >
               <User /> Profile & Security <ChevronRight className="ml-auto" />
             </button>
@@ -392,7 +392,7 @@ export default function AccountPage() {
                           </div>
                           {/* Delivered → invoice (generate, print & download) */}
                           {order.status === "delivered" && (
-                            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#22303f] bg-[#16202f] p-3.5">
+                            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#22303f] bg-white/[.045] p-3.5">
                               <p className="flex items-center gap-1.5 text-[11px] font-bold text-[#6ee7c4]">
                                 <CircleCheck /> Product delivered — your invoice is ready
                               </p>

@@ -175,7 +175,7 @@ export default function AdminUcOrdersPanel({
                 <option key={status} value={status}>{label(status)}</option>
               ))}
             </select>
-            <span className="rounded-xl bg-[#16202f] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">{filtered.length} ORDERS</span>
+            <span className="rounded-xl bg-white/[.045] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">{filtered.length} ORDERS</span>
             <button onClick={() => void load()} className="grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] text-[#9aa6bc] transition hover:text-[#8fdcff]" title="Refresh">
               <RefreshCw className={loading ? "animate-spin" : ""} />
             </button>
@@ -185,7 +185,7 @@ export default function AdminUcOrdersPanel({
         {filtered.length ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1150px] text-left">
-              <thead className="bg-[#16202f] text-[11px] font-semibold text-[#9aa6bc]">
+              <thead className="bg-white/[.045] text-[11px] font-semibold text-[#9aa6bc]">
                 <tr>
                   <th className="p-4">REFERENCE</th>
                   <th className="p-4">BUYER</th>
@@ -198,7 +198,7 @@ export default function AdminUcOrdersPanel({
               </thead>
               <tbody className="divide-y divide-[#22303f]">
                 {filtered.map((order) => (
-                  <tr key={order.id} className="align-top text-xs transition hover:bg-[#16202f]">
+                  <tr key={order.id} className="align-top text-xs transition hover:bg-white/[.045]">
                     <td className="p-4">
                       <p className="font-semibold text-[#8fdcff]">{order.orderCode}</p>
                       <p className="mt-1 inline-flex items-center gap-1 text-[11px] text-[#9aa6bc]"><Clock /> {when(order.createdAt)}</p>
@@ -236,7 +236,7 @@ export default function AdminUcOrdersPanel({
                       {order.paymentScreenshot ? (
                         <button
                           onClick={() => setPreview(order)}
-                          className="group relative mt-2 inline-flex items-center gap-1.5 rounded-2xl border border-white/[.08] px-2 py-1 text-[11px] font-semibold text-[#8fdcff] transition hover:bg-[#16202f]"
+                          className="glass group relative mt-2 inline-flex items-center gap-1.5 rounded-2xl px-2 py-1 text-[11px] font-semibold text-[#8fdcff] transition hover:"
                         >
                           <Eye /> VIEW RECEIPT
                         </button>
@@ -249,7 +249,7 @@ export default function AdminUcOrdersPanel({
                       {order.couponCode && <p className="mt-1 text-[11px] text-[#8fdcff]">Coupon {order.couponCode}</p>}
                     </td>
                     <td className="p-4">
-                      <span className={`inline-block rounded-2xl border px-2.5 py-1 text-[11px] font-semibold ${STATUS_STYLE[order.status] ?? "border-white/[.1] bg-[#16202f] text-[#9aa6bc]"}`}>
+                      <span className={`inline-block rounded-2xl border px-2.5 py-1 text-[11px] font-semibold ${STATUS_STYLE[order.status] ?? "border-white/[.1] bg-white/[.045] text-[#9aa6bc]"}`}>
                         {label(order.status)}
                       </span>
                       <select
@@ -297,15 +297,15 @@ export default function AdminUcOrdersPanel({
                 <p className="mt-0.5 text-sm font-semibold text-[#f2f5fa]">{preview.orderCode} · {formatINR(preview.amount)}</p>
               </div>
               <div className="flex items-center gap-2">
-                <a href={preview.paymentScreenshot} download={`uc-payment-${preview.orderCode}.jpg`} className="inline-flex items-center gap-1.5 rounded-2xl border border-white/[.08] px-3 py-2 text-[11px] font-semibold text-[#8fdcff] transition hover:bg-[#16202f]">
+                <a href={preview.paymentScreenshot} download={`uc-payment-${preview.orderCode}.jpg`} className="glass relative inline-flex items-center gap-1.5 rounded-2xl px-3 py-2 text-[11px] font-semibold text-[#8fdcff] transition hover:">
                   <Download /> DOWNLOAD
                 </a>
-                <button onClick={() => setPreview(null)} aria-label="Close preview" className="grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] text-[#9aa6bc] transition hover:bg-[#16202f] hover:text-[#f2f5fa]">
+                <button onClick={() => setPreview(null)} aria-label="Close preview" className="glass relative grid h-9 w-9 place-items-center rounded-2xl text-[#9aa6bc] transition hover:hover:text-[#f2f5fa]">
                   <X />
                 </button>
               </div>
             </div>
-            <div className="max-h-[70vh] overflow-auto bg-[#16202f] p-4">
+            <div className="max-h-[70vh] overflow-auto bg-white/[.045] p-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={preview.paymentScreenshot} alt={`UC payment proof ${preview.orderCode}`} className="mx-auto max-h-[64vh] rounded-2xl border border-white/[.08] object-contain" />
             </div>

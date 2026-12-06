@@ -9,13 +9,14 @@ import { formatINR, Product } from "@/lib/store-data";
 import { isVisible } from "@/lib/catalog";
 import { PriceTag } from "@/components/price-tag";
 import { AddToCartButton } from "@/components/add-to-cart-button";
-import { GridBackdrop, PageTitle, SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { GridBackdrop, SiteFooter, SiteHeader } from "@/components/site-chrome";
+import HeroSection from "@/components/ui/hero-section-9";
 import { useStoreCatalog } from "@/lib/use-store-catalog";
 import { addToCart, viewContent } from "@/lib/fpixel";
 import { navigateToCheckout } from "@/lib/checkout-auth";
 import { useDialog } from "@/lib/use-dialog";
 
-import { ArrowLeft, Check, Clock, Copy, Fingerprint, Maximize2, RefreshCw, Search, ShieldCheck, SlidersHorizontal, X } from "lucide-react";
+import { ArrowLeft, Check, Clock, Copy, Fingerprint, Layers, Maximize2, MessageCircle, RefreshCw, Search, ShieldCheck, SlidersHorizontal, X } from "lucide-react";
 import FeaturesBlock, { type Feature } from "@/components/landing/features";
 import { VaultFigure, LockersFigure, RelayFigure, FormatFigure } from "@/components/hairline/figures";
 
@@ -63,6 +64,21 @@ export default function AccountsPage() {
   );
   const catalogLoaded = !loading;
   const unavailable = !error && categories.length > 0 && !categories.some((category) => category.slug === "accounts");
+
+  /* Hero collage pulls the three newest listings with artwork, so the first
+     screen shows real inventory instead of decorative stock imagery. */
+  const heroFrames = useMemo(
+    () => items.filter((product) => Boolean(product.image)).slice(0, 3).map((product) => product.image as string),
+    [items],
+  );
+  const heroStats = useMemo(
+    () => [
+      { value: String(items.length).padStart(2, "0"), label: "Listings live", icon: <Layers className="h-4 w-4" /> },
+      { value: "48h", label: "Replacement", icon: <RefreshCw className="h-4 w-4" /> },
+      { value: "24/7", label: "Support window", icon: <MessageCircle className="h-4 w-4" /> },
+    ],
+    [items.length],
+  );
   const [query, setQuery] = useState("");
   const [maxPrice, setMaxPrice] = useState(100000);
   const [selected, setSelected] = useState<Product | null>(null);
@@ -121,14 +137,27 @@ export default function AccountsPage() {
       <GridBackdrop />
       <SiteHeader />
       <main>
-        <PageTitle
+        <HeroSection
           index="01"
-          eyebrow="PREMIUM ACCOUNT STORE"
-          title="Find the account that matches your game."
-          copy="Browse detailed collections at your own pace. Every listing is presented with its key inventory so you can make an informed selection before speaking with support."
+          eyebrow="Premium account store"
+          title={
+            <>
+              Find the account
+              <br />
+              that matches your game.
+            </>
+          }
+          subtitle="Browse detailed collections at your own pace. Every listing carries its key inventory, so you can make an informed selection before speaking with support."
+          images={heroFrames}
+          imageAlts={items.slice(0, 3).map((product) => product.title)}
+          stats={heroStats}
+          actions={[
+            { text: "Browse listings", onClick: () => document.getElementById("listing-grid")?.scrollIntoView({ behavior: "smooth", block: "start" }), variant: "primary" },
+            { text: "Talk to support", onClick: () => router.push("/support"), variant: "outline" },
+          ]}
         />
 
-        <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
+        <section id="listing-grid" className="mx-auto max-w-[1400px] scroll-mt-24 px-4 pb-20 sm:px-6 lg:px-10">
           {/* ── Filter rail ────────────────────────────────────── */}
           <div className="bg-white/[.04] backdrop-blur-xl">
             <div className="flex items-center justify-between border-b border-white/[.09] px-3 py-2">

@@ -1,2 +1,14 @@
 import HomePage from "@/components/home-page";
-export default function Page() { return <HomePage />; }
+import { getShelfProducts } from "@/lib/store-queries";
+
+/**
+ * The home page is server-rendered with a populated shelf, so the first paint
+ * already shows listings instead of an empty "nothing published yet" state
+ * that later swaps in. Logged-out visitors and crawlers see the same content.
+ */
+export const dynamic = "force-dynamic";
+
+export default async function Page() {
+  const shelf = await getShelfProducts(5);
+  return <HomePage initialShelf={shelf} />;
+}

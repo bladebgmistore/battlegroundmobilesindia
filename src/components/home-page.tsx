@@ -51,10 +51,24 @@ const PILLARS: FeatureItem[] = [
   },
 ];
 
-export default function HomePage() {
+export type ShelfItem = {
+  id: string;
+  title: string;
+  price: number;
+  image: string;
+  categorySlug: string;
+};
+
+export default function HomePage({ initialShelf = [] }: { initialShelf?: ShelfItem[] }) {
   const { products, categories, loading } = useStoreCatalog();
 
-  const live = useMemo(() => products.filter((p) => isVisible(p) && p.image).slice(0, 5), [products]);
+  /* Server rows paint immediately; once the client catalogue resolves it takes
+     over. Falling back rather than replacing means the shelf never blinks empty. */
+  const live = useMemo(() => {
+    const fromClient = products.filter((p) => isVisible(p) && p.image).slice(0, 5);
+    if (fromClient.length > 0) return fromClient;
+    return initialShelf;
+  }, [products, initialShelf]);
   const categoryCount = useMemo(() => categories.filter((c) => isVisible(c)).length, [categories]);
 
   const rows: ProductRow[] = useMemo(

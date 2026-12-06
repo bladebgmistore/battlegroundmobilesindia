@@ -126,3 +126,55 @@ export async function getStorePage(slug: string) {
     return null;
   }
 }
+
+/**
+ * Server-side shelf read for the home page.
+ *
+ * The storefront renders its catalogue from a client hook, so the first paint
+ * has no products: on a cold cache the shelf is an empty list until the fetch
+ * resolves, and on a database outage it stays empty forever. This reader runs
+ * on the server, falls back to the built-in catalogue when the tables are
+ * unreachable, and lets the page ship real rows in the HTML.
+ *
+ * It never throws — the worst case is the demo catalogue, which is still a
+ * populated shelf.
+ */
+export async function getShelfProducts(limit = 5) {
+  const { products } = await import("@/db/schema");
+  const { isVisible } = await import("@/lib/catalog");
+  const { defaultProducts } = await import("@/lib/store-data");
+
+  try {
+    await ensureStoreTables();
+    const rows = await db2.select().from(products).orderBy(sql`${products.sortOrder} asc`);
+    const live = rows
+      .filter((row) => isVisible({ isActive: row.isActive ?? true }))
+      .slice(0, limit);
+    if (live.length > 0) {
+      return live.map((row) => ({
+        id: row.id,
+        title: row.title,
+        price: row.price ?? 0,
+        image: row.image ?? "",
+        categorySlug: row.categorySlug ?? "",
+        features: (row.features as string[] | null) ?? [],
+        badge: row.badge ?? null,
+      }));
+    }
+  } catch {
+    /* fall through to the built-in catalogue */
+  }
+
+  return defaultProducts
+    .filter((product) => Boolean(product.image))
+    .slice(0, limit)
+    .map((product) => ({
+      id: product.id,
+      title: product.title,
+      price: product.price,
+      image: product.image,
+      categorySlug: product.categorySlug,
+      features: product.features,
+      badge: product.badge ?? null,
+    }));
+}

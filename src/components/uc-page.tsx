@@ -14,41 +14,32 @@ import { addToCart } from "@/lib/fpixel";
 import { navigateToCheckout } from "@/lib/checkout-auth";
 
 import { ArrowLeft, ArrowRight, Clock, Layers, RefreshCw, ShieldCheck, Wallet, Zap } from "lucide-react";
-import FeaturesBlock, { type Feature } from "@/components/landing/features";
-import { RelayFigure, LockersFigure, VaultFigure, FormatFigure } from "@/components/hairline/figures";
+import { Features, type FeatureItem } from "@/components/sections/features";
 
 /**
  * UC purchase pillars — same Watermelon bento used on the landing page, but
  * scoped to what a UC buyer actually needs to know before paying.
  */
-const UC_FEATURES: Feature[] = [
+const UC_FEATURES: FeatureItem[] = [
   {
     title: "UID delivered, not guessed",
     body: "The player UID you enter at checkout is the one the team loads against. It is re-read on the order before any credit is issued.",
     icon: ShieldCheck,
-    span: "lg:col-span-3",
-    visual: RelayFigure,
   },
   {
     title: "Bonus tiers honoured",
     body: "Where a bundle carries a first-recharge or bonus label, that label is printed on the order and honoured exactly as listed.",
     icon: Wallet,
-    span: "lg:col-span-2",
-    visual: VaultFigure,
   },
   {
     title: "GB region only",
     body: "UC packs are for India-region BGMI accounts. Cross-region UIDs are refused before payment instead of after.",
     icon: Layers,
-    span: "lg:col-span-2",
-    visual: LockersFigure,
   },
   {
     title: "Proof attached to every order",
     body: "Credit screenshot and payment proof stay on the order record, so a dispute can be settled from your dashboard.",
     icon: Clock,
-    span: "lg:col-span-3",
-    visual: FormatFigure,
   },
 ];
 
@@ -251,15 +242,7 @@ export default function UcPage() {
         </section>
 
         {/* ── Trust bento (Watermelon features block) ─────────── */}
-        <FeaturesBlock
-          eyebrow="Before you pay"
-          heading={
-            <>
-              UC that lands on <span className="text-primary">your</span> UID
-            </>
-          }
-          items={UC_FEATURES}
-        />
+        <Features index="03" eyebrow="Before you pay" heading="UC buying, without the guesswork" items={UC_FEATURES} />
       </main>
       <SiteFooter />
     </>

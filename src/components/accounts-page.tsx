@@ -17,41 +17,32 @@ import { navigateToCheckout } from "@/lib/checkout-auth";
 import { useDialog } from "@/lib/use-dialog";
 
 import { ArrowLeft, Check, Clock, Copy, Fingerprint, Layers, Maximize2, MessageCircle, RefreshCw, Search, ShieldCheck, SlidersHorizontal, X } from "lucide-react";
-import FeaturesBlock, { type Feature } from "@/components/landing/features";
-import { VaultFigure, LockersFigure, RelayFigure, FormatFigure } from "@/components/hairline/figures";
+import { Features, type FeatureItem } from "@/components/sections/features";
 
 /**
  * Account-buying pillars — the Watermelon features bento, scoped to the
  * questions an account buyer asks before paying for an inventory.
  */
-const ACCOUNT_FEATURES: Feature[] = [
+const ACCOUNT_FEATURES: FeatureItem[] = [
   {
     title: "Inspected before listing",
     body: "Level, rank, mythic sets, gun skins and linked socials are read off the account and published as-is. No marketing rewrite.",
     icon: ShieldCheck,
-    span: "lg:col-span-3",
-    visual: VaultFigure,
   },
   {
     title: "Ownership handed over clean",
     body: "Email, recovery and linked-login changes happen with the team on the call, step by step, before the order is closed.",
     icon: Fingerprint,
-    span: "lg:col-span-2",
-    visual: LockersFigure,
   },
   {
     title: "One buyer per account",
     body: "An account is locked to a single order the moment payment is confirmed, so the same inventory cannot be resold.",
     icon: Clock,
-    span: "lg:col-span-2",
-    visual: RelayFigure,
   },
   {
     title: "Full record kept",
     body: "Handover notes, screenshots and the delivery log stay attached to the order and remain readable from your dashboard.",
     icon: Check,
-    span: "lg:col-span-3",
-    visual: FormatFigure,
   },
 ];
 
@@ -383,14 +374,10 @@ export default function AccountsPage() {
 
         </section>
 
-        {/* ── Trust bento (Watermelon features block) ─────────── */}
-        <FeaturesBlock
+        <Features
+          index="02"
           eyebrow="Before you buy"
-          heading={
-            <>
-              An account is a <span className="text-primary">handover</span>, not a download
-            </>
-          }
+          heading="An account is a handover, not a download"
           items={ACCOUNT_FEATURES}
         />
       </main>

@@ -37,7 +37,7 @@ export function ReferralLinkBox({ code, variant = "light" }: { code: string; var
           aria-label="Your referral link"
           value={link}
           onFocus={(event) => event.currentTarget.select()}
-          className={`min-w-0 flex-1 rounded-2xl bg-transparent px-3 py-2.5 text-sm font-semibold outline-none ${dark ? "text-white placeholder:text-white/60" : "text-[#101010]"}`}
+          className={`min-w-0 flex-1 rounded-2xl bg-transparent px-3 py-2.5 text-sm font-semibold outline-none ${dark ? "text-[#101010] placeholder:text-[#6B6558]" : "text-[#101010]"}`}
         />
         <button
           type="button"
@@ -53,7 +53,7 @@ export function ReferralLinkBox({ code, variant = "light" }: { code: string; var
         href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex items-center gap-2 text-xs font-semibold ${dark ? "text-white/90 hover:text-white" : "text-[#B8351F] hover:text-[#3A3730]"}`}
+        className={`inline-flex items-center gap-2 text-xs font-semibold ${dark ? "text-[#101010] hover:text-[#B8351F]" : "text-[#B8351F] hover:text-[#3A3730]"}`}
       >
         <MessageCircle className="text-base" /> SHARE ON WHATSAPP
       </a>

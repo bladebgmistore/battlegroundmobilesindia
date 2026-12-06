@@ -94,13 +94,13 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
         {/* ── Staff banner (owner / admin / manager / moderator) ──── */}
         {(user.adminAccess ?? user.isOwner) && (
           <section className="mt-6 rounded-2xl border border-[#B8351F] bg-[#B8351F] p-6 text-[#FFFFFF]">
-            <p className="text-[11px] font-semibold text-white/70">
+            <p className="text-[11px] font-semibold text-[#3A3730]">
               {user.role === "owner" ? "OWNER ACCESS" : `STAFF ACCESS · ${user.role.toUpperCase()}`}
             </p>
             <h2 className="mt-2 text-xl font-semibold">
               {user.role === "owner" ? "You are signed in as the store owner" : `You are on the store team as ${user.role}`}
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-white/80">
+            <p className="mt-2 max-w-2xl text-sm text-[#101010]">
               The admin panel gives you catalog management, order processing, site controls and the live visitor
               tracking log — every page view with user email, IP address and timestamp.
             </p>

@@ -178,3 +178,39 @@ export async function getShelfProducts(limit = 5) {
       badge: product.badge ?? null,
     }));
 }
+
+/**
+ * UC bundles for the home shelf. Same contract as getShelfProducts: DB rows if
+ * any are live, otherwise the built-in catalogue, and never a thrown error.
+ */
+export async function getShelfUc(limit = 6) {
+  const { ucPackages } = await import("@/db/schema");
+  const { defaultUcPackages } = await import("@/lib/store-data");
+
+  try {
+    await ensureStoreTables();
+    const rows = await db2
+      .select()
+      .from(ucPackages)
+      .where(sql`coalesce(${ucPackages.isActive}, true) = true`)
+      .orderBy(sql`${ucPackages.price} asc`);
+    const live = rows.slice(0, limit);
+    if (live.length > 0) {
+      return live.map((row) => ({
+        id: row.id,
+        ucAmount: row.ucAmount ?? 0,
+        price: row.price ?? 0,
+        bonusLabel: row.bonusLabel ?? null,
+      }));
+    }
+  } catch {
+    /* fall through to the built-in catalogue */
+  }
+
+  return defaultUcPackages.slice(0, limit).map((pack) => ({
+    id: pack.id,
+    ucAmount: pack.ucAmount,
+    price: pack.price,
+    bonusLabel: pack.bonusLabel ?? null,
+  }));
+}

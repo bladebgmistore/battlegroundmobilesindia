@@ -261,10 +261,10 @@ export default function ProofsPage() {
                 alt={`Delivery proof for ${lightbox.orderCode}`}
                 className="max-h-[70vh] w-full object-contain"
               />
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/10 px-5 py-4 text-white">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/10 px-5 py-4 text-[#3A3730]">
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold">{lightbox.customerName} · {lightbox.productTitle}</p>
-                  <p className="mt-0.5 text-[11px] font-bold text-white/60">{deliveredLabel(lightbox.deliveredAt)}</p>
+                  <p className="mt-0.5 text-[11px] font-bold text-[#6B6558]">{deliveredLabel(lightbox.deliveredAt)}</p>
                 </div>
                 <div className="text-right">
                   <p className="text-xs font-semibold text-[#3A3730]">{lightbox.orderCode}</p>

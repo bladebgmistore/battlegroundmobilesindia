@@ -183,7 +183,7 @@ export default function WhatsappPrompt() {
           <h2 id="whatsapp-prompt-title" className="mt-1 text-2xl font-semibold tracking-[-.03em]">
             {isNewAccount ? "Add your WhatsApp number" : "Keep your orders updated"}
           </h2>
-          <p className="mt-2 text-sm leading-6 text-white/85">
+          <p className="mt-2 text-sm leading-6 text-[#101010]">
             We send order confirmations, delivery updates and UC receipts on WhatsApp.
             {isNewAccount ? " Save your active number now so nothing gets missed." : " No number is saved on your account yet."}
           </p>

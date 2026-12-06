@@ -150,7 +150,7 @@ function RefundContent() {
     <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
       <div className="relative overflow-hidden border border-[#C0392B]/25 bg-black/[.045] p-6 sm:p-8">
         <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#C0392B]" />
-        <span className="absolute inset-0 bg-[linear-gradient(115deg,rgba(255,91,91,.06),transparent_55%)]" />
+        <span className="absolute inset-0 bg-[linear-gradient(115deg,rgba(192, 57, 43,.06),transparent_55%)]" />
         <div className="relative">
           <p className="font-mono text-[11px] font-medium text-[#C0392B]">
             Digital goods policy
@@ -196,7 +196,7 @@ function Rules() {
     <div className="mt-12 bg-black/[.04] backdrop-blur-xl">
       <div className="border-b border-black/[.09] px-5 py-2.5">
         <div className="wm-eyebrow">
-          <span className="text-white/25">R</span>
+          <span className="text-[#6B6558]">R</span>
           Important rules
         </div>
       </div>

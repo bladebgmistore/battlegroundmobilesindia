@@ -3,15 +3,18 @@
 /**
  * Reviews — customer voices on the home page.
  *
- * Not a carousel of floating cards: three quotes sit on one shelf, each with a
- * verified mark and a star rating drawn from the same icon set. The middle
- * quote is raised a few pixels so the row has a silhouette rather than reading
- * as three identical boxes.
+ * Three quotes sit on one shelf at a time, out of the full list. The shelf
+ * advances on its own so every buyer's words get a turn instead of the same
+ * three sitting there forever, and the visitor can drive it with the arrows or
+ * the dots. The middle quote is raised a few pixels so the row has a
+ * silhouette rather than reading as three identical boxes.
  *
  * Ratings use `aria-label` on the group and `aria-hidden` on the glyphs, so a
  * screen reader hears "Rated 5 out of 5" once instead of five stars.
  */
-import { Star } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Star } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 export interface Review {
   name: string;
@@ -28,7 +31,7 @@ function Stars({ rating }: { rating: number }) {
         <Star
           key={i}
           aria-hidden
-          className={`h-3 w-3 ${i < whole ? "fill-[#B8351F] text-[#B8351F]" : "text-white/20"}`}
+          className={`h-3 w-3 ${i < whole ? "fill-[#B8351F] text-[#B8351F]" : "text-[#6B6558]"}`}
           strokeWidth={1.5}
         />
       ))}
@@ -77,38 +80,143 @@ export function Reviews({
         </div>
       </div>
 
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {reviews.slice(0, 3).map((review, i) => (
-          <li
-            key={review.name}
-            className={`glass relative flex flex-col justify-between gap-5 rounded-[22px] p-5 transition-transform duration-300 hover:-translate-y-1 ${
-              i === 1 ? "lg:-translate-y-3 lg:hover:-translate-y-4" : ""
-            }`}
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <span
-                  aria-hidden
-                  className="grid h-9 w-9 place-items-center rounded-full bg-black/[.06] text-[11px] font-semibold text-[#B8351F] ring-1 ring-black/[.08]"
-                >
-                  {initials(review.name)}
-                </span>
-                <div className="min-w-0">
-                  <p className="truncate text-[13px] font-semibold leading-tight text-[#101010]">{review.name}</p>
-                  <p className="mt-0.5 flex items-center gap-1 text-[11px] leading-none text-[#867E6E]">
-                    <span aria-hidden className="inline-block h-1 w-1 rounded-full bg-[#B8351F]" />
-                    {review.label}
-                  </p>
-                </div>
-              </div>
-              <Stars rating={review.rating} />
-            </div>
-
-            <p className="text-[13px] leading-6 text-[#3A3730]">{review.body}</p>
-          </li>
-        ))}
-      </ul>
+      <ReviewRail reviews={reviews} />
     </section>
+  );
+}
+
+/**
+ * The rail keeps three cards on screen and rotates the window through the full
+ * list. It pauses on hover/focus and when the tab is hidden, and it renders
+ * statically (no motion at all) for prefers-reduced-motion rather than
+ * animating slowly.
+ */
+function ReviewRail({ reviews }: { reviews: Review[] }) {
+  const reduced = useReducedMotion();
+  const [start, setStart] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [dir, setDir] = useState(1);
+  const timer = useRef<number | undefined>(undefined);
+
+  const total = reviews.length;
+  const perPage = 3;
+  const canLoop = total > perPage;
+  const pages = Math.max(1, Math.ceil(total / perPage));
+
+  const step = useCallback(
+    (delta: number) => {
+      setDir(delta);
+      setStart((prev) => (prev + delta * perPage + total) % total);
+    },
+    [perPage, total],
+  );
+
+  useEffect(() => {
+    if (!canLoop || paused || reduced) return undefined;
+    timer.current = window.setTimeout(() => step(1), 6000);
+    return () => window.clearTimeout(timer.current);
+  }, [canLoop, paused, reduced, start, step]);
+
+  useEffect(() => {
+    const onVis = () => setPaused(document.hidden);
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+
+  const visible = useMemo(
+    () => Array.from({ length: Math.min(perPage, total) }, (_, i) => reviews[(start + i) % total]),
+    [reviews, start, total],
+  );
+
+  return (
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+    >
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {visible.map((review, i) => (
+            <motion.li
+              key={review.name}
+              layout
+              initial={{ opacity: 0, x: dir * 28, scale: 0.985 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{ opacity: 0, x: dir * -28, scale: 0.985 }}
+              transition={
+                reduced ? { duration: 0 } : { duration: 0.45, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }
+              }
+              className={`glass relative flex flex-col justify-between gap-5 rounded-[22px] p-5 transition-transform duration-300 hover:-translate-y-1 ${
+                i === 1 ? "lg:-translate-y-3 lg:hover:-translate-y-4" : ""
+              } ${i === 2 ? "hidden lg:flex" : i === 1 ? "hidden sm:flex" : ""}`}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    aria-hidden
+                    className="grid h-9 w-9 place-items-center rounded-full bg-black/[.06] text-[11px] font-semibold text-[#B8351F] ring-1 ring-black/[.08]"
+                  >
+                    {initials(review.name)}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-[13px] font-semibold leading-tight text-[#101010]">{review.name}</p>
+                    <p className="mt-0.5 flex items-center gap-1 text-[11px] leading-none text-[#867E6E]">
+                      <span aria-hidden className="inline-block h-1 w-1 rounded-full bg-[#B8351F]" />
+                      {review.label}
+                    </p>
+                  </div>
+                </div>
+                <Stars rating={review.rating} />
+              </div>
+
+              <p className="text-[13px] leading-6 text-[#3A3730]">{review.body}</p>
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </ul>
+
+      {canLoop && (
+        <div className="mt-6 flex items-center justify-center gap-3">
+          <button
+            onClick={() => step(-1)}
+            aria-label="Previous reviews"
+            className="grid h-8 w-8 place-items-center rounded-full bg-black/[.05] text-[#3A3730] transition hover:bg-[#B8351F] hover:text-white"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+          </button>
+          <div className="flex items-center gap-1.5">
+            {Array.from({ length: pages }).map((_, p) => (
+              <button
+                key={p}
+                onClick={() => {
+                  setDir(p * perPage >= start ? 1 : -1);
+                  setStart((p * perPage) % total);
+                }}
+                aria-label={`Reviews page ${p + 1}`}
+                aria-current={Math.floor(start / perPage) === p}
+                className="py-2"
+              >
+                <span
+                  className={`block h-1 rounded-full transition-all duration-300 ${
+                    Math.floor(start / perPage) === p
+                      ? "w-6 bg-[#B8351F]"
+                      : "w-1.5 bg-black/20 hover:bg-black/40"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+          <button
+            onClick={() => step(1)}
+            aria-label="Next reviews"
+            className="grid h-8 w-8 place-items-center rounded-full bg-black/[.05] text-[#3A3730] transition hover:bg-[#B8351F] hover:text-white"
+          >
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
 

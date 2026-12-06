@@ -158,6 +158,12 @@ export const reviews = [
   { name: "Sahil Verma", label: "Verified buyer", body: "The delivery process was clear and the support team stayed with me through account handover. Very smooth experience.", rating: 5 },
   { name: "Aman S.", label: "Verified buyer", body: "Got the exact UC package I selected. Quick response on WhatsApp and professional instructions.", rating: 5 },
   { name: "Rohit Kumar", label: "Verified buyer", body: "The account inventory matched the details shown. Recording the handover gave me extra confidence.", rating: 5 },
+  { name: "Priya Nair", label: "Verified buyer", body: "Asked a lot of questions before buying and never got rushed. The answers were specific, not copy-paste.", rating: 5 },
+  { name: "Faizan Ahmed", label: "Verified buyer", body: "Handover took one evening and every step was explained before I did it. No surprises afterwards.", rating: 4 },
+  { name: "Nikhil Rao", label: "Verified buyer", body: "Bought a supercar account. The garage list was screenshotted for me before payment, and it matched exactly.", rating: 5 },
+  { name: "Ishaan Gupta", label: "Verified buyer", body: "UC landed on my UID within the window they promised. Support confirmed it before I even asked.", rating: 5 },
+  { name: "Aditya Sharma", label: "Verified buyer", body: "The replacement window is real. One skin was missing from the listing and it was sorted the same day.", rating: 4 },
+  { name: "Tanvi Desai", label: "Verified buyer", body: "First time buying an account anywhere. The team walked me through what to check before I paid.", rating: 5 },
 ];
 
 export const formatINR = (amount: number) =>

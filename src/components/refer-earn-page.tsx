@@ -77,7 +77,7 @@ export default function ReferEarnPage() {
             <div>
               <p className="text-[11px] font-semibold text-[#B8351F]">REFER &amp; EARN</p>
               <h1 className="mt-3 text-3xl font-semibold tracking-[-.04em] sm:text-4xl">Invite friends. Earn {pct}% in points.</h1>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-white/85">
+              <p className="mt-3 max-w-xl text-sm leading-6 text-[#101010]">
                 Every purchase your friends confirm earns you {pct}% of the amount they paid, credited automatically as points.
                 Spend points on UC in the Points Store.
               </p>
@@ -90,16 +90,16 @@ export default function ReferEarnPage() {
             </div>
 
             <div className="glass relative rounded-2xl border border-black/20 p-5">
-              <p className="text-[11px] font-semibold text-white/70">YOUR REFERRAL LINK</p>
+              <p className="text-[11px] font-semibold text-[#3A3730]">YOUR REFERRAL LINK</p>
               {data?.referralCode ? (
                 <div className="mt-3 space-y-4">
                   <ReferralLinkBox code={data.referralCode} variant="dark" />
-                  <p className="text-xs text-white/75">
+                  <p className="text-xs text-[#3A3730]">
                     Your code: <span className="font-semibold text-white">{data.referralCode}</span>
                   </p>
                 </div>
               ) : (
-                <p className="mt-3 text-sm text-white/80">{loading ? "Loading your link…" : error || "Your link is not available yet."}</p>
+                <p className="mt-3 text-sm text-[#101010]">{loading ? "Loading your link…" : error || "Your link is not available yet."}</p>
               )}
             </div>
           </div>

@@ -187,7 +187,7 @@ export default function HeroSection({
               className="pointer-events-none absolute inset-0 -z-10"
               style={{
                 background:
-                  "radial-gradient(ellipse 70% 55% at 55% 45%, rgba(184, 53, 31,.13) 0%, rgba(126,227,216,.07) 45%, transparent 72%)",
+                  "radial-gradient(ellipse 70% 55% at 55% 45%, rgba(184, 53, 31,.13) 0%, rgba(184, 53, 31,.07) 45%, transparent 72%)",
                 filter: "blur(18px)",
               }}
             />

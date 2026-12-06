@@ -207,14 +207,14 @@ export function SupportChat({
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={m.attachment} alt={m.attachmentName ?? "Attachment"} className="max-h-64 rounded-2xl border border-black/20 object-contain" />
                       ) : (
-                        <a href={m.attachment ?? "#"} download={m.attachmentName ?? "attachment"} className={`inline-flex items-center gap-2 rounded-2xl px-3 py-2 text-xs font-bold ${mine ? "bg-black/[.04] text-white" : "bg-black/[.045] text-[#B8351F]"}`}>
+                        <a href={m.attachment ?? "#"} download={m.attachmentName ?? "attachment"} className={`inline-flex items-center gap-2 rounded-2xl px-3 py-2 text-xs font-bold ${mine ? "bg-black/[.04] text-[#101010]" : "bg-black/[.045] text-[#B8351F]"}`}>
                           <Download /> {m.attachmentName ?? "Download file"}
                         </a>
                       )}
                     </div>
                   )}
                   {m.message && <p className="whitespace-pre-wrap leading-6">{m.message}</p>}
-                  <p className={`mt-1.5 flex items-center justify-end text-[11px] font-bold ${mine ? "text-white/60" : "text-[#867E6E]"}`}>
+                  <p className={`mt-1.5 flex items-center justify-end text-[11px] font-bold ${mine ? "text-[#6B6558]" : "text-[#867E6E]"}`}>
                     {new Date(m.createdAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
                     {viewer === "admin" && !mine && <SeenTicks seen={m.isRead} />}
                   </p>

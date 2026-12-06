@@ -147,44 +147,34 @@ export default function AccountsPage() {
         />
 
         <section id="listing-grid" className="mx-auto max-w-[1400px] scroll-mt-24 px-4 pb-20 sm:px-6 lg:px-10">
-          {/* ── Filter rail ────────────────────────────────────── */}
-          <div className="bg-black/[.04] backdrop-blur-xl">
-            <div className="flex items-center justify-between border-b border-black/[.09] px-3 py-2">
-              <div className="flex items-center gap-2 text-[11px] font-semibold text-[#6B6558]">
-                <SlidersHorizontal className="text-[11px] text-[#B8351F]" />
-                Filters
-                {activeFilters > 0 && (
-                  <span className="bg-[#B8351F] px-1.5 py-0.5 text-[11px] font-bold text-[#FFFFFF]">
-                    {activeFilters}
-                  </span>
-                )}
-              </div>
-              <button
-                onClick={() => {
-                  setQuery("");
-                  setMaxPrice(100000);
-                }}
-                className="text-[11px] font-semibold text-[#867E6E] transition-colors hover:text-[#B8351F]"
-              >
-                Reset
-              </button>
-            </div>
-
-            <div className="flex flex-col gap-px bg-black/[.07] md:flex-row">
-              {/* search */}
-              <div className="relative flex-1 bg-black/[.045]">
-                <Search size={15} strokeWidth={2.2} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#867E6E]" />
+          {/* ── Filter bar ─────────────────────────────────────── */}
+          <div className="glass rounded-[24px] p-2.5">
+            <div className="flex flex-col gap-2 md:flex-row md:items-center">
+              {/* search — the icon sits in its own padded gutter so it can
+                  never collide with the placeholder, whatever the font loads */}
+              <label className="group flex min-w-0 flex-1 items-center gap-2.5 rounded-full bg-white/70 px-3 py-2 ring-1 ring-black/[.10] transition focus-within:ring-2 focus-within:ring-[#B8351F]/45 hover:ring-black/20">
+                <Search size={16} strokeWidth={2.1} className="shrink-0 text-[#867E6E] transition-colors group-focus-within:text-[#B8351F]" />
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search XSUIT, mythic, supercar…"
-                  className="h-12 w-full border-0 bg-transparent pl-10 pr-3 text-[12px] text-[#101010] outline-none placeholder:text-[#867E6E]"
+                  aria-label="Search accounts"
+                  className="w-full min-w-0 border-0 bg-transparent text-[13px] leading-5 text-[#101010] outline-none placeholder:text-[#867E6E]"
                 />
-              </div>
+                {query && (
+                  <button
+                    onClick={() => setQuery("")}
+                    aria-label="Clear search"
+                    className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-black/[.06] text-[#6B6558] transition hover:bg-black/[.12] hover:text-[#101010]"
+                  >
+                    <X size={12} strokeWidth={2.6} />
+                  </button>
+                )}
+              </label>
 
               {/* price */}
-              <div className="flex items-center gap-3 bg-black/[.045] px-3.5 md:w-[300px]">
-                <span className="shrink-0 text-[11px] font-semibold text-[#867E6E]">
+              <div className="flex items-center gap-3 rounded-full bg-white/70 px-3 py-2 ring-1 ring-black/[.10] md:w-[320px] md:shrink-0">
+                <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[.06em] text-[#867E6E]">
                   Max
                 </span>
                 <input
@@ -195,19 +185,32 @@ export default function AccountsPage() {
                   max="100000"
                   step="1000"
                   aria-label="Maximum price"
-                  className="h-1 flex-1 cursor-pointer appearance-none bg-black/15 accent-[#B8351F] outline-none"
+                  className="h-1.5 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-black/15 accent-[#B8351F] outline-none"
                 />
-                <span className="w-[74px] shrink-0 text-right text-[12px] font-medium text-[#B8351F]">
+                <span className="w-[74px] shrink-0 rounded-full bg-[#B8351F]/10 px-2 py-1 text-center font-mono text-[12px] font-semibold text-[#B8351F]">
                   {formatINR(maxPrice)}
                 </span>
               </div>
+
+              {/* reset only appears when it can do something */}
+              {activeFilters > 0 && (
+                <button
+                  onClick={() => {
+                    setQuery("");
+                    setMaxPrice(100000);
+                  }}
+                  className="shrink-0 rounded-full px-3.5 py-2 text-[12px] font-semibold text-[#B8351F] transition hover:bg-[#B8351F]/10"
+                >
+                  Reset {activeFilters}
+                </button>
+              )}
             </div>
           </div>
 
           {/* ── Result strip ───────────────────────────────────── */}
           <div className="flex items-center justify-between border-x border-b border-black/[.1] px-3 py-2">
             <p className="text-[11px] text-[#867E6E]">
-              <span className="text-[#B8351F]">{String(shown.length).padStart(2, "0")}</span> / {items.length} listings
+              <span className="font-semibold text-[#101010]">{shown.length}</span> of {items.length} listings
             </p>
             <p className="hidden text-[11px] text-[#867E6E] sm:block">
               Accounts · No UID Required

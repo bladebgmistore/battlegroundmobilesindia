@@ -60,7 +60,7 @@ export default function ReferWinPopup() {
             type="button"
             onClick={close}
             aria-label="Close"
-            className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-2xl bg-black/[.04] text-white transition hover:bg-white/[.72]"
+            className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-black/[.35] text-white transition hover:bg-black/60"
           >
             <X />
           </button>
@@ -71,7 +71,7 @@ export default function ReferWinPopup() {
           <h2 id="refer-win-title" className="mt-1 text-2xl font-semibold tracking-[-.03em]">
             Invite friends, earn points
           </h2>
-          <p className="mt-2 text-sm leading-6 text-white/85">
+          <p className="mt-2 text-sm leading-6 text-[#101010]">
             You earn {REFERRAL_COMMISSION_PERCENT}% of every purchase your friends confirm, as points. Redeem points for UC in the Points Store.
           </p>
         </div>

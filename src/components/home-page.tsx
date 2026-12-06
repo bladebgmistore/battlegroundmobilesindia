@@ -21,7 +21,7 @@ import { AcmeHero } from "@/components/ui/acme-hero";
 import { Button } from "@/components/ui/button";
 import { CtaBand } from "@/components/sections/cta-band";
 import { Features, type FeatureItem } from "@/components/sections/features";
-import { ProductGrid, type ProductRow } from "@/components/sections/product-grid";
+import { LiveShelf, type ShelfCard } from "@/components/sections/live-shelf";
 import { Stats } from "@/components/sections/stats";
 import { Reviews } from "@/components/sections/reviews";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
@@ -60,8 +60,22 @@ export type ShelfItem = {
   categorySlug: string;
 };
 
-export default function HomePage({ initialShelf = [] }: { initialShelf?: ShelfItem[] }) {
-  const { products, categories, loading } = useStoreCatalog();
+/** A UC bundle, flattened into the same card shape the shelf renders. */
+export type ShelfUc = {
+  id: string;
+  ucAmount: number;
+  price: number;
+  bonusLabel?: string | null;
+};
+
+export default function HomePage({
+  initialShelf = [],
+  initialUc = [],
+}: {
+  initialShelf?: ShelfItem[];
+  initialUc?: ShelfUc[];
+}) {
+  const { products, ucPackages, categories, loading } = useStoreCatalog();
 
   /* Server rows paint immediately; once the client catalogue resolves it takes
      over. Falling back rather than replacing means the shelf never blinks empty. */
@@ -72,25 +86,45 @@ export default function HomePage({ initialShelf = [] }: { initialShelf?: ShelfIt
   }, [products, initialShelf]);
   const categoryCount = useMemo(() => categories.filter((c) => isVisible(c)).length, [categories]);
 
-  const rows: ProductRow[] = useMemo(
-    () =>
-      live.map((item) => ({
+  /* The shelf is deliberately mixed. The catalogue already holds accounts,
+     UC bundles and cars, and showing only accounts made the rail look
+     static — three near-identical cards on every visit.
+
+     Server rows and client rows are merged rather than one replacing the
+     other: the server list is what the first paint has, and the client fetch
+     adds whatever it knows beyond that. Replacing wholesale meant the shelf
+     lost its UC rows the moment the (accounts-only) client list landed. */
+  const shelf: ShelfCard[] = useMemo(() => {
+    const accountSource: ShelfItem[] = live.length > 0 ? live : initialShelf;
+    const seen = new Set<string>();
+
+    const accounts = accountSource
+      .filter((item) => {
+        if (seen.has(item.id)) return false;
+        seen.add(item.id);
+        return true;
+      })
+      .map((item) => ({
         id: item.id,
-        href: categoryHref(item.categorySlug),
         title: item.title,
-        meta: item.categorySlug ? item.categorySlug.replace(/-/g, " ") : "BGMI",
-        price: formatINR(item.price ?? 0),
+        meta: item.categorySlug ? item.categorySlug.replace(/-/g, " ") : "BGMI account",
+        price: item.price ?? 0,
         image: item.image,
-        action: (
-          <Button asChild variant="ghost" size="sm" className="rounded-full px-3">
-            <Link href={categoryHref(item.categorySlug)} aria-label={`View ${item.title}`}>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
-        ),
-      })),
-    [live],
-  );
+        href: categoryHref(item.categorySlug),
+      }));
+
+    const ucSource = ucPackages.length > 0 ? ucPackages : initialUc;
+    const uc = ucSource.map((pack) => ({
+      id: pack.id,
+      title: `${pack.ucAmount.toLocaleString("en-IN")} UC`,
+      meta: pack.bonusLabel ? `UC bundle · ${pack.bonusLabel}` : "UC bundle",
+      price: pack.price,
+      image: "",
+      href: "/uc",
+    }));
+
+    return [...accounts, ...uc];
+  }, [live, initialShelf, ucPackages, initialUc]);
 
   return (
     <>
@@ -123,11 +157,10 @@ export default function HomePage({ initialShelf = [] }: { initialShelf?: ShelfIt
             ]}
           />
 
-          <ProductGrid
+          <LiveShelf
+            items={shelf}
             heading="On the shelf now"
-            eyebrow="Live inventory"
-            items={rows}
-            emptyLabel={loading ? "Loading the shelf…" : "Nothing published yet — check back shortly."}
+            eyebrow={loading ? "Reading live inventory" : "Live inventory"}
           />
 
           <Reviews reviews={reviews} />

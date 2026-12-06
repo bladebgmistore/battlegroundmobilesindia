@@ -27,7 +27,7 @@ export function Stats({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 70% 120% at 0% 0%, rgba(184, 53, 31,.09), transparent 60%), radial-gradient(ellipse 60% 120% at 100% 100%, rgba(126,227,216,.07), transparent 60%)",
+              "radial-gradient(ellipse 70% 120% at 0% 0%, rgba(184, 53, 31,.09), transparent 60%), radial-gradient(ellipse 60% 120% at 100% 100%, rgba(184, 53, 31,.07), transparent 60%)",
           }}
         />
         <div className="relative">

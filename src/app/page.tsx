@@ -1,5 +1,5 @@
 import HomePage from "@/components/home-page";
-import { getShelfProducts } from "@/lib/store-queries";
+import { getShelfProducts, getShelfUc } from "@/lib/store-queries";
 
 /**
  * The home page is server-rendered with a populated shelf, so the first paint
@@ -9,6 +9,6 @@ import { getShelfProducts } from "@/lib/store-queries";
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
-  const shelf = await getShelfProducts(5);
-  return <HomePage initialShelf={shelf} />;
+  const [shelf, uc] = await Promise.all([getShelfProducts(8), getShelfUc(6)]);
+  return <HomePage initialShelf={shelf} initialUc={uc} />;
 }

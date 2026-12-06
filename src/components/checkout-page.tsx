@@ -341,7 +341,7 @@ export default function CheckoutPage() {
             {/* ── Page header ─────────────────────────────────── */}
             <div className="mt-7 border-b border-white/[.09] pb-5">
               <div className="wm-eyebrow">
-                <span className="text-white/25">03</span>
+                <span className="text-[#1a1000]/25">03</span>
                 Secure checkout
               </div>
               <h1 className="mt-4 font-sans text-[clamp(1.7rem,4vw,2.9rem)] font-semibold leading-[1.04] tracking-[-.038em] text-[#f2f5fa]">
@@ -349,7 +349,7 @@ export default function CheckoutPage() {
               </h1>
 
               {/* Progress: where this screen sits, and what is already done. */}
-              <ol className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[10.5px]">
+              <ol className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[11px]">
                 {([
                   ["01", "Selection", true],
                   ["02", "Sign in", true],
@@ -380,7 +380,7 @@ export default function CheckoutPage() {
                   <span className="text-[11px] font-semibold text-[#9aa6bc]">
                     Your selection
                   </span>
-                  <span className="font-mono text-[10px] text-[#7e8aa0]">
+                  <span className="font-mono text-[11px] text-[#7e8aa0]">
                     {isQrMode ? "UPI QR" : "WhatsApp"}
                   </span>
                 </div>
@@ -438,7 +438,7 @@ export default function CheckoutPage() {
                   </div>
 
                   {needsUid && (
-                    <p className="mt-3 border-l-2 border-[#7ee3d8] pl-2.5 font-mono text-[10px] leading-4 text-[#7ee3d8]">
+                    <p className="mt-3 border-l-2 border-[#7ee3d8] pl-2.5 font-mono text-[11px] leading-4 text-[#7ee3d8]">
                       Player UID required for this product
                     </p>
                   )}
@@ -543,7 +543,7 @@ export default function CheckoutPage() {
                     <label className="grid gap-1.5">
                       <span className="text-[11px] font-semibold text-[#c6cfdd]">Your name</span>
                       <input {...register("name", { required: "Name is required" })} placeholder="Player name" className="form-input" />
-                      {errors.name && <span className="font-mono text-[10px] text-[#ff7b7b]">{errors.name.message}</span>}
+                      {errors.name && <span className="font-mono text-[11px] text-[#ff7b7b]">{errors.name.message}</span>}
                     </label>
                     <label className="grid gap-1.5">
                       <span className="text-[11px] font-semibold text-[#c6cfdd]">WhatsApp number</span>
@@ -556,7 +556,7 @@ export default function CheckoutPage() {
                         placeholder="10-digit number"
                         className="form-input"
                       />
-                      {errors.whatsapp && <span className="font-mono text-[10px] text-[#ff7b7b]">{errors.whatsapp.message}</span>}
+                      {errors.whatsapp && <span className="font-mono text-[11px] text-[#ff7b7b]">{errors.whatsapp.message}</span>}
                     </label>
                   </div>
 
@@ -587,7 +587,7 @@ export default function CheckoutPage() {
                           </span>
                         </div>
                         {errors.playerUid && (
-                          <span className="font-mono text-[10px] text-[#ff7b7b]">{errors.playerUid.message}</span>
+                          <span className="font-mono text-[11px] text-[#ff7b7b]">{errors.playerUid.message}</span>
                         )}
                       </label>
 
@@ -600,7 +600,7 @@ export default function CheckoutPage() {
                         <div className="fade-in mt-2 flex items-center gap-2.5 border-l-2 border-[#5fe0b0] bg-[#5fe0b0]/[.06] px-2.5 py-2">
                           <User className="shrink-0 text-[13px] text-[#5fe0b0]" />
                           <div className="min-w-0">
-                            <p className="font-mono text-[10px] text-[#5fe0b0]">Player verified</p>
+                            <p className="font-mono text-[11px] text-[#5fe0b0]">Player verified</p>
                             <p className="truncate text-[12px] font-bold text-[#f2f5fa]">{playerName}</p>
                           </div>
                           <CircleCheck className="ml-auto shrink-0 text-[13px] text-[#5fe0b0]" />
@@ -616,7 +616,7 @@ export default function CheckoutPage() {
                           {uidMessage}
                         </p>
                       )}
-                      <span className="mt-1.5 block font-mono text-[10px] text-[#7e8aa0]">
+                      <span className="mt-1.5 block font-mono text-[11px] text-[#7e8aa0]">
                         Auto-verification runs as you type · required for UC, Super Cars &amp; X-Suit
                       </span>
                     </div>
@@ -638,7 +638,7 @@ export default function CheckoutPage() {
                       </>
                     )}
                   </button>
-                  <p className="mt-3 text-center font-mono text-[10px] text-[#7e8aa0]">
+                  <p className="mt-3 text-center font-mono text-[11px] text-[#7e8aa0]">
                     {isQrMode ? "Secure UPI · Instant QR · Order saved automatically" : "Order will also be saved for admin tracking"}
                   </p>
                 </form>

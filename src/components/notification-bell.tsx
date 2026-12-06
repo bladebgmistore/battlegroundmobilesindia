@@ -176,7 +176,7 @@ export function NotificationBell() {
       >
         <Bell />
         {unreadCount > 0 && (
-          <span className="absolute -right-1.5 -top-1.5 grid min-w-[17px] h-[17px] place-items-center rounded-2xl bg-[#ff7b7b] px-1 text-[10px] font-semibold text-white shadow-sm">
+          <span className="absolute -right-1.5 -top-1.5 grid min-w-[17px] h-[17px] place-items-center rounded-2xl bg-[#ff7b7b] px-1 text-[11px] font-semibold text-white shadow-sm">
             {unreadCount > 99 ? "99+" : unreadCount}
           </span>
         )}
@@ -217,9 +217,9 @@ export function NotificationBell() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${chip}`}>{label}</span>
+                        <span className={`rounded-xl px-1.5 py-0.5 text-[11px] font-semibold ${chip}`}>{label}</span>
                         {!n.isRead && <span className="h-1.5 w-1.5 rounded-2xl bg-[#ff7b7b]" aria-label="unread" />}
-                        <span className="ml-auto text-[10px] font-bold text-[#7e8aa0]">{timeAgo(n.createdAt)}</span>
+                        <span className="ml-auto text-[11px] font-bold text-[#7e8aa0]">{timeAgo(n.createdAt)}</span>
                       </div>
                       <p className="mt-1 text-xs font-semibold text-[#f2f5fa]">{n.title}</p>
                       {n.body && <p className="mt-0.5 line-clamp-2 text-[11px] leading-4 text-[#9aa6bc]">{n.body}</p>}
@@ -237,7 +237,7 @@ export function NotificationBell() {
 
           <div className="flex items-center justify-between border-t border-[#141c2c] px-4 py-2.5">
             <span className="text-[11px] font-bold text-[#7e8aa0]">
-              {unreadCount > 0 ? `${unreadCount} unread` : "Inbox zero ✨"}
+              {unreadCount > 0 ? `${unreadCount} unread` : "Nothing unread"}
             </span>
             <Link href="/account" onClick={() => setOpen(false)} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#ffb84d] hover:underline">
               <Check /> MY ORDERS

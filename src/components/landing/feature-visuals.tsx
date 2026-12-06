@@ -243,7 +243,7 @@ export function StatusGridVisual() {
               animate={{ opacity: [1, 0.3, 1] }}
               transition={{ duration: 2, repeat: 0 }}
             />
-            <span className="font-mono text-[10px] text-white/40">Sys.Ready</span>
+            <span className="font-mono text-[11px] text-white/40">Sys.Ready</span>
           </div>
 
           <div className="grid grid-cols-4 gap-1.5">

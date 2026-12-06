@@ -111,7 +111,7 @@ export default function ProofsPage() {
                   <Icon />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-semibold text-[#9aa6bc]">{label}</p>
+                  <p className="text-[11px] font-semibold text-[#9aa6bc]">{label}</p>
                   <p className="mt-0.5 truncate text-xl font-semibold tracking-[-.03em] text-[#f2f5fa]">{value}</p>
                   <p className="text-[11px] font-medium text-[#7e8aa0]">{sub}</p>
                 </div>
@@ -128,9 +128,9 @@ export default function ProofsPage() {
                 <div key={index} className="premium-card overflow-hidden rounded-2xl">
                   <div className="aspect-[4/3] animate-pulse bg-[#1c2438]" />
                   <div className="space-y-3 p-5">
-                    <div className="h-4 w-2/3 animate-pulse rounded bg-[#1c2438]" />
-                    <div className="h-3 w-full animate-pulse rounded bg-[#1c2438]" />
-                    <div className="h-3 w-5/6 animate-pulse rounded bg-[#1c2438]" />
+                    <div className="h-4 w-2/3 animate-pulse rounded-xl bg-[#1c2438]" />
+                    <div className="h-3 w-full animate-pulse rounded-xl bg-[#1c2438]" />
+                    <div className="h-3 w-5/6 animate-pulse rounded-xl bg-[#1c2438]" />
                   </div>
                 </div>
               ))}
@@ -173,13 +173,13 @@ export default function ProofsPage() {
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
-                    <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-2xl bg-[#5fe0b0] px-2 py-1 text-[10px] font-semibold text-white shadow">
+                    <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-2xl bg-[#5fe0b0] px-2 py-1 text-[11px] font-semibold text-[#1a1000] shadow">
                       <CircleCheck /> VERIFIED
                     </span>
                     <span className="absolute right-3 top-3 rounded-2xl bg-[#141c2c]/95 px-2 py-1 font-mono text-[11px] font-semibold text-[#ffb84d] shadow">
                       {proof.orderCode}
                     </span>
-                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-2xl bg-black/80 px-2 py-1 text-[10px] font-medium text-white">
+                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-2xl bg-black/80 px-2 py-1 text-[11px] font-medium text-[#1a1000]">
                       <Eye /> VIEW PROOF
                     </span>
                   </button>
@@ -199,7 +199,7 @@ export default function ProofsPage() {
                     </h3>
                     <div className="mt-auto flex items-end justify-between border-t border-white/[.1] pt-4">
                       <div>
-                        <p className="text-[10px] font-semibold text-[#7e8aa0]">AMOUNT PAID</p>
+                        <p className="text-[11px] font-semibold text-[#7e8aa0]">AMOUNT PAID</p>
                         <p className="mt-0.5 text-lg font-semibold tracking-[-.02em] text-[#ffb84d]">{formatINR(proof.amount)}</p>
                       </div>
                       <span className="rounded-2xl bg-[#ffb84d]/[.08] px-2 py-1 font-mono text-[11px] font-semibold text-[#ffb84d]">
@@ -252,7 +252,7 @@ export default function ProofsPage() {
                 type="button"
                 onClick={() => setLightbox(null)}
                 aria-label="Close"
-                className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-2xl bg-black/50 text-white transition hover:bg-black/70"
+                className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-2xl bg-black/50 text-[#1a1000] transition hover:bg-black/70"
               >
                 <X />
               </button>

@@ -87,14 +87,14 @@ function SectionHead({
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="min-w-0">
           <div className="wm-eyebrow">
-            <span className="text-white/30">{index}</span>
-            <span className="text-white/20" aria-hidden>·</span>
+            <span className="text-[#1a1000]/30">{index}</span>
+            <span className="text-[#1a1000]/20" aria-hidden>·</span>
             <span>{label}</span>
           </div>
           <h2 className="mt-4 max-w-2xl font-sans text-[clamp(1.7rem,3.4vw,2.5rem)] font-semibold leading-[1.04] tracking-[-.038em] text-[#f2f5fa]">
             {title}
           </h2>
-          {copy && <p className="mt-3 max-w-md text-[13.5px] leading-6 text-white/45">{copy}</p>}
+          {copy && <p className="mt-3 max-w-md text-[13.5px] leading-6 text-[#1a1000]/45">{copy}</p>}
         </div>
         {action}
       </div>
@@ -120,7 +120,7 @@ function ProductTile({ item, category }: { item: Product; category: Category }) 
 
         {/* index + badge data strip */}
         <div className="absolute inset-x-0 top-0 flex items-start justify-between p-3">
-          <span className="bg-[#0a1020]/92 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#9aa6bc]">
+          <span className="bg-[#0a1020]/92 px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#9aa6bc]">
             {categoryLabel(category).slice(0, 3).toUpperCase()} · {item.id.slice(0, 4).toUpperCase()}
           </span>
           {item.badge && (
@@ -391,7 +391,7 @@ export default function HomePage() {
               {/* subheading */}
               <motion.p
                 variants={rise(18)}
-                className="mb-10 mt-7 max-w-2xl text-pretty text-[15px] leading-7 text-white/50 sm:text-base"
+                className="mb-10 mt-7 max-w-2xl text-pretty text-[15px] leading-7 text-[#1a1000]/50 sm:text-base"
               >
                 Premium BGMI accounts, UC packages and limited-edition sets — with clear
                 inventories, guided handovers and verified support.
@@ -423,7 +423,7 @@ export default function HomePage() {
                 variants={fade()}
                 className="mt-12 flex flex-col items-start gap-3"
               >
-                <div className="flex items-center gap-3 font-mono text-[11px] text-white/35">
+                <div className="flex items-center gap-3 font-mono text-[11px] text-[#1a1000]/35">
                   <span className="h-px w-6 bg-white/12" />
                   Trusted by the BGMI community
                 </div>
@@ -431,7 +431,7 @@ export default function HomePage() {
                   {["12K+ players", "8.6K+ orders", "Guided handover"].map((stat) => (
                     <span
                       key={stat}
-                      className="bg-white/[.02] px-3.5 py-1.5 font-mono text-[12px] font-medium text-white/55"
+                      className="bg-white/[.02] px-3.5 py-1.5 font-mono text-[12px] font-medium text-[#1a1000]/55"
                     >
                       {stat}
                     </span>
@@ -465,7 +465,7 @@ export default function HomePage() {
                     ["record", "kept"],
                   ].map(([k, v]) => (
                     <div key={k} className="px-3 py-3">
-                      <p className="font-mono text-[10px] text-[#7e8aa0]">{k}</p>
+                      <p className="font-mono text-[11px] text-[#7e8aa0]">{k}</p>
                       <p className="mt-0.5 font-mono text-[11px] font-medium text-[#c6cfdd]">{v}</p>
                     </div>
                   ))}
@@ -514,7 +514,7 @@ export default function HomePage() {
                       </div>
                       <div className="border-t border-white/10 px-2.5 py-2">
                         <p className="line-clamp-1 text-[11px] font-semibold text-[#f2f5fa]">{item.title}</p>
-                        <p className="mt-0.5 font-mono text-[10px] text-[#ffb84d]">
+                        <p className="mt-0.5 font-mono text-[11px] text-[#ffb84d]">
                           {formatINR(item.price)}
                         </p>
                       </div>
@@ -705,22 +705,22 @@ export default function HomePage() {
                           <span className="font-mono text-[12px] font-medium text-[#7ee3d8]">
                             {["60", "325", "660", "1800"][row]} UC
                           </span>
-                          <span className="font-mono text-[10px] text-white/30">bundle</span>
+                          <span className="font-mono text-[11px] text-[#1a1000]/30">bundle</span>
                         </div>
                       ))}
-                      <div className="mt-2 flex items-center justify-center gap-2 font-mono text-[10px] text-white/30">
+                      <div className="mt-2 flex items-center justify-center gap-2 font-mono text-[11px] text-[#1a1000]/30">
                         <span className="h-1 w-1 bg-[#7ee3d8]" /> verified delivery
                       </div>
                     </div>
 
                     <div className="relative flex items-end justify-between border-t border-[#7ee3d8]/20 bg-[#0a1020] px-4 py-3">
                       <div>
-                        <p className="font-mono text-[10px] text-[#7e8aa0]">Currency</p>
+                        <p className="font-mono text-[11px] text-[#7e8aa0]">Currency</p>
                         <p className="mt-0.5 font-mono text-[13px] font-bold text-[#7ee3d8]">
                           Unknown Cash
                         </p>
                       </div>
-                      <p className="font-mono text-[10px] text-[#9aa6bc]">
+                      <p className="font-mono text-[11px] text-[#9aa6bc]">
                         {ucList.length} Bundles
                       </p>
                     </div>
@@ -741,7 +741,7 @@ export default function HomePage() {
                           </p>
                           <Zap className="shrink-0 text-[13px] text-[#7ee3d8]/60" />
                         </div>
-                        <p className="mt-1 font-mono text-[10px] text-[#7e8aa0]">
+                        <p className="mt-1 font-mono text-[11px] text-[#7e8aa0]">
                           {pack.bonusLabel ?? "UC Bundle"}
                         </p>
                         <div className="mt-3 flex items-end justify-between gap-2 border-t border-white/[.09] pt-3">

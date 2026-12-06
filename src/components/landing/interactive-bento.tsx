@@ -123,7 +123,7 @@ function UcPicker() {
               {TIERS[index].toLocaleString("en-IN")}
             </motion.p>
           </AnimatePresence>
-          <p className="font-mono text-[10px] text-white/35">UC</p>
+          <p className="font-mono text-[11px] text-white/35">UC</p>
         </div>
       </div>
 

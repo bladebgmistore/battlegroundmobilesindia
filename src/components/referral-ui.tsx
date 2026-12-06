@@ -31,7 +31,7 @@ export function StatusChip({ status }: { status: string }) {
   const style = STATUS_STYLE[status] ?? { label: status.toUpperCase(), className: "bg-[#1c2438] text-[#9aa6bc] border-white/[.1]", icon: Clock };
   const Icon = style.icon;
   return (
-    <span className={`inline-flex items-center gap-1 rounded-2xl border px-2 py-1 text-[10px] font-semibold ${style.className}`}>
+    <span className={`inline-flex items-center gap-1 rounded-2xl border px-2 py-1 text-[11px] font-semibold ${style.className}`}>
       <Icon className="text-xs" /> {style.label}
     </span>
   );

@@ -10,7 +10,7 @@ import { Check, ShoppingCart } from "lucide-react";
  *
  * • Writes into the shared cart (badge + drawer update instantly, and the line
  *   is persisted to localStorage).
- * • Flashes "ADDED ✓" for ~1.8s so the customer gets feedback even with the
+ * • Flashes "Added" for ~1.8s so the customer gets feedback even with the
  *   drawer closed.
  * • `openDrawer` opens the slide-over immediately (used in the accounts
  *   quick-view modal where a confirming drawer feels natural).

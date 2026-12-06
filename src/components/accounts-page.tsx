@@ -165,7 +165,7 @@ export default function AccountsPage() {
                 <SlidersHorizontal className="text-[11px] text-[#ffb84d]" />
                 Filters
                 {activeFilters > 0 && (
-                  <span className="bg-[#ffb84d] px-1.5 py-0.5 text-[10px] font-bold text-[#1a1000]">
+                  <span className="bg-[#ffb84d] px-1.5 py-0.5 text-[11px] font-bold text-[#1a1000]">
                     {activeFilters}
                   </span>
                 )}
@@ -217,10 +217,10 @@ export default function AccountsPage() {
 
           {/* ── Result strip ───────────────────────────────────── */}
           <div className="flex items-center justify-between border-x border-b border-white/[.1] px-3 py-2">
-            <p className="font-mono text-[10px] text-[#7e8aa0]">
+            <p className="font-mono text-[11px] text-[#7e8aa0]">
               <span className="text-[#ffb84d]">{String(shown.length).padStart(2, "0")}</span> / {items.length} listings
             </p>
-            <p className="hidden font-mono text-[10px] text-[#7e8aa0] sm:block">
+            <p className="hidden font-mono text-[11px] text-[#7e8aa0] sm:block">
               Accounts · No UID Required
             </p>
           </div>
@@ -286,7 +286,7 @@ export default function AccountsPage() {
 
                       {/* top strip */}
                       <div className="absolute inset-x-0 top-0 flex items-start justify-between p-2.5">
-                        <span className="bg-[#0a1020]/92 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#9aa6bc]">
+                        <span className="bg-[#0a1020]/92 px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#9aa6bc]">
                           {item.id.slice(0, 5).toUpperCase()}
                         </span>
                         {item.badge && (
@@ -332,7 +332,7 @@ export default function AccountsPage() {
                         {item.features.slice(0, 3).map((x) => (
                           <span
                             key={x}
-                            className="line-clamp-1 max-w-full border border-white/[.09] px-1.5 py-0.5 font-mono text-[10px] text-[#9aa6bc]"
+                            className="line-clamp-1 max-w-full border border-white/[.09] px-1.5 py-0.5 font-mono text-[11px] text-[#9aa6bc]"
                           >
                             {x}
                           </span>
@@ -432,7 +432,7 @@ export default function AccountsPage() {
                   <img src={selected.image} alt={selected.title} className="absolute inset-0 h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#141c2c] via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-3 bg-[#0a1020]/90 px-3 py-2">
-                    <p className="font-mono text-[10px] text-[#7e8aa0]">Price</p>
+                    <p className="font-mono text-[11px] text-[#7e8aa0]">Price</p>
                     <PriceTag price={selected.price} align="start" priceClass="mt-0.5 font-display text-[20px] font-semibold text-[#ffb84d]" />
                   </div>
                 </div>
@@ -458,7 +458,7 @@ export default function AccountsPage() {
                   <div className="mt-5 grid gap-2 sm:grid-cols-3">
                     <button onClick={copy} className="btn-outline !px-2">
                       <Copy className="text-[11px]" />
-                      <span className="text-[10px]">{copied ? "Copied" : "Copy"}</span>
+                      <span className="text-[11px]">{copied ? "Copied" : "Copy"}</span>
                     </button>
                     <AddToCartButton
                       item={{

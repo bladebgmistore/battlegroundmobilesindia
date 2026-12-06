@@ -68,7 +68,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
                     <img src={images.logo} alt="" className="h-full w-full object-cover" />
                   </span>
                   <div>
-                    <p className="font-mono text-[10px] text-[#7e8aa0]">Battlegrounds</p>
+                    <p className="font-mono text-[11px] text-[#7e8aa0]">Battlegrounds</p>
                     <p className="font-mono text-[12px] font-medium text-[#f2f5fa]">
                       Mobile India Store
                     </p>
@@ -142,7 +142,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
                   Secure Google sign-in. Only your verified email and basic public profile are used
                   for your player account.
                 </p>
-                <p className="mt-3 flex items-center gap-2 font-mono text-[10px] text-[#7e8aa0]">
+                <p className="mt-3 flex items-center gap-2 font-mono text-[11px] text-[#7e8aa0]">
                   <ShieldCheck className="text-[11px]" /> Google protected · No password stored
                 </p>
               </div>

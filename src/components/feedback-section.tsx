@@ -330,7 +330,7 @@ export function FeedbackSection({ whatsappUrl }: { whatsappUrl: string }) {
                   )}
                   <div>
                     <p className="text-xs font-bold text-[#f2f5fa]">{item.name}</p>
-                    <p className="mt-1 text-[10px] font-bold text-[#5fe0b0]">VERIFIED BUYER</p>
+                    <p className="mt-1 text-[11px] font-bold text-[#5fe0b0]">VERIFIED BUYER</p>
                   </div>
                 </div>
               </motion.article>

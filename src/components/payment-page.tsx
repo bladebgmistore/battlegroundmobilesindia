@@ -149,7 +149,7 @@ export default function PaymentPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={qrUrl} alt={`UPI QR for ${formatINR(amount)}`} width={280} height={280} className="h-[280px] w-[280px] object-contain" />
               </div>
-              <p className="mt-4 flex items-center gap-2 rounded-2xl bg-[#ffb84d]/[.08] px-3 py-1.5 text-[11px] font-semibold tracking-wide text-[#ffb84d]"><Clock /> QR valid for this order • Amount fixed</p>
+              <p className="mt-4 flex items-center gap-2 rounded-2xl bg-[#ffb84d]/[.08] px-3 py-1.5 text-[11px] font-semibold tracking-[0.005em] text-[#ffb84d]"><Clock /> QR valid for this order • Amount fixed</p>
 
               <div className="mt-6 w-full rounded-2xl bg-white/[.04] backdrop-blur-xl p-4">
                 <p className="text-[11px] font-semibold text-[#9aa6bc]">UPI ID</p>
@@ -211,7 +211,7 @@ export default function PaymentPage() {
               {/* UPI transaction reference (UTR) — required for UC orders so the
                   admin can reconcile the payment in the UC Orders desk. */}
               <div className="mt-5 rounded-2xl bg-white/[.04] backdrop-blur-xl p-4">
-                <label htmlFor="transaction-ref" className="flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-wide text-[#ffb84d]">
+                <label htmlFor="transaction-ref" className="flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#ffb84d]">
                   <CreditCard /> TRANSACTION ID / UTR
                   {isUcOrder ? <span className="text-[#ff7b7b]">*REQUIRED</span> : <span className="font-bold text-[#7e8aa0]">(OPTIONAL)</span>}
                 </label>
@@ -231,7 +231,7 @@ export default function PaymentPage() {
 
               {/* Screenshot upload — REQUIRED to unlock the paid button */}
               <div className={`mt-5 rounded-2xl border p-4 transition-colors duration-300 ${screenshotUploaded ? "border-[#1d3b38] bg-[#0b2f2b]" : "border-white/[.1] bg-[#141c2c]"}`}>
-                <p className="flex items-center gap-2 text-[11px] font-semibold tracking-wide text-[#ffb84d]">
+                <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#ffb84d]">
                   <Upload /> UPLOAD PAYMENT SCREENSHOT <span className="text-[#ff7b7b]">*REQUIRED</span>
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -270,7 +270,7 @@ export default function PaymentPage() {
               <button
                 onClick={handlePaid}
                 disabled={!canConfirm || busy}
-                className={`mt-5 flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-sm font-semibold tracking-wide transition-[color,background-color,border-color,opacity,transform] duration-300 ${ canConfirm ? "bg-[#ffb84d] text-white hover:-translate-y-0.5 hover:bg-[#1d3b38]" : "cursor-not-allowed bg-white/[.08] text-[#7e8aa0]" }`}
+                className={`mt-5 flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-sm font-semibold tracking-[0.005em] transition-[color,background-color,border-color,opacity,transform] duration-300 ${ canConfirm ? "bg-[#ffb84d] text-[#1a1000] hover:-translate-y-0.5 hover:bg-[#1d3b38]" : "cursor-not-allowed bg-white/[.08] text-[#7e8aa0]" }`}
               >
                 {busy ? <Loader className="animate-spin text-lg" /> : canConfirm ? <CircleCheck className="text-lg" /> : <Lock className="text-lg" />}
                 {paid
@@ -285,7 +285,7 @@ export default function PaymentPage() {
             </div>
 
             <div className="premium-card p-5">
-              <p className="flex items-center gap-2 text-xs font-semibold tracking-wide text-[#9aa6bc]"><ShieldCheck className="text-[#ffb84d]" /> Buyer Protection</p>
+              <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.005em] text-[#9aa6bc]"><ShieldCheck className="text-[#ffb84d]" /> Buyer Protection</p>
               <ul className="mt-3 space-y-2 text-xs leading-5 text-[#9aa6bc]">
                 <li>• Order is saved instantly with ID <b className="text-[#f2f5fa]/80">{orderCode}</b></li>
                 <li>• Payment screenshot is stored securely with your order</li>

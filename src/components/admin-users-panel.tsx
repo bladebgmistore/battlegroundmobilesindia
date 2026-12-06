@@ -63,7 +63,7 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
         <p className="mt-2 max-w-2xl text-xs leading-5 text-[#9aa6bc]">
           Password logins have been removed — every visitor signs in with Google. The owner below can add{" "}
           <b>admins, managers and moderators</b> anytime from the <b>Team &amp; Roles</b> section (no redeploy needed).
-          The owner role itself comes from the <code className="rounded bg-[#1c2438] px-1">OWNER_EMAIL</code>{" "}
+          The owner role itself comes from the <code className="rounded-xl bg-[#1c2438] px-1">OWNER_EMAIL</code>{" "}
           environment variable and can never be edited from the UI.
         </p>
         <p className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-[#ffb84d]/[.08] px-3 py-2 text-xs font-semibold text-[#ffb84d]">
@@ -76,7 +76,7 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
           <h2 className="flex items-center gap-2 font-semibold text-[#f2f5fa]">
             <Users className="text-[#ffb84d]" /> Signed-in users
           </h2>
-          <button onClick={load} className="inline-flex items-center gap-1 rounded border border-white/[.08] px-3 py-2 text-[11px] font-semibold text-[#9aa6bc]">
+          <button onClick={load} className="inline-flex items-center gap-1 rounded-xl border border-white/[.08] px-3 py-2 text-[11px] font-semibold text-[#9aa6bc]">
             <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
           </button>
         </div>
@@ -112,7 +112,7 @@ export default function AdminUsersPanel({ ownerEmail }: { ownerEmail: string }) 
                     <td className="px-4 py-3 text-xs text-[#c6cfdd]">{user.email}</td>
                     <td className="px-4 py-3">
                       <span
-                        className={`rounded px-2 py-1 text-[11px] font-semibold ${
+                        className={`rounded-xl px-2 py-1 text-[11px] font-semibold ${
  ROLE_META[user.role]?.badge ?? "bg-[#1c2438] text-[#9aa6bc]"
  }`}
                       >

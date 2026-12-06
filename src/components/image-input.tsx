@@ -49,7 +49,7 @@ export function ImageInput({
   };
 
   return (
-    <label className="grid gap-2 text-[11px] font-bold tracking-wide text-[#c6cfdd]">
+    <label className="grid gap-2 text-[11px] font-bold tracking-[0.005em] text-[#c6cfdd]">
       {label}
       <div className="grid gap-2 sm:grid-cols-[1fr_auto]">
         <input

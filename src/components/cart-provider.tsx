@@ -33,7 +33,7 @@ import { isUidRequiredProduct, mrpOf } from "@/lib/store-data";
  * The data lives in `src/lib/cart-store.ts` (an external, localStorage-backed
  * store consumed via `useSyncExternalStore`); this provider only adds the
  * React ergonomics: derived totals, the drawer's open/close UI state and the
- * "ADDED ✓" flash, plus a checkout URL builder that produces exactly the query
+ * "Added" flash, plus a checkout URL builder that produces exactly the query
  * string the existing `/checkout` page and `/api/orders` route expect.
  */
 
@@ -53,7 +53,7 @@ export type CartContextValue = {
   /** True once the persisted cart has been read on the client. */
   isReady: boolean;
   isOpen: boolean;
-  /** Id of the most recently added line — drives the "ADDED ✓" flash. */
+  /** Id of the most recently added line — drives the "Added" flash. */
   lastAddedId: string | null;
   addItem: (item: CartInput, options?: { open?: boolean; quantity?: number }) => void;
   removeItem: (id: string) => void;

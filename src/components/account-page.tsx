@@ -87,7 +87,7 @@ function OtpAction({ order }: { order: Order }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-1.5 text-xs font-semibold text-[#ffb84d]"><KeyRound /> ACCOUNT OTP</p>
         {otpReady && (
-          <span className="rounded-2xl bg-[#0b2f2b] px-2.5 py-1 text-[10px] font-semibold text-[#5fe0b0]">
+          <span className="rounded-2xl bg-[#0b2f2b] px-2.5 py-1 text-[11px] font-semibold text-[#5fe0b0]">
             ACTIVE · AUTO-GENERATED
           </span>
         )}
@@ -324,13 +324,13 @@ export default function AccountPage() {
           <aside className="premium-card h-fit p-2">
             <button
               onClick={() => setActiveTab("orders")}
-              className={`flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-bold transition ${activeTab === "orders" ? "bg-[#ffb84d] text-white" : "text-[#c6cfdd] hover:bg-[#1c2438]"}`}
+              className={`flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-bold transition ${activeTab === "orders" ? "bg-[#ffb84d] text-[#1a1000]" : "text-[#c6cfdd] hover:bg-[#1c2438]"}`}
             >
               <Package /> My Orders <ChevronRight className="ml-auto" />
             </button>
             <button
               onClick={() => setActiveTab("profile")}
-              className={`mt-1 flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-bold transition ${activeTab === "profile" ? "bg-[#ffb84d] text-white" : "text-[#c6cfdd] hover:bg-[#1c2438]"}`}
+              className={`mt-1 flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-bold transition ${activeTab === "profile" ? "bg-[#ffb84d] text-[#1a1000]" : "text-[#c6cfdd] hover:bg-[#1c2438]"}`}
             >
               <User /> Profile & Security <ChevronRight className="ml-auto" />
             </button>
@@ -384,7 +384,7 @@ export default function AccountPage() {
                               <button
                                 type="button"
                                 onClick={() => router.push(`/support?orderId=${order.id}`)}
-                                className="mt-2 inline-flex items-center gap-1.5 rounded-2xl border border-[#ffb84d] px-3 py-1.5 text-[11px] font-semibold text-[#ffb84d] transition hover:bg-[#ffb84d] hover:text-white"
+                                className="mt-2 inline-flex items-center gap-1.5 rounded-2xl border border-[#ffb84d] px-3 py-1.5 text-[11px] font-semibold text-[#ffb84d] transition hover:bg-[#ffb84d] hover:text-[#1a1000]"
                               >
                                 <MessageSquare /> CHAT WITH ADMIN
                               </button>
@@ -506,7 +506,7 @@ export default function AccountPage() {
                           <button
                             type="button"
                             onClick={() => setActiveTab("profile")}
-                            className="text-[10px] font-semibold text-[#ffb84d] hover:underline"
+                            className="text-[11px] font-semibold text-[#ffb84d] hover:underline"
                           >
                             CHANGE
                           </button>
@@ -514,7 +514,7 @@ export default function AccountPage() {
                             type="button"
                             onClick={() => void removeWhatsapp()}
                             disabled={profileBusy}
-                            className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#ff7b7b] hover:underline disabled:opacity-50"
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#ff7b7b] hover:underline disabled:opacity-50"
                           >
                             <Trash2 /> REMOVE
                           </button>
@@ -523,7 +523,7 @@ export default function AccountPage() {
                         <button
                           type="button"
                           onClick={() => setActiveTab("profile")}
-                          className="inline-flex items-center gap-1 rounded-2xl border border-[#ffb84d] px-2.5 py-1.5 text-[10px] font-semibold text-[#ffb84d] transition hover:bg-[#ffb84d] hover:text-white"
+                          className="inline-flex items-center gap-1 rounded-2xl border border-[#ffb84d] px-2.5 py-1.5 text-[11px] font-semibold text-[#ffb84d] transition hover:bg-[#ffb84d] hover:text-[#1a1000]"
                         >
                           <Plus /> ADD PHONE NUMBER
                         </button>

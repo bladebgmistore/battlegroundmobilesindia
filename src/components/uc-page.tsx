@@ -100,7 +100,7 @@ export default function UcPage() {
               >
                 <Icon className="mt-0.5 shrink-0 text-[12px] text-[#ffb84d]" />
                 <div className="min-w-0">
-                  <p className="font-mono text-[10px] text-[#7e8aa0]">{label}</p>
+                  <p className="font-mono text-[11px] text-[#7e8aa0]">{label}</p>
                   <p className="mt-0.5 truncate font-mono text-[12px] font-medium text-[#c6cfdd]">
                     {value}
                   </p>
@@ -166,7 +166,7 @@ export default function UcPage() {
                     <span className="font-mono text-[11px] font-medium text-[#7ee3d8]">
                       {pack.bonusLabel ?? "UC Bundle"}
                     </span>
-                    <span className="font-mono text-[10px] text-[#7e8aa0]">
+                    <span className="font-mono text-[11px] text-[#7e8aa0]">
                       #{String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
@@ -176,14 +176,14 @@ export default function UcPage() {
                       {pack.ucAmount.toLocaleString("en-IN")}
                       <span className="ml-1.5 font-mono text-[12px] font-medium text-[#7ee3d8]">UC</span>
                     </p>
-                    <p className="mt-1.5 font-mono text-[10px] text-[#7e8aa0]">
+                    <p className="mt-1.5 font-mono text-[11px] text-[#7e8aa0]">
                       Unknown Cash
                     </p>
                   </div>
 
                   <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-white/[.09] pt-4">
                     <div>
-                      <p className="font-mono text-[10px] text-[#7e8aa0]">Price</p>
+                      <p className="font-mono text-[11px] text-[#7e8aa0]">Price</p>
                       <PriceTag price={pack.price} align="start" priceClass="mt-0.5 font-mono text-[17px] font-bold text-[#f2f5fa]" />
                     </div>
                     <div className="flex items-center gap-1.5">

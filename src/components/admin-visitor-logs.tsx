@@ -203,13 +203,13 @@ export default function VisitorLogsPanel() {
             Auto refresh (15s)
           </label>
           <div className="ml-auto flex items-center gap-2">
-            <button onClick={load} className="inline-flex items-center gap-1 rounded border border-white/[.08] px-3 py-2 text-[11px] font-semibold text-[#9aa6bc]">
+            <button onClick={load} className="inline-flex items-center gap-1 rounded-xl border border-white/[.08] px-3 py-2 text-[11px] font-semibold text-[#9aa6bc]">
               <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
             </button>
-            <button onClick={exportCsv} className="inline-flex items-center gap-1 rounded border border-white/[.08] px-3 py-2 text-[11px] font-semibold text-[#9aa6bc]">
+            <button onClick={exportCsv} className="inline-flex items-center gap-1 rounded-xl border border-white/[.08] px-3 py-2 text-[11px] font-semibold text-[#9aa6bc]">
               <Download /> CSV
             </button>
-            <button onClick={purge} className="inline-flex items-center gap-1 rounded border border-red-500/30 px-3 py-2 text-[11px] font-semibold text-[#ff7b7b]">
+            <button onClick={purge} className="inline-flex items-center gap-1 rounded-xl border border-red-500/30 px-3 py-2 text-[11px] font-semibold text-[#ff7b7b]">
               <Trash2 /> PURGE 30d+
             </button>
           </div>
@@ -241,7 +241,7 @@ export default function VisitorLogsPanel() {
                     <td className="px-4 py-3 text-xs text-[#7e8aa0]">{page * PAGE_SIZE + index + 1}</td>
                     <td className="px-4 py-3 font-bold text-[#f2f5fa]">{log.userName ?? "Guest"}</td>
                     <td className="px-4 py-3 text-xs text-[#c6cfdd]">
-                      {log.userEmail ?? <span className="rounded bg-[#1c2438] px-2 py-1 text-[11px] font-semibold text-[#7e8aa0]">NOT SIGNED IN</span>}
+                      {log.userEmail ?? <span className="rounded-xl bg-[#1c2438] px-2 py-1 text-[11px] font-semibold text-[#7e8aa0]">NOT SIGNED IN</span>}
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-[#c6cfdd]">{log.ipAddress ?? "—"}</td>
                     <td className="px-4 py-3 text-xs font-semibold text-[#ffb84d]">{log.pageUrl}</td>
@@ -262,14 +262,14 @@ export default function VisitorLogsPanel() {
             <button
               disabled={page === 0}
               onClick={() => setPage((value) => Math.max(0, value - 1))}
-              className="rounded border border-white/[.08] px-3 py-1.5 disabled:opacity-40"
+              className="rounded-xl border border-white/[.08] px-3 py-1.5 disabled:opacity-40"
             >
               PREV
             </button>
             <button
               disabled={page + 1 >= pages}
               onClick={() => setPage((value) => value + 1)}
-              className="rounded border border-white/[.08] px-3 py-1.5 disabled:opacity-40"
+              className="rounded-xl border border-white/[.08] px-3 py-1.5 disabled:opacity-40"
             >
               NEXT
             </button>

@@ -197,7 +197,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
  : "border-white/[.1] bg-[#141c2c] hover:border-white/[.14]"
  }`}
                   >
-                    <span className={`mt-0.5 rounded-2xl px-2 py-1 text-[10px] font-semibold ${ROLE_META[r].badge}`}>
+                    <span className={`mt-0.5 rounded-2xl px-2 py-1 text-[11px] font-semibold ${ROLE_META[r].badge}`}>
                       {ROLE_META[r].label.toUpperCase()}
                     </span>
                     <span className="text-[11px] leading-4 text-[#9aa6bc]">{ROLE_META[r].tagline}</span>
@@ -214,7 +214,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
           <div className="mt-5 flex items-start gap-2 rounded-2xl border border-[#2a3450] bg-[#1c2438] p-3 text-[11px] leading-4 text-[#9aa6bc]">
             <Info className="mt-0.5 shrink-0 text-[#ffb84d]" />
             <span>
-              <b className="text-[#ffb84d]">Owner</b> role sirf <code className="rounded bg-[#141c2c] px-1">OWNER_EMAIL</code>{" "}
+              <b className="text-[#ffb84d]">Owner</b> role sirf <code className="rounded-xl bg-[#141c2c] px-1">OWNER_EMAIL</code>{" "}
               env variable se aata hai ({ownerEmail}) — yahan se change nahi ho sakta, taaki site kabhi lock na ho.
             </span>
           </div>
@@ -233,7 +233,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
             {STAFF_ROLES.map((r) => (
               <article key={r} className="rounded-2xl bg-white/[.04] backdrop-blur-xl p-4">
-                <span className={`inline-flex rounded-2xl px-2 py-1 text-[10px] font-semibold ${ROLE_META[r].badge}`}>
+                <span className={`inline-flex rounded-2xl px-2 py-1 text-[11px] font-semibold ${ROLE_META[r].badge}`}>
                   {ROLE_META[r].label.toUpperCase()}
                 </span>
                 <ul className="mt-3 space-y-1.5">
@@ -261,12 +261,12 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
             <Users className="text-[#ffb84d]" /> Team members
           </h2>
           <div className="flex items-center gap-2">
-            <span className="rounded bg-[#1c2438] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">
+            <span className="rounded-xl bg-[#1c2438] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">
               {members.length} MEMBERS
             </span>
             <button
               onClick={load}
-              className="inline-flex items-center gap-1 rounded border border-white/[.08] px-3 py-2 text-[11px] font-semibold text-[#9aa6bc] transition hover:text-[#f2f5fa]"
+              className="inline-flex items-center gap-1 rounded-xl border border-white/[.08] px-3 py-2 text-[11px] font-semibold text-[#9aa6bc] transition hover:text-[#f2f5fa]"
             >
               <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
             </button>
@@ -288,14 +288,14 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
         {/* Owner row (from env — not editable) */}
         <div className="divide-y divide-[#141c2c]">
           <div className="flex flex-wrap items-center gap-3 bg-[#1c2438] p-4">
-            <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[#ffb84d] text-sm font-semibold text-white">
+            <span className="grid h-10 w-10 place-items-center rounded-2xl bg-[#ffb84d] text-sm font-semibold text-[#1a1000]">
               {ownerEmail?.[0]?.toUpperCase() ?? "O"}
             </span>
             <div className="min-w-0 grow">
               <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#f2f5fa]">
                 Site Owner
-                <span className={`rounded-2xl px-2 py-0.5 text-[10px] font-semibold ${ROLE_META.owner.badge}`}>OWNER</span>
-                <span className="rounded-2xl bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">ALWAYS ACTIVE</span>
+                <span className={`rounded-2xl px-2 py-0.5 text-[11px] font-semibold ${ROLE_META.owner.badge}`}>OWNER</span>
+                <span className="rounded-2xl bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-400">ALWAYS ACTIVE</span>
               </p>
               <p className="mt-1 flex items-center gap-1.5 truncate text-xs text-[#9aa6bc]">
                 <Mail className="shrink-0 text-[#ffb84d]" /> {ownerEmail}{" "}
@@ -320,7 +320,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                 <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#f2f5fa]">
                   {m.name || m.email.split("@")[0]}
                   <span
-                    className={`rounded-2xl px-2 py-0.5 text-[10px] font-semibold ${
+                    className={`rounded-2xl px-2 py-0.5 text-[11px] font-semibold ${
  m.isActive ? "bg-emerald-500/10 text-emerald-400" : "bg-red-500/10 text-[#ff7b7b]"
  }`}
                   >
@@ -360,7 +360,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                       m.isActive ? "Member suspended — access turant band." : "Member re-activated.",
                     )
                   }
-                  className={`inline-flex items-center gap-1 rounded border px-2.5 py-2 text-[10px] font-semibold transition disabled:opacity-50 ${
+                  className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-2 text-[11px] font-semibold transition disabled:opacity-50 ${
  m.isActive
  ? "border-amber-500/30 text-[#ffb84d] hover:bg-amber-500/10"
  : "border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10"
@@ -371,7 +371,7 @@ export default function AdminTeamPanel({ ownerEmail }: { ownerEmail: string }) {
                 <button
                   disabled={busyId === m.id}
                   onClick={() => remove(m)}
-                  className="inline-flex items-center gap-1 rounded border border-red-500/30 px-2.5 py-2 text-[10px] font-semibold text-[#ff7b7b] transition hover:bg-red-500/10 disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-xl border border-red-500/30 px-2.5 py-2 text-[11px] font-semibold text-[#ff7b7b] transition hover:bg-red-500/10 disabled:opacity-50"
                 >
                   <Trash2 /> REMOVE
                 </button>

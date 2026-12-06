@@ -224,7 +224,7 @@ export default function AdminProofsPanel() {
           copy="Publishes a verified delivery to /proofs immediately. Leave the Order ID blank to auto-generate a random #ORD-xxxx."
         />
         <div className="mt-5 grid gap-3">
-          <label className="grid gap-2 text-[11px] font-semibold tracking-wide text-[#9aa6bc]">
+          <label className="grid gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#9aa6bc]">
             CUSTOMER NAME
             <input
               value={form.customerName}
@@ -233,7 +233,7 @@ export default function AdminProofsPanel() {
               className="admin-input"
             />
           </label>
-          <label className="grid gap-2 text-[11px] font-semibold tracking-wide text-[#9aa6bc]">
+          <label className="grid gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#9aa6bc]">
             ORDER ID <span className="font-normal normal-case tracking-normal text-[#7e8aa0]">(blank = auto #ORD-xxxx)</span>
             <div className="grid grid-cols-[1fr_auto] gap-2">
               <input
@@ -251,7 +251,7 @@ export default function AdminProofsPanel() {
               </button>
             </div>
           </label>
-          <label className="grid gap-2 text-[11px] font-semibold tracking-wide text-[#9aa6bc]">
+          <label className="grid gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#9aa6bc]">
             PRODUCT TITLE
             <input
               value={form.productTitle}
@@ -261,7 +261,7 @@ export default function AdminProofsPanel() {
             />
           </label>
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="grid gap-2 text-[11px] font-semibold tracking-wide text-[#9aa6bc]">
+            <label className="grid gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#9aa6bc]">
               AMOUNT (₹)
               <input
                 value={form.amount}
@@ -272,7 +272,7 @@ export default function AdminProofsPanel() {
                 className="admin-input"
               />
             </label>
-            <label className="grid gap-2 text-[11px] font-semibold tracking-wide text-[#9aa6bc]">
+            <label className="grid gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#9aa6bc]">
               DELIVERED ON
               <input
                 value={form.deliveredAt}
@@ -289,7 +289,7 @@ export default function AdminProofsPanel() {
             placeholder="Paste image URL or upload the invoice / payment screenshot"
             maxDimension={1280}
           />
-          <label className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-wide text-[#9aa6bc]">
+          <label className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#9aa6bc]">
             <input
               type="checkbox"
               checked={form.isActive}
@@ -351,13 +351,13 @@ export default function AdminProofsPanel() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-semibold text-[#f2f5fa]">{proof.customerName}</p>
-                    <span className="rounded bg-[#ffb84d]/[.08] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#ffb84d]">{proof.orderCode}</span>
+                    <span className="rounded-xl bg-[#ffb84d]/[.08] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#ffb84d]">{proof.orderCode}</span>
                     {proof.isActive ? (
-                      <span className="inline-flex items-center gap-1 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
+                      <span className="inline-flex items-center gap-1 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-400">
                         <CircleCheck /> Visible
                       </span>
                     ) : (
-                      <span className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-[#ffb84d]">Hidden</span>
+                      <span className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-[#ffb84d]">Hidden</span>
                     )}
                   </div>
                   <p className="mt-1 truncate text-xs font-medium text-[#9aa6bc]">{proof.productTitle}</p>

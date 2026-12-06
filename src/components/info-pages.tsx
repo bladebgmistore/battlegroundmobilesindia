@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
-import { GridBackdrop, PageTitle, SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { GridBackdrop, SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { AcmeHero } from "@/components/ui/acme-hero";
 import { useStoreSettings } from "@/lib/use-store-settings";
 
 import { ArrowUpRight, Check } from "lucide-react";
@@ -37,7 +38,20 @@ export default function InfoPage({ kind }: { kind: InfoKind }) {
       <GridBackdrop />
       <SiteHeader />
       <main>
-        <PageTitle index={index} eyebrow={eyebrow} title={title} copy={copy} />
+        <AcmeHero
+          title={title}
+          subtitle={copy}
+          links={[
+            { label: "How to buy", href: "/how-to-buy" },
+            { label: "Terms", href: "/terms" },
+            { label: "Refunds", href: "/refund-policy" },
+            { label: "Support", href: "/support" },
+          ]}
+          primaryAction={{ label: "Browse accounts", href: "/accounts" }}
+          secondaryAction={{ label: "Buy UC", href: "/uc" }}
+          previewSrc={undefined}
+          previewAlt={`${eyebrow} overview`}
+        />
         {isHow && <HowContent />}
         {isTerms && <TermsContent />}
         {kind === "refund" && <RefundContent />}

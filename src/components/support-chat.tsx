@@ -197,9 +197,9 @@ export function SupportChat({
             const isImage = Boolean(m.attachment && /^data:image\//.test(m.attachment));
             return (
               <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-                <div className={`max-w-[78%] rounded-2xl px-4 py-3 text-sm shadow-sm ${mine ? "rounded-br-sm bg-[#ffb84d] text-white" : "rounded-bl-sm bg-white/[.04] backdrop-blur-xl text-[#f2f5fa]"}`}>
+                <div className={`max-w-[78%] rounded-2xl px-4 py-3 text-sm shadow-sm ${mine ? "rounded-br-sm bg-[#ffb84d] text-[#1a1000]" : "rounded-bl-sm bg-white/[.04] backdrop-blur-xl text-[#f2f5fa]"}`}>
                   {!mine && m.senderName && (
-                    <p className="mb-1 text-[10px] font-semibold text-[#ffb84d]">{m.senderName}</p>
+                    <p className="mb-1 text-[11px] font-semibold text-[#ffb84d]">{m.senderName}</p>
                   )}
                   {m.attachment && (
                     <div className="mb-2">
@@ -214,7 +214,7 @@ export function SupportChat({
                     </div>
                   )}
                   {m.message && <p className="whitespace-pre-wrap leading-6">{m.message}</p>}
-                  <p className={`mt-1.5 flex items-center justify-end text-[10px] font-bold ${mine ? "text-white/60" : "text-[#7e8aa0]"}`}>
+                  <p className={`mt-1.5 flex items-center justify-end text-[11px] font-bold ${mine ? "text-white/60" : "text-[#7e8aa0]"}`}>
                     {new Date(m.createdAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
                     {viewer === "admin" && !mine && <SeenTicks seen={m.isRead} />}
                   </p>
@@ -277,7 +277,7 @@ export function SupportChat({
             type="button"
             onClick={() => void send()}
             disabled={sending || (!draft.trim() && !attachment)}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#ffb84d] text-white shadow-sm transition hover:bg-[#1d3b38] disabled:opacity-50"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#ffb84d] text-[#1a1000] shadow-sm transition hover:bg-[#1d3b38] disabled:opacity-50"
             title="Send message"
           >
             <Send />

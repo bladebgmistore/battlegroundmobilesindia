@@ -120,7 +120,7 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
             <p className="mt-1 text-xs text-[#9aa6bc]">Live order-based customer chats</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="rounded bg-[#1c2438] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">{tickets.length} OPEN</span>
+            <span className="rounded-xl bg-[#1c2438] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">{tickets.length} OPEN</span>
             <button onClick={() => void load()} className="grid h-8 w-8 place-items-center rounded-2xl border border-white/[.08] text-[#9aa6bc] transition hover:text-[#ffb84d]" title="Refresh">
               <RefreshCw className={loading ? "animate-spin" : ""} />
             </button>
@@ -140,7 +140,7 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
                   <p className="truncate text-[11px] text-[#9aa6bc]">{t.customerEmail ?? ""}</p>
                 </div>
                 {t.unreadCount > 0 && (
-                  <span className="shrink-0 rounded-2xl bg-[#ff7b7b] px-2 py-0.5 text-[10px] font-semibold text-white">{t.unreadCount} NEW</span>
+                  <span className="shrink-0 rounded-2xl bg-[#ff7b7b] px-2 py-0.5 text-[11px] font-semibold text-white">{t.unreadCount} NEW</span>
                 )}
               </div>
               <p className="mt-1.5 truncate text-[11px] text-[#9aa6bc]"><Package className="inline" /> {t.productName}</p>

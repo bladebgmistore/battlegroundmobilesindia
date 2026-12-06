@@ -167,3 +167,63 @@ label below 11px.
 
 **Labels.** Numbered, dot-separated: `01 · Catalog`. The `//` eyebrow convention is
 retired sitewide; section counters carry the rhythm instead.
+
+## 10. Rebuild pass — what was systematically removed
+
+A full sweep after the theme landed, hunting the leftovers a colour-only pass
+cannot see.
+
+| Removed / changed | Count | Why |
+| --- | --- | --- |
+| `text-[10px]` and `text-[10.5px]` | 130 | below the 11px floor; unreadable on a dark ground |
+| `tracking-wide` / `-wider` / `-widest` | 23 | the shouty label look the doctrine retired |
+| `text-white` on amber/teal fills | 35 | 1.6:1 contrast; light fills take `#1a1000` ink |
+| bare `rounded` (4px) | 52 | sharper than the rest of the curve system |
+| emoji as UI (💳 💬 ✨ ↗️ ★ ✓) | 8 | one icon set only; words where an icon is not needed |
+| unstyled `<input>/<select>/<textarea>` | 65 | browser chrome inside a glass page |
+
+**Form elements are now styled at the element level.** Sixty-five inputs shipped
+with no `className` at all — white wells, square corners, the wrong font — so the
+base rule now covers `input`, `select` and `textarea` (with checkbox/radio/
+range/file/colour excluded) and gives them the glass treatment: pill radius,
+`--glass-bg-soft` fill, amber `:focus-visible` ring, and a dark `select option`
+ground so native dropdowns do not flash white.
+
+**Radius scale corrected.** Tailwind's `--radius-2xl` was 34px, which turned data
+cells into pills. The scale is now `xl 16 / 2xl 18 / lg 18`, so a card is 18px
+and a chip is 16px — nested, not uniform.
+
+## 11. shadcn primitives
+
+The repo keeps its own `Button` (a motion primitive), so the pasted shadcn button
+was not adopted. It **gained** the shadcn vocabulary instead — `default`,
+`secondary`, `link`, `destructive`, `size: icon`, `asChild`, focus-visible rings
+— while every legacy variant (`primary`, `gold`, `whatsapp`, `proof`, `outline`,
+`ghost`) still works. `asChild` clones the child (usually a `next/link`), so a
+link can wear a button without nesting an `<a>` in a `<button>`.
+
+New primitives, all theme-native:
+
+| File | Notes |
+| --- | --- |
+| `ui/sheet.tsx` | Radix Dialog as a glass slide-over; aurora scrim, 28px curves, focusable close |
+| `ui/separator.tsx` | hairline drawn as a gradient edge, not a flat 1px line |
+| `ui/input.tsx` | pill field with amber focus ring |
+| `ui/label.tsx` | mono 11px, muted |
+
+`@radix-ui/react-{dialog,slot,label,separator}` and `class-variance-authority` are
+installed for these. The `@theme` bridge means `bg-background`, `text-muted-foreground`,
+`border-border`, `bg-primary` and `font-display` all resolve to Aurora values, so a
+component pasted from shadcn or 21st.dev needs zero colour edits.
+
+## 12. Blocks adopted
+
+| Block | File | Where |
+| --- | --- | --- |
+| Hero section 9 (split hero + collage) | `ui/hero-section-9.tsx` | `/accounts` |
+| Acme hero (floating pill nav + centred hero + bezel shot) | `ui/acme-hero.tsx` | `/how-to-buy`, `/terms`, `/refund-policy` |
+
+Both are SSR-safe: entrances run only after mount, so the server HTML is the
+finished layout. The Acme block's theme toggle was dropped — this store ships one
+dark theme by design — and its `motion/react` import was collapsed onto the
+`framer-motion` already installed.

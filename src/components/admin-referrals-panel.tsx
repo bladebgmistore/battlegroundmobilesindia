@@ -228,7 +228,7 @@ export default function AdminReferralsPanel() {
               key={id}
               onClick={() => setTab(id)}
               className={`inline-flex items-center gap-2 rounded-2xl border px-4 py-2.5 text-[11px] font-semibold transition ${
- active ? "border-[#ffb84d]/40 bg-[#ffb84d] text-white" : "border-white/[.1] bg-[#141c2c] text-[#c6cfdd] hover:border-[#ffb84d]/40"
+ active ? "border-[#ffb84d]/40 bg-[#ffb84d] text-[#1a1000]" : "border-white/[.1] bg-[#141c2c] text-[#c6cfdd] hover:border-[#ffb84d]/40"
  }`}
             >
               <Icon /> {label.toUpperCase()}
@@ -274,7 +274,7 @@ export default function AdminReferralsPanel() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1020px] text-left text-sm">
-                <thead className="bg-[#1c2438] text-[10px] font-semibold text-[#9aa6bc]">
+                <thead className="bg-[#1c2438] text-[11px] font-semibold text-[#9aa6bc]">
                   <tr>
                     <th className="px-4 py-3">Requested</th>
                     <th className="px-4 py-3">Customer</th>
@@ -323,14 +323,14 @@ export default function AdminReferralsPanel() {
                             <button
                               disabled={busyId === row.id}
                               onClick={() => void act(row.id, "completed")}
-                              className="inline-flex items-center gap-1 whitespace-nowrap rounded border border-[#5fe0b0]/40 px-2 py-1.5 text-[10px] font-semibold text-[#5fe0b0] hover:bg-[#5fe0b0] hover:text-white disabled:opacity-50"
+                              className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-[#5fe0b0]/40 px-2 py-1.5 text-[11px] font-semibold text-[#5fe0b0] hover:bg-[#5fe0b0] hover:text-[#1a1000] disabled:opacity-50"
                             >
                               <CircleCheck /> COMPLETED
                             </button>
                             <button
                               disabled={busyId === row.id}
                               onClick={() => void act(row.id, "rejected")}
-                              className="inline-flex items-center gap-1 whitespace-nowrap rounded border border-red-500/30 px-2 py-1.5 text-[10px] font-semibold text-[#ff7b7b] hover:bg-red-500/10 disabled:opacity-50"
+                              className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-red-500/30 px-2 py-1.5 text-[11px] font-semibold text-[#ff7b7b] hover:bg-red-500/10 disabled:opacity-50"
                             >
                               <CircleX /> REJECT &amp; REFUND
                             </button>
@@ -360,7 +360,7 @@ export default function AdminReferralsPanel() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[900px] text-left text-sm">
-                <thead className="bg-[#1c2438] text-[10px] font-semibold text-[#9aa6bc]">
+                <thead className="bg-[#1c2438] text-[11px] font-semibold text-[#9aa6bc]">
                   <tr>
                     <th className="px-4 py-3">Friend (referred)</th>
                     <th className="px-4 py-3">Referred by</th>
@@ -408,7 +408,7 @@ export default function AdminReferralsPanel() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1000px] text-left text-sm">
-                <thead className="bg-[#1c2438] text-[10px] font-semibold text-[#9aa6bc]">
+                <thead className="bg-[#1c2438] text-[11px] font-semibold text-[#9aa6bc]">
                   <tr>
                     <th className="px-4 py-3">Date</th>
                     <th className="px-4 py-3">Order</th>
@@ -506,7 +506,7 @@ export default function AdminReferralsPanel() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="bg-[#1c2438] text-[10px] font-semibold text-[#9aa6bc]">
+                  <thead className="bg-[#1c2438] text-[11px] font-semibold text-[#9aa6bc]">
                     <tr>
                       <th className="px-4 py-3">Reward</th>
                       <th className="px-4 py-3 text-right">UC</th>
@@ -525,14 +525,14 @@ export default function AdminReferralsPanel() {
                         <td className="px-4 py-3 text-right font-bold text-[#c6cfdd]">{formatPoints(item.ucAmount)}</td>
                         <td className="px-4 py-3 text-right font-semibold text-[#f2f5fa]">{formatPoints(item.pointsCost)}</td>
                         <td className="px-4 py-3">
-                          <button onClick={() => void toggleItem(item)} className={`rounded-2xl border px-2 py-1 text-[10px] font-semibold ${item.isActive ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-white/[.1] bg-[#1c2438] text-[#9aa6bc]"}`}>
+                          <button onClick={() => void toggleItem(item)} className={`rounded-2xl border px-2 py-1 text-[11px] font-semibold ${item.isActive ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-white/[.1] bg-[#1c2438] text-[#9aa6bc]"}`}>
                             {item.isActive ? "VISIBLE" : "HIDDEN"}
                           </button>
                         </td>
                         <td className="px-4 py-3">
                           <div className="flex justify-end gap-2">
-                            <button onClick={() => startEdit(item)} className="inline-flex items-center gap-1 rounded border border-white/[.08] px-2 py-1 text-[10px] font-semibold text-[#9aa6bc]"><PenLine /> EDIT</button>
-                            <button onClick={() => void removeItem(item)} className="inline-flex items-center gap-1 rounded border border-red-500/30 px-2 py-1 text-[10px] font-semibold text-[#ff7b7b]"><Trash2 /> DELETE</button>
+                            <button onClick={() => startEdit(item)} className="inline-flex items-center gap-1 rounded-xl border border-white/[.08] px-2 py-1 text-[11px] font-semibold text-[#9aa6bc]"><PenLine /> EDIT</button>
+                            <button onClick={() => void removeItem(item)} className="inline-flex items-center gap-1 rounded-xl border border-red-500/30 px-2 py-1 text-[11px] font-semibold text-[#ff7b7b]"><Trash2 /> DELETE</button>
                           </div>
                         </td>
                       </tr>

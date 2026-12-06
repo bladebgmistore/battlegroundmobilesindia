@@ -127,7 +127,7 @@ export default function RewardsPage() {
                   return (
                     <article key={item.id} className="premium-card gaming-card group p-6">
                       <div className="flex items-start justify-between">
-                        <span className="rounded bg-[#ffb84d]/[.08] px-2 py-1 text-[10px] font-bold text-[#ffb84d]">
+                        <span className="rounded-xl bg-[#ffb84d]/[.08] px-2 py-1 text-[11px] font-bold text-[#ffb84d]">
                           {item.badge ?? "UC REWARD"}
                         </span>
                         <FaBolt className="text-2xl text-[#7ee3d8]" />

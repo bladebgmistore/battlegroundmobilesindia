@@ -6,7 +6,9 @@
  * Built on motion.dev `motion.button` for springy press physics.
  */
 import { motion } from "framer-motion";
-import type { ReactNode } from "react";
+import { cloneElement, isValidElement, type ReactNode } from "react";
+
+import { cn } from "@/lib/utils";
 
 type Variant =
   | "default"
@@ -62,19 +64,38 @@ export function Button({
   size = "md",
   className = "",
   children,
+  asChild = false,
   ...props
 }: {
   variant?: Variant;
   size?: Size;
   className?: string;
   children: ReactNode;
+  /** Render the caller's child (usually a <Link>) instead of a <button>. */
+  asChild?: boolean;
 } & MotionButtonProps) {
+  const cls = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
+
+  /* shadcn's `asChild` lets a link wear a button's clothes without nesting an
+     <a> inside a <button>. Radix Slot is not used here because this primitive
+     is a motion.button, not a plain button; cloning the child and handing it
+     the same motion handlers keeps the press physics either way. */
+  if (asChild && isValidElement(children)) {
+    const child = children as React.ReactElement<Record<string, unknown>>;
+    const childProps = child.props;
+    return cloneElement(child, {
+      ...props,
+      ...childProps,
+      className: cn(cls, childProps.className as string | undefined),
+    });
+  }
+
   return (
     <motion.button
       whileTap={{ x: 2, y: 2 }}
       whileHover={{ x: -2, y: -2 }}
       transition={{ type: "spring", stiffness: 600, damping: 28 }}
-      className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
+      className={cls}
       {...props}
     >
       {children}

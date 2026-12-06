@@ -137,7 +137,7 @@ export function CartDrawer() {
                         </div>
 
                         {item.categorySlug ? (
-                          <p className="mt-1 text-[10px] font-bold text-[#ffb84d]">
+                          <p className="mt-1 text-[11px] font-bold text-[#ffb84d]">
                             {item.categorySlug.replace(/-/g, " ").toUpperCase()}
                           </p>
                         ) : null}
@@ -199,7 +199,7 @@ export function CartDrawer() {
                 </div>
 
                 {requiresUid ? (
-                  <p className="mt-3 rounded-2xl bg-white/[.04] backdrop-blur-xl px-3 py-2 text-[11px] font-bold leading-4 tracking-wide text-[#ffb84d]">
+                  <p className="mt-3 rounded-2xl bg-white/[.04] backdrop-blur-xl px-3 py-2 text-[11px] font-bold leading-4 tracking-[0.005em] text-[#ffb84d]">
                     A BGMI PLAYER UID IS REQUIRED FOR ONE OR MORE ITEMS — YOU’LL ADD IT AT CHECKOUT.
                   </p>
                 ) : null}
@@ -223,7 +223,7 @@ export function CartDrawer() {
                     CLEAR CART
                   </button>
                 </div>
-                <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] font-medium tracking-wide text-[#7e8aa0]">
+                <p className="mt-3 flex items-center justify-center gap-1.5 text-[11px] font-medium tracking-[0.005em] text-[#7e8aa0]">
                   <Lock /> Coupons can still be applied on the checkout page.
                 </p>
               </footer>

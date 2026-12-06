@@ -140,7 +140,7 @@ export default function AdminUcOrdersPanel({
           <article key={card.label} className="rounded-2xl bg-white/[.04] backdrop-blur-xl p-5">
             <p className="text-xs font-bold text-[#9aa6bc]">{card.label}</p>
             <p className="mt-3 text-2xl font-semibold tracking-[-.04em] text-[#f2f5fa]">{card.value}</p>
-            <p className="mt-1 flex items-center gap-1.5 text-[10px] font-semibold text-[#ffb84d]">
+            <p className="mt-1 flex items-center gap-1.5 text-[11px] font-semibold text-[#ffb84d]">
               <span className={`h-1.5 w-1.5 rounded-2xl bg-gradient-to-br ${card.tint}`} /> {card.copy.toUpperCase()}
             </p>
           </article>
@@ -175,7 +175,7 @@ export default function AdminUcOrdersPanel({
                 <option key={status} value={status}>{label(status)}</option>
               ))}
             </select>
-            <span className="rounded bg-[#1c2438] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">{filtered.length} ORDERS</span>
+            <span className="rounded-xl bg-[#1c2438] px-2 py-1 text-[11px] font-bold text-[#9aa6bc]">{filtered.length} ORDERS</span>
             <button onClick={() => void load()} className="grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] text-[#9aa6bc] transition hover:text-[#ffb84d]" title="Refresh">
               <RefreshCw className={loading ? "animate-spin" : ""} />
             </button>
@@ -185,7 +185,7 @@ export default function AdminUcOrdersPanel({
         {filtered.length ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1150px] text-left">
-              <thead className="bg-[#1c2438] text-[10px] font-semibold text-[#9aa6bc]">
+              <thead className="bg-[#1c2438] text-[11px] font-semibold text-[#9aa6bc]">
                 <tr>
                   <th className="p-4">REFERENCE</th>
                   <th className="p-4">BUYER</th>
@@ -217,7 +217,7 @@ export default function AdminUcOrdersPanel({
                     <td className="p-4">
                       {order.playerUid ? (
                         <>
-                          <span className="rounded bg-[#ffb84d]/[.08] px-2 py-1 font-mono font-semibold text-[#ffb84d]">{order.playerUid}</span>
+                          <span className="rounded-xl bg-[#ffb84d]/[.08] px-2 py-1 font-mono font-semibold text-[#ffb84d]">{order.playerUid}</span>
                           <p className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#5fe0b0]">
                             <User /> {order.playerName || "Character name unavailable"}
                           </p>
@@ -236,12 +236,12 @@ export default function AdminUcOrdersPanel({
                       {order.paymentScreenshot ? (
                         <button
                           onClick={() => setPreview(order)}
-                          className="group relative mt-2 inline-flex items-center gap-1.5 rounded-2xl border border-white/[.08] px-2 py-1 text-[10px] font-semibold text-[#ffb84d] transition hover:bg-[#1c2438]"
+                          className="group relative mt-2 inline-flex items-center gap-1.5 rounded-2xl border border-white/[.08] px-2 py-1 text-[11px] font-semibold text-[#ffb84d] transition hover:bg-[#1c2438]"
                         >
                           <Eye /> VIEW RECEIPT
                         </button>
                       ) : (
-                        <p className="mt-1 text-[10px] font-semibold text-[#7e8aa0]">NO RECEIPT</p>
+                        <p className="mt-1 text-[11px] font-semibold text-[#7e8aa0]">NO RECEIPT</p>
                       )}
                     </td>
                     <td className="p-4">
@@ -249,7 +249,7 @@ export default function AdminUcOrdersPanel({
                       {order.couponCode && <p className="mt-1 text-[11px] text-[#ffb84d]">Coupon {order.couponCode}</p>}
                     </td>
                     <td className="p-4">
-                      <span className={`inline-block rounded-2xl border px-2.5 py-1 text-[10px] font-semibold ${STATUS_STYLE[order.status] ?? "border-white/[.1] bg-[#1c2438] text-[#9aa6bc]"}`}>
+                      <span className={`inline-block rounded-2xl border px-2.5 py-1 text-[11px] font-semibold ${STATUS_STYLE[order.status] ?? "border-white/[.1] bg-[#1c2438] text-[#9aa6bc]"}`}>
                         {label(order.status)}
                       </span>
                       <select
@@ -266,7 +266,7 @@ export default function AdminUcOrdersPanel({
                         <button
                           onClick={() => void setStatus(order, "delivered")}
                           disabled={busyId === order.id}
-                          className="mt-2 inline-flex w-full items-center justify-center gap-1 rounded border border-[#5fe0b0]/40 px-2 py-1 text-[10px] font-semibold text-[#5fe0b0] transition hover:bg-[#5fe0b0] hover:text-white disabled:opacity-50"
+                          className="mt-2 inline-flex w-full items-center justify-center gap-1 rounded-xl border border-[#5fe0b0]/40 px-2 py-1 text-[11px] font-semibold text-[#5fe0b0] transition hover:bg-[#5fe0b0] hover:text-[#1a1000] disabled:opacity-50"
                         >
                           <Zap /> MARK UC DELIVERED
                         </button>

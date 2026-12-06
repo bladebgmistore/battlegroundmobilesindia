@@ -26,7 +26,7 @@ export function Badge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-2xl border px-2 py-0.5 font-mono text-[10px] font-medium ${tones[tone]} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-2xl border px-2 py-0.5 font-mono text-[11px] font-medium ${tones[tone]} ${className}`}
     >
       {dot && <span className="h-1 w-1 bg-current animate-pulse" />}
       {children}

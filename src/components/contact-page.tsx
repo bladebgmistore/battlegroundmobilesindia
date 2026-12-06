@@ -182,7 +182,7 @@ function Field({ label, error, children }: FieldProps) {
     <label className="grid gap-1.5">
       <span className="text-[11px] font-semibold text-[#c6cfdd]">{label}</span>
       {children}
-      {error && <span className="font-mono text-[10px] text-[#ff7b7b]">{error}</span>}
+      {error && <span className="font-mono text-[11px] text-[#ff7b7b]">{error}</span>}
     </label>
   );
 }

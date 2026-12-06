@@ -85,7 +85,7 @@ export function UserNav() {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={user.picture} alt="" referrerPolicy="no-referrer" className="h-6 w-6 rounded-2xl" />
         ) : (
-          <span className="grid h-6 w-6 place-items-center rounded-2xl bg-[#ffb84d] text-[11px] font-semibold text-white">{initial}</span>
+          <span className="grid h-6 w-6 place-items-center rounded-2xl bg-[#ffb84d] text-[11px] font-semibold text-[#1a1000]">{initial}</span>
         )}
         <span className="max-w-[10rem] truncate">{user.name.split(" ")[0]}</span>
         <ChevronDown />

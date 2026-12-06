@@ -164,12 +164,12 @@ export default function SupportPage() {
               </div>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/[.09] px-4 py-2 sm:px-5">
-                <span className="flex items-center gap-1.5 font-mono text-[10px] text-[#7e8aa0]">
+                <span className="flex items-center gap-1.5 font-mono text-[11px] text-[#7e8aa0]">
                   <Clock className="text-[11px]" />
                   {new Date(ticket.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                 </span>
                 {order && (
-                  <span className="font-mono text-[10px] text-[#7e8aa0]">
+                  <span className="font-mono text-[11px] text-[#7e8aa0]">
                     Amount <b className="text-[#f2f5fa]">{formatINR(order.amount)}</b>
                   </span>
                 )}

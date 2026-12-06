@@ -93,7 +93,7 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
 
         {/* ── Staff banner (owner / admin / manager / moderator) ──── */}
         {(user.adminAccess ?? user.isOwner) && (
-          <section className="mt-6 rounded-2xl border border-[#ffb84d] bg-[#ffb84d] p-6 text-white">
+          <section className="mt-6 rounded-2xl border border-[#ffb84d] bg-[#ffb84d] p-6 text-[#1a1000]">
             <p className="text-[11px] font-semibold text-white/70">
               {user.role === "owner" ? "OWNER ACCESS" : `STAFF ACCESS · ${user.role.toUpperCase()}`}
             </p>

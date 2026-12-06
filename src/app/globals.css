@@ -449,6 +449,54 @@ textarea.form-input { height: auto; padding: 15px 18px; line-height: 1.65; font-
 }
 select.form-input option { background: #141c2c; color: var(--text); }
 
+/* ── Bare form elements ──────────────────────────────────────────────
+   ~65 <input>, <select> and <textarea> tags ship without a className.
+   Without a base rule they fall back to browser chrome: white wells,
+   square corners, the wrong font. Rather than hand-edit every admin
+   panel, the glass treatment is applied at the element level and any
+   utility class on the tag still wins.
+   ──────────────────────────────────────────────────────────────────── */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="submit"]):not([type="button"]):not([type="image"]),
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--glass-edge-soft);
+  border-radius: var(--r-pill);
+  background: var(--glass-bg-soft);
+  backdrop-filter: blur(var(--glass-blur-sm));
+  -webkit-backdrop-filter: blur(var(--glass-blur-sm));
+  padding: 11px 16px;
+  min-height: 44px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 400;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+textarea { border-radius: var(--r-md); min-height: 96px; line-height: 1.65; }
+input::placeholder,
+textarea::placeholder { color: var(--text-faint); }
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="submit"]):not([type="button"]):not([type="image"]):focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: rgba(255, 184, 77, .55);
+  background: var(--glass-bg);
+  box-shadow: 0 0 0 4px rgba(255, 184, 77, .1);
+}
+
+/* Native dropdown panels are painted by the OS, so they need the ground
+   colour spelled out or they flash white on open. */
+select option { background: #141c2c; color: var(--text); }
+
+/* Checkboxes and radios stay native but pick up the accent. */
+input[type="checkbox"],
+input[type="radio"] { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+
+/* Search fields get the caret alignment of their clear button. */
+input[type="search"]::-webkit-search-cancel-button { filter: invert(1) opacity(.45); cursor: pointer; }
+
 /* ── Chips ───────────────────────────────────────────────────────── */
 .chip-accent,
 .chip-success,
@@ -726,11 +774,14 @@ body {
   --color-input: rgba(255, 255, 255, .12);
   --color-ring: #ffb84d;
 
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1.125rem;
-  --radius-xl: 1.5rem;
-  --radius-2xl: 2.125rem;
+  /* Curves: nested, never uniform. Cards ride at 18px, chips at 12px, and
+     the hero bezel at the large end. 34px on a data table cell was reading
+     as a pill, which is why 2xl came down. */
+  --radius-sm: 0.5rem;    /*  8px */
+  --radius-md: 0.75rem;   /* 12px */
+  --radius-lg: 1.125rem;  /* 18px */
+  --radius-xl: 1rem;      /* 16px — chips, inputs, small controls */
+  --radius-2xl: 1.125rem; /* 18px — every card and sheet */
 
   --font-display: var(--ff-display, 'Fraunces'), 'Sora', Georgia, serif;
   --font-sans: 'Sora', system-ui, sans-serif;

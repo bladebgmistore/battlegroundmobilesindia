@@ -98,7 +98,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
                     {item.badge && (
-                      <span className="absolute left-4 top-4 rounded-2xl bg-[#ffb84d] px-2.5 py-1 text-[10px] font-bold text-white">
+                      <span className="absolute left-4 top-4 rounded-2xl bg-[#ffb84d] px-2.5 py-1 text-[11px] font-bold text-[#1a1000]">
                         {item.badge}
                       </span>
                     )}
@@ -112,7 +112,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                       {item.features.map((feature) => (
                         <div
                           key={feature}
-                          className="flex items-center gap-2 text-[11px] font-semibold tracking-wide text-[#c6cfdd]"
+                          className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#c6cfdd]"
                         >
                           <Check className="shrink-0 text-[#5fe0b0]" />
                           {feature}

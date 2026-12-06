@@ -201,7 +201,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="grid h-10 w-10 place-items-center border border-white/10 text-[#c6cfdd] transition-colors hover:bg-white/5 hover:text-white lg:hidden"
+              className="grid h-10 w-10 place-items-center border border-white/10 text-[#c6cfdd] transition-colors hover:bg-white/5 hover:text-[#1a1000] lg:hidden"
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
             >
@@ -237,7 +237,7 @@ export function SiteHeader() {
  }`}
                     >
                       <span className="flex items-center gap-3">
-                        <span className="text-[10px] text-[#7e8aa0]">{String(index + 1).padStart(2, "0")}</span>
+                        <span className="text-[11px] text-[#7e8aa0]">{String(index + 1).padStart(2, "0")}</span>
                         {label}
                       </span>
                       <ChevronRight className="text-[#7e8aa0] transition-transform group-hover:translate-x-0.5" />
@@ -294,7 +294,7 @@ export function SiteFooter() {
               Play the game,
               <br className="hidden lg:block" /> skip the grind
             </h3>
-            <p className="mb-8 max-w-md text-pretty text-sm leading-relaxed text-white/50">
+            <p className="mb-8 max-w-md text-pretty text-sm leading-relaxed text-[#1a1000]/50">
               Premium BGMI accounts and UC with clear inventories, guided handovers and a
               support desk that answers. {whatsappEnabled ? "WhatsApp support is live." : "Order-based support is live."}
             </p>
@@ -313,7 +313,7 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
-                    className="grid h-10 w-10 place-items-center border border-white/10 text-white/50 transition-colors hover:bg-white/5 hover:text-white"
+                    className="grid h-10 w-10 place-items-center border border-white/10 text-[#1a1000]/50 transition-colors hover:bg-white/5 hover:text-[#1a1000]"
                   >
                     <InstagramIcon className="text-sm" />
                   </a>
@@ -324,7 +324,7 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="YouTube"
-                    className="grid h-10 w-10 place-items-center border border-white/10 text-white/50 transition-colors hover:bg-white/5 hover:text-white"
+                    className="grid h-10 w-10 place-items-center border border-white/10 text-[#1a1000]/50 transition-colors hover:bg-white/5 hover:text-[#1a1000]"
                   >
                     <YoutubeIcon className="text-sm" />
                   </a>
@@ -340,11 +340,11 @@ export function SiteFooter() {
                 CATALOG
               </div>
               {footerCategories.map((item) => (
-                <Link key={item.slug} href={item.href} className="text-sm text-white/50 transition-colors hover:text-white">
+                <Link key={item.slug} href={item.href} className="text-sm text-[#1a1000]/50 transition-colors hover:text-[#1a1000]">
                   {item.label}
                 </Link>
               ))}
-              <Link href="/proofs" className="text-sm text-white/50 transition-colors hover:text-white">
+              <Link href="/proofs" className="text-sm text-[#1a1000]/50 transition-colors hover:text-[#1a1000]">
                 Verified proofs
               </Link>
             </div>
@@ -354,14 +354,14 @@ export function SiteFooter() {
                 COMPANY
               </div>
               {footerPages.map((item) => (
-                <Link key={item.slug} href={item.href} className="text-sm text-white/50 transition-colors hover:text-white">
+                <Link key={item.slug} href={item.href} className="text-sm text-[#1a1000]/50 transition-colors hover:text-[#1a1000]">
                   {item.label}
                 </Link>
               ))}
-              <Link href="/refer-earn" className="text-sm text-white/50 transition-colors hover:text-white">
+              <Link href="/refer-earn" className="text-sm text-[#1a1000]/50 transition-colors hover:text-[#1a1000]">
                 Refer &amp; earn
               </Link>
-              <Link href="/how-to-buy" className="text-sm text-white/50 transition-colors hover:text-white">
+              <Link href="/how-to-buy" className="text-sm text-[#1a1000]/50 transition-colors hover:text-[#1a1000]">
                 How to buy
               </Link>
             </div>
@@ -370,16 +370,16 @@ export function SiteFooter() {
               <div className="mb-1 flex gap-2 font-mono text-xs text-[#ffb84d]">
                 LEGAL
               </div>
-              <Link href="/terms" className="text-sm text-white/50 transition-colors hover:text-white">
+              <Link href="/terms" className="text-sm text-[#1a1000]/50 transition-colors hover:text-[#1a1000]">
                 Terms
               </Link>
-              <Link href="/refund-policy" className="text-sm text-white/50 transition-colors hover:text-white">
+              <Link href="/refund-policy" className="text-sm text-[#1a1000]/50 transition-colors hover:text-[#1a1000]">
                 Refunds
               </Link>
-              <Link href="/contact" className="text-sm text-white/50 transition-colors hover:text-white">
+              <Link href="/contact" className="text-sm text-[#1a1000]/50 transition-colors hover:text-[#1a1000]">
                 Contact
               </Link>
-              <Link href="/admin" className="inline-flex items-center gap-1 text-sm text-white/50 transition-colors hover:text-white">
+              <Link href="/admin" className="inline-flex items-center gap-1 text-sm text-[#1a1000]/50 transition-colors hover:text-[#1a1000]">
                 Admin <ArrowUpRight className="h-3 w-3" />
               </Link>
             </div>

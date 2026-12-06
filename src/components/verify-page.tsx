@@ -127,7 +127,7 @@ export default function VerifyPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={qrUrl} alt={`UPI QR for ${formatINR(amount)}`} width={280} height={280} className="h-[280px] w-[280px] object-contain" />
               </div>
-              <p className="mt-4 flex items-center gap-2 rounded-2xl bg-[#ffb84d]/[.08] px-3 py-1.5 text-[11px] font-semibold tracking-wide text-[#ffb84d]"><Clock /> QR valid for this order • Amount fixed</p>
+              <p className="mt-4 flex items-center gap-2 rounded-2xl bg-[#ffb84d]/[.08] px-3 py-1.5 text-[11px] font-semibold tracking-[0.005em] text-[#ffb84d]"><Clock /> QR valid for this order • Amount fixed</p>
 
               <div className="mt-6 w-full rounded-2xl bg-white/[.04] backdrop-blur-xl p-4">
                 <p className="text-[11px] font-semibold text-[#9aa6bc]">UPI ID</p>
@@ -182,7 +182,7 @@ export default function VerifyPage() {
 
               {/* Screenshot upload */}
               <div className={`mt-5 rounded-2xl border p-4 transition-colors duration-300 ${screenshotUploaded ? "border-[#1d3b38] bg-[#0b2f2b]" : "border-white/[.1] bg-[#141c2c]"}`}>
-                <p className="flex items-center gap-2 text-[11px] font-semibold tracking-wide text-[#ffb84d]">
+                <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#ffb84d]">
                   <Upload /> UPLOAD PAYMENT SCREENSHOT <span className="text-[#ff7b7b]">*REQUIRED</span>
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -203,7 +203,7 @@ export default function VerifyPage() {
                 {!screenshotUploaded && uploadState !== "error" && <p className="mt-3 text-[11px] leading-4 text-[#7e8aa0]">Image is auto-compressed under 2 MB in your browser. The <b>I Have Paid</b> button unlocks after a successful upload.</p>}
               </div>
 
-              <button onClick={handlePaid} disabled={!screenshotUploaded || busy || submitted} className={`mt-5 flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-sm font-semibold tracking-wide transition-[color,background-color,border-color,opacity,transform] duration-300 ${screenshotUploaded ? "bg-[#ffb84d] text-white hover:-translate-y-0.5 hover:bg-[#1d3b38]" : "cursor-not-allowed bg-white/[.08] text-[#7e8aa0]"}`}>
+              <button onClick={handlePaid} disabled={!screenshotUploaded || busy || submitted} className={`mt-5 flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-sm font-semibold tracking-[0.005em] transition-[color,background-color,border-color,opacity,transform] duration-300 ${screenshotUploaded ? "bg-[#ffb84d] text-[#1a1000] hover:-translate-y-0.5 hover:bg-[#1d3b38]" : "cursor-not-allowed bg-white/[.08] text-[#7e8aa0]"}`}>
                 {busy ? <Loader className="animate-spin text-lg" /> : screenshotUploaded ? <CircleCheck className="text-lg" /> : <Lock className="text-lg" />}
                 {submitted ? "PAYMENT SUBMITTED" : screenshotUploaded ? "I HAVE PAID - SUBMIT" : "UPLOAD SCREENSHOT TO UNLOCK"}
               </button>
@@ -212,7 +212,7 @@ export default function VerifyPage() {
 
             {isAccount && (
               <div className="premium-card p-5">
-                <p className="flex items-center gap-2 text-xs font-semibold tracking-wide text-[#9aa6bc]"><RefreshCw className="text-[#ffb84d]" /> Already paid?</p>
+                <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.005em] text-[#9aa6bc]"><RefreshCw className="text-[#ffb84d]" /> Already paid?</p>
                 <p className="mt-2 text-xs leading-5 text-[#9aa6bc]">If a previous code did not work, pay again here without worry — your earlier payments for this order are refunded to your UPI <b className="text-[#f2f5fa]">within 24 hours</b>. You can also tap <b className="text-[#f2f5fa]">GENERATE AGAIN</b> from your orders.</p>
               </div>
             )}

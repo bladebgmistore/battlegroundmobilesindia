@@ -209,7 +209,7 @@ export default function AdminAccountOrdersPanel({
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7e8aa0]" />
+              <Search size={14} strokeWidth={2.2} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7e8aa0]" />
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}

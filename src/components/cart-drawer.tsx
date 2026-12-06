@@ -115,7 +115,7 @@ export function CartDrawer() {
                       <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-[#151227] bg-white/[.045]">
                         {item.image ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={item.image} alt="" className="h-full w-full object-cover" />
+                          <img src={item.image} alt="" className="h-full w-full object-contain p-0.5" />
                         ) : (
                           <span className="grid h-full w-full place-items-center text-[#7e8aa0]">
                             <ShoppingBag />

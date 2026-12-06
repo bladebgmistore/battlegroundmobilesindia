@@ -174,7 +174,7 @@ export default function AccountsPage() {
             <div className="flex flex-col gap-px bg-white/[.07] md:flex-row">
               {/* search */}
               <div className="relative flex-1 bg-white/[.045]">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[13px] text-[#7e8aa0]" />
+                <Search size={15} strokeWidth={2.2} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7e8aa0]" />
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
@@ -270,7 +270,7 @@ export default function AccountsPage() {
                         src={item.image}
                         alt={item.title}
                         loading="lazy"
-                        className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-[1.04] group-hover:opacity-100"
+                        className="h-full w-full object-contain p-2 opacity-95 transition duration-700 group-hover:scale-[1.03] group-hover:opacity-100"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0d0b1e] via-[#0d0b1e]/20 to-transparent" />
 
@@ -404,17 +404,21 @@ export default function AccountsPage() {
               <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#7879f1]" />
               <span className="absolute -bottom-px -right-px h-4 w-4 border-b border-r border-[#7879f1]" />
 
-              <button
-                onClick={() => setSelected(null)}
-                className="absolute right-3 top-3 z-10 grid h-8 w-8 place-items-center bg-white/[.035] text-[#c6cfdd] transition-colors hover:border-[#ff7b7b]/50 hover:text-[#ff7b7b]"
-                aria-label="Close"
-              >
-                <X />
-              </button>
+              {/* Sticky so the close control stays reachable while the panel
+                  itself scrolls on short viewports. */}
+              <div className="pointer-events-none sticky top-0 z-20 flex justify-end pt-2 pr-2">
+                <button
+                  onClick={() => setSelected(null)}
+                  className="pointer-events-auto grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/[.09] text-[#f2f5fa] shadow-[0_8px_24px_rgba(0,0,0,.45)] backdrop-blur-xl transition hover:border-[#ff7b7b]/60 hover:bg-[#ff7b7b]/20 hover:text-[#ff7b7b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7879f1]"
+                  aria-label="Close quick view"
+                >
+                  <X size={17} strokeWidth={2.4} />
+                </button>
+              </div>
 
-              <div className="grid md:grid-cols-[1.05fr_.95fr]">
+              <div className="-mt-12 grid md:grid-cols-[1.05fr_.95fr]">
                 <div className="relative aspect-[4/3] overflow-hidden border-b border-white/[.09] md:aspect-auto md:border-b-0 md:border-r">
-                  <img src={selected.image} alt={selected.title} className="absolute inset-0 h-full w-full object-cover" />
+                  <img src={selected.image} alt={selected.title} className="absolute inset-0 h-full w-full object-contain p-3" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#151227] via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-3 rounded-xl bg-white/[.07] px-3 py-2 backdrop-blur-md ring-1 ring-white/[.08]">
                     <p className="text-[11px] text-[#7e8aa0]">Price</p>

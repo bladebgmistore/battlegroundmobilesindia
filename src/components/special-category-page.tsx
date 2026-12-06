@@ -89,11 +89,11 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                   data-aos-delay={Math.min(index * 80, 360)}
                   className="premium-card gaming-card group overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl"
                 >
-                  <div className="relative aspect-[1.25] overflow-hidden bg-white/[.045]">
+                  <div className="relative aspect-[1.25] overflow-hidden bg-white/[.045] p-1.5">
                     <img
                       src={item.image}
                       alt={item.title}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                      className="h-full w-full object-contain transition duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
                     {item.badge && (

@@ -67,7 +67,7 @@ export function ProductGrid({
                     <img
                       src={item.image}
                       alt=""
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.06]"
+                      className="h-full w-full object-contain p-1 transition-transform duration-500 group-hover:scale-[1.06]"
                       loading="lazy"
                       decoding="async"
                     />

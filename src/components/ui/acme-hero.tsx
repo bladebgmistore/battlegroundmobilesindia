@@ -231,7 +231,7 @@ function PreviewPlaceholder({
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  className="h-full w-full object-contain p-1 transition-transform duration-700 group-hover:scale-[1.04]"
                   loading="lazy"
                   decoding="async"
                 />

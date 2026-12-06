@@ -138,7 +138,7 @@ export default function SupportPage() {
           </div>
         ) : error ? (
           <div className="mt-8 border border-dashed border-white/15 px-6 py-14 text-center">
-            <p className="font-mono text-[12px] font-medium text-[#ff7b7b]">Ticket unavailable</p>
+            <p className="text-[12px] font-medium text-[#ff7b7b]">Ticket unavailable</p>
             <p className="mx-auto mt-3 max-w-md text-[13px] leading-6 text-[#9aa6bc]">{error}</p>
             <Link href="/account" className="btn-primary mt-6">
               Go to my orders
@@ -158,18 +158,18 @@ export default function SupportPage() {
                     <span className="line-clamp-1">{order?.productName ?? ticket.productName}</span>
                   </h1>
                 </div>
-                <span className={`inline-block h-fit border px-2.5 py-1 font-mono text-[11px] font-medium ${st.className}`}>
+                <span className={`inline-block h-fit border px-2.5 py-1 text-[11px] font-medium ${st.className}`}>
                   {st.label}
                 </span>
               </div>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/[.09] px-4 py-2 sm:px-5">
-                <span className="flex items-center gap-1.5 font-mono text-[11px] text-[#7e8aa0]">
+                <span className="flex items-center gap-1.5 text-[11px] text-[#7e8aa0]">
                   <Clock className="text-[11px]" />
                   {new Date(ticket.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                 </span>
                 {order && (
-                  <span className="font-mono text-[11px] text-[#7e8aa0]">
+                  <span className="text-[11px] text-[#7e8aa0]">
                     Amount <b className="text-[#f2f5fa]">{formatINR(order.amount)}</b>
                   </span>
                 )}

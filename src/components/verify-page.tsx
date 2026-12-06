@@ -132,7 +132,7 @@ export default function VerifyPage() {
               <div className="mt-6 w-full rounded-2xl bg-white/[.04] backdrop-blur-xl p-4">
                 <p className="text-[11px] font-semibold text-[#9aa6bc]">UPI ID</p>
                 <div className="mt-2 flex items-center justify-between gap-3">
-                  <p className="truncate font-mono text-sm font-semibold text-[#f2f5fa]">{upiId}</p>
+                  <p className="truncate text-sm font-semibold text-[#f2f5fa]">{upiId}</p>
                   <button onClick={copyUpi} className="inline-flex items-center gap-1.5 rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl px-3 py-2 text-[11px] font-semibold text-[#f2f5fa] transition-colors hover:border-[#8fdcff]/40 hover:bg-[#16202f]">
                     <Copy /> {copied ? "COPIED" : "COPY"}
                   </button>
@@ -158,7 +158,7 @@ export default function VerifyPage() {
               <p className="text-[11px] font-bold text-[#8fdcff]">ORDER REFERENCE</p>
               <h2 className="mt-3 text-2xl font-semibold leading-6 text-[#f2f5fa]">{product}</h2>
               <div className="mt-5 space-y-2.5 rounded-2xl bg-white/[.04] backdrop-blur-xl p-4 text-sm">
-                <div className="flex justify-between"><span className="text-[#9aa6bc]">Order ID</span><span className="font-mono font-semibold text-[#8fdcff]">{orderCode}</span></div>
+                <div className="flex justify-between"><span className="text-[#9aa6bc]">Order ID</span><span className="font-semibold text-[#8fdcff]">{orderCode}</span></div>
                 <div className="flex justify-between"><span className="text-[#9aa6bc]">Charge type</span><span className="font-bold text-[#f2f5fa]">{title}</span></div>
                 <div className="my-2 h-px bg-[#22303f]" />
                 <div className="flex justify-between text-base"><span className="font-bold text-[#f2f5fa]">Payable</span><span className="text-xl font-semibold text-[#8fdcff]">{formatINR(amount)}</span></div>

@@ -77,7 +77,7 @@
   --shadow-lift: 0 24px 70px rgba(0, 0, 0, .42);
 
   /* Type — Instrument Serif display, Inter body, JetBrains Mono data */
-  --font-display: var(--ff-display, 'Instrument Serif'), 'Inter', Georgia, serif;
+  --font-display: 'Inter', system-ui, sans-serif;  /* headings use the body face */
   --font-body: 'Inter', system-ui, sans-serif;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: var(--ff-mono, 'JetBrains Mono'), ui-monospace, 'SF Mono', Menlo, monospace;
@@ -329,11 +329,21 @@ button { cursor: pointer; }
     color .18s ease;
 }
 
+/* Primary is a GLASS pill washed with accent light, not a flat solid:
+   the fill is translucent, the accent arrives as a top-down sheen and a
+   coloured rim, so it still reads as the strongest action without becoming
+   an opaque block on a glass page. */
 .btn-primary {
-  background: linear-gradient(180deg, var(--accent-strong), var(--accent));
+  background:
+    linear-gradient(180deg, rgba(182, 236, 255, .92), rgba(143, 220, 255, .78));
+  backdrop-filter: blur(var(--glass-blur-sm));
+  -webkit-backdrop-filter: blur(var(--glass-blur-sm));
   color: var(--accent-ink);
-  border: 1px solid rgba(255, 255, 255, .3);
-  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, .45);
+  border: 1px solid rgba(255, 255, 255, .45);
+  box-shadow:
+    var(--shadow-1),
+    inset 0 1px 0 rgba(255, 255, 255, .65),
+    inset 0 -1px 0 rgba(3, 20, 29, .08);
 }
 .btn-primary:hover {
   transform: translateY(-2px);
@@ -342,10 +352,12 @@ button { cursor: pointer; }
 .btn-primary:active { transform: translateY(0); box-shadow: var(--shadow-1); }
 
 .btn-gold {
-  background: linear-gradient(180deg, #7fb6ff, var(--brand));
-  color: #04211e;
-  border: 1px solid rgba(255, 255, 255, .3);
-  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, .45);
+  background: linear-gradient(180deg, rgba(168, 204, 255, .9), rgba(127, 182, 255, .74));
+  backdrop-filter: blur(var(--glass-blur-sm));
+  -webkit-backdrop-filter: blur(var(--glass-blur-sm));
+  color: #04121f;
+  border: 1px solid rgba(255, 255, 255, .42);
+  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, .6);
 }
 .btn-gold:hover {
   transform: translateY(-2px);
@@ -783,7 +795,7 @@ body {
   --radius-xl: 1rem;      /* 16px — chips, inputs, small controls */
   --radius-2xl: 1.125rem; /* 18px — every card and sheet */
 
-  --font-display: var(--ff-display, 'Instrument Serif'), 'Inter', Georgia, serif;
+  --font-display: 'Inter', system-ui, sans-serif;  /* headings use the body face */
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: var(--ff-mono, 'JetBrains Mono'), ui-monospace, 'SF Mono', Menlo, monospace;
 }

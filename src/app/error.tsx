@@ -33,7 +33,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         <p className="mt-5 text-[11px] font-semibold text-[#8fdcff]">
           Something went wrong
         </p>
-        <h1 className="mt-2.5 font-display text-[clamp(1.7rem,5vw,2.4rem)] font-bold leading-[1.02] tracking-[-.01em] text-[#f2f5fa]">
+        <h1 className="mt-2.5 font-sans text-[clamp(1.7rem,5vw,2.4rem)] font-bold leading-[1.02] tracking-[-.01em] text-[#f2f5fa]">
           This section could not load
         </h1>
         <p className="mx-auto mt-3 max-w-sm text-[13px] leading-6 text-[#9aa6bc]">
@@ -42,7 +42,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         </p>
 
         {isDev && (
-          <pre className="mt-4 max-h-32 overflow-auto border border-white/10 bg-[#0f1826] p-3 text-left font-mono text-[11px] leading-4 text-[#ff9b9b]">
+          <pre className="mt-4 max-h-32 overflow-auto border border-white/10 bg-[#0f1826] p-3 text-left text-[11px] leading-4 text-[#ff9b9b]">
             {error.message}
           </pre>
         )}

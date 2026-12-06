@@ -121,7 +121,7 @@ export default function HomePage() {
             primary={{ label: "Browse accounts", href: "/accounts" }}
             secondary={{ label: "Talk to support", href: "/support" }}
           >
-            <p className="flex items-center gap-2 font-mono text-[11px] text-[#7e8aa0]">
+            <p className="flex items-center gap-2 text-[11px] text-[#7e8aa0]">
               <Clock className="h-3.5 w-3.5 text-[#7fb6ff]" />
               Replies during support hours, usually within the hour
             </p>

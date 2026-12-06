@@ -195,7 +195,7 @@ export default function WhatsappPrompt() {
             <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center">
               <CircleCheck className="mx-auto text-2xl text-[#6ee7c4]" />
               <p className="mt-2 text-sm font-semibold text-[#f2f5fa]">WhatsApp number saved</p>
-              <p className="mt-1 font-mono text-sm font-bold text-[#6ee7c4]">{saved}</p>
+              <p className="mt-1 text-sm font-bold text-[#6ee7c4]">{saved}</p>
             </div>
           ) : (
             <form

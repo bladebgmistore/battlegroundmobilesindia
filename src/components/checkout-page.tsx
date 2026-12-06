@@ -276,8 +276,8 @@ export default function CheckoutPage() {
       <main className="mx-auto max-w-[1400px] px-4 pb-20 pt-10 sm:px-6 lg:px-10 lg:pt-14">
         {categoryBlocked ? (
           <div className="border border-dashed border-white/15 px-6 py-20 text-center">
-            <p className="font-mono text-[12px] font-medium text-[#ff7b7b]">Unavailable</p>
-            <p className="mt-3 font-display text-[22px] font-semibold tracking-[-.02em] text-[#f2f5fa]">
+            <p className="text-[12px] font-medium text-[#ff7b7b]">Unavailable</p>
+            <p className="mt-3 font-sans text-[22px] font-semibold tracking-[-.02em] text-[#f2f5fa]">
               This product is no longer available.
             </p>
             <p className="mx-auto mt-2 max-w-md text-[13px] leading-6 text-[#9aa6bc]">
@@ -289,7 +289,7 @@ export default function CheckoutPage() {
           <div className="grid place-items-center py-24">
             <div className="flex items-center gap-3 bg-white/[.04] backdrop-blur-xl px-5 py-4">
               <span className="spinner" />
-              <span className="font-mono text-[12px] font-medium text-[#9aa6bc]">
+              <span className="text-[12px] font-medium text-[#9aa6bc]">
                 Verifying session…
               </span>
             </div>
@@ -301,7 +301,7 @@ export default function CheckoutPage() {
               <div className="grid h-11 w-11 place-items-center border border-[#8fdcff]/35 bg-[#8fdcff]/[.08] text-[#8fdcff]">
                 <Lock />
               </div>
-              <p className="mt-5 font-mono text-[11px] font-medium text-[#8fdcff]">
+              <p className="mt-5 text-[11px] font-medium text-[#8fdcff]">
                 Account Required
               </p>
               <h1 className="mt-2.5 font-sans text-[26px] font-semibold leading-[1.08] tracking-[-.034em] text-[#f2f5fa]">
@@ -317,7 +317,7 @@ export default function CheckoutPage() {
                 </Link>
               </div>
               {authRequired && authedUser && (
-                <p className="mt-4 border-l-2 border-[#8fdcff] bg-[#8fdcff]/[.06] px-3 py-2.5 font-mono text-[11px] leading-4 text-[#8fdcff]">
+                <p className="mt-4 border-l-2 border-[#8fdcff] bg-[#8fdcff]/[.06] px-3 py-2.5 text-[11px] leading-4 text-[#8fdcff]">
                   Session expired — sign in again to place this order.
                 </p>
               )}
@@ -341,7 +341,7 @@ export default function CheckoutPage() {
             {/* ── Page header ─────────────────────────────────── */}
             <div className="mt-7 border-b border-white/[.09] pb-5">
               <div className="wm-eyebrow">
-                <span className="text-[#03141d]/25">03</span>
+                
                 Secure checkout
               </div>
               <h1 className="mt-4 font-sans text-[clamp(1.7rem,4vw,2.9rem)] font-semibold leading-[1.04] tracking-[-.038em] text-[#f2f5fa]">
@@ -349,22 +349,26 @@ export default function CheckoutPage() {
               </h1>
 
               {/* Progress: where this screen sits, and what is already done. */}
-              <ol className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[11px]">
+              <ol className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 text-[11px]">
                 {([
-                  ["01", "Selection", true],
-                  ["02", "Sign in", true],
-                  ["03", "Confirm order", true],
-                  ["04", isQrMode ? "Pay on UPI" : "Pay on WhatsApp", false],
-                ] as const).map(([no, label, done], i, all) => (
-                  <li key={no} className="flex items-center gap-2">
+                  ["Selection", true],
+                  ["Sign in", true],
+                  ["Confirm order", true],
+                  [isQrMode ? "Pay on UPI" : "Pay on WhatsApp", false],
+                ] as const).map(([label, done], i, all) => (
+                  <li key={label} className="flex items-center gap-2">
                     <span
-                      className={`grid h-5 w-5 place-items-center border text-[9.5px] ${
+                      className={`grid h-5 w-5 place-items-center rounded-full border ${
                         done
                           ? "border-[#8fdcff]/40 bg-[#8fdcff]/[.08] text-[#8fdcff]"
                           : "border-white/15 text-[#7e8aa0]"
                       }`}
                     >
-                      {done ? <CircleCheck className="h-3 w-3" /> : no}
+                      {done ? (
+                        <CircleCheck className="h-3 w-3" />
+                      ) : (
+                        <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden />
+                      )}
                     </span>
                     <span className={done ? "text-[#c6cfdd]" : "text-[#7e8aa0]"}>{label}</span>
                     {i < all.length - 1 && <span className="mx-1 h-px w-5 bg-white/10" aria-hidden />}
@@ -380,13 +384,13 @@ export default function CheckoutPage() {
                   <span className="text-[11px] font-semibold text-[#9aa6bc]">
                     Your selection
                   </span>
-                  <span className="font-mono text-[11px] text-[#7e8aa0]">
+                  <span className="text-[11px] text-[#7e8aa0]">
                     {isQrMode ? "UPI QR" : "WhatsApp"}
                   </span>
                 </div>
 
                 <div className="p-4">
-                  <h2 className="font-display text-[17px] font-semibold leading-[1.15] tracking-[-.02em] text-[#f2f5fa]">
+                  <h2 className="font-sans text-[17px] font-semibold leading-[1.15] tracking-[-.02em] text-[#f2f5fa]">
                     {product}
                   </h2>
 
@@ -401,7 +405,7 @@ export default function CheckoutPage() {
                               {item.quantity > 1 ? <span className="text-[#7e8aa0]"> × {item.quantity}</span> : null}
                             </span>
                           </span>
-                          <strong className="shrink-0 font-mono text-[11.5px] font-bold text-[#f2f5fa]">
+                          <strong className="shrink-0 text-[11.5px] font-bold text-[#f2f5fa]">
                             {formatINR(item.price * item.quantity)}
                           </strong>
                         </li>
@@ -417,28 +421,28 @@ export default function CheckoutPage() {
                     ].map(([label, value, cls]) => (
                       <div key={label} className="flex items-center justify-between gap-3">
                         <span className="text-[11.5px] text-[#9aa6bc]">{label}</span>
-                        <span className={`font-mono text-[11.5px] font-bold ${cls}`}>{value}</span>
+                        <span className={`text-[11.5px] font-bold ${cls}`}>{value}</span>
                       </div>
                     ))}
                     {discountAmount > 0 && (
                       <div className="flex items-center justify-between gap-3">
                         <span className="text-[11.5px] text-[#9aa6bc]">Coupon discount</span>
-                        <span className="font-mono text-[11.5px] font-bold text-[#6ee7c4]">- {formatINR(discountAmount)}</span>
+                        <span className="text-[11.5px] font-bold text-[#6ee7c4]">- {formatINR(discountAmount)}</span>
                       </div>
                     )}
                   </div>
 
                   <div className="mt-4 flex items-end justify-between border-t border-white/[.09] pt-4">
-                    <span className="font-mono text-[11px] font-medium text-[#9aa6bc]">
+                    <span className="text-[11px] font-medium text-[#9aa6bc]">
                       Final amount
                     </span>
-                    <span className="font-display text-[24px] font-semibold leading-none tracking-[-.03em] text-[#8fdcff]">
+                    <span className="font-sans text-[24px] font-semibold leading-none tracking-[-.03em] text-[#8fdcff]">
                       {baseAmount ? formatINR(payableAmount) : "On request"}
                     </span>
                   </div>
 
                   {needsUid && (
-                    <p className="mt-3 border-l-2 border-[#7fb6ff] pl-2.5 font-mono text-[11px] leading-4 text-[#7fb6ff]">
+                    <p className="mt-3 border-l-2 border-[#7fb6ff] pl-2.5 text-[11px] leading-4 text-[#7fb6ff]">
                       Player UID required for this product
                     </p>
                   )}
@@ -491,7 +495,7 @@ export default function CheckoutPage() {
                     <p className={`text-[11px] font-semibold ${isQrMode ? "text-[#8fdcff]" : "text-[#8fdcff]"}`}>
                       {isQrMode ? "Secure checkout" : "Gateway notice"}
                     </p>
-                    <h2 className="mt-1.5 font-display text-[19px] font-semibold leading-[1.1] tracking-[-.02em] text-[#f2f5fa]">
+                    <h2 className="mt-1.5 font-sans text-[19px] font-semibold leading-[1.1] tracking-[-.02em] text-[#f2f5fa]">
                       {isQrMode ? `Pay ${formatINR(payableAmount)} via UPI QR` : "Payments under maintenance"}
                     </h2>
                     <p className="mt-2 text-[12px] leading-5 text-[#9aa6bc]">
@@ -516,9 +520,9 @@ export default function CheckoutPage() {
                       <Gift /> {couponBusy ? "Applying…" : "Apply"}
                     </button>
                   </div>
-                  {couponError && <p className="mt-2 font-mono text-[11px] text-[#ff7b7b]">{couponError}</p>}
+                  {couponError && <p className="mt-2 text-[11px] text-[#ff7b7b]">{couponError}</p>}
                   {couponResult && (
-                    <p className="mt-2 font-mono text-[11px] text-[#6ee7c4]">
+                    <p className="mt-2 text-[11px] text-[#6ee7c4]">
                       Coupon {couponResult.code} applied
                     </p>
                   )}
@@ -543,7 +547,7 @@ export default function CheckoutPage() {
                     <label className="grid gap-1.5">
                       <span className="text-[11px] font-semibold text-[#c6cfdd]">Your name</span>
                       <input {...register("name", { required: "Name is required" })} placeholder="Player name" className="form-input" />
-                      {errors.name && <span className="font-mono text-[11px] text-[#ff7b7b]">{errors.name.message}</span>}
+                      {errors.name && <span className="text-[11px] text-[#ff7b7b]">{errors.name.message}</span>}
                     </label>
                     <label className="grid gap-1.5">
                       <span className="text-[11px] font-semibold text-[#c6cfdd]">WhatsApp number</span>
@@ -556,7 +560,7 @@ export default function CheckoutPage() {
                         placeholder="10-digit number"
                         className="form-input"
                       />
-                      {errors.whatsapp && <span className="font-mono text-[11px] text-[#ff7b7b]">{errors.whatsapp.message}</span>}
+                      {errors.whatsapp && <span className="text-[11px] text-[#ff7b7b]">{errors.whatsapp.message}</span>}
                     </label>
                   </div>
 
@@ -587,12 +591,12 @@ export default function CheckoutPage() {
                           </span>
                         </div>
                         {errors.playerUid && (
-                          <span className="font-mono text-[11px] text-[#ff7b7b]">{errors.playerUid.message}</span>
+                          <span className="text-[11px] text-[#ff7b7b]">{errors.playerUid.message}</span>
                         )}
                       </label>
 
                       {uidStatus === "checking" && (
-                        <div className="fade-in mt-2 flex items-center gap-2 border-l-2 border-[#8fdcff] bg-[#8fdcff]/[.05] px-2.5 py-2 font-mono text-[11px] text-[#8fdcff]">
+                        <div className="fade-in mt-2 flex items-center gap-2 border-l-2 border-[#8fdcff] bg-[#8fdcff]/[.05] px-2.5 py-2 text-[11px] text-[#8fdcff]">
                           <Loader className="animate-spin" /> Verifying UID…
                         </div>
                       )}
@@ -600,7 +604,7 @@ export default function CheckoutPage() {
                         <div className="fade-in mt-2 flex items-center gap-2.5 border-l-2 border-[#6ee7c4] bg-[#6ee7c4]/[.06] px-2.5 py-2">
                           <User className="shrink-0 text-[13px] text-[#6ee7c4]" />
                           <div className="min-w-0">
-                            <p className="font-mono text-[11px] text-[#6ee7c4]">Player verified</p>
+                            <p className="text-[11px] text-[#6ee7c4]">Player verified</p>
                             <p className="truncate text-[12px] font-bold text-[#f2f5fa]">{playerName}</p>
                           </div>
                           <CircleCheck className="ml-auto shrink-0 text-[13px] text-[#6ee7c4]" />
@@ -616,7 +620,7 @@ export default function CheckoutPage() {
                           {uidMessage}
                         </p>
                       )}
-                      <span className="mt-1.5 block font-mono text-[11px] text-[#7e8aa0]">
+                      <span className="mt-1.5 block text-[11px] text-[#7e8aa0]">
                         Auto-verification runs as you type · required for UC, Super Cars &amp; X-Suit
                       </span>
                     </div>
@@ -638,7 +642,7 @@ export default function CheckoutPage() {
                       </>
                     )}
                   </button>
-                  <p className="mt-3 text-center font-mono text-[11px] text-[#7e8aa0]">
+                  <p className="mt-3 text-center text-[11px] text-[#7e8aa0]">
                     {isQrMode ? "Secure UPI · Instant QR · Order saved automatically" : "Order will also be saved for admin tracking"}
                   </p>
                 </form>

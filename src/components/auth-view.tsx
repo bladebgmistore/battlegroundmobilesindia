@@ -45,11 +45,11 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
           <div className="mb-5 flex items-center justify-between">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 font-mono text-[11px] text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]"
+              className="inline-flex items-center gap-2 text-[11px] text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> Back to store
             </Link>
-            <span className="flex items-center gap-1.5 font-mono text-[11px] text-[#6ee7c4]">
+            <span className="flex items-center gap-1.5 text-[11px] text-[#6ee7c4]">
               <span className="h-1 w-1 rounded-full bg-[#6ee7c4]" />
               secure sign-in
             </span>
@@ -68,8 +68,8 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
                     <img src={images.logo} alt="" className="h-full w-full object-cover" />
                   </span>
                   <div>
-                    <p className="font-mono text-[11px] text-[#7e8aa0]">Battlegrounds</p>
-                    <p className="font-mono text-[12px] font-medium text-[#f2f5fa]">
+                    <p className="text-[11px] text-[#7e8aa0]">Battlegrounds</p>
+                    <p className="text-[12px] font-medium text-[#f2f5fa]">
                       Mobile India Store
                     </p>
                   </div>
@@ -97,7 +97,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
 
             {/* ── Right: sign-in ───────────────────────────── */}
             <div className="p-6 sm:p-8 lg:p-10">
-              <p className="font-mono text-[11px] font-medium text-[#8fdcff]">
+              <p className="text-[11px] font-medium text-[#8fdcff]">
                 Identity Verification
               </p>
               <h2 className="mt-3 font-sans text-[26px] font-semibold leading-[1.08] tracking-[-.034em] text-[#f2f5fa]">
@@ -130,7 +130,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
                 href={googleHref}
                 onClick={() => setBusy(true)}
                 aria-busy={busy}
-                className="mt-6 flex w-full items-center justify-center gap-3 border border-white/[.14] bg-[#16202f] px-5 py-3.5 font-mono text-[12px] font-medium text-[#f2f5fa] transition-[color,background-color,border-color,opacity,transform] hover:-translate-y-0.5 hover:border-[#8fdcff]/50 hover:bg-[#16202f] hover:"
+                className="mt-6 flex w-full items-center justify-center gap-3 border border-white/[.14] bg-[#16202f] px-5 py-3.5 text-[12px] font-medium text-[#f2f5fa] transition-[color,background-color,border-color,opacity,transform] hover:-translate-y-0.5 hover:border-[#8fdcff]/50 hover:bg-[#16202f] hover:"
               >
                 <FcGoogle className="text-lg" />
                 {busy ? "Redirecting to Google…" : "Continue with Google"}
@@ -142,7 +142,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
                   Secure Google sign-in. Only your verified email and basic public profile are used
                   for your player account.
                 </p>
-                <p className="mt-3 flex items-center gap-2 font-mono text-[11px] text-[#7e8aa0]">
+                <p className="mt-3 flex items-center gap-2 text-[11px] text-[#7e8aa0]">
                   <ShieldCheck className="text-[11px]" /> Google protected · No password stored
                 </p>
               </div>
@@ -163,7 +163,7 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
  }`}
               >
                 <span className="absolute left-0 top-0 h-1.5 w-1.5 border-l border-t border-[#8fdcff]/60" />
-                <p className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#8fdcff]">
+                <p className="flex items-center gap-1.5 text-[11px] font-medium text-[#8fdcff]">
                   <span className="opacity-70">{mark}</span>
                   {label}
                 </p>

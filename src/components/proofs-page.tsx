@@ -172,13 +172,13 @@ export default function ProofsPage() {
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
-                    <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-2xl bg-[#6ee7c4] px-2 py-1 text-[11px] font-semibold text-[#03141d] shadow">
+                    <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-2xl bg-[#6ee7c4] px-2 py-1 text-[11px] font-semibold text-[#c6cfdd] shadow">
                       <CircleCheck /> VERIFIED
                     </span>
-                    <span className="absolute right-3 top-3 rounded-2xl bg-[#0f1826]/95 px-2 py-1 font-mono text-[11px] font-semibold text-[#8fdcff] shadow">
+                    <span className="absolute right-3 top-3 rounded-2xl bg-[#0f1826]/95 px-2 py-1 text-[11px] font-semibold text-[#8fdcff] shadow">
                       {proof.orderCode}
                     </span>
-                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-2xl bg-black/80 px-2 py-1 text-[11px] font-medium text-[#03141d]">
+                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-2xl bg-black/80 px-2 py-1 text-[11px] font-medium text-[#c6cfdd]">
                       <Eye /> VIEW PROOF
                     </span>
                   </button>
@@ -201,7 +201,7 @@ export default function ProofsPage() {
                         <p className="text-[11px] font-semibold text-[#7e8aa0]">AMOUNT PAID</p>
                         <p className="mt-0.5 text-lg font-semibold tracking-[-.02em] text-[#8fdcff]">{formatINR(proof.amount)}</p>
                       </div>
-                      <span className="rounded-2xl bg-[#8fdcff]/[.08] px-2 py-1 font-mono text-[11px] font-semibold text-[#8fdcff]">
+                      <span className="rounded-2xl bg-[#8fdcff]/[.08] px-2 py-1 text-[11px] font-semibold text-[#8fdcff]">
                         {proof.orderCode}
                       </span>
                     </div>
@@ -251,7 +251,7 @@ export default function ProofsPage() {
                 type="button"
                 onClick={() => setLightbox(null)}
                 aria-label="Close"
-                className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-2xl bg-black/50 text-[#03141d] transition hover:bg-black/70"
+                className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-2xl bg-black/50 text-[#c6cfdd] transition hover:bg-black/70"
               >
                 <X />
               </button>
@@ -267,7 +267,7 @@ export default function ProofsPage() {
                   <p className="mt-0.5 text-[11px] font-bold text-white/60">{deliveredLabel(lightbox.deliveredAt)}</p>
                 </div>
                 <div className="text-right">
-                  <p className="font-mono text-xs font-semibold text-[#c6cfdd]">{lightbox.orderCode}</p>
+                  <p className="text-xs font-semibold text-[#c6cfdd]">{lightbox.orderCode}</p>
                   <p className="mt-0.5 text-lg font-semibold text-[#b6ecff]">{formatINR(lightbox.amount)}</p>
                 </div>
               </div>

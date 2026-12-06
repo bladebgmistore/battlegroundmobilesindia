@@ -299,7 +299,7 @@ export default function AdminReferralsPanel() {
                         <p className="text-[11px] text-[#9aa6bc]">{row.rewardTitle}</p>
                       </td>
                       <td className="px-4 py-3">
-                        <p className="font-mono text-xs font-bold text-[#f2f5fa]">{row.playerUid}</p>
+                        <p className="text-xs font-bold text-[#f2f5fa]">{row.playerUid}</p>
                         <p className="text-[11px] text-[#9aa6bc]">{row.playerName ?? "name not verified"}</p>
                       </td>
                       <td className="px-4 py-3 text-right font-semibold text-[#f2f5fa]">{formatSignedPoints(row.status === "rejected" ? 0 : -row.pointsCost)}</td>
@@ -323,7 +323,7 @@ export default function AdminReferralsPanel() {
                             <button
                               disabled={busyId === row.id}
                               onClick={() => void act(row.id, "completed")}
-                              className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-[#6ee7c4]/40 px-2 py-1.5 text-[11px] font-semibold text-[#6ee7c4] hover:bg-[#6ee7c4] hover:text-[#03141d] disabled:opacity-50"
+                              className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-[#6ee7c4]/40 px-2 py-1.5 text-[11px] font-semibold text-[#6ee7c4] hover:bg-[#6ee7c4] hover:text-[#f2f5fa] disabled:opacity-50"
                             >
                               <CircleCheck /> COMPLETED
                             </button>
@@ -381,7 +381,7 @@ export default function AdminReferralsPanel() {
                         <p className="font-bold text-[#f2f5fa]">{row.referrerName}</p>
                         <p className="text-[11px] text-[#9aa6bc]">{row.referrerEmail}</p>
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs font-bold text-[#8fdcff]">{row.referrerCode ?? "—"}</td>
+                      <td className="px-4 py-3 text-xs font-bold text-[#8fdcff]">{row.referrerCode ?? "—"}</td>
                       <td className="whitespace-nowrap px-4 py-3 text-xs text-[#9aa6bc]">{formatDateTime(row.joinedAt)}</td>
                       <td className="px-4 py-3 text-right font-bold text-[#c6cfdd]">{row.purchases}</td>
                       <td className="px-4 py-3 text-right font-semibold text-emerald-400">{formatSignedPoints(row.earnedPoints)}</td>
@@ -424,7 +424,7 @@ export default function AdminReferralsPanel() {
                   {overview.commissions.map((row) => (
                     <tr key={row.id} className="hover:bg-[#16202f]">
                       <td className="whitespace-nowrap px-4 py-3 text-xs text-[#9aa6bc]">{formatDateTime(row.createdAt)}</td>
-                      <td className="px-4 py-3 font-mono text-xs font-bold text-[#f2f5fa]">#{row.orderCode}</td>
+                      <td className="px-4 py-3 text-xs font-bold text-[#f2f5fa]">#{row.orderCode}</td>
                       <td className="px-4 py-3">
                         <p className="font-bold text-[#f2f5fa]">{row.buyerName || "—"}</p>
                         <p className="text-[11px] text-[#9aa6bc]">{row.buyerEmail}</p>

@@ -61,52 +61,39 @@ export default function InfoPage({ kind }: { kind: InfoKind }) {
   );
 }
 
-/* ── How to buy: numbered vertical flow ─────────────────────────── */
+/* How to buy: a plain vertical flow, no step counters */
 function HowContent() {
-  const steps = [
-    ["01", "Select Your Product", "Browse the store and choose the account or UC package that suits your game."],
-    ["02", "Tap Checkout", "Select the item you want and press the Checkout button to open the secure checkout."],
-    ["03", "Complete Payment", "Fill in your details and complete the payment. Your order is saved and shown in your account immediately."],
-    ["04", "Receive In Order Section", "For accounts, your ID & password login details are shared in your order section after the payment is confirmed. For UC, the credit reaches your UC account within 10–15 minutes of payment confirmation."],
+  const steps: [string, string][] = [
+    ["Select your product", "Browse the store and choose the account or UC package that suits your game."],
+    ["Tap checkout", "Select the item you want and press the Checkout button to open the secure checkout."],
+    ["Complete payment", "Fill in your details and complete the payment. Your order is saved and shown in your account immediately."],
+    ["Receive it in your order section", "For accounts, your ID and password are shared in your order section once payment is confirmed. For UC, the credit lands within 10 to 15 minutes."],
   ];
 
   return (
     <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
       <div className="grid gap-8 lg:grid-cols-[.6fr_1.4fr] lg:gap-12">
         <div>
-          <div className="wm-eyebrow">
-            <span className="text-white/25">SEQ</span>
-            Process
-          </div>
+          <div className="wm-eyebrow">Process</div>
           <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#9aa6bc]">
             Four steps from selection to delivery. No hidden stages, no offline negotiation.
           </p>
         </div>
 
         <div className="border-t border-white/[.09]">
-          {steps.map(([number, heading, body], i) => (
+          {steps.map(([heading, body], i) => (
             <motion.div
-              key={number}
+              key={heading}
               initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.45, delay: i * 0.06, ease: [0.2, 0.7, 0.3, 1] }}
-              className="group relative grid gap-3 border-b border-white/[.09] py-6 sm:grid-cols-[auto_1fr] sm:gap-6"
+              className="group border-b border-white/[.09] py-6 transition-colors hover:bg-white/[.02]"
             >
-              <div className="flex items-start gap-3">
-                <span className="font-display text-[clamp(1.8rem,4vw,2.6rem)] font-semibold leading-none tracking-[-.05em] text-[#8fdcff]/25 transition-colors group-hover:text-[#8fdcff]/50">
-                  {number}
-                </span>
-              </div>
-              <div>
-                <p className="font-mono text-[11px] font-medium text-[#7e8aa0]">
-                  Step {i + 1}
-                </p>
-                <h2 className="mt-1.5 font-sans text-[17px] font-bold leading-[1.15] tracking-[-.028em] text-[#f2f5fa]">
-                  {heading}
-                </h2>
-                <p className="mt-2 max-w-xl text-[12.5px] leading-6 text-[#9aa6bc]">{body}</p>
-              </div>
+              <h2 className="text-[16px] font-semibold leading-[1.2] tracking-[-.015em] text-[#f2f5fa]">
+                {heading}
+              </h2>
+              <p className="mt-2 max-w-xl text-[13px] leading-6 text-[#9aa6bc]">{body}</p>
             </motion.div>
           ))}
         </div>
@@ -122,10 +109,7 @@ function TermsContent() {
     <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
       <div className="grid gap-8 lg:grid-cols-[.6fr_1.4fr] lg:gap-12">
         <div>
-          <div className="wm-eyebrow">
-            <span className="text-white/25">DOC</span>
-            Clauses
-          </div>
+          <div className="wm-eyebrow">Clauses</div>
           <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#9aa6bc]">
             Five clauses covering marketplace status, listing accuracy, buyer obligations, delivery
             and conduct.
@@ -146,11 +130,8 @@ function TermsContent() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="grid gap-3 border-b border-white/[.09] py-5 sm:grid-cols-[auto_1fr] sm:gap-6"
+              className="border-b border-white/[.09] py-5"
             >
-              <span className="font-mono text-[12px] font-medium text-[#8fdcff]/40">
-                {String(i + 1).padStart(2, "0")}
-              </span>
               <div>
                 <h2 className="font-sans text-[15px] font-bold tracking-[-.024em] text-[#f2f5fa]">{h}</h2>
                 <p className="mt-1.5 text-[12.5px] leading-6 text-[#9aa6bc]">{b}</p>

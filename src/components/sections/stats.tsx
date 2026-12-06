@@ -31,14 +31,14 @@ export function Stats({
           }}
         />
         <div className="relative">
-          <p className="flex items-center gap-2 font-mono text-[11px] font-medium text-[#9aa6bc]">
+          <p className="flex items-center gap-2 text-[11px] font-medium text-[#9aa6bc]">
             {eyebrow}
           </p>
 
           <dl className="mt-7 grid grid-cols-2 gap-y-8 sm:grid-cols-4 sm:divide-x sm:divide-white/[.08]">
             {items.map((item) => (
               <div key={item.label} className="sm:px-5 sm:first:pl-0 sm:last:pr-0">
-                <dd className="font-display text-[clamp(1.7rem,4vw,2.6rem)] font-semibold leading-none tracking-[-0.03em] text-[#f2f5fa] tabular-nums">
+                <dd className="font-sans text-[clamp(1.7rem,4vw,2.6rem)] font-semibold leading-none tracking-[-0.03em] text-[#f2f5fa] tabular-nums">
                   {item.value}
                 </dd>
                 <dt className="mt-2.5 font-mono text-[11px] font-medium text-[#7e8aa0]">{item.label}</dt>

@@ -245,7 +245,7 @@ export default function AdminAccountOrdersPanel({
                 <article key={order.id} className="p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="font-mono text-xs font-semibold text-[#8fdcff]">{order.orderCode}</p>
+                      <p className="text-xs font-semibold text-[#8fdcff]">{order.orderCode}</p>
                       <h3 className="mt-1 text-sm font-semibold text-[#f2f5fa]">{order.productName}</h3>
                       <div className="mt-2 flex flex-wrap gap-3 text-[11px] text-[#9aa6bc]">
                         <span className="inline-flex items-center gap-1"><User className="text-[#8fdcff]" /> {order.customerName}</span>
@@ -279,11 +279,11 @@ export default function AdminAccountOrdersPanel({
                           </div>
                           <div className="flex items-center justify-between gap-2">
                             <dt className="text-[#9aa6bc]">Account ID</dt>
-                            <dd className="truncate font-mono font-semibold text-[#f2f5fa]">{order.accountEmail}</dd>
+                            <dd className="truncate font-semibold text-[#f2f5fa]">{order.accountEmail}</dd>
                           </div>
                           <div className="flex items-center justify-between gap-2">
                             <dt className="text-[#9aa6bc]">Password</dt>
-                            <dd className="flex items-center gap-1.5 font-mono font-semibold text-[#f2f5fa]">
+                            <dd className="flex items-center gap-1.5 font-semibold text-[#f2f5fa]">
                               {showPassword ? order.accountPassword : "•".repeat(Math.min(order.accountPassword.length, 12))}
                               <button
                                 onClick={() => setRevealed((current) => ({ ...current, [order.id]: !showPassword }))}
@@ -313,7 +313,7 @@ export default function AdminAccountOrdersPanel({
                       <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#8fdcff]"><ShieldCheck /> CURRENT ACTIVE OTP</p>
                       {order.otpCode ? (
                         <>
-                          <p className="mt-2 font-mono text-2xl font-semibold text-[#f2f5fa]">{order.otpCode}</p>
+                          <p className="mt-2 text-2xl font-semibold text-[#f2f5fa]">{order.otpCode}</p>
                           <p className="mt-1 text-[11px] text-[#9aa6bc]">Issued {when(order.otpIssuedAt)}</p>
                         </>
                       ) : (
@@ -334,7 +334,7 @@ export default function AdminAccountOrdersPanel({
                           <button
                             onClick={() => void runOtpAction(order, "reject_otp")}
                             disabled={busy}
-                            className="rounded-2xl border border-red-500/30 px-3 py-2 text-[11px] font-semibold text-[#ff7b7b] transition hover:bg-red-600 hover:text-[#03141d] disabled:opacity-50"
+                            className="rounded-2xl border border-red-500/30 px-3 py-2 text-[11px] font-semibold text-[#ff7b7b] transition hover:bg-red-600 hover:text-[#f2f5fa] disabled:opacity-50"
                           >
                             REJECT
                           </button>
@@ -380,7 +380,7 @@ export default function AdminAccountOrdersPanel({
                           <button
                             onClick={() => void patchOrder(order, { status: "delivered" }, `${order.orderCode} marked delivered.`)}
                             disabled={busy}
-                            className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-[#6ee7c4]/40 px-3 py-2 text-[11px] font-semibold text-[#6ee7c4] transition hover:bg-[#6ee7c4] hover:text-[#03141d] disabled:opacity-50"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-[#6ee7c4]/40 px-3 py-2 text-[11px] font-semibold text-[#6ee7c4] transition hover:bg-[#6ee7c4] hover:text-[#f2f5fa] disabled:opacity-50"
                           >
                             <Zap /> MARK DELIVERED
                           </button>
@@ -413,7 +413,7 @@ export default function AdminAccountOrdersPanel({
             <div className="flex items-start justify-between">
               <div>
                 <p className="text-[11px] font-semibold text-[#8fdcff]">ACCOUNT CREDENTIALS</p>
-                <p className="mt-1 font-mono text-sm font-semibold text-[#f2f5fa]">{editing.orderCode}</p>
+                <p className="mt-1 text-sm font-semibold text-[#f2f5fa]">{editing.orderCode}</p>
                 <p className="mt-1 text-xs text-[#9aa6bc]">{editing.productName}</p>
               </div>
               <button onClick={() => setEditing(null)} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] text-[#9aa6bc] transition hover:bg-[#16202f] hover:text-[#f2f5fa]"><X /></button>

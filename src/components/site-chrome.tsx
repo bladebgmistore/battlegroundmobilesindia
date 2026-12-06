@@ -159,7 +159,7 @@ export function SiteHeader() {
               <img src={logoUrl || images.logo} alt="" className="h-full w-full object-cover" />
             </span>
             <span className="flex flex-col justify-center leading-none">
-              <span className="font-display text-[17px] font-normal leading-[1.05] tracking-[0.005em] text-[#f2f5fa] transition-colors group-hover:text-[#8fdcff]">
+              <span className="font-sans text-[17px] font-normal leading-[1.05] tracking-[0.005em] text-[#f2f5fa] transition-colors group-hover:text-[#8fdcff]">
                 Battleground
               </span>
               <span className="mt-0.5 flex items-baseline gap-1.5">
@@ -209,7 +209,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="grid h-10 w-10 place-items-center border border-white/10 text-[#c6cfdd] transition-colors hover:bg-white/5 hover:text-[#03141d] lg:hidden"
+              className="grid h-10 w-10 place-items-center border border-white/10 text-[#c6cfdd] transition-colors hover:bg-white/5 hover:text-[#f2f5fa] lg:hidden"
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
             >
@@ -240,7 +240,7 @@ export function SiteHeader() {
                       onClick={() => setIsOpen(false)}
                       key={href}
                       href={href}
-                      className={`group flex items-center justify-between border-b border-white/[.06] py-3.5 font-mono text-[12px] font-medium transition-colors ${
+                      className={`group flex items-center justify-between border-b border-white/[.06] py-3.5 text-[12px] font-medium transition-colors ${
  pathname === href ? "text-[#8fdcff]" : "text-[#c6cfdd]"
  }`}
                     >
@@ -280,7 +280,7 @@ export function SiteFooter() {
    * the segmented loading bar strip, and the dot-grid band.
    */
   return (
-    <footer className="relative mt-24 overflow-hidden border-t border-white/5 bg-[#060a12] font-mono">
+    <footer className="relative mt-24 overflow-hidden border-t border-white/5 bg-[#060a12]">
       {/* edge crosshairs */}
       <div className="pointer-events-none absolute left-0 top-0 h-8 w-8">
         <div className="absolute left-4 top-0 h-full w-px bg-white/10" />
@@ -295,20 +295,18 @@ export function SiteFooter() {
         <div className="relative grid grid-cols-1 gap-12 border-b border-white/5 pb-16 lg:grid-cols-12 lg:gap-8">
           {/* brand + CTA */}
           <div className="flex flex-col items-start pr-0 lg:col-span-5 lg:pr-8">
-            <div className="mb-6 flex items-center gap-2 font-mono text-xs text-[#8fdcff]">
-              BGMI STORE
-            </div>
+            <div className="mb-6 text-[13px] font-medium text-[#8fdcff]">BGMI Store</div>
             <h3 className="mb-6 text-balance font-sans text-3xl font-semibold tracking-[-.035em] text-[#f2f5fa] md:text-[44px] md:leading-[1.05]">
               Play the game,
               <br className="hidden lg:block" /> skip the grind
             </h3>
-            <p className="mb-8 max-w-md text-pretty text-sm leading-relaxed text-[#03141d]/50">
+            <p className="mb-8 max-w-md text-pretty text-sm leading-relaxed text-[#9aa6bc]">
               Premium BGMI accounts and UC with clear inventories, guided handovers and a
               support desk that answers. {whatsappEnabled ? "WhatsApp support is live." : "Order-based support is live."}
             </p>
             <Link
               href="/how-to-buy"
-              className="inline-flex w-fit items-center justify-center bg-[#8fdcff] px-8 py-4 text-xs font-bold text-[#03141d] transition-colors hover:bg-[#b6ecff] active:scale-[0.96]"
+              className="inline-flex w-fit items-center justify-center rounded-full bg-[linear-gradient(180deg,#b6ecff,#8fdcff)] px-7 py-3.5 text-[13px] font-semibold text-[#03141d] shadow-[var(--shadow-1),inset_0_1px_0_rgba(255,255,255,.45)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-2),inset_0_1px_0_rgba(255,255,255,.5)] active:translate-y-0"
             >
               How to buy <ArrowUpRight className="ml-2 h-4 w-4" />
             </Link>
@@ -321,7 +319,7 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
-                    className="grid h-10 w-10 place-items-center border border-white/10 text-[#03141d]/50 transition-colors hover:bg-white/5 hover:text-[#03141d]"
+                    className="grid h-10 w-10 place-items-center border border-white/10 text-[#9aa6bc] transition-colors hover:bg-white/5 hover:text-[#f2f5fa]"
                   >
                     <InstagramIcon className="text-sm" />
                   </a>
@@ -332,7 +330,7 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="YouTube"
-                    className="grid h-10 w-10 place-items-center border border-white/10 text-[#03141d]/50 transition-colors hover:bg-white/5 hover:text-[#03141d]"
+                    className="grid h-10 w-10 place-items-center border border-white/10 text-[#9aa6bc] transition-colors hover:bg-white/5 hover:text-[#f2f5fa]"
                   >
                     <YoutubeIcon className="text-sm" />
                   </a>
@@ -344,50 +342,50 @@ export function SiteFooter() {
           {/* link columns */}
           <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:col-span-7 lg:pl-8">
             <div className="flex flex-col gap-4">
-              <div className="mb-1 flex gap-2 font-mono text-xs text-[#8fdcff]">
-                CATALOG
+              <div className="mb-1 text-[12px] font-medium text-[#9aa6bc]">
+                Catalog
               </div>
               {footerCategories.map((item) => (
-                <Link key={item.slug} href={item.href} className="text-sm text-[#03141d]/50 transition-colors hover:text-[#03141d]">
+                <Link key={item.slug} href={item.href} className="text-sm text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]">
                   {item.label}
                 </Link>
               ))}
-              <Link href="/proofs" className="text-sm text-[#03141d]/50 transition-colors hover:text-[#03141d]">
+              <Link href="/proofs" className="text-sm text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]">
                 Verified proofs
               </Link>
             </div>
 
             <div className="flex flex-col gap-4">
-              <div className="mb-1 flex gap-2 font-mono text-xs text-[#8fdcff]">
-                COMPANY
+              <div className="mb-1 text-[12px] font-medium text-[#9aa6bc]">
+                Company
               </div>
               {footerPages.map((item) => (
-                <Link key={item.slug} href={item.href} className="text-sm text-[#03141d]/50 transition-colors hover:text-[#03141d]">
+                <Link key={item.slug} href={item.href} className="text-sm text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]">
                   {item.label}
                 </Link>
               ))}
-              <Link href="/refer-earn" className="text-sm text-[#03141d]/50 transition-colors hover:text-[#03141d]">
+              <Link href="/refer-earn" className="text-sm text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]">
                 Refer &amp; earn
               </Link>
-              <Link href="/how-to-buy" className="text-sm text-[#03141d]/50 transition-colors hover:text-[#03141d]">
+              <Link href="/how-to-buy" className="text-sm text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]">
                 How to buy
               </Link>
             </div>
 
             <div className="col-span-2 flex flex-col gap-4 md:col-span-1">
-              <div className="mb-1 flex gap-2 font-mono text-xs text-[#8fdcff]">
-                LEGAL
+              <div className="mb-1 text-[12px] font-medium text-[#9aa6bc]">
+                Legal
               </div>
-              <Link href="/terms" className="text-sm text-[#03141d]/50 transition-colors hover:text-[#03141d]">
+              <Link href="/terms" className="text-sm text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]">
                 Terms
               </Link>
-              <Link href="/refund-policy" className="text-sm text-[#03141d]/50 transition-colors hover:text-[#03141d]">
+              <Link href="/refund-policy" className="text-sm text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]">
                 Refunds
               </Link>
-              <Link href="/contact" className="text-sm text-[#03141d]/50 transition-colors hover:text-[#03141d]">
+              <Link href="/contact" className="text-sm text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]">
                 Contact
               </Link>
-              <Link href="/admin" className="inline-flex items-center gap-1 text-sm text-[#03141d]/50 transition-colors hover:text-[#03141d]">
+              <Link href="/admin" className="inline-flex items-center gap-1 text-sm text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]">
                 Admin <ArrowUpRight className="h-3 w-3" />
               </Link>
             </div>
@@ -402,7 +400,7 @@ export function SiteFooter() {
           <div className="relative z-10 flex w-full flex-col items-center justify-between gap-6 px-2 md:flex-row">
             <div className="flex items-center gap-3">
               <div className="h-2 w-2 animate-pulse rounded-full bg-[#8fdcff]" />
-              <span className="font-mono text-xs text-[#8fdcff]">Systems operational</span>
+              <span className="text-xs text-[#8fdcff]">Systems operational</span>
             </div>
 
             <div className="hidden items-center gap-[2px] opacity-80 lg:flex">
@@ -411,7 +409,7 @@ export function SiteFooter() {
               ))}
             </div>
 
-            <div className="font-mono text-xs text-[#8fdcff]">[ BGMI STORE ]</div>
+            <div className="text-[13px] font-medium text-[#8fdcff]">BGMI Store</div>
           </div>
         </div>
 
@@ -426,7 +424,7 @@ export function SiteFooter() {
             </div>
             <div className="flex items-start gap-2.5 border-l border-white/10 pl-3">
               <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/30" />
-              <p className="font-mono text-[11px] leading-4 text-white/30">
+              <p className="text-[11px] leading-4 text-white/30">
                 Independent marketplace.
                 <br />
                 Not affiliated with Krafton or BGMI.
@@ -434,7 +432,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] text-white/30">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] text-white/30">
             <span>© {new Date().getFullYear()} BGMI Store</span>
             <span className="hidden sm:inline">·</span>
             <span className="hidden sm:inline">Community marketplace</span>
@@ -467,7 +465,7 @@ export function PageTitle({
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="inline-flex items-center gap-2.5 font-mono text-[12px] font-medium text-[#9fe8ff]">
+        <div className="inline-flex items-center gap-2.5 text-[12px] font-medium text-[#9fe8ff]">
           <span aria-hidden className="h-px w-5 bg-white/20" />
           {eyebrow}
         </div>
@@ -477,7 +475,7 @@ export function PageTitle({
         initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.07, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-5 max-w-4xl text-balance font-display text-[clamp(2.1rem,5vw,3.6rem)] font-semibold leading-[1.02] tracking-[-.028em] text-[#f2f5fa]"
+        className="mt-5 max-w-4xl text-balance font-sans text-[clamp(2.1rem,5vw,3.6rem)] font-semibold leading-[1.02] tracking-[-.028em] text-[#f2f5fa]"
       >
         {title}
       </motion.h1>

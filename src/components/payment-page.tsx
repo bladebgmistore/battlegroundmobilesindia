@@ -154,7 +154,7 @@ export default function PaymentPage() {
               <div className="mt-6 w-full rounded-2xl bg-white/[.04] backdrop-blur-xl p-4">
                 <p className="text-[11px] font-semibold text-[#9aa6bc]">UPI ID</p>
                 <div className="mt-2 flex items-center justify-between gap-3">
-                  <p className="truncate font-mono text-sm font-semibold text-[#f2f5fa]">{upiId}</p>
+                  <p className="truncate text-sm font-semibold text-[#f2f5fa]">{upiId}</p>
                   <button onClick={copyUpi} className="inline-flex items-center gap-1.5 rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl px-3 py-2 text-[11px] font-semibold text-[#f2f5fa] transition-colors hover:border-[#8fdcff]/40 hover:bg-[#16202f]">
                     <Copy /> {copied ? "COPIED" : "COPY"}
                   </button>
@@ -187,9 +187,9 @@ export default function PaymentPage() {
               <p className="text-[11px] font-bold text-[#8fdcff]">ORDER CONFIRMED</p>
               <h2 className="mt-3 text-2xl font-semibold leading-6 text-[#f2f5fa]">{product}</h2>
               <div className="mt-5 space-y-2.5 rounded-2xl bg-white/[.04] backdrop-blur-xl p-4 text-sm">
-                <div className="flex justify-between"><span className="text-[#9aa6bc]">Order ID</span><span className="font-mono font-semibold text-[#8fdcff]">{orderCode}</span></div>
+                <div className="flex justify-between"><span className="text-[#9aa6bc]">Order ID</span><span className="font-semibold text-[#8fdcff]">{orderCode}</span></div>
                 <div className="flex justify-between"><span className="text-[#9aa6bc]">Product</span><span className="font-bold text-[#f2f5fa] text-right max-w-[60%] truncate">{product}</span></div>
-                {uid && <div className="flex justify-between"><span className="text-[#9aa6bc]">BGMI UID</span><span className="font-mono font-semibold text-[#8fdcff]">{uid}</span></div>}
+                {uid && <div className="flex justify-between"><span className="text-[#9aa6bc]">BGMI UID</span><span className="font-semibold text-[#8fdcff]">{uid}</span></div>}
                 {ign && <div className="flex justify-between"><span className="text-[#9aa6bc]">Player Name</span><span className="inline-flex items-center gap-1.5 font-semibold text-[#6ee7c4]"><User /> {ign}</span></div>}
                 <div className="my-2 h-px bg-[#22303f]" />
                 <div className="flex justify-between"><span className="text-[#9aa6bc]">Base Price</span><span className="text-[#f2f5fa]">{formatINR(baseAmount)}</span></div>
@@ -222,7 +222,7 @@ export default function PaymentPage() {
                   inputMode="text"
                   autoComplete="off"
                   placeholder="e.g. 412345678901"
-                  className="mt-2 w-full rounded-2xl border border-white/[.08] px-3.5 py-3 font-mono text-sm font-bold text-[#f2f5fa] outline-none transition focus:border-[#8fdcff]/40"
+                  className="mt-2 w-full rounded-2xl border border-white/[.08] px-3.5 py-3 text-sm font-bold text-[#f2f5fa] outline-none transition focus:border-[#8fdcff]/40"
                 />
                 <p className="mt-2 text-[11px] leading-4 text-[#7e8aa0]">
                   Copy the 12-digit reference from your UPI app (GPay / PhonePe / Paytm) — found in the payment details of the transaction.

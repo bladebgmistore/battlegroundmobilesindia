@@ -179,7 +179,7 @@ export default function AccountsPage() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search XSUIT, mythic, supercar…"
-                  className="h-12 w-full border-0 bg-transparent pl-10 pr-3 font-mono text-[12px] text-[#f2f5fa] outline-none placeholder:text-[#7e8aa0]"
+                  className="h-12 w-full border-0 bg-transparent pl-10 pr-3 text-[12px] text-[#f2f5fa] outline-none placeholder:text-[#7e8aa0]"
                 />
               </div>
 
@@ -198,7 +198,7 @@ export default function AccountsPage() {
                   aria-label="Maximum price"
                   className="h-1 flex-1 cursor-pointer appearance-none bg-white/15 accent-[#8fdcff] outline-none"
                 />
-                <span className="w-[74px] shrink-0 text-right font-mono text-[12px] font-medium text-[#8fdcff]">
+                <span className="w-[74px] shrink-0 text-right text-[12px] font-medium text-[#8fdcff]">
                   {formatINR(maxPrice)}
                 </span>
               </div>
@@ -207,10 +207,10 @@ export default function AccountsPage() {
 
           {/* ── Result strip ───────────────────────────────────── */}
           <div className="flex items-center justify-between border-x border-b border-white/[.1] px-3 py-2">
-            <p className="font-mono text-[11px] text-[#7e8aa0]">
+            <p className="text-[11px] text-[#7e8aa0]">
               <span className="text-[#8fdcff]">{String(shown.length).padStart(2, "0")}</span> / {items.length} listings
             </p>
-            <p className="hidden font-mono text-[11px] text-[#7e8aa0] sm:block">
+            <p className="hidden text-[11px] text-[#7e8aa0] sm:block">
               Accounts · No UID Required
             </p>
           </div>
@@ -243,7 +243,7 @@ export default function AccountsPage() {
             </div>
           ) : unavailable ? (
             <div className="mt-8 border border-dashed border-white/15 px-6 py-16 text-center">
-              <p className="font-mono text-[12px] font-medium text-[#c6cfdd]">
+              <p className="text-[12px] font-medium text-[#c6cfdd]">
                 Store temporarily unavailable
               </p>
               <p className="mt-2 text-[12px] text-[#7e8aa0]">
@@ -276,11 +276,11 @@ export default function AccountsPage() {
 
                       {/* top strip */}
                       <div className="absolute inset-x-0 top-0 flex items-start justify-between p-2.5">
-                        <span className="bg-[#080e18]/92 px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#9aa6bc]">
+                        <span className="bg-[#080e18]/92 px-1.5 py-0.5 text-[11px] font-medium text-[#9aa6bc]">
                           {item.id.slice(0, 5).toUpperCase()}
                         </span>
                         {item.badge && (
-                          <span className="bg-[#8fdcff] px-1.5 py-0.5 font-mono text-[11px] font-medium text-[#03141d]">
+                          <span className="bg-[#8fdcff] px-1.5 py-0.5 text-[11px] font-medium text-[#03141d]">
                             {item.badge}
                           </span>
                         )}
@@ -303,7 +303,7 @@ export default function AccountsPage() {
 
                       <button
                         onClick={() => setSelected(item)}
-                        className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 bg-[#080e18]/95 px-2 py-1.5 font-mono text-[11px] font-medium text-[#c6cfdd] transition-colors hover:border-[#8fdcff]/50 hover:text-[#8fdcff]"
+                        className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 bg-[#080e18]/95 px-2 py-1.5 text-[11px] font-medium text-[#c6cfdd] transition-colors hover:border-[#8fdcff]/50 hover:text-[#8fdcff]"
                       >
                         <Maximize2 className="text-[11px]" /> Quick View
                       </button>
@@ -322,7 +322,7 @@ export default function AccountsPage() {
                         {item.features.slice(0, 3).map((x) => (
                           <span
                             key={x}
-                            className="line-clamp-1 max-w-full border border-white/[.09] px-1.5 py-0.5 font-mono text-[11px] text-[#9aa6bc]"
+                            className="line-clamp-1 max-w-full border border-white/[.09] px-1.5 py-0.5 text-[11px] text-[#9aa6bc]"
                           >
                             {x}
                           </span>
@@ -353,7 +353,7 @@ export default function AccountsPage() {
             </div>
           ) : (
             <div className="mt-8 border border-dashed border-white/15 px-6 py-16 text-center">
-              <p className="font-mono text-[12px] font-medium text-[#c6cfdd]">
+              <p className="text-[12px] font-medium text-[#c6cfdd]">
                 No listings match
               </p>
               <p className="mt-2 text-[12px] text-[#7e8aa0]">
@@ -417,8 +417,8 @@ export default function AccountsPage() {
                   <img src={selected.image} alt={selected.title} className="absolute inset-0 h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0f1826] via-transparent to-transparent" />
                   <div className="absolute bottom-3 left-3 bg-[#080e18]/90 px-3 py-2">
-                    <p className="font-mono text-[11px] text-[#7e8aa0]">Price</p>
-                    <PriceTag price={selected.price} align="start" priceClass="mt-0.5 font-display text-[20px] font-semibold text-[#8fdcff]" />
+                    <p className="text-[11px] text-[#7e8aa0]">Price</p>
+                    <PriceTag price={selected.price} align="start" priceClass="mt-0.5 font-sans text-[20px] font-semibold text-[#8fdcff]" />
                   </div>
                 </div>
 

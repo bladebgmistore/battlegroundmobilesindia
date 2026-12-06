@@ -38,11 +38,11 @@ export function ProductGrid({
     <section className={`mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 ${className}`}>
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-white/[.07] pb-5">
         <div className="flex flex-col gap-2">
-          <p className="flex items-center gap-2 font-mono text-[11px] font-medium text-[#9aa6bc]">
+          <p className="flex items-center gap-2 text-[11px] font-medium text-[#9aa6bc]">
             {eyebrow}
           </p>
           {heading && (
-            <h2 className="font-display text-[clamp(1.5rem,3vw,2.1rem)] font-semibold leading-tight tracking-[-0.025em] text-[#f2f5fa]">
+            <h2 className="font-sans text-[clamp(1.5rem,3vw,2.1rem)] font-semibold leading-tight tracking-[-0.025em] text-[#f2f5fa]">
               {heading}
             </h2>
           )}
@@ -72,7 +72,7 @@ export function ProductGrid({
                       decoding="async"
                     />
                   ) : (
-                    <span className="grid h-full w-full place-items-center font-mono text-[11px] text-[#5e6a80]">
+                    <span className="grid h-full w-full place-items-center text-[11px] text-[#5e6a80]">
                       —
                     </span>
                   )}
@@ -82,12 +82,12 @@ export function ProductGrid({
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       href={item.href}
-                      className="truncate font-display text-[15px] font-semibold tracking-[-0.01em] text-[#f2f5fa] transition-colors hover:text-[#8fdcff]"
+                      className="truncate font-sans text-[15px] font-semibold tracking-[-0.01em] text-[#f2f5fa] transition-colors hover:text-[#8fdcff]"
                     >
                       {item.title}
                     </Link>
                     {item.badge && (
-                      <span className="rounded-full bg-[#8fdcff]/[.1] px-2 py-0.5 font-mono text-[10.5px] font-medium text-[#8fdcff]">
+                      <span className="rounded-full bg-[#8fdcff]/[.1] px-2 py-0.5 text-[10.5px] font-medium text-[#8fdcff]">
                         {item.badge}
                       </span>
                     )}
@@ -96,7 +96,7 @@ export function ProductGrid({
                 </div>
 
                 <div className="flex shrink-0 items-center gap-3 sm:gap-5">
-                  <span className="font-display text-[16px] font-semibold tabular-nums text-[#f2f5fa]">
+                  <span className="font-sans text-[16px] font-semibold tabular-nums text-[#f2f5fa]">
                     {item.price}
                   </span>
                   {item.action}

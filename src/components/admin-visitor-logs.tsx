@@ -243,7 +243,7 @@ export default function VisitorLogsPanel() {
                     <td className="px-4 py-3 text-xs text-[#c6cfdd]">
                       {log.userEmail ?? <span className="rounded-xl bg-[#16202f] px-2 py-1 text-[11px] font-semibold text-[#7e8aa0]">NOT SIGNED IN</span>}
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs text-[#c6cfdd]">{log.ipAddress ?? "—"}</td>
+                    <td className="px-4 py-3 text-xs text-[#c6cfdd]">{log.ipAddress ?? "—"}</td>
                     <td className="px-4 py-3 text-xs font-semibold text-[#8fdcff]">{log.pageUrl}</td>
                     <td className="px-4 py-3 text-xs text-[#9aa6bc]">{deviceOf(log.userAgent)}</td>
                     <td className="px-4 py-3 whitespace-nowrap text-xs text-[#9aa6bc]">{formatWhen(log.createdAt)}</td>

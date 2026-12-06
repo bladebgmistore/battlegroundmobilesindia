@@ -96,7 +96,7 @@ function OtpAction({ order }: { order: Order }) {
       {otpReady ? (
         <div className="mt-3 rounded-2xl bg-white/[.04] backdrop-blur-xl p-3">
           <p className="text-[11px] font-semibold text-[#8fdcff]">YOUR 6-DIGIT OTP</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#f2f5fa]">{order.otpCode}</p>
+          <p className="mt-1 text-2xl font-semibold text-[#f2f5fa]">{order.otpCode}</p>
           <p className="mt-2 text-[11px] leading-4 text-[#9aa6bc]">
             Use this OTP to complete your account sign-in. It is generated automatically by the store — never share it with anyone.
           </p>
@@ -416,10 +416,10 @@ export default function AccountPage() {
                               <p className="flex items-center gap-2 text-[11px] font-semibold text-[#8fdcff]"><KeyRound /> ACCOUNT ID & PASSWORD</p>
                               {hasCreds ? (
                                 <div className="mt-3 grid gap-2 rounded-2xl bg-white/[.04] backdrop-blur-xl p-4 text-xs">
-                                  <div className="flex justify-between"><span className="text-[#9aa6bc]">Order ID</span><span className="font-mono font-semibold text-[#8fdcff]">{order.orderCode}</span></div>
+                                  <div className="flex justify-between"><span className="text-[#9aa6bc]">Order ID</span><span className="font-semibold text-[#8fdcff]">{order.orderCode}</span></div>
                                   <div className="flex justify-between"><span className="text-[#9aa6bc]">Account Login Type</span><span className="font-semibold text-[#f2f5fa]">{order.accountLoginType}</span></div>
-                                  <div className="flex justify-between"><span className="text-[#9aa6bc]">Mail</span><span className="font-mono font-semibold text-[#f2f5fa]">{order.accountEmail}</span></div>
-                                  <div className="flex justify-between"><span className="text-[#9aa6bc]">Password</span><span className="font-mono font-semibold text-[#f2f5fa]">{order.accountPassword}</span></div>
+                                  <div className="flex justify-between"><span className="text-[#9aa6bc]">Mail</span><span className="font-semibold text-[#f2f5fa]">{order.accountEmail}</span></div>
+                                  <div className="flex justify-between"><span className="text-[#9aa6bc]">Password</span><span className="font-semibold text-[#f2f5fa]">{order.accountPassword}</span></div>
                                 </div>
                               ) : (
                                 <p className="mt-2 text-[11px] text-[#9aa6bc]">Credentials will be shown here once your order is confirmed and delivered.</p>
@@ -496,13 +496,13 @@ export default function AccountPage() {
                   <div className="mt-5 divide-y divide-[#0f1826] rounded-2xl border border-white/[.08]">
                     <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
                       <span className="flex items-center gap-2 text-[11px] font-semibold text-[#9aa6bc]"><Mail /> EMAIL ADDRESS</span>
-                      <span className="font-mono text-xs font-bold text-[#f2f5fa]">{user.email || "—"}</span>
+                      <span className="text-xs font-bold text-[#f2f5fa]">{user.email || "—"}</span>
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
                       <span className="flex items-center gap-2 text-[11px] font-semibold text-[#9aa6bc]"><Phone /> WHATSAPP NUMBER</span>
                       {user.whatsapp ? (
                         <span className="flex items-center gap-3">
-                          <span className="font-mono text-xs font-bold text-[#f2f5fa]">{formatWhatsapp(user.whatsapp)}</span>
+                          <span className="text-xs font-bold text-[#f2f5fa]">{formatWhatsapp(user.whatsapp)}</span>
                           <button
                             type="button"
                             onClick={() => setActiveTab("profile")}

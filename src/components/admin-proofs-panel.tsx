@@ -351,7 +351,7 @@ export default function AdminProofsPanel() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-semibold text-[#f2f5fa]">{proof.customerName}</p>
-                    <span className="rounded-xl bg-[#8fdcff]/[.08] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#8fdcff]">{proof.orderCode}</span>
+                    <span className="rounded-xl bg-[#8fdcff]/[.08] px-1.5 py-0.5 text-[11px] font-semibold text-[#8fdcff]">{proof.orderCode}</span>
                     {proof.isActive ? (
                       <span className="inline-flex items-center gap-1 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-400">
                         <CircleCheck /> Visible

@@ -112,7 +112,7 @@ export default function HeroSection({
             {/* numbered eyebrow — replaces the retired `//` convention */}
             <motion.p
               variants={itemVariants}
-              className="flex items-center gap-2 font-mono text-[12px] font-medium text-[#9aa6bc]"
+              className="flex items-center gap-2 text-[12px] font-medium text-[#9aa6bc]"
             >
               <span>{eyebrow}</span>
             </motion.p>
@@ -120,7 +120,7 @@ export default function HeroSection({
             <motion.h1
               id="hero-title"
               variants={itemVariants}
-              className="mt-6 font-display text-[clamp(2.5rem,6vw,4.25rem)] font-semibold leading-[0.98] tracking-[-0.028em] text-[#f2f5fa]"
+              className="mt-6 font-sans text-[clamp(2.5rem,6vw,4.25rem)] font-semibold leading-[0.98] tracking-[-0.028em] text-[#f2f5fa]"
             >
               {title}
             </motion.h1>
@@ -161,7 +161,7 @@ export default function HeroSection({
                   </span>
                   <div>
                     <dt className="sr-only">{stat.label}</dt>
-                    <dd className="font-display text-xl font-semibold leading-none tracking-[-0.02em] text-[#f2f5fa] tabular-nums">
+                    <dd className="font-sans text-xl font-semibold leading-none tracking-[-0.02em] text-[#f2f5fa] tabular-nums">
                       {stat.value}
                     </dd>
                     <dd className="mt-1.5 font-mono text-[11px] font-medium text-[#7e8aa0]">{stat.label}</dd>

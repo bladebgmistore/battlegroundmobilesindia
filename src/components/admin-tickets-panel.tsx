@@ -135,7 +135,7 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="font-mono text-xs font-semibold text-[#8fdcff]">{t.orderCode}</p>
+                  <p className="text-xs font-semibold text-[#8fdcff]">{t.orderCode}</p>
                   <p className="mt-0.5 truncate text-sm font-bold text-[#f2f5fa]">{t.customerName || "Customer"}</p>
                   <p className="truncate text-[11px] text-[#9aa6bc]">{t.customerEmail ?? ""}</p>
                 </div>

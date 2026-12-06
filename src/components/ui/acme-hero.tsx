@@ -97,7 +97,7 @@ export function AcmeHero({
                 <img src={images.logo} alt="" className="h-full w-full object-cover" />
               </span>
               <span className="flex flex-col leading-none">
-                <span className="font-display text-[15px] leading-[1.05] text-[#f2f5fa] transition-colors group-hover:text-[#8fdcff]">
+                <span className="font-sans text-[15px] leading-[1.05] text-[#f2f5fa] transition-colors group-hover:text-[#8fdcff]">
                   Battleground
                 </span>
                 <span className="mt-0.5 flex items-baseline gap-1">
@@ -182,14 +182,14 @@ export function AcmeHero({
             {title ? (
               <motion.h1
                 {...rise(0.05, 20)}
-                className="max-w-3xl text-balance font-display text-[clamp(2.25rem,6vw,4rem)] font-semibold leading-[1.02] tracking-[-0.028em] text-[#f2f5fa]"
+                className="max-w-3xl text-balance font-sans text-[clamp(2.25rem,6vw,4rem)] font-semibold leading-[1.02] tracking-[-0.028em] text-[#f2f5fa]"
               >
                 {title}
               </motion.h1>
             ) : (
               <motion.h1
                 {...rise(0.05, 20)}
-                className="max-w-3xl text-balance font-display text-[clamp(2.25rem,6vw,4rem)] font-semibold leading-[1.02] tracking-[-0.028em] text-[#f2f5fa]"
+                className="max-w-3xl text-balance font-sans text-[clamp(2.25rem,6vw,4rem)] font-semibold leading-[1.02] tracking-[-0.028em] text-[#f2f5fa]"
               >
                 Accounts, UC and care
                 <br />
@@ -224,11 +224,11 @@ export function AcmeHero({
 
             {/* quiet proof strip — a rule-separated row, not three boxes */}
             <motion.div {...rise(0.24)} className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-2">
-              <span className="font-mono text-[11.5px] font-medium text-[#7fb6ff]">Verified listings</span>
+              <span className="text-[11.5px] font-medium text-[#7fb6ff]">Verified listings</span>
               <span aria-hidden className="h-3 w-px bg-white/15" />
-              <span className="font-mono text-[11.5px] font-medium text-[#7e8aa0]">Guided handover</span>
+              <span className="text-[11.5px] font-medium text-[#7e8aa0]">Guided handover</span>
               <span aria-hidden className="h-3 w-px bg-white/15" />
-              <span className="font-mono text-[11.5px] font-medium text-[#7fb6ff]">48h replacement</span>
+              <span className="text-[11.5px] font-medium text-[#7fb6ff]">48h replacement</span>
             </motion.div>
 
             {/* product shot in a glass bezel */}
@@ -290,7 +290,7 @@ function PreviewPlaceholder() {
       </div>
       <div className="absolute inset-x-5 bottom-4 flex items-center gap-2 sm:inset-x-7">
         <FingerprintIcon className="h-3.5 w-3.5 text-[#8fdcff]" />
-        <span className="font-mono text-[11px] text-[#7e8aa0]">Live inventory · updated from admin</span>
+        <span className="text-[11px] text-[#7e8aa0]">Live inventory · updated from admin</span>
       </div>
     </div>
   );

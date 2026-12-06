@@ -207,9 +207,9 @@ export default function UcPage() {
             </div>
             <div className="grid divide-y divide-white/[.09] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               {[
-                ["01", "Select Package", "Choose the UC bundle that fits your target."],
-                ["02", "Enter Player UID", "Confirm the BGMI UID that receives the currency."],
-                ["03", "Complete Payment", "Pay, upload proof, and track approval in your dashboard."],
+                ["Select Package", "Choose the UC bundle that fits your target."],
+                ["Enter Player UID", "Confirm the BGMI UID that receives the currency."],
+                ["Complete Payment", "Pay, upload proof, and track approval in your dashboard."],
               ].map(([no, title, copy]) => (
                 <div key={no} className="p-4">
                   <p className="font-display text-[24px] font-semibold leading-none tracking-[-.04em] text-[#8fdcff]/25">{no}</p>

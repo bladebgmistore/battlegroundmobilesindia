@@ -55,10 +55,10 @@ export function CtaBand({
         />
 
         <div className="relative flex flex-col items-start gap-6">
-          <p className="flex items-center gap-2 font-mono text-[11px] font-medium text-[#9aa6bc]">
+          <p className="flex items-center gap-2 text-[11px] font-medium text-[#9aa6bc]">
             {eyebrow}
           </p>
-          <h2 className="max-w-[22ch] text-balance font-display text-[clamp(1.7rem,4vw,2.9rem)] font-semibold leading-[1.04] tracking-[-0.028em] text-[#f2f5fa]">
+          <h2 className="max-w-[22ch] text-balance font-sans text-[clamp(1.7rem,4vw,2.9rem)] font-semibold leading-[1.04] tracking-[-0.028em] text-[#f2f5fa]">
             {heading}
           </h2>
           {body && <p className="max-w-[52ch] text-[14px] leading-7 text-[#9aa6bc]">{body}</p>}

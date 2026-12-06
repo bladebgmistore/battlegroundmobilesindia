@@ -203,11 +203,11 @@ export default function HeroSection({
                 whileHover={reduced ? undefined : { y: -6, rotate: -1 }}
                 transition={{ type: "spring", stiffness: 260, damping: 26 }}
               >
-                <div className="glass overflow-hidden rounded-[26px] p-1.5">
+                <div className="glass overflow-hidden rounded-[26px] /* bezel */ p-1.5">
                   <img
                     src={frames[0]}
                     alt={alt(0, "Featured listing")}
-                    className="h-44 w-full rounded-[20px] object-cover sm:h-60"
+                    className="h-44 w-full rounded-[20px] /* frame */ object-cover sm:h-60"
                     loading="eager"
                     decoding="async"
                   />
@@ -227,11 +227,11 @@ export default function HeroSection({
                   variants={floatVariants}
                   transition={{ delay: 0.5 }}
                 >
-                  <div className="glass overflow-hidden rounded-[22px] p-1.5">
+                  <div className="glass overflow-hidden rounded-[22px] /* bezel */ p-1.5">
                     <img
                       src={frames[1]}
                       alt={alt(1, "Second featured listing")}
-                      className="h-32 w-full rounded-[16px] object-cover sm:h-44"
+                      className="h-32 w-full rounded-[16px] /* frame */ object-cover sm:h-44"
                       loading="lazy"
                       decoding="async"
                     />
@@ -252,11 +252,11 @@ export default function HeroSection({
                   variants={floatVariants}
                   transition={{ delay: 1 }}
                 >
-                  <div className="glass overflow-hidden rounded-[20px] p-1.5">
+                  <div className="glass overflow-hidden rounded-[20px] /* frame */ p-1.5">
                     <img
                       src={frames[2]}
                       alt={alt(2, "Third featured listing")}
-                      className="h-28 w-full rounded-[14px] object-cover sm:h-36"
+                      className="h-28 w-full rounded-[14px] /* frame */ object-cover sm:h-36"
                       loading="lazy"
                       decoding="async"
                     />

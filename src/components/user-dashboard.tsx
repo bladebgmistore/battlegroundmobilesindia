@@ -54,7 +54,7 @@ export default function UserDashboard({ user, forbidden }: { user: DashboardUser
               src={user.picture}
               alt={user.name}
               referrerPolicy="no-referrer"
-              className="h-20 w-20 rounded-2xl border-2 border-[#2a3450] object-cover"
+              className="h-20 w-20 rounded-2xl object-cover ring-1 ring-white/[.08]"
             />
           ) : (
             <span className="grid h-20 w-20 place-items-center rounded-2xl bg-[#ffb84d]/[.08] text-2xl font-semibold text-[#ffb84d]">

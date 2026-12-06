@@ -221,13 +221,13 @@ export function AcmeHero({
 
             {/* product shot in a glass bezel */}
             <motion.div {...rise(0.3, 30)} className="mt-6 w-full">
-              <div className="glass relative overflow-hidden rounded-[26px] p-2">
-                <div className="relative overflow-hidden rounded-[20px] bg-[#0d1524]">
+              <div className="glass relative overflow-hidden rounded-[26px] /* bezel */ p-2">
+                <div className="relative overflow-hidden rounded-[20px] /* frame */ bg-[#0d1524]">
                   {previewSrc ? (
                     <img
                       src={previewSrc}
                       alt={previewAlt}
-                      className="h-auto w-full rounded-[20px] object-cover"
+                      className="h-auto w-full rounded-[20px] /* frame */ object-cover"
                       loading="eager"
                       decoding="async"
                     />

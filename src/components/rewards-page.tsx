@@ -75,16 +75,16 @@ export default function RewardsPage() {
           {/* ── Balance ──────────────────────────────────────────── */}
           <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
             <div className="premium-card flex flex-wrap items-center gap-6 rounded-2xl bg-white/[.04] backdrop-blur-xl p-6">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white/[.06] backdrop-blur-xl text-2xl text-[#6cc4ef]">
+              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white/[.06] backdrop-blur-xl text-2xl text-[#a5a6f6]">
                 <FaBolt />
               </span>
               <div>
-                <p className="text-[11px] font-semibold text-[#9aa6bc]">AVAILABLE POINTS</p>
+                <p className="text-[11px] font-semibold text-[#c4c4c4]">AVAILABLE POINTS</p>
                 <p className="mt-1 text-4xl font-semibold tracking-[-.05em] text-[#f2f5fa]">
                   {balance === null ? "—" : formatPoints(balance)}
                 </p>
               </div>
-              <p className="max-w-md text-xs leading-5 text-[#9aa6bc]">
+              <p className="max-w-md text-xs leading-5 text-[#c4c4c4]">
                 Points come from your referrals: 20% of each confirmed purchase. Points are not cash and cannot be withdrawn.
               </p>
             </div>
@@ -101,9 +101,9 @@ export default function RewardsPage() {
             </div>
           )}
           {error && (
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#8fdcff]/30 bg-[#8fdcff]/10 px-4 py-3 text-xs font-bold text-[#8fdcff]">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#7879f1]/30 bg-[#7879f1]/10 px-4 py-3 text-xs font-bold text-[#7879f1]">
               <span>{error}</span>
-              <button onClick={refresh} className="inline-flex items-center gap-1 rounded-2xl border border-[#8fdcff] px-3 py-1.5 text-[11px] font-semibold">
+              <button onClick={refresh} className="inline-flex items-center gap-1 rounded-2xl border border-[#7879f1] px-3 py-1.5 text-[11px] font-semibold">
                 <RefreshCw /> TRY AGAIN
               </button>
             </div>
@@ -116,7 +116,7 @@ export default function RewardsPage() {
             ) : items.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.06] py-20 text-center">
                 <p className="text-lg font-semibold text-[#f2f5fa]">No rewards are live right now.</p>
-                <p className="mt-2 text-sm text-[#9aa6bc]">Check back soon — new UC packages are added regularly.</p>
+                <p className="mt-2 text-sm text-[#c4c4c4]">Check back soon — new UC packages are added regularly.</p>
               </div>
             ) : (
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -126,28 +126,28 @@ export default function RewardsPage() {
                   return (
                     <article key={item.id} className="premium-card gaming-card group p-6">
                       <div className="flex items-start justify-between">
-                        <span className="rounded-xl bg-[#8fdcff]/[.08] px-2 py-1 text-[11px] font-bold text-[#8fdcff]">
+                        <span className="rounded-xl bg-[#7879f1]/[.08] px-2 py-1 text-[11px] font-bold text-[#7879f1]">
                           {item.badge ?? "UC REWARD"}
                         </span>
-                        <FaBolt className="text-2xl text-[#7fb6ff]" />
+                        <FaBolt className="text-2xl text-[#ef5da8]" />
                       </div>
                       <div className="mt-6">
                         <p className="text-4xl font-semibold tracking-[-.06em] text-[#f2f5fa]">
-                          {formatPoints(item.ucAmount)} <span className="text-lg text-[#8fdcff]">UC</span>
+                          {formatPoints(item.ucAmount)} <span className="text-lg text-[#7879f1]">UC</span>
                         </p>
-                        <p className="mt-1 text-xs font-bold text-[#9aa6bc]">{item.title}</p>
+                        <p className="mt-1 text-xs font-bold text-[#c4c4c4]">{item.title}</p>
                       </div>
                       <div className="mt-7 flex items-center justify-between gap-3 border-t border-white/[.1] pt-5">
                         <p>
                           <span className="text-xl font-semibold text-[#f2f5fa]">{formatPoints(item.pointsCost)}</span>{" "}
-                          <span className="text-xs font-bold text-[#9aa6bc]">points</span>
+                          <span className="text-xs font-bold text-[#c4c4c4]">points</span>
                         </p>
                         {canAfford ? (
                           <button onClick={() => setSelected(item)} className="btn-primary !py-2.5 !px-4 text-[11px]">
                             REDEEM <ArrowRight />
                           </button>
                         ) : (
-                          <span className="rounded-2xl bg-white/[.045] px-3 py-2 text-[11px] font-semibold text-[#9aa6bc]">
+                          <span className="rounded-2xl bg-white/[.045] px-3 py-2 text-[11px] font-semibold text-[#c4c4c4]">
                             NEED {formatPoints(missing)} MORE
                           </span>
                         )}
@@ -161,18 +161,18 @@ export default function RewardsPage() {
 
           {/* ── My redemptions ───────────────────────────────────── */}
           <section className="mt-12 overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl">
-            <div className="flex items-center justify-between border-b border-[#0f1826] p-5">
+            <div className="flex items-center justify-between border-b border-[#151227] p-5">
               <h2 className="font-semibold text-[#f2f5fa]">My redemptions</h2>
-              <span className="text-[11px] font-bold text-[#9aa6bc]">{redemptions.length} REQUESTS</span>
+              <span className="text-[11px] font-bold text-[#c4c4c4]">{redemptions.length} REQUESTS</span>
             </div>
             {redemptions.length === 0 ? (
-              <p className="p-8 text-center text-sm text-[#9aa6bc]">
+              <p className="p-8 text-center text-sm text-[#c4c4c4]">
                 {loading ? "Loading…" : "No redemptions yet. Your UC requests will show up here with their status."}
               </p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="bg-white/[.045] text-[11px] font-semibold text-[#9aa6bc]">
+                  <thead className="bg-white/[.045] text-[11px] font-semibold text-[#c4c4c4]">
                     <tr>
                       <th className="px-5 py-3">Requested</th>
                       <th className="px-5 py-3">Reward</th>
@@ -181,10 +181,10 @@ export default function RewardsPage() {
                       <th className="px-5 py-3 text-right">Points</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#0f1826]">
+                  <tbody className="divide-y divide-[#151227]">
                     {redemptions.map((row) => (
                       <tr key={row.id} className="hover:bg-white/[.045]">
-                        <td className="whitespace-nowrap px-5 py-3 text-xs text-[#9aa6bc]">{formatDateTime(row.createdAt)}</td>
+                        <td className="whitespace-nowrap px-5 py-3 text-xs text-[#c4c4c4]">{formatDateTime(row.createdAt)}</td>
                         <td className="px-5 py-3 font-bold text-[#f2f5fa]">{row.ucAmount.toLocaleString("en-IN")} UC</td>
                         <td className="px-5 py-3 text-xs font-semibold text-[#c6cfdd]">{row.playerUid}{row.playerName ? ` · ${row.playerName}` : ""}</td>
                         <td className="px-5 py-3"><StatusChip status={row.status} /></td>
@@ -328,12 +328,12 @@ function RedeemDialog({
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-[11px] font-semibold text-[#8fdcff]">CONFIRM REDEMPTION</p>
+            <p className="text-[11px] font-semibold text-[#7879f1]">CONFIRM REDEMPTION</p>
             <h2 id="redeem-title" className="mt-1 text-xl font-semibold text-[#f2f5fa]">
               {formatPoints(item.ucAmount)} UC · {formatPoints(item.pointsCost)} points
             </h2>
           </div>
-          <button onClick={onClose} aria-label="Close" className="text-[#9aa6bc]"><X /></button>
+          <button onClick={onClose} aria-label="Close" className="text-[#c4c4c4]"><X /></button>
         </div>
 
         <div className="mt-5 rounded-2xl bg-white/[.04] backdrop-blur-xl p-4 text-xs leading-5 text-[#c6cfdd]">
@@ -342,7 +342,7 @@ function RedeemDialog({
           <div className="mt-2 flex justify-between border-t border-white/[.1] pt-2"><span>Points left</span><b>{formatPoints(remaining)}</b></div>
         </div>
 
-        <label className="mt-5 block text-[11px] font-semibold text-[#9aa6bc]" htmlFor="redeem-uid">
+        <label className="mt-5 block text-[11px] font-semibold text-[#c4c4c4]" htmlFor="redeem-uid">
           BGMI CHARACTER ID (UID)
         </label>
         <input
@@ -355,9 +355,9 @@ function RedeemDialog({
           className="form-input mt-2"
         />
         <p className="mt-2 min-h-[1.25rem] text-xs font-semibold">
-          {verify === "checking" && <span className="inline-flex items-center gap-1 text-[#9aa6bc]"><Loader className="animate-spin" /> Checking UID…</span>}
+          {verify === "checking" && <span className="inline-flex items-center gap-1 text-[#c4c4c4]"><Loader className="animate-spin" /> Checking UID…</span>}
           {verify === "verified" && <span className="text-emerald-400">Player found: {playerName}</span>}
-          {(verify === "soft" || verify === "error") && <span className={verify === "error" ? "text-[#ff7b7b]" : "text-[#8fdcff]"}>{verifyMessage}</span>}
+          {(verify === "soft" || verify === "error") && <span className={verify === "error" ? "text-[#ff7b7b]" : "text-[#7879f1]"}>{verifyMessage}</span>}
         </p>
 
         {formError && <p className="mt-3 rounded-2xl bg-red-500/10 px-3 py-2 text-xs font-bold text-[#ff7b7b]">{formError}</p>}

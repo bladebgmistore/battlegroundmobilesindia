@@ -130,8 +130,8 @@ export default function SupportPage() {
         {loading ? (
           <div className="grid flex-1 place-items-center py-24">
             <div className="flex items-center gap-2.5 bg-white/[.04] backdrop-blur-xl px-4 py-3">
-              <RefreshCw className="animate-spin text-[#8fdcff]" />
-              <span className="text-[11px] font-semibold text-[#9aa6bc]">
+              <RefreshCw className="animate-spin text-[#7879f1]" />
+              <span className="text-[11px] font-semibold text-[#c4c4c4]">
                 Opening your support ticket…
               </span>
             </div>
@@ -139,7 +139,7 @@ export default function SupportPage() {
         ) : error ? (
           <div className="mt-8 border border-dashed border-white/15 px-6 py-14 text-center">
             <p className="text-[12px] font-medium text-[#ff7b7b]">Ticket unavailable</p>
-            <p className="mx-auto mt-3 max-w-md text-[13px] leading-6 text-[#9aa6bc]">{error}</p>
+            <p className="mx-auto mt-3 max-w-md text-[13px] leading-6 text-[#c4c4c4]">{error}</p>
             <Link href="/account" className="btn-primary mt-6">
               Go to my orders
             </Link>
@@ -150,11 +150,11 @@ export default function SupportPage() {
             <header className="border-b border-white/[.09]">
               <div className="flex flex-wrap items-start justify-between gap-3 px-4 py-3.5 sm:px-5">
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold text-[#8fdcff]">
+                  <p className="text-[11px] font-semibold text-[#7879f1]">
                     Support Ticket · {ticket.orderCode}
                   </p>
                   <h1 className="mt-1.5 flex items-center gap-2 font-sans text-[17px] font-bold leading-[1.15] tracking-[-.026em] text-[#f2f5fa]">
-                    <Package className="shrink-0 text-[14px] text-[#9aa6bc]" />
+                    <Package className="shrink-0 text-[14px] text-[#c4c4c4]" />
                     <span className="line-clamp-1">{order?.productName ?? ticket.productName}</span>
                   </h1>
                 </div>
@@ -175,7 +175,7 @@ export default function SupportPage() {
                 )}
               </div>
 
-              <p className="border-t border-white/[.09] px-4 py-2.5 text-[11px] leading-5 text-[#9aa6bc] sm:px-5">
+              <p className="border-t border-white/[.09] px-4 py-2.5 text-[11px] leading-5 text-[#c4c4c4] sm:px-5">
                 Chat directly with the store team about this order. Attach payment proofs or error
                 screenshots if needed.
               </p>

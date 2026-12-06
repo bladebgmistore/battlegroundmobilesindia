@@ -27,11 +27,11 @@ export function Stats({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 70% 120% at 0% 0%, rgba(143,220,255,.09), transparent 60%), radial-gradient(ellipse 60% 120% at 100% 100%, rgba(126,227,216,.07), transparent 60%)",
+              "radial-gradient(ellipse 70% 120% at 0% 0%, rgba(120,121,241,.09), transparent 60%), radial-gradient(ellipse 60% 120% at 100% 100%, rgba(126,227,216,.07), transparent 60%)",
           }}
         />
         <div className="relative">
-          <p className="flex items-center gap-2 text-[11px] font-medium text-[#9aa6bc]">
+          <p className="flex items-center gap-2 text-[11px] font-medium text-[#c4c4c4]">
             {eyebrow}
           </p>
 
@@ -42,7 +42,7 @@ export function Stats({
                   {item.value}
                 </dd>
                 <dt className="mt-2.5 font-mono text-[11px] font-medium text-[#7e8aa0]">{item.label}</dt>
-                {item.hint && <p className="mt-1 text-[12px] leading-5 text-[#5e6a80]">{item.hint}</p>}
+                {item.hint && <p className="mt-1 text-[12px] leading-5 text-[#7e8aa0]">{item.hint}</p>}
               </div>
             ))}
           </dl>

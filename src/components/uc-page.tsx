@@ -88,7 +88,7 @@ export default function UcPage() {
  i === 2 ? "lg:border-l lg:border-white/[.09]" : ""
  }`}
               >
-                <Icon className="mt-0.5 shrink-0 text-[12px] text-[#8fdcff]" />
+                <Icon className="mt-0.5 shrink-0 text-[12px] text-[#7879f1]" />
                 <div className="min-w-0">
                   <p className="font-mono text-[11px] text-[#7e8aa0]">{label}</p>
                   <p className="mt-0.5 truncate font-mono text-[12px] font-medium text-[#c6cfdd]">
@@ -150,10 +150,10 @@ export default function UcPage() {
                   className="premium-card gaming-card group relative flex flex-col overflow-hidden p-5"
                 >
                   {/* gold hairline accent for UC */}
-                  <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#7fb6ff] via-[#7fb6ff]/40 to-transparent" />
+                  <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#ef5da8] via-[#ef5da8]/40 to-transparent" />
 
                   <div className="flex items-start justify-between gap-3">
-                    <span className="font-mono text-[11px] font-medium text-[#7fb6ff]">
+                    <span className="font-mono text-[11px] font-medium text-[#ef5da8]">
                       {pack.bonusLabel ?? "UC Bundle"}
                     </span>
                     <span className="font-mono text-[11px] text-[#7e8aa0]">
@@ -164,7 +164,7 @@ export default function UcPage() {
                   <div className="mt-5">
                     <p className="font-display text-[clamp(1.75rem,3.4vw,2.4rem)] font-semibold leading-none tracking-[-.04em] text-[#f2f5fa]">
                       {pack.ucAmount.toLocaleString("en-IN")}
-                      <span className="ml-1.5 font-mono text-[12px] font-medium text-[#7fb6ff]">UC</span>
+                      <span className="ml-1.5 font-mono text-[12px] font-medium text-[#ef5da8]">UC</span>
                     </p>
                     <p className="mt-1.5 font-mono text-[11px] text-[#7e8aa0]">
                       Unknown Cash
@@ -203,7 +203,7 @@ export default function UcPage() {
           {/* ── Process steps ──────────────────────────────────── */}
           <div className="mt-12 bg-white/[.04] backdrop-blur-xl">
             <div className="border-b border-white/[.09] px-4 py-2.5">
-              <div className="section-mark !text-[#9aa6bc]">Purchase Flow</div>
+              <div className="section-mark !text-[#c4c4c4]">Purchase Flow</div>
             </div>
             <div className="grid divide-y divide-white/[.09] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               {[
@@ -212,9 +212,9 @@ export default function UcPage() {
                 ["Complete Payment", "Pay, upload proof, and track approval in your dashboard."],
               ].map(([no, title, copy]) => (
                 <div key={no} className="p-4">
-                  <p className="font-display text-[24px] font-semibold leading-none tracking-[-.04em] text-[#8fdcff]/25">{no}</p>
+                  <p className="font-display text-[24px] font-semibold leading-none tracking-[-.04em] text-[#7879f1]/25">{no}</p>
                   <p className="mt-2 font-mono text-[11px] font-medium text-[#f2f5fa]">{title}</p>
-                  <p className="mt-1.5 text-[12px] leading-5 text-[#9aa6bc]">{copy}</p>
+                  <p className="mt-1.5 text-[12px] leading-5 text-[#c4c4c4]">{copy}</p>
                 </div>
               ))}
             </div>
@@ -226,7 +226,7 @@ export default function UcPage() {
               <p className="font-mono text-[11px] font-medium text-[#f2f5fa]">
                 Need help choosing a quantity?
               </p>
-              <p className="mt-1 text-[12px] text-[#9aa6bc]">Speak to the official support desk before you pay.</p>
+              <p className="mt-1 text-[12px] text-[#c4c4c4]">Speak to the official support desk before you pay.</p>
             </div>
             {whatsappEnabled && whatsapp ? (
               <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn-whatsapp shrink-0">

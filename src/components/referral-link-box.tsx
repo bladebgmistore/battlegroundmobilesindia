@@ -44,7 +44,7 @@ export function ReferralLinkBox({ code, variant = "light" }: { code: string; var
           type="button"
           onClick={copy}
           className={`flex items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-xs font-semibold transition ${
- dark ? "bg-white/[.045] text-[#8fdcff] hover:bg-[#8fdcff]/[.08]" : "btn-primary !py-2.5"
+ dark ? "bg-white/[.045] text-[#7879f1] hover:bg-[#7879f1]/[.08]" : "btn-primary !py-2.5"
  }`}
         >
           {copied ? <Check /> : <Copy />} {copied ? "COPIED" : "COPY LINK"}
@@ -54,7 +54,7 @@ export function ReferralLinkBox({ code, variant = "light" }: { code: string; var
         href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex items-center gap-2 text-xs font-semibold ${dark ? "text-white/90 hover:text-white" : "text-[#6ee7c4] hover:text-[#16293d]"}`}
+        className={`inline-flex items-center gap-2 text-xs font-semibold ${dark ? "text-white/90 hover:text-white" : "text-[#ef5da8] hover:text-[#211d3c]"}`}
       >
         <FaWhatsapp className="text-base" /> SHARE ON WHATSAPP
       </a>

@@ -56,21 +56,20 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       className="dark"
       style={
         {
-          "--ff-display": "'Instrument Serif', Georgia, serif",
+          "--ff-display": "'Work Sans', system-ui, sans-serif",
           "--ff-mono": "'JetBrains Mono', ui-monospace, monospace",
         } as React.CSSProperties
       }
     >
       <head>
-        <meta name="theme-color" content="#060a12" />
+        <meta name="theme-color" content="#0b0a18" />
         <meta name="color-scheme" content="dark" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
         />
-        <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
         <style
           dangerouslySetInnerHTML={{
             __html: `html:not(.reveal-ready) body [data-aos]{opacity:1!important;transform:none!important;transition:none!important}html.reveal-ready body [data-aos]{opacity:0!important;transform:translate3d(0,24px,0) scale(.985)!important;transition:opacity .62s ease,transform .62s cubic-bezier(.2,.8,.2,1)!important}html.reveal-ready body [data-aos=zoom-in]{transform:scale(.955)!important}html.reveal-ready body [data-aos=fade-left]{transform:translate3d(34px,0,0)!important}html.reveal-ready body [data-aos=fade-right]{transform:translate3d(-34px,0,0)!important}html.reveal-ready body [data-aos].reveal-visible{opacity:1!important;transform:none!important}`,

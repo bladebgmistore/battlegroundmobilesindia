@@ -46,22 +46,22 @@ export function CtaBand({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 80% 140% at 50% 0%, rgba(143,220,255,.16), transparent 62%)",
+              "radial-gradient(ellipse 80% 140% at 50% 0%, rgba(120,121,241,.16), transparent 62%)",
           }}
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#8fdcff]/50 to-transparent"
+          className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#7879f1]/50 to-transparent"
         />
 
         <div className="relative flex flex-col items-start gap-6">
-          <p className="flex items-center gap-2 text-[11px] font-medium text-[#9aa6bc]">
+          <p className="flex items-center gap-2 text-[11px] font-medium text-[#c4c4c4]">
             {eyebrow}
           </p>
           <h2 className="max-w-[22ch] text-balance font-sans text-[clamp(1.7rem,4vw,2.9rem)] font-semibold leading-[1.04] tracking-[-0.028em] text-[#f2f5fa]">
             {heading}
           </h2>
-          {body && <p className="max-w-[52ch] text-[14px] leading-7 text-[#9aa6bc]">{body}</p>}
+          {body && <p className="max-w-[52ch] text-[14px] leading-7 text-[#c4c4c4]">{body}</p>}
           {children}
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">
             <Button asChild variant="primary" size="lg" className="rounded-full px-7">

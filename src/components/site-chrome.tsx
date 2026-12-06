@@ -73,7 +73,7 @@ export function GridBackdrop() {
       <div className="absolute inset-[-14%] bg-[linear-gradient(rgba(242,245,250,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(242,245,250,.045)_1px,transparent_1px)] bg-[size:230px_230px]" />
       {/* one acid bleed top-left; unslop pass 2 keeps a single hue in the chrome */}
       <motion.div
-        className="absolute -left-40 -top-40 h-[34rem] w-[34rem] bg-[radial-gradient(circle,rgba(143,220,255,.05),transparent_66%)]"
+        className="absolute -left-40 -top-40 h-[34rem] w-[34rem] bg-[radial-gradient(circle,rgba(120,121,241,.05),transparent_66%)]"
         style={{ y: bleedY }}
       />
       {/* vignette so text always wins */}
@@ -89,7 +89,7 @@ function ScrollRail() {
   return (
     <motion.div
       aria-hidden
-      style={{ scaleX, background: "linear-gradient(90deg, transparent, #8fdcff, #7fb6ff, transparent)" }}
+      style={{ scaleX, background: "linear-gradient(90deg, transparent, #7879f1, #ef5da8, transparent)" }}
       className="absolute inset-x-0 bottom-0 h-px origin-left"
     />
   );
@@ -134,7 +134,7 @@ export function SiteHeader() {
     <>
       <a href="#main-content" className="skip-link">Skip to content</a>
       {maintenance && (
-        <div className="relative z-50 flex items-center justify-center gap-2.5 border-b border-[#8fdcff]/30 bg-[#8fdcff]/[.09] px-4 py-2 text-[11px] font-semibold text-[#8fdcff]">
+        <div className="relative z-50 flex items-center justify-center gap-2.5 border-b border-[#7879f1]/30 bg-[#7879f1]/[.09] px-4 py-2 text-[11px] font-semibold text-[#7879f1]">
           <TriangleAlert className="shrink-0 text-sm" />
           {whatsappEnabled
             ? "Payment gateway under maintenance — use official WhatsApp for orders"
@@ -155,16 +155,16 @@ export function SiteHeader() {
         <div className="mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
           {/* ── Wordmark ── */}
           <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label="Battleground Official India Store home">
-            <span className="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-[14px] bg-white/[.045] ring-1 ring-white/[.08] transition-shadow duration-300 group-hover:ring-[#8fdcff]/45 group-hover:shadow-[0_0_0_4px_rgba(143,220,255,.08)]">
+            <span className="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-[14px] bg-white/[.045] ring-1 ring-white/[.08] transition-shadow duration-300 group-hover:ring-[#7879f1]/45 group-hover:shadow-[0_0_0_4px_rgba(120,121,241,.08)]">
               <img src={logoUrl || images.logo} alt="" className="h-full w-full object-cover" />
             </span>
             <span className="flex flex-col justify-center leading-none">
-              <span className="text-[15px] font-semibold leading-[1.12] tracking-[-0.012em] text-[#f2f5fa] transition-colors group-hover:text-[#8fdcff]">
+              <span className="text-[15px] font-semibold leading-[1.12] tracking-[-0.012em] text-[#f2f5fa] transition-colors group-hover:text-[#7879f1]">
                 Battleground Official
               </span>
               <span className="mt-1 flex items-baseline gap-1.5">
-                <span className="text-[11px] font-medium leading-none text-[#8fdcff]">India Store</span>
-                <span className="h-px w-3 bg-[#8fdcff]/35" aria-hidden />
+                <span className="text-[11px] font-medium leading-none text-[#7879f1]">India Store</span>
+                <span className="h-px w-3 bg-[#7879f1]/35" aria-hidden />
                 <span className="text-[11px] leading-none text-[#7e8aa0]">BGMI</span>
               </span>
             </span>
@@ -186,13 +186,13 @@ export function SiteHeader() {
                   href={href}
                   aria-current={active ? "page" : undefined}
                   className={`relative rounded-full px-3.5 py-1.5 text-[13px] font-medium tracking-[-0.005em] transition-colors duration-200 ${
- active ? "text-[#03141d]" : "text-[#9aa6bc] hover:text-[#f2f5fa]"
+ active ? "text-[#ffffff]" : "text-[#c4c4c4] hover:text-[#f2f5fa]"
  }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 -z-10 rounded-full bg-[linear-gradient(180deg,rgba(182,236,255,.95),rgba(143,220,255,.8))] shadow-[inset_0_1px_0_rgba(255,255,255,.6)]"
+                      className="absolute inset-0 -z-10 rounded-full bg-[linear-gradient(180deg,rgba(182,236,255,.95),rgba(120,121,241,.8))] shadow-[inset_0_1px_0_rgba(255,255,255,.6)]"
                       transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     />
                   )}
@@ -244,7 +244,7 @@ export function SiteHeader() {
                       key={href}
                       href={href}
                       className={`group flex items-center justify-between rounded-xl px-2 py-3.5 text-[13px] font-medium transition-colors hover:bg-white/[.05] ${
- pathname === href ? "text-[#8fdcff]" : "text-[#c6cfdd]"
+ pathname === href ? "text-[#7879f1]" : "text-[#c6cfdd]"
  }`}
                     >
                       <span className="flex items-center gap-3">{label}</span>
@@ -295,18 +295,18 @@ export function SiteFooter() {
         <div className="relative grid grid-cols-1 gap-12 border-b border-white/5 pb-16 lg:grid-cols-12 lg:gap-8">
           {/* brand + CTA */}
           <div className="flex flex-col items-start pr-0 lg:col-span-5 lg:pr-8">
-            <div className="mb-6 text-[13px] font-medium text-[#8fdcff]">Battleground Official India Store</div>
+            <div className="mb-6 text-[13px] font-medium text-[#7879f1]">Battleground Official India Store</div>
             <h3 className="mb-6 text-balance font-sans text-3xl font-semibold tracking-[-.035em] text-[#f2f5fa] md:text-[44px] md:leading-[1.05]">
               Play the game,
               <br className="hidden lg:block" /> skip the grind
             </h3>
-            <p className="mb-8 max-w-md text-pretty text-sm leading-relaxed text-[#9aa6bc]">
+            <p className="mb-8 max-w-md text-pretty text-sm leading-relaxed text-[#c4c4c4]">
               Premium BGMI accounts and UC with clear inventories, guided handovers and a
               support desk that answers. {whatsappEnabled ? "WhatsApp support is live." : "Order-based support is live."}
             </p>
             <Link
               href="/how-to-buy"
-              className="inline-flex w-fit items-center justify-center rounded-full bg-[linear-gradient(180deg,#b6ecff,#8fdcff)] px-7 py-3.5 text-[13px] font-semibold text-[#03141d] shadow-[var(--shadow-1),inset_0_1px_0_rgba(255,255,255,.45)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-2),inset_0_1px_0_rgba(255,255,255,.5)] active:translate-y-0"
+              className="inline-flex w-fit items-center justify-center rounded-full bg-[linear-gradient(180deg,#a5a6f6,#7879f1)] px-7 py-3.5 text-[13px] font-semibold text-[#ffffff] shadow-[var(--shadow-1),inset_0_1px_0_rgba(255,255,255,.45)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-2),inset_0_1px_0_rgba(255,255,255,.5)] active:translate-y-0"
             >
               How to buy <ArrowUpRight className="ml-2 h-4 w-4" />
             </Link>
@@ -319,7 +319,7 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Instagram"
-                    className="grid h-10 w-10 place-items-center border border-white/10 text-[#9aa6bc] transition-colors hover:bg-white/5 hover:text-[#f2f5fa]"
+                    className="grid h-10 w-10 place-items-center border border-white/10 text-[#c4c4c4] transition-colors hover:bg-white/5 hover:text-[#f2f5fa]"
                   >
                     <InstagramIcon className="text-sm" />
                   </a>
@@ -330,7 +330,7 @@ export function SiteFooter() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="YouTube"
-                    className="grid h-10 w-10 place-items-center border border-white/10 text-[#9aa6bc] transition-colors hover:bg-white/5 hover:text-[#f2f5fa]"
+                    className="grid h-10 w-10 place-items-center border border-white/10 text-[#c4c4c4] transition-colors hover:bg-white/5 hover:text-[#f2f5fa]"
                   >
                     <YoutubeIcon className="text-sm" />
                   </a>
@@ -342,50 +342,50 @@ export function SiteFooter() {
           {/* link columns */}
           <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:col-span-7 lg:pl-8">
             <div className="flex flex-col gap-4">
-              <div className="mb-1 text-[12px] font-medium text-[#9aa6bc]">
+              <div className="mb-1 text-[12px] font-medium text-[#c4c4c4]">
                 Catalog
               </div>
               {footerCategories.map((item) => (
-                <Link key={item.slug} href={item.href} className="text-sm text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]">
+                <Link key={item.slug} href={item.href} className="text-sm text-[#c4c4c4] transition-colors hover:text-[#f2f5fa]">
                   {item.label}
                 </Link>
               ))}
-              <Link href="/proofs" className="text-sm text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]">
+              <Link href="/proofs" className="text-sm text-[#c4c4c4] transition-colors hover:text-[#f2f5fa]">
                 Verified proofs
               </Link>
             </div>
 
             <div className="flex flex-col gap-4">
-              <div className="mb-1 text-[12px] font-medium text-[#9aa6bc]">
+              <div className="mb-1 text-[12px] font-medium text-[#c4c4c4]">
                 Company
               </div>
               {footerPages.map((item) => (
-                <Link key={item.slug} href={item.href} className="text-sm text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]">
+                <Link key={item.slug} href={item.href} className="text-sm text-[#c4c4c4] transition-colors hover:text-[#f2f5fa]">
                   {item.label}
                 </Link>
               ))}
-              <Link href="/refer-earn" className="text-sm text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]">
+              <Link href="/refer-earn" className="text-sm text-[#c4c4c4] transition-colors hover:text-[#f2f5fa]">
                 Refer &amp; earn
               </Link>
-              <Link href="/how-to-buy" className="text-sm text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]">
+              <Link href="/how-to-buy" className="text-sm text-[#c4c4c4] transition-colors hover:text-[#f2f5fa]">
                 How to buy
               </Link>
             </div>
 
             <div className="col-span-2 flex flex-col gap-4 md:col-span-1">
-              <div className="mb-1 text-[12px] font-medium text-[#9aa6bc]">
+              <div className="mb-1 text-[12px] font-medium text-[#c4c4c4]">
                 Legal
               </div>
-              <Link href="/terms" className="text-sm text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]">
+              <Link href="/terms" className="text-sm text-[#c4c4c4] transition-colors hover:text-[#f2f5fa]">
                 Terms
               </Link>
-              <Link href="/refund-policy" className="text-sm text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]">
+              <Link href="/refund-policy" className="text-sm text-[#c4c4c4] transition-colors hover:text-[#f2f5fa]">
                 Refunds
               </Link>
-              <Link href="/contact" className="text-sm text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]">
+              <Link href="/contact" className="text-sm text-[#c4c4c4] transition-colors hover:text-[#f2f5fa]">
                 Contact
               </Link>
-              <Link href="/admin" className="inline-flex items-center gap-1 text-sm text-[#9aa6bc] transition-colors hover:text-[#f2f5fa]">
+              <Link href="/admin" className="inline-flex items-center gap-1 text-sm text-[#c4c4c4] transition-colors hover:text-[#f2f5fa]">
                 Admin <ArrowUpRight className="h-3 w-3" />
               </Link>
             </div>
@@ -446,7 +446,7 @@ export function PageTitle({
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="inline-flex items-center gap-2.5 text-[12px] font-medium text-[#9fe8ff]">
+        <div className="inline-flex items-center gap-2.5 text-[12px] font-medium text-[#c5c6fa]">
           <span aria-hidden className="h-px w-5 bg-white/20" />
           {eyebrow}
         </div>
@@ -465,7 +465,7 @@ export function PageTitle({
         initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-5 max-w-2xl text-pretty text-[15px] leading-7 text-[#9aa6bc]"
+        className="mt-5 max-w-2xl text-pretty text-[15px] leading-7 text-[#c4c4c4]"
       >
         {copy}
       </motion.p>

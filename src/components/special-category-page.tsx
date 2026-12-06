@@ -49,7 +49,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
         <div className="mx-auto max-w-[1400px] px-5 pt-10 lg:px-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[11px] font-semibold text-[#9aa6bc] hover:text-[#f2f5fa]"
+            className="inline-flex items-center gap-2 text-[11px] font-semibold text-[#c4c4c4] hover:text-[#f2f5fa]"
           >
             <ArrowLeft /> BACK TO STORE
           </Link>
@@ -64,12 +64,12 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
           {!catalogLoaded ? (
             <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.06] py-20 text-center" data-aos="fade-up">
               <p className="text-lg font-semibold text-[#f2f5fa]">Loading live products…</p>
-              <p className="mt-2 text-sm text-[#9aa6bc]">Only database products are shown here.</p>
+              <p className="mt-2 text-sm text-[#c4c4c4]">Only database products are shown here.</p>
             </div>
           ) : error ? (
             <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.06] py-20 text-center">
               <p className="text-lg font-semibold text-[#f2f5fa]">Live products could not be loaded.</p>
-              <p className="mt-2 text-sm text-[#9aa6bc]">This is usually a temporary database connection issue.</p>
+              <p className="mt-2 text-sm text-[#c4c4c4]">This is usually a temporary database connection issue.</p>
               <button onClick={() => void refresh()} className="btn-outline mt-6 inline-flex items-center gap-2">
                 <RefreshCw /> RETRY
               </button>
@@ -77,7 +77,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
           ) : unavailable ? (
             <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.06] py-20 text-center">
               <p className="text-lg font-semibold text-[#f2f5fa]">This category is temporarily unavailable.</p>
-              <p className="mt-2 text-sm text-[#9aa6bc]">Please check back soon or contact the official support desk.</p>
+              <p className="mt-2 text-sm text-[#c4c4c4]">Please check back soon or contact the official support desk.</p>
               <Link href="/" className="btn-primary mt-6 inline-flex items-center gap-2"><ArrowLeft /> BACK TO STORE</Link>
             </div>
           ) : items.length ? (
@@ -97,7 +97,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
                     {item.badge && (
-                      <span className="absolute left-4 top-4 rounded-2xl bg-[#8fdcff] px-2.5 py-1 text-[11px] font-bold text-[#03141d]">
+                      <span className="absolute left-4 top-4 rounded-2xl bg-[#7879f1] px-2.5 py-1 text-[11px] font-bold text-[#ffffff]">
                         {item.badge}
                       </span>
                     )}
@@ -113,7 +113,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                           key={feature}
                           className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#c6cfdd]"
                         >
-                          <Check className="shrink-0 text-[#6ee7c4]" />
+                          <Check className="shrink-0 text-[#ef5da8]" />
                           {feature}
                         </div>
                       ))}
@@ -145,12 +145,12 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
           ) : (
             <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.06] py-20 text-center">
               <p className="text-lg font-semibold text-[#f2f5fa]">No packages available right now.</p>
-              <p className="mt-2 text-sm text-[#9aa6bc]">Please check back soon or contact support.</p>
+              <p className="mt-2 text-sm text-[#c4c4c4]">Please check back soon or contact support.</p>
             </div>
           )}
 
           <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl bg-white/[.04] backdrop-blur-xl p-5 text-center sm:flex-row sm:text-left">
-            <p className="text-sm text-[#9aa6bc]">
+            <p className="text-sm text-[#c4c4c4]">
               Need help choosing a package? Talk to our official support desk.
             </p>
             {whatsappEnabled && whatsapp ? (

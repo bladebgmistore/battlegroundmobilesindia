@@ -20,14 +20,14 @@ export type UserNotification = {
 };
 
 const TYPE_META: Record<string, { label: string; className: string; icon: typeof Bell }> = {
-  order_update: { label: "ORDER", className: "bg-[#8fdcff]/[.08] text-[#8fdcff]", icon: Package },
-  support_reply: { label: "SUPPORT", className: "bg-[#122a3e] text-[#6ee7c4]", icon: MessageSquare },
-  announcement: { label: "NEWS", className: "bg-[#22303f] text-[#b6ecff]", icon: Radio },
+  order_update: { label: "ORDER", className: "bg-[#7879f1]/[.08] text-[#7879f1]", icon: Package },
+  support_reply: { label: "SUPPORT", className: "bg-[#1c1834] text-[#ef5da8]", icon: MessageSquare },
+  announcement: { label: "NEWS", className: "bg-[#282344] text-[#a5a6f6]", icon: Radio },
 };
 
 const BADGE_META: Record<string, string> = {
-  "General": "bg-[#16202f] text-[#9aa6bc]",
-  "Offer": "bg-[#7fb6ff]/12 text-[#7fb6ff]",
+  "General": "bg-[#1c1834] text-[#c4c4c4]",
+  "Offer": "bg-[#ef5da8]/12 text-[#ef5da8]",
   "Urgent Maintenance": "bg-[#ff7b7b]/12 text-[#ff7b7b]",
   "Update": "bg-white/[.06] text-[#c6cfdd]",
 };
@@ -160,7 +160,7 @@ export function NotificationBell() {
   if (signedIn === false) return null;
   if (signedIn === null) {
     return (
-      <span className="grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] text-[#e2ecf5]" aria-hidden>
+      <span className="grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] text-[#e6e6fb]" aria-hidden>
         <Bell />
       </span>
     );
@@ -172,7 +172,7 @@ export function NotificationBell() {
         type="button"
         onClick={toggle}
         aria-label="Notifications"
-        className="relative grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl text-[#c6cfdd] transition hover:border-[#8fdcff]/40 hover:text-[#8fdcff]"
+        className="relative grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl text-[#c6cfdd] transition hover:border-[#7879f1]/40 hover:text-[#7879f1]"
       >
         <Bell />
         {unreadCount > 0 && (
@@ -184,10 +184,10 @@ export function NotificationBell() {
 
       {open && (
         <div className="absolute right-0 z-50 mt-2 w-[min(22rem,calc(100vw-2.5rem))] overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl shadow-xl">
-          <div className="flex items-center justify-between border-b border-[#0f1826] px-4 py-3">
+          <div className="flex items-center justify-between border-b border-[#151227] px-4 py-3">
             <p className="text-sm font-semibold text-[#f2f5fa]">Notifications</p>
             {unreadCount > 0 ? (
-              <button type="button" onClick={() => void markAllRead()} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8fdcff] hover:underline">
+              <button type="button" onClick={() => void markAllRead()} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#7879f1] hover:underline">
                 <CircleCheck /> MARK ALL AS READ
               </button>
             ) : (
@@ -200,19 +200,19 @@ export function NotificationBell() {
               <p className="p-6 text-center text-xs font-bold text-[#7e8aa0]">Loading…</p>
             ) : notifications.length === 0 ? (
               <div className="p-8 text-center">
-                <Bell className="mx-auto text-2xl text-[#e2ecf5]" />
-                <p className="mt-2 text-xs font-bold text-[#9aa6bc]">No notifications yet</p>
+                <Bell className="mx-auto text-2xl text-[#e6e6fb]" />
+                <p className="mt-2 text-xs font-bold text-[#c4c4c4]">No notifications yet</p>
                 <p className="mt-1 text-[11px] text-[#7e8aa0]">Order updates, support replies and announcements appear here.</p>
               </div>
             ) : (
               notifications.map((n) => {
-                const meta = TYPE_META[n.type] ?? { label: "INFO", className: "bg-[#16202f] text-[#9aa6bc]", icon: Bell };
+                const meta = TYPE_META[n.type] ?? { label: "INFO", className: "bg-[#1c1834] text-[#c4c4c4]", icon: Bell };
                 const Icon = meta.icon;
                 const chip = n.type === "announcement" && n.badge ? BADGE_META[n.badge] ?? BADGE_META.General : meta.className;
                 const label = n.type === "announcement" && n.badge ? n.badge.toUpperCase() : meta.label;
                 const inner = (
                   <div className={`flex gap-3 px-4 py-3 transition hover:bg-white/[.045] ${n.isRead ? "" : "bg-white/[.045]"}`}>
-                    <span className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-2xl ${meta.className.replace(/bg-\[[^\]]+\]\s*/, "bg-white/[.045] ")} text-[#8fdcff]`}>
+                    <span className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-2xl ${meta.className.replace(/bg-\[[^\]]+\]\s*/, "bg-white/[.045] ")} text-[#7879f1]`}>
                       <Icon className="text-sm" />
                     </span>
                     <div className="min-w-0 flex-1">
@@ -222,7 +222,7 @@ export function NotificationBell() {
                         <span className="ml-auto text-[11px] font-bold text-[#7e8aa0]">{timeAgo(n.createdAt)}</span>
                       </div>
                       <p className="mt-1 text-xs font-semibold text-[#f2f5fa]">{n.title}</p>
-                      {n.body && <p className="mt-0.5 line-clamp-2 text-[11px] leading-4 text-[#9aa6bc]">{n.body}</p>}
+                      {n.body && <p className="mt-0.5 line-clamp-2 text-[11px] leading-4 text-[#c4c4c4]">{n.body}</p>}
                     </div>
                   </div>
                 );
@@ -235,11 +235,11 @@ export function NotificationBell() {
             )}
           </div>
 
-          <div className="flex items-center justify-between border-t border-[#0f1826] px-4 py-2.5">
+          <div className="flex items-center justify-between border-t border-[#151227] px-4 py-2.5">
             <span className="text-[11px] font-bold text-[#7e8aa0]">
               {unreadCount > 0 ? `${unreadCount} unread` : "Nothing unread"}
             </span>
-            <Link href="/account" onClick={() => setOpen(false)} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#8fdcff] hover:underline">
+            <Link href="/account" onClick={() => setOpen(false)} className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#7879f1] hover:underline">
               <Check /> MY ORDERS
             </Link>
           </div>

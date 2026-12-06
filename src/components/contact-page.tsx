@@ -61,26 +61,26 @@ export default function ContactPage() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative block overflow-hidden border border-[#6ee7c4]/25 bg-white/[.045] p-5 transition-colors hover:border-[#6ee7c4]/50"
+                className="group relative block overflow-hidden border border-[#ef5da8]/25 bg-white/[.045] p-5 transition-colors hover:border-[#ef5da8]/50"
               >
-                <span className="absolute -left-px -top-px h-3 w-3 border-l border-t border-[#6ee7c4]" />
+                <span className="absolute -left-px -top-px h-3 w-3 border-l border-t border-[#ef5da8]" />
                 <div className="flex items-start justify-between">
-                  <FaWhatsapp className="text-[26px] text-[#6ee7c4]" />
-                  <ArrowUpRight className="text-[15px] text-[#7e8aa0] transition-[color,background-color,border-color,opacity,transform] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#6ee7c4]" />
+                  <FaWhatsapp className="text-[26px] text-[#ef5da8]" />
+                  <ArrowUpRight className="text-[15px] text-[#7e8aa0] transition-[color,background-color,border-color,opacity,transform] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#ef5da8]" />
                 </div>
-                <p className="mt-4 text-[11px] font-medium text-[#6ee7c4]">
+                <p className="mt-4 text-[11px] font-medium text-[#ef5da8]">
                   Fastest response
                 </p>
                 <h2 className="mt-1.5 font-sans text-[17px] font-semibold leading-tight tracking-[-.01em] text-[#f2f5fa]">
                   Official WhatsApp Admin
                 </h2>
-                <p className="mt-1 text-[12px] text-[#9aa6bc]">+91 {whatsappNumber}</p>
+                <p className="mt-1 text-[12px] text-[#c4c4c4]">+91 {whatsappNumber}</p>
               </a>
             )}
 
             <div className="bg-white/[.04] backdrop-blur-xl">
               <div className="border-b border-white/[.09] px-4 py-2.5">
-                <span className="text-[11px] font-semibold text-[#9aa6bc]">
+                <span className="text-[11px] font-semibold text-[#c4c4c4]">
                   Service Details
                 </span>
               </div>
@@ -92,10 +92,10 @@ export default function ContactPage() {
                 const IconComp = Icon as typeof Clock;
                 return (
                   <div key={h as string} className={`flex gap-3 px-4 py-3.5 ${i !== 0 ? "border-t border-white/[.09]" : ""}`}>
-                    <IconComp className="mt-0.5 shrink-0 text-[13px] text-[#8fdcff]" />
+                    <IconComp className="mt-0.5 shrink-0 text-[13px] text-[#7879f1]" />
                     <div className="min-w-0">
                       <p className="text-[11px] font-medium text-[#f2f5fa]">{h as string}</p>
-                      <p className="mt-1 text-[11.5px] leading-5 text-[#9aa6bc]">{b as string}</p>
+                      <p className="mt-1 text-[11.5px] leading-5 text-[#c4c4c4]">{b as string}</p>
                     </div>
                   </div>
                 );
@@ -149,10 +149,10 @@ export default function ContactPage() {
                 <motion.div
                   initial={false}
                   animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center gap-2 border-l-2 border-[#6ee7c4] bg-[#6ee7c4]/[.07] px-3 py-2.5"
+                  className="flex items-center gap-2 border-l-2 border-[#ef5da8] bg-[#ef5da8]/[.07] px-3 py-2.5"
                 >
-                  <CircleCheck className="shrink-0 text-[13px] text-[#6ee7c4]" />
-                  <p className="text-[11.5px] text-[#6ee7c4]">Message sent to the support inbox.</p>
+                  <CircleCheck className="shrink-0 text-[13px] text-[#ef5da8]" />
+                  <p className="text-[11.5px] text-[#ef5da8]">Message sent to the support inbox.</p>
                 </motion.div>
               )}
               {state === "error" && (

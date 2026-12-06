@@ -112,7 +112,7 @@ export default function HeroSection({
             {/* numbered eyebrow — replaces the retired `//` convention */}
             <motion.p
               variants={itemVariants}
-              className="flex items-center gap-2 text-[12px] font-medium text-[#9aa6bc]"
+              className="flex items-center gap-2 text-[12px] font-medium text-[#c4c4c4]"
             >
               <span>{eyebrow}</span>
             </motion.p>
@@ -155,7 +155,7 @@ export default function HeroSection({
                 <div key={stat.label + stat.value} className="flex items-center gap-3">
                   <span
                     aria-hidden
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/[.045] text-[#8fdcff] ring-1 ring-white/[.06]"
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/[.045] text-[#7879f1] ring-1 ring-white/[.06]"
                   >
                     {stat.icon}
                   </span>
@@ -187,7 +187,7 @@ export default function HeroSection({
               className="pointer-events-none absolute inset-0 -z-10"
               style={{
                 background:
-                  "radial-gradient(ellipse 70% 55% at 55% 45%, rgba(143,220,255,.13) 0%, rgba(126,227,216,.07) 45%, transparent 72%)",
+                  "radial-gradient(ellipse 70% 55% at 55% 45%, rgba(120,121,241,.13) 0%, rgba(126,227,216,.07) 45%, transparent 72%)",
                 filter: "blur(18px)",
               }}
             />
@@ -264,7 +264,7 @@ export default function HeroSection({
             {/* a quiet amber rim so the stack has an edge without a border */}
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-x-6 bottom-2 h-px bg-gradient-to-r from-transparent via-[#8fdcff]/35 to-transparent"
+              className="pointer-events-none absolute inset-x-6 bottom-2 h-px bg-gradient-to-r from-transparent via-[#7879f1]/35 to-transparent"
             />
           </motion.div>
         </div>

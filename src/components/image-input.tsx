@@ -58,7 +58,7 @@ export function ImageInput({
           placeholder={placeholder}
           className="admin-input"
         />
-        <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl px-4 py-3 text-[11px] font-semibold text-[#8fdcff] hover:bg-white/[.045]">
+        <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl px-4 py-3 text-[11px] font-semibold text-[#7879f1] hover:bg-white/[.045]">
           <Upload /> {busy ? "UPLOADING" : "UPLOAD"}
           <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon,image/*" className="hidden" onChange={(e) => void upload(e.target.files?.[0])} />
         </label>
@@ -71,7 +71,7 @@ export function ImageInput({
             className={`glass relative grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-2xl ${square ? "" : ""}`}
             style={{
               backgroundImage:
-                "linear-gradient(45deg,#0f1826 25%,transparent 25%),linear-gradient(-45deg,#0f1826 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#0f1826 75%),linear-gradient(-45deg,transparent 75%,#0f1826 75%)",
+                "linear-gradient(45deg,#151227 25%,transparent 25%),linear-gradient(-45deg,#151227 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#151227 75%),linear-gradient(-45deg,transparent 75%,#151227 75%)",
               backgroundSize: "10px 10px",
               backgroundPosition: "0 0,0 5px,5px -5px,-5px 0",
             }}
@@ -79,7 +79,7 @@ export function ImageInput({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={value} alt="Preview" className={`h-14 w-14 ${square ? "object-contain p-1" : "object-cover"}`} />
           </span>
-          <span className="flex items-center gap-1 text-[11px] font-medium normal-case tracking-normal text-[#9aa6bc]">
+          <span className="flex items-center gap-1 text-[11px] font-medium normal-case tracking-normal text-[#c4c4c4]">
             <Image /> {transparent ? "PNG transparency preserved" : "Image preview"}
           </span>
         </div>

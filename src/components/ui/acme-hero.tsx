@@ -105,11 +105,11 @@ export function AcmeHero({
               >
                 Accounts, UC and care
                 <br />
-                <span className="text-[#8fdcff]">handled end to end</span>
+                <span className="text-[#7879f1]">handled end to end</span>
               </motion.h1>
             )}
 
-            <motion.p {...rise(0.12)} className="mx-auto max-w-xl text-pretty text-[15px] leading-7 text-[#9aa6bc]">
+            <motion.p {...rise(0.12)} className="mx-auto max-w-xl text-pretty text-[15px] leading-7 text-[#c4c4c4]">
               {subtitle ?? (
                 <>
                   Every listing is inspected before it reaches the shelf. Clear inventories,{" "}
@@ -129,18 +129,18 @@ export function AcmeHero({
               <Button asChild variant="outline" size="lg" className="rounded-full px-7">
                 <Link href={secondaryAction.href}>
                   {secondaryAction.label}
-                  <Zap className="h-3.5 w-3.5 text-[#7fb6ff]" />
+                  <Zap className="h-3.5 w-3.5 text-[#ef5da8]" />
                 </Link>
               </Button>
             </motion.div>
 
             {/* quiet proof strip — a rule-separated row, not three boxes */}
             <motion.div {...rise(0.24)} className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-2">
-              <span className="text-[11.5px] font-medium text-[#7fb6ff]">Verified listings</span>
+              <span className="text-[11.5px] font-medium text-[#ef5da8]">Verified listings</span>
               <span aria-hidden className="h-3 w-px bg-white/15" />
               <span className="text-[11.5px] font-medium text-[#7e8aa0]">Guided handover</span>
               <span aria-hidden className="h-3 w-px bg-white/15" />
-              <span className="text-[11.5px] font-medium text-[#7fb6ff]">48h replacement</span>
+              <span className="text-[11.5px] font-medium text-[#ef5da8]">48h replacement</span>
             </motion.div>
 
             {/* product shot in a glass bezel */}
@@ -151,7 +151,7 @@ export function AcmeHero({
                   <div
                     aria-hidden
                     className="pointer-events-none absolute inset-x-8 -bottom-4 h-16 rounded-[50%] blur-2xl"
-                    style={{ background: "radial-gradient(ellipse, rgba(143,220,255,.28), transparent 70%)" }}
+                    style={{ background: "radial-gradient(ellipse, rgba(120,121,241,.28), transparent 70%)" }}
                   />
                 </DepthLayer>
 
@@ -172,22 +172,22 @@ export function AcmeHero({
                     <div
                       aria-hidden
                       className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
-                      style={{ background: "linear-gradient(to top, #060a12, transparent)" }}
+                      style={{ background: "linear-gradient(to top, #0b0a18, transparent)" }}
                     />
                   </div>
                 </div>
 
                 {/* a floating chip in front of the frame, for real depth */}
                 <DepthLayer z={55} className="pointer-events-none absolute -right-2 top-6 hidden sm:block">
-                  <div className="rounded-2xl bg-[#0b1420]/70 px-3.5 py-2.5 ring-1 ring-white/[.1] backdrop-blur-xl">
+                  <div className="rounded-2xl bg-[#120f22]/70 px-3.5 py-2.5 ring-1 ring-white/[.1] backdrop-blur-xl">
                     <p className="text-[11px] leading-tight text-[#7e8aa0]">Handover</p>
                     <p className="mt-0.5 text-[12.5px] font-semibold leading-tight text-[#f2f5fa]">Guided by team</p>
                   </div>
                 </DepthLayer>
 
                 <DepthLayer z={35} className="pointer-events-none absolute -left-3 bottom-10 hidden sm:block">
-                  <div className="flex items-center gap-2 rounded-full bg-[#0b1420]/70 px-3 py-1.5 ring-1 ring-white/[.1] backdrop-blur-xl">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#6ee7c4]" />
+                  <div className="flex items-center gap-2 rounded-full bg-[#120f22]/70 px-3 py-1.5 ring-1 ring-white/[.1] backdrop-blur-xl">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#ef5da8]" />
                     <span className="text-[11px] font-medium text-[#c6cfdd]">Admin verified</span>
                   </div>
                 </DepthLayer>
@@ -216,7 +216,7 @@ function PreviewPlaceholder({
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(143,220,255,.16), transparent 70%), radial-gradient(ellipse 50% 60% at 85% 90%, rgba(127,182,255,.12), transparent 70%)",
+            "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(120,121,241,.16), transparent 70%), radial-gradient(ellipse 50% 60% at 85% 90%, rgba(127,182,255,.12), transparent 70%)",
         }}
       />
 
@@ -239,9 +239,9 @@ function PreviewPlaceholder({
                 <div className="h-full w-full bg-white/[.04]" />
               )}
               {/* caption plate: glass, so the text never sits on bare pixels */}
-              <div className="absolute inset-x-1.5 bottom-1.5 rounded-xl bg-[#04070c]/55 px-2.5 py-2 backdrop-blur-md ring-1 ring-white/[.08]">
+              <div className="absolute inset-x-1.5 bottom-1.5 rounded-xl bg-[#080714]/55 px-2.5 py-2 backdrop-blur-md ring-1 ring-white/[.08]">
                 <p className="truncate text-[11px] font-medium leading-tight text-[#f2f5fa]">{item.title}</p>
-                <p className="mt-0.5 text-[11px] leading-none text-[#8fdcff]">{item.price}</p>
+                <p className="mt-0.5 text-[11px] leading-none text-[#7879f1]">{item.price}</p>
               </div>
             </div>
           ))}
@@ -254,7 +254,7 @@ function PreviewPlaceholder({
               className="flex flex-col justify-end rounded-2xl bg-white/[.035] p-3 ring-1 ring-white/[.07]"
               aria-hidden
             >
-              <div className="mb-2 h-1.5 w-8 rounded-full bg-[#8fdcff]/50" />
+              <div className="mb-2 h-1.5 w-8 rounded-full bg-[#7879f1]/50" />
               <div className="h-2 w-3/4 rounded-full bg-white/15" />
               <div className="mt-1.5 h-2 w-1/2 rounded-full bg-white/10" />
             </div>
@@ -263,8 +263,8 @@ function PreviewPlaceholder({
       )}
 
       <div className="absolute inset-x-4 bottom-2 flex items-center gap-2 sm:inset-x-6">
-        <FingerprintIcon className="h-3.5 w-3.5 text-[#8fdcff]" />
-        <span className="text-[11px] text-[#9aa6bc]">
+        <FingerprintIcon className="h-3.5 w-3.5 text-[#7879f1]" />
+        <span className="text-[11px] text-[#c4c4c4]">
           {shown.length > 0 ? `${shown.length} listings on the shelf` : "Shelf syncing with admin"}
         </span>
       </div>

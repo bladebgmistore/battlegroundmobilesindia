@@ -64,7 +64,7 @@ export function UserNav() {
       <div className="hidden items-center gap-2 sm:flex">
         <Link
           href="/login?next=/dashboard"
-          className="flex items-center gap-1.5 rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl px-3.5 py-2 text-xs font-semibold text-[#f2f5fa] shadow-sm transition hover:border-[#8fdcff]/40 hover:shadow-md"
+          className="flex items-center gap-1.5 rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl px-3.5 py-2 text-xs font-semibold text-[#f2f5fa] shadow-sm transition hover:border-[#7879f1]/40 hover:shadow-md"
         >
           <FcGoogle className="text-base" /> LOGIN
         </Link>
@@ -79,13 +79,13 @@ export function UserNav() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl px-3 py-2 text-xs font-bold text-[#c6cfdd] transition hover:border-[#8fdcff]/40 hover:text-[#8fdcff]"
+        className="flex items-center gap-2 rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl px-3 py-2 text-xs font-bold text-[#c6cfdd] transition hover:border-[#7879f1]/40 hover:text-[#7879f1]"
       >
         {user.picture ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={user.picture} alt="" referrerPolicy="no-referrer" className="h-6 w-6 rounded-2xl" />
         ) : (
-          <span className="grid h-6 w-6 place-items-center rounded-2xl bg-[#8fdcff] text-[11px] font-semibold text-[#03141d]">{initial}</span>
+          <span className="grid h-6 w-6 place-items-center rounded-2xl bg-[#7879f1] text-[11px] font-semibold text-[#ffffff]">{initial}</span>
         )}
         <span className="max-w-[10rem] truncate">{user.name.split(" ")[0]}</span>
         <ChevronDown />
@@ -95,28 +95,28 @@ export function UserNav() {
         <>
           <div className="fixed inset-0 z-30" onClick={close} />
           <div className="absolute right-0 z-40 mt-2 w-60 overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl shadow-xl">
-            <div className="border-b border-[#0f1826] px-4 py-3">
+            <div className="border-b border-[#151227] px-4 py-3">
               <p className="text-sm font-semibold text-[#f2f5fa]">{user.name}</p>
-              <p className="mt-0.5 truncate text-xs text-[#9aa6bc]">{user.email}</p>
+              <p className="mt-0.5 truncate text-xs text-[#c4c4c4]">{user.email}</p>
             </div>
             <Link href="/dashboard" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#c6cfdd] hover:bg-white/[.045]">
-              <LayoutGrid className="text-[#8fdcff]" /> My Dashboard
+              <LayoutGrid className="text-[#7879f1]" /> My Dashboard
             </Link>
             <Link href="/account" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#c6cfdd] hover:bg-white/[.045]">
-              <Package className="text-[#8fdcff]" /> My Orders
+              <Package className="text-[#7879f1]" /> My Orders
             </Link>
             <Link href="/refer-earn" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#c6cfdd] hover:bg-white/[.045]">
-              <Gift className="text-[#8fdcff]" /> Refer &amp; Earn
+              <Gift className="text-[#7879f1]" /> Refer &amp; Earn
             </Link>
             <Link href="/rewards" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#c6cfdd] hover:bg-white/[.045]">
-              <Award className="text-[#8fdcff]" /> Points Store
+              <Award className="text-[#7879f1]" /> Points Store
             </Link>
             {(user.adminAccess ?? user.isOwner) && (
-              <Link href="/admin" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm font-bold text-[#8fdcff] hover:bg-white/[.045]">
+              <Link href="/admin" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm font-bold text-[#7879f1] hover:bg-white/[.045]">
                 <ShieldCheck /> Admin Panel
               </Link>
             )}
-            <a href="/auth/logout" className="flex w-full items-center gap-3 border-t border-[#0f1826] px-4 py-3 text-start text-sm text-[#ff7b7b] hover:bg-red-500/10">
+            <a href="/auth/logout" className="flex w-full items-center gap-3 border-t border-[#151227] px-4 py-3 text-start text-sm text-[#ff7b7b] hover:bg-red-500/10">
               <LogOut /> Sign Out
             </a>
           </div>

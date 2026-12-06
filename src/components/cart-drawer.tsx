@@ -63,11 +63,11 @@ export function CartDrawer() {
             {/* Header */}
             <header className="flex items-center justify-between gap-3 border-b border-white/[.1] px-5 py-4">
               <div className="flex items-center gap-2.5">
-                <span className="grid h-9 w-9 place-items-center rounded-2xl bg-[#8fdcff]/[.08] text-lg text-[#8fdcff]">
+                <span className="grid h-9 w-9 place-items-center rounded-2xl bg-[#7879f1]/[.08] text-lg text-[#7879f1]">
                   <ShoppingBag />
                 </span>
                 <div>
-                  <p className="text-[11px] font-medium text-[#8fdcff]">Your cart</p>
+                  <p className="text-[11px] font-medium text-[#7879f1]">Your cart</p>
                   <p className="text-sm font-semibold tracking-[-.02em] text-[#f2f5fa]">
                     {count === 0 ? "No items yet" : `${count} item${count === 1 ? "" : "s"}`}
                   </p>
@@ -77,7 +77,7 @@ export function CartDrawer() {
                 type="button"
                 onClick={closeCart}
                 aria-label="Close cart"
-                className="grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] text-lg text-[#c6cfdd] transition hover:border-[#8fdcff]/40 hover:text-[#8fdcff]"
+                className="grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] text-lg text-[#c6cfdd] transition hover:border-[#7879f1]/40 hover:text-[#7879f1]"
               >
                 <X />
               </button>
@@ -89,11 +89,11 @@ export function CartDrawer() {
                 <p className="py-16 text-center text-xs font-bold text-[#7e8aa0]">LOADING CART…</p>
               ) : items.length === 0 ? (
                 <div className="grid place-items-center gap-3 py-16 text-center">
-                  <span className="grid h-16 w-16 place-items-center rounded-2xl bg-white/[.04] text-2xl text-[#8fdcff]">
+                  <span className="grid h-16 w-16 place-items-center rounded-2xl bg-white/[.04] text-2xl text-[#7879f1]">
                     <ShoppingBag />
                   </span>
                   <p className="text-base font-semibold text-[#f2f5fa]">Your cart is empty</p>
-                  <p className="max-w-[16rem] text-xs leading-5 text-[#9aa6bc]">
+                  <p className="max-w-[16rem] text-xs leading-5 text-[#c4c4c4]">
                     Browse the live catalog and tap <span className="font-bold">ADD TO CART</span> on any listing.
                   </p>
                   <div className="mt-2 flex flex-col gap-2 sm:flex-row">
@@ -112,7 +112,7 @@ export function CartDrawer() {
                       key={item.id}
                       className="fade-in flex gap-3 rounded-2xl bg-white/[.04] backdrop-blur-xl p-3"
                     >
-                      <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-[#0f1826] bg-white/[.045]">
+                      <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-[#151227] bg-white/[.045]">
                         {item.image ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={item.image} alt="" className="h-full w-full object-cover" />
@@ -137,7 +137,7 @@ export function CartDrawer() {
                         </div>
 
                         {item.categorySlug ? (
-                          <p className="mt-1 text-[11px] font-bold text-[#8fdcff]">
+                          <p className="mt-1 text-[11px] font-bold text-[#7879f1]">
                             {item.categorySlug.replace(/-/g, " ").toUpperCase()}
                           </p>
                         ) : null}
@@ -148,7 +148,7 @@ export function CartDrawer() {
                               type="button"
                               onClick={() => decrement(item.id)}
                               aria-label="Decrease quantity"
-                              className="grid h-7 w-7 place-items-center rounded-2xl border border-white/[.08] text-sm text-[#c6cfdd] transition hover:border-[#8fdcff]/40 hover:text-[#8fdcff]"
+                              className="grid h-7 w-7 place-items-center rounded-2xl border border-white/[.08] text-sm text-[#c6cfdd] transition hover:border-[#7879f1]/40 hover:text-[#7879f1]"
                             >
                               <Minus />
                             </button>
@@ -159,7 +159,7 @@ export function CartDrawer() {
                               type="button"
                               onClick={() => increment(item.id)}
                               aria-label="Increase quantity"
-                              className="grid h-7 w-7 place-items-center rounded-2xl border border-white/[.08] text-sm text-[#c6cfdd] transition hover:border-[#8fdcff]/40 hover:text-[#8fdcff]"
+                              className="grid h-7 w-7 place-items-center rounded-2xl border border-white/[.08] text-sm text-[#c6cfdd] transition hover:border-[#7879f1]/40 hover:text-[#7879f1]"
                             >
                               <Plus />
                             </button>
@@ -182,12 +182,12 @@ export function CartDrawer() {
             {isReady && items.length > 0 ? (
               <footer className="border-t border-white/[.1] bg-white/[.045] px-5 py-4">
                 <div className="grid gap-1.5">
-                  <div className="flex items-center justify-between text-xs text-[#9aa6bc]">
+                  <div className="flex items-center justify-between text-xs text-[#c4c4c4]">
                     <span>Subtotal ({count} item{count === 1 ? "" : "s"})</span>
                     <strong className="text-sm text-[#f2f5fa]">{formatINR(subtotal)}</strong>
                   </div>
                   {savings > 0 ? (
-                    <div className="flex items-center justify-between text-xs text-[#6ee7c4]">
+                    <div className="flex items-center justify-between text-xs text-[#ef5da8]">
                       <span>You save</span>
                       <strong className="text-sm">{formatINR(savings)}</strong>
                     </div>
@@ -199,7 +199,7 @@ export function CartDrawer() {
                 </div>
 
                 {requiresUid ? (
-                  <p className="mt-3 rounded-2xl bg-white/[.04] backdrop-blur-xl px-3 py-2 text-[11px] font-bold leading-4 tracking-[0.005em] text-[#8fdcff]">
+                  <p className="mt-3 rounded-2xl bg-white/[.04] backdrop-blur-xl px-3 py-2 text-[11px] font-bold leading-4 tracking-[0.005em] text-[#7879f1]">
                     A BGMI PLAYER UID IS REQUIRED FOR ONE OR MORE ITEMS — YOU’LL ADD IT AT CHECKOUT.
                   </p>
                 ) : null}
@@ -211,14 +211,14 @@ export function CartDrawer() {
                   <button
                     type="button"
                     onClick={closeCart}
-                    className="text-[11px] font-bold text-[#9aa6bc] transition hover:text-[#f2f5fa]"
+                    className="text-[11px] font-bold text-[#c4c4c4] transition hover:text-[#f2f5fa]"
                   >
                     CONTINUE SHOPPING
                   </button>
                   <button
                     type="button"
                     onClick={clear}
-                    className="text-[11px] font-bold text-[#ff7b7b] transition hover:text-[#2a1a20]"
+                    className="text-[11px] font-bold text-[#ff7b7b] transition hover:text-[#22132c]"
                   >
                     CLEAR CART
                   </button>

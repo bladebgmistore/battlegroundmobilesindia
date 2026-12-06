@@ -38,7 +38,7 @@ export function ProductGrid({
     <section className={`mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 ${className}`}>
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-white/[.07] pb-5">
         <div className="flex flex-col gap-2">
-          <p className="flex items-center gap-2 text-[11px] font-medium text-[#9aa6bc]">
+          <p className="flex items-center gap-2 text-[11px] font-medium text-[#c4c4c4]">
             {eyebrow}
           </p>
           {heading && (
@@ -61,7 +61,7 @@ export function ProductGrid({
               <div className="group flex items-center gap-4 rounded-2xl px-2 py-4 transition-colors duration-300 hover:bg-white/[.025]">
                 <Link
                   href={item.href}
-                  className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-white/[.045] ring-1 ring-white/[.07] transition-shadow duration-300 group-hover:ring-[#8fdcff]/35 sm:h-[72px] sm:w-[72px]"
+                  className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-white/[.045] ring-1 ring-white/[.07] transition-shadow duration-300 group-hover:ring-[#7879f1]/35 sm:h-[72px] sm:w-[72px]"
                 >
                   {item.image ? (
                     <img
@@ -72,7 +72,7 @@ export function ProductGrid({
                       decoding="async"
                     />
                   ) : (
-                    <span className="grid h-full w-full place-items-center text-[11px] text-[#5e6a80]">
+                    <span className="grid h-full w-full place-items-center text-[11px] text-[#7e8aa0]">
                       —
                     </span>
                   )}
@@ -82,12 +82,12 @@ export function ProductGrid({
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       href={item.href}
-                      className="truncate font-sans text-[15px] font-semibold tracking-[-0.01em] text-[#f2f5fa] transition-colors hover:text-[#8fdcff]"
+                      className="truncate font-sans text-[15px] font-semibold tracking-[-0.01em] text-[#f2f5fa] transition-colors hover:text-[#7879f1]"
                     >
                       {item.title}
                     </Link>
                     {item.badge && (
-                      <span className="rounded-full bg-[#8fdcff]/[.1] px-2 py-0.5 text-[10.5px] font-medium text-[#8fdcff]">
+                      <span className="rounded-full bg-[#7879f1]/[.1] px-2 py-0.5 text-[10.5px] font-medium text-[#7879f1]">
                         {item.badge}
                       </span>
                     )}

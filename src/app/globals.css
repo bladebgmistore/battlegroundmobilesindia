@@ -1,4 +1,3 @@
-@import "@astryxdesign/core/astryx.css";
 
 @import "tailwindcss";
 
@@ -26,27 +25,27 @@
    ════════════════════════════════════════════════════════════════════ */
 
 :root {
-  /* Night ground — deep indigo with a teal undertone */
-  --bg: #060a12;
-  --bg-2: #04070c;
-  --panel: rgba(15, 24, 38, .55);
-  --panel-2: rgba(22, 32, 47, .62);
-  --panel-3: rgba(31, 44, 62, .7);
+  /* Night ground — Iris-tinted (Figma team library) */
+  --bg: #0b0a18;
+  --bg-2: #080714;
+  --panel: rgba(21, 18, 39, .55);
+  --panel-2: rgba(28, 24, 52, .62);
+  --panel-3: rgba(40, 35, 68, .7);
 
   /* Ink */
   --text: #f2f5fa;
   --text-soft: #c6cfdd;
-  --text-muted: #9aa6bc;
+  --text-muted: #c4c4c4;
   --text-faint: #7e8aa0;
 
-  /* Signal — warm amber against the cool ground */
-  --accent: #8fdcff;
-  --accent-ink: #03141d;
-  --accent-strong: #b6ecff;
-  --brand: #7fb6ff;         /* periwinkle, for UC + secondary moments */
-  --success: #6ee7c4;
+  /* Signal — Figma Iris + Fuschia */
+  --accent: #7879f1;
+  --accent-ink: #0d0b1e;
+  --accent-strong: #a5a6f6;
+  --brand: #ef5da8;         /* Figma Fuschia — secondary/brand moments */
+  --success: #6fe0b4;      /* status only — stock/confirmed */
   --danger: #ff7b7b;
-  --warn: #8fdcff;
+  --warn: #ef5da8;         /* Figma Fuschia as caution */
 
   /* Curves */
   --r-xs: 8px;
@@ -69,17 +68,17 @@
   /* Structure */
   --hair: rgba(255, 255, 255, .09);
   --hair-strong: rgba(255, 255, 255, .18);
-  --hair-accent: rgba(143, 220, 255, .38);
+  --hair-accent: rgba(120, 121, 241, .38);
 
   /* Depth — soft, wide, never a hard offset */
   --shadow-1: 0 1px 2px rgba(0, 0, 0, .28), 0 8px 24px rgba(0, 0, 0, .22);
   --shadow-2: 0 2px 4px rgba(0, 0, 0, .3), 0 18px 48px rgba(0, 0, 0, .32);
   --shadow-lift: 0 24px 70px rgba(0, 0, 0, .42);
 
-  /* Type — Instrument Serif display, Inter body, JetBrains Mono data */
-  --font-display: 'Inter', system-ui, sans-serif;  /* headings use the body face */
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-sans: 'Inter', system-ui, sans-serif;
+  /* Type — Work Sans throughout (Figma: Header 1/2 Bold, Body Regular), JetBrains Mono for figures */
+  --font-display: var(--ff-display, 'Work Sans'), system-ui, sans-serif;
+  --font-body: 'Work Sans', system-ui, sans-serif;
+  --font-sans: 'Work Sans', system-ui, sans-serif;
   --font-mono: var(--ff-mono, 'JetBrains Mono'), ui-monospace, 'SF Mono', Menlo, monospace;
 }
 
@@ -111,16 +110,16 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(56rem 40rem at 12% -8%, rgba(127, 182, 255, .16), transparent 60%),
-    radial-gradient(48rem 38rem at 88% 6%, rgba(143, 220, 255, .11), transparent 62%),
-    radial-gradient(64rem 48rem at 50% 108%, rgba(127, 182, 255, .14), transparent 62%),
+    radial-gradient(56rem 40rem at 12% -8%, rgba(239, 93, 168, .16), transparent 60%),
+    radial-gradient(48rem 38rem at 88% 6%, rgba(120, 121, 241, .11), transparent 62%),
+    radial-gradient(64rem 48rem at 50% 108%, rgba(239, 93, 168, .14), transparent 62%),
     var(--bg);
 }
 html { background: var(--bg); }
 
 .font-display {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -.018em;
 }
 .font-mono, .mono {
@@ -134,13 +133,13 @@ button { cursor: pointer; }
 
 ::-webkit-scrollbar { width: 9px; height: 9px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: #16202f; }
-::-webkit-scrollbar-thumb:hover { background: #2a3a4c; }
+::-webkit-scrollbar-thumb { background: #1c1834; }
+::-webkit-scrollbar-thumb:hover { background: #332c52; }
 
 /* ── Editorial type scale ────────────────────────────────────────── */
 .t-display {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.02;
   letter-spacing: -.018em;
 }
@@ -268,7 +267,7 @@ button { cursor: pointer; }
   top: -30%; left: -20%;
   width: 70%; height: 70%;
   border-radius: var(--r-pill);
-  background: radial-gradient(circle, rgba(143, 220, 255, .18), transparent 68%);
+  background: radial-gradient(circle, rgba(120, 121, 241, .18), transparent 68%);
   opacity: 0;
   z-index: 3;
   pointer-events: none;
@@ -279,7 +278,7 @@ button { cursor: pointer; }
 .premium-card.gaming-card:hover,
 .premium-card.gaming-card:focus-within {
   transform: translateY(-6px);
-  border-color: rgba(143, 220, 255, .3);
+  border-color: rgba(120, 121, 241, .3);
   box-shadow: var(--shadow-lift), inset 0 1px 0 rgba(255, 255, 255, .14);
 }
 .premium-card.gaming-card:hover::before { opacity: 1; }
@@ -335,7 +334,7 @@ button { cursor: pointer; }
    an opaque block on a glass page. */
 .btn-primary {
   background:
-    linear-gradient(180deg, rgba(182, 236, 255, .92), rgba(143, 220, 255, .78));
+    linear-gradient(180deg, rgba(197, 198, 250, .95), rgba(120, 121, 241, .82));
   backdrop-filter: blur(var(--glass-blur-sm));
   -webkit-backdrop-filter: blur(var(--glass-blur-sm));
   color: var(--accent-ink);
@@ -352,10 +351,10 @@ button { cursor: pointer; }
 .btn-primary:active { transform: translateY(0); box-shadow: var(--shadow-1); }
 
 .btn-gold {
-  background: linear-gradient(180deg, rgba(168, 204, 255, .9), rgba(127, 182, 255, .74));
+  background: linear-gradient(180deg, rgba(168, 204, 255, .9), rgba(239, 93, 168, .74));
   backdrop-filter: blur(var(--glass-blur-sm));
   -webkit-backdrop-filter: blur(var(--glass-blur-sm));
-  color: #04121f;
+  color: #0d0b1e;
   border: 1px solid rgba(255, 255, 255, .42);
   box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, .6);
 }
@@ -366,18 +365,18 @@ button { cursor: pointer; }
 .btn-gold:active { transform: translateY(0); box-shadow: var(--shadow-1); }
 
 .btn-whatsapp {
-  background: rgba(110, 231, 196, .1);
+  background: rgba(239, 93, 168, .1);
   backdrop-filter: blur(var(--glass-blur-sm));
   -webkit-backdrop-filter: blur(var(--glass-blur-sm));
-  color: #7fb6ff;
-  border: 1px solid rgba(110, 231, 196, .32);
+  color: #ef5da8;
+  border: 1px solid rgba(239, 93, 168, .32);
 }
 .btn-whatsapp:hover {
-  background: rgba(110, 231, 196, .18);
-  border-color: rgba(110, 231, 196, .5);
-  color: #7fb6ff;
+  background: rgba(239, 93, 168, .18);
+  border-color: rgba(239, 93, 168, .5);
+  color: #ef5da8;
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(110, 231, 196, .16);
+  box-shadow: 0 12px 30px rgba(239, 93, 168, .16);
 }
 
 .btn-outline {
@@ -404,7 +403,7 @@ button { cursor: pointer; }
 }
 .btn-proof:hover {
   color: var(--text);
-  border-color: rgba(143, 220, 255, .4);
+  border-color: rgba(120, 121, 241, .4);
   background: var(--glass-bg);
 }
 
@@ -455,11 +454,11 @@ textarea.form-input { height: auto; padding: 15px 18px; line-height: 1.65; font-
 .form-input:focus,
 .admin-input:focus {
   outline: none;
-  border-color: rgba(143, 220, 255, .55);
+  border-color: rgba(120, 121, 241, .55);
   background: var(--glass-bg);
-  box-shadow: 0 0 0 4px rgba(143, 220, 255, .1);
+  box-shadow: 0 0 0 4px rgba(120, 121, 241, .1);
 }
-select.form-input option { background: #0f1826; color: var(--text); }
+select.form-input option { background: #151227; color: var(--text); }
 
 /* ── Bare form elements ──────────────────────────────────────────────
    ~65 <input>, <select> and <textarea> tags ship without a className.
@@ -493,14 +492,14 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 select:focus-visible,
 textarea:focus-visible {
   outline: none;
-  border-color: rgba(143, 220, 255, .55);
+  border-color: rgba(120, 121, 241, .55);
   background: var(--glass-bg);
-  box-shadow: 0 0 0 4px rgba(143, 220, 255, .1);
+  box-shadow: 0 0 0 4px rgba(120, 121, 241, .1);
 }
 
 /* Native dropdown panels are painted by the OS, so they need the ground
    colour spelled out or they flash white on open. */
-select option { background: #0f1826; color: var(--text); }
+select option { background: #151227; color: var(--text); }
 
 /* Checkboxes and radios stay native but pick up the accent. */
 input[type="checkbox"],
@@ -525,9 +524,9 @@ input[type="search"]::-webkit-search-cancel-button { filter: invert(1) opacity(.
   backdrop-filter: blur(var(--glass-blur-sm));
   -webkit-backdrop-filter: blur(var(--glass-blur-sm));
 }
-.chip-accent { background: rgba(143, 220, 255, .13); color: var(--accent-strong); border: 1px solid rgba(143, 220, 255, .3); }
-.chip-success { background: rgba(110, 231, 196, .12); color: var(--success); border: 1px solid rgba(110, 231, 196, .28); }
-.chip-gold { background: rgba(127, 182, 255, .12); color: var(--brand); border: 1px solid rgba(127, 182, 255, .28); }
+.chip-accent { background: rgba(120, 121, 241, .13); color: var(--accent-strong); border: 1px solid rgba(120, 121, 241, .3); }
+.chip-success { background: rgba(111, 224, 180, .12); color: var(--success); border: 1px solid rgba(111, 224, 180, .28); }
+.chip-gold { background: rgba(239, 93, 168, .12); color: var(--brand); border: 1px solid rgba(239, 93, 168, .28); }
 
 /* ── Motion utilities ────────────────────────────────────────────── */
 .fade-in { animation: fadeIn .4s ease-out both; }
@@ -544,11 +543,11 @@ input[type="search"]::-webkit-search-cancel-button { filter: invert(1) opacity(.
    they reported no state and broke Hallmark Floor 7 / unslop pass 9.
    The marquee above stays — it carries content and pauses on hover. */
 .text-gradient-lime {
-  background: linear-gradient(96deg, #0c1a26 0%, #7fb6ff 55%, #7fb6ff 100%);
+  background: linear-gradient(96deg, #141126 0%, #ef5da8 55%, #ef5da8 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .text-gradient-gold {
-  background: linear-gradient(96deg, #0c1a26 0%, #8fdcff 55%, #8fdcff 100%);
+  background: linear-gradient(96deg, #141126 0%, #7879f1 55%, #7879f1 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
@@ -649,7 +648,7 @@ img { transition: opacity .3s ease; }
 }
 
 .wm-corners-accent::before {
-  box-shadow: inset 0 1px 0 rgba(143, 220, 255, .5);
+  box-shadow: inset 0 1px 0 rgba(120, 121, 241, .5);
 }
 
 /* Soft crosshair — a light cross, not a technical mark */
@@ -711,7 +710,7 @@ img { transition: opacity .3s ease; }
   --color-primary: var(--accent);
   --color-primary-foreground: var(--accent-ink);
   --color-muted-foreground: var(--text-muted);
-  --font-heading: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Work Sans', system-ui, sans-serif;
 }
 
 /* ── Reduced motion: one global fallback ───────────────────────────
@@ -757,34 +756,34 @@ body {
    components ship with, so pasted components need no colour edits.
    ════════════════════════════════════════════════════════════════════ */
 @theme inline {
-  --color-background: #060a12;
+  --color-background: #0b0a18;
   --color-foreground: #f2f5fa;
 
-  --color-card: #0b1420;
+  --color-card: #120f22;
   --color-card-foreground: #f2f5fa;
 
-  --color-popover: #0b1420;
+  --color-popover: #120f22;
   --color-popover-foreground: #f2f5fa;
 
-  --color-primary: #8fdcff;
-  --color-primary-foreground: #03141d;
+  --color-primary: #7879f1;
+  --color-primary-foreground: #ffffff;
 
-  --color-secondary: #16202f;
+  --color-secondary: #1c1834;
   --color-secondary-foreground: #c6cfdd;
 
-  --color-muted: #0f1826;
-  --color-muted-foreground: #9aa6bc;
+  --color-muted: #151227;
+  --color-muted-foreground: #c4c4c4;
 
-  --color-accent: #7fb6ff;
-  --color-accent-foreground: #071018;
+  --color-accent: #ef5da8;
+  --color-accent-foreground: #0a0917;
 
   --color-destructive: #ff7b7b;
-  --color-destructive-foreground: #1a0a0a;
+  --color-destructive-foreground: #1e0f18;
 
-  --color-success: #6ee7c4;
+  --color-success: #ef5da8;
   --color-border: rgba(255, 255, 255, .10);
   --color-input: rgba(255, 255, 255, .12);
-  --color-ring: #8fdcff;
+  --color-ring: #7879f1;
 
   /* Curves: nested, never uniform. Cards ride at 18px, chips at 12px, and
      the hero bezel at the large end. 34px on a data table cell was reading
@@ -795,8 +794,8 @@ body {
   --radius-xl: 1rem;      /* 16px — chips, inputs, small controls */
   --radius-2xl: 1.125rem; /* 18px — every card and sheet */
 
-  --font-display: 'Inter', system-ui, sans-serif;  /* headings use the body face */
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: var(--ff-display, 'Work Sans'), system-ui, sans-serif;
+  --font-sans: 'Work Sans', system-ui, sans-serif;
   --font-mono: var(--ff-mono, 'JetBrains Mono'), ui-monospace, 'SF Mono', Menlo, monospace;
 }
 
@@ -838,7 +837,7 @@ body {
   border-radius: inherit;
   background: radial-gradient(
     24rem 18rem at var(--mx, 50%) var(--my, 0%),
-    rgba(143, 220, 255, .13),
+    rgba(120, 121, 241, .13),
     transparent 62%
   );
   opacity: 0;

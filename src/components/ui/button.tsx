@@ -31,23 +31,23 @@ const variants: Record<Variant, string> = {
      bright rim and an inner sheen, so the button reads as a pane of lit
      glass rather than an opaque chip. */
   default:
-    "bg-[linear-gradient(180deg,rgba(182,236,255,.9),rgba(143,220,255,.72))] text-[#03141d] border border-white/45 shadow-[0_8px_24px_-12px_rgba(143,220,255,.5),inset_0_1px_0_rgba(255,255,255,.6)] hover:bg-[linear-gradient(180deg,rgba(198,242,255,.95),rgba(160,228,255,.8))] hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#8fdcff]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060a12]",
+    "bg-[linear-gradient(180deg,rgba(182,236,255,.9),rgba(120,121,241,.72))] text-[#ffffff] border border-white/45 shadow-[0_8px_24px_-12px_rgba(120,121,241,.5),inset_0_1px_0_rgba(255,255,255,.6)] hover:bg-[linear-gradient(180deg,rgba(198,242,255,.95),rgba(160,228,255,.8))] hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#7879f1]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0a18]",
   primary:
-    "bg-[linear-gradient(180deg,rgba(182,236,255,.9),rgba(143,220,255,.72))] text-[#03141d] border border-white/45 shadow-[0_8px_24px_-12px_rgba(143,220,255,.5),inset_0_1px_0_rgba(255,255,255,.6)] hover:bg-[linear-gradient(180deg,rgba(198,242,255,.95),rgba(160,228,255,.8))] hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#8fdcff]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060a12]",
+    "bg-[linear-gradient(180deg,rgba(182,236,255,.9),rgba(120,121,241,.72))] text-[#ffffff] border border-white/45 shadow-[0_8px_24px_-12px_rgba(120,121,241,.5),inset_0_1px_0_rgba(255,255,255,.6)] hover:bg-[linear-gradient(180deg,rgba(198,242,255,.95),rgba(160,228,255,.8))] hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#7879f1]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0a18]",
   gold:
-    "bg-[linear-gradient(180deg,rgba(168,204,255,.88),rgba(127,182,255,.7))] text-[#04121f] border border-white/40 shadow-[inset_0_1px_0_rgba(255,255,255,.55)] hover:-translate-y-0.5",
+    "bg-[linear-gradient(180deg,rgba(168,204,255,.88),rgba(127,182,255,.7))] text-[#0d0b1e] border border-white/40 shadow-[inset_0_1px_0_rgba(255,255,255,.55)] hover:-translate-y-0.5",
   secondary:
-    "bg-[linear-gradient(180deg,rgba(168,204,255,.88),rgba(127,182,255,.7))] text-[#04121f] border border-white/40 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#7fb6ff]/60",
+    "bg-[linear-gradient(180deg,rgba(168,204,255,.88),rgba(127,182,255,.7))] text-[#0d0b1e] border border-white/40 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#ef5da8]/60",
   outline:
-    "border border-white/22 bg-white/[.045] backdrop-blur-xl text-[#c6cfdd] shadow-[inset_0_1px_0_rgba(255,255,255,.08)] hover:border-[#8fdcff]/40 hover:bg-white/[.08] hover:text-[#f2f5fa] hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#8fdcff]/60",
-  ghost: "text-[#9aa6bc] hover:text-[#f2f5fa] hover:bg-white/[.06] focus-visible:ring-2 focus-visible:ring-white/25",
-  link: "text-[#8fdcff] underline-offset-4 hover:underline",
+    "border border-white/22 bg-white/[.045] backdrop-blur-xl text-[#c6cfdd] shadow-[inset_0_1px_0_rgba(255,255,255,.08)] hover:border-[#7879f1]/40 hover:bg-white/[.08] hover:text-[#f2f5fa] hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-[#7879f1]/60",
+  ghost: "text-[#c4c4c4] hover:text-[#f2f5fa] hover:bg-white/[.06] focus-visible:ring-2 focus-visible:ring-white/25",
+  link: "text-[#7879f1] underline-offset-4 hover:underline",
   destructive:
-    "bg-[#ff7b7b]/85 text-[#1a0a0a] border border-white/30 hover:bg-[#ff9b9b]/90 focus-visible:ring-2 focus-visible:ring-[#ff7b7b]/60",
+    "bg-[#ff7b7b]/85 text-[#1e0f18] border border-white/30 hover:bg-[#ff9b9b]/90 focus-visible:ring-2 focus-visible:ring-[#ff7b7b]/60",
   whatsapp:
-    "border border-[#6ee7c4]/45 bg-[#6ee7c4]/[.08] backdrop-blur-xl text-[#6ee7c4] hover:border-[#6ee7c4]/70 hover:bg-[#6ee7c4]/[.16] hover:-translate-y-0.5",
+    "border border-[#ef5da8]/45 bg-[#ef5da8]/[.08] backdrop-blur-xl text-[#ef5da8] hover:border-[#ef5da8]/70 hover:bg-[#ef5da8]/[.16] hover:-translate-y-0.5",
   proof:
-    "border border-white/20 bg-white/[.035] backdrop-blur-xl text-[#c6cfdd] hover:border-[#8fdcff]/40 hover:text-[#f2f5fa]",
+    "border border-white/20 bg-white/[.035] backdrop-blur-xl text-[#c6cfdd] hover:border-[#7879f1]/40 hover:text-[#f2f5fa]",
 };
 
 const sizes: Record<Size, string> = {
@@ -138,7 +138,7 @@ export function ButtonLink({
         whileTap={{ x: 2, y: 2 }}
         whileHover={{ x: -2, y: -2 }}
         transition={{ type: "spring", stiffness: 600, damping: 28 }}
-        className={`${cls} focus-visible:ring-2 focus-visible:ring-[#8fdcff]/60`}
+        className={`${cls} focus-visible:ring-2 focus-visible:ring-[#7879f1]/60`}
       >
         {children}
       </motion.a>

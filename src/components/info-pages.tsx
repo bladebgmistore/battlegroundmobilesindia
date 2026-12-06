@@ -75,7 +75,7 @@ function HowContent() {
       <div className="grid gap-8 lg:grid-cols-[.6fr_1.4fr] lg:gap-12">
         <div>
           <div className="wm-eyebrow">Process</div>
-          <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#9aa6bc]">
+          <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#c4c4c4]">
             Four steps from selection to delivery. No hidden stages, no offline negotiation.
           </p>
         </div>
@@ -93,7 +93,7 @@ function HowContent() {
               <h2 className="text-[16px] font-semibold leading-[1.2] tracking-[-.015em] text-[#f2f5fa]">
                 {heading}
               </h2>
-              <p className="mt-2 max-w-xl text-[13px] leading-6 text-[#9aa6bc]">{body}</p>
+              <p className="mt-2 max-w-xl text-[13px] leading-6 text-[#c4c4c4]">{body}</p>
             </motion.div>
           ))}
         </div>
@@ -110,7 +110,7 @@ function TermsContent() {
       <div className="grid gap-8 lg:grid-cols-[.6fr_1.4fr] lg:gap-12">
         <div>
           <div className="wm-eyebrow">Clauses</div>
-          <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#9aa6bc]">
+          <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#c4c4c4]">
             Five clauses covering marketplace status, listing accuracy, buyer obligations, delivery
             and conduct.
           </p>
@@ -134,7 +134,7 @@ function TermsContent() {
             >
               <div>
                 <h2 className="font-sans text-[15px] font-bold tracking-[-.024em] text-[#f2f5fa]">{h}</h2>
-                <p className="mt-1.5 text-[12.5px] leading-6 text-[#9aa6bc]">{b}</p>
+                <p className="mt-1.5 text-[12.5px] leading-6 text-[#c4c4c4]">{b}</p>
               </div>
             </motion.article>
           ))}
@@ -159,7 +159,7 @@ function RefundContent() {
           <h2 className="mt-3 max-w-2xl font-sans text-[clamp(1.5rem,3.4vw,2.3rem)] font-semibold leading-[1.04] tracking-[-.038em] text-[#f2f5fa]">
             No refund after successful delivery.
           </h2>
-          <p className="mt-3 max-w-2xl text-[13px] leading-6 text-[#9aa6bc]">
+          <p className="mt-3 max-w-2xl text-[13px] leading-6 text-[#c4c4c4]">
             Because products are digital and account ownership can transfer immediately, we cannot
             reverse a completed delivery. Please inspect the listing and ask support any questions
             before making payment.
@@ -179,7 +179,7 @@ function RefundContent() {
             <h2 className="mt-2 font-sans text-[15px] font-bold tracking-[-.024em] text-[#f2f5fa]">
               {h}
             </h2>
-            <p className="mt-2 text-[12.5px] leading-6 text-[#9aa6bc]">{b}</p>
+            <p className="mt-2 text-[12.5px] leading-6 text-[#c4c4c4]">{b}</p>
           </article>
         ))}
       </div>
@@ -205,11 +205,11 @@ function Rules() {
         {rules.map((rule, i) => (
           <p
             key={rule}
-            className={`flex items-start gap-2.5 px-5 py-4 text-[12.5px] leading-5 text-[#9aa6bc] ${
+            className={`flex items-start gap-2.5 px-5 py-4 text-[12.5px] leading-5 text-[#c4c4c4] ${
  i > 1 ? "md:border-t md:border-white/[.09]" : ""
  } ${i === 2 ? "md:border-l-0" : ""}`}
           >
-            <Check className="mt-0.5 shrink-0 text-[11px] text-[#8fdcff]" />
+            <Check className="mt-0.5 shrink-0 text-[11px] text-[#7879f1]" />
             {rule}
           </p>
         ))}
@@ -220,7 +220,7 @@ function Rules() {
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 text-[11px] font-semibold text-[#8fdcff] transition-colors hover:text-[#f2f5fa]"
+            className="group inline-flex items-center gap-2 text-[11px] font-semibold text-[#7879f1] transition-colors hover:text-[#f2f5fa]"
           >
             <FaWhatsapp className="text-[13px]" /> Ask support a question
             <ArrowUpRight className="text-[11px] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

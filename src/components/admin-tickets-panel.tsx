@@ -113,44 +113,44 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
   return (
     <div className="grid gap-5 lg:grid-cols-[340px_1fr]">
       {/* Ticket list */}
-      <section className={`overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl ${active ? "hidden lg:block" : ""}`}>
-        <div className="flex items-center justify-between border-b border-white/[.1] p-5">
+      <section className={`overflow-hidden rounded-2xl bg-black/[.04] backdrop-blur-xl ${active ? "hidden lg:block" : ""}`}>
+        <div className="flex items-center justify-between border-b border-black/[.1] p-5">
           <div>
-            <h2 className="font-semibold text-[#f2f5fa]">Support Tickets</h2>
-            <p className="mt-1 text-xs text-[#c4c4c4]">Live order-based customer chats</p>
+            <h2 className="font-semibold text-[#101010]">Support Tickets</h2>
+            <p className="mt-1 text-xs text-[#6B6558]">Live order-based customer chats</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="rounded-xl bg-white/[.045] px-2 py-1 text-[11px] font-bold text-[#c4c4c4]">{tickets.length} OPEN</span>
-            <button onClick={() => void load()} className="grid h-8 w-8 place-items-center rounded-2xl border border-white/[.08] text-[#c4c4c4] transition hover:text-[#7879f1]" title="Refresh">
+            <span className="rounded-xl bg-black/[.045] px-2 py-1 text-[11px] font-bold text-[#6B6558]">{tickets.length} OPEN</span>
+            <button onClick={() => void load()} className="grid h-8 w-8 place-items-center rounded-2xl border border-black/[.08] text-[#6B6558] transition hover:text-[#B8351F]" title="Refresh">
               <RefreshCw className={loading ? "animate-spin" : ""} />
             </button>
           </div>
         </div>
-        <div className="max-h-[70vh] divide-y divide-[#282344] overflow-y-auto">
+        <div className="max-h-[70vh] divide-y divide-[#E8E3D7] overflow-y-auto">
           {tickets.length ? tickets.map((t) => (
             <button
               key={t.id}
               onClick={() => setActiveId(t.id)}
-              className={`block w-full p-4 text-left transition ${activeId === t.id ? "bg-[#7879f1]/[.08]" : "hover:bg-white/[.045]"} ${t.unreadCount > 0 ? "bg-white/[.045]" : ""}`}
+              className={`block w-full p-4 text-left transition ${activeId === t.id ? "bg-[#B8351F]/[.08]" : "hover:bg-white/[.72]"} ${t.unreadCount > 0 ? "bg-black/[.045]" : ""}`}
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-[#7879f1]">{t.orderCode}</p>
-                  <p className="mt-0.5 truncate text-sm font-bold text-[#f2f5fa]">{t.customerName || "Customer"}</p>
-                  <p className="truncate text-[11px] text-[#c4c4c4]">{t.customerEmail ?? ""}</p>
+                  <p className="text-xs font-semibold text-[#B8351F]">{t.orderCode}</p>
+                  <p className="mt-0.5 truncate text-sm font-bold text-[#101010]">{t.customerName || "Customer"}</p>
+                  <p className="truncate text-[11px] text-[#6B6558]">{t.customerEmail ?? ""}</p>
                 </div>
                 {t.unreadCount > 0 && (
-                  <span className="shrink-0 rounded-2xl bg-[#ff7b7b] px-2 py-0.5 text-[11px] font-semibold text-white">{t.unreadCount} NEW</span>
+                  <span className="shrink-0 rounded-2xl bg-[#C0392B] px-2 py-0.5 text-[11px] font-semibold text-white">{t.unreadCount} NEW</span>
                 )}
               </div>
-              <p className="mt-1.5 truncate text-[11px] text-[#c4c4c4]"><Package className="inline" /> {t.productName}</p>
-              <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#7e8aa0]">
+              <p className="mt-1.5 truncate text-[11px] text-[#6B6558]"><Package className="inline" /> {t.productName}</p>
+              <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#867E6E]">
                 <span className="truncate">{t.lastMessage ?? "No messages yet"}</span>
                 <span className="ml-2 shrink-0 inline-flex items-center gap-1"><Clock /> {when(t.lastMessageAt ?? t.createdAt)}</span>
               </div>
             </button>
           )) : (
-            <p className="p-9 text-center text-sm text-[#c4c4c4]">
+            <p className="p-9 text-center text-sm text-[#6B6558]">
               {loading ? "Loading tickets…" : "No open support tickets. New &quot;Chat with Admin&quot; tickets appear here live."}
             </p>
           )}
@@ -158,27 +158,27 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
       </section>
 
       {/* Chat pane */}
-      <section className={`flex min-h-[60vh] flex-col overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl ${active ? "" : "hidden lg:flex lg:items-center lg:justify-center"}`}>
+      <section className={`flex min-h-[60vh] flex-col overflow-hidden rounded-2xl bg-black/[.04] backdrop-blur-xl ${active ? "" : "hidden lg:flex lg:items-center lg:justify-center"}`}>
         {active ? (
           <>
-            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[.1] p-4">
+            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[.1] p-4">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold text-[#7879f1]">TICKET · {active.orderCode}</p>
-                <p className="mt-0.5 truncate text-sm font-semibold text-[#f2f5fa]">
+                <p className="text-[11px] font-semibold text-[#B8351F]">TICKET · {active.orderCode}</p>
+                <p className="mt-0.5 truncate text-sm font-semibold text-[#101010]">
                   {active.productName} — {active.customerName || "Customer"}
-                  {active.customerEmail ? <span className="font-medium text-[#c4c4c4]"> ({active.customerEmail})</span> : null}
+                  {active.customerEmail ? <span className="font-medium text-[#6B6558]"> ({active.customerEmail})</span> : null}
                 </p>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => resolve(active)}
                   disabled={resolving}
-                  className="inline-flex items-center gap-1.5 rounded-2xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-[11px] font-semibold text-[#ff7b7b] transition hover:bg-red-600 hover:text-white disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-2xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-[11px] font-semibold text-[#C0392B] transition hover:bg-red-600 hover:text-white disabled:opacity-50"
                   title="Mark resolved and permanently delete the ticket + chat history"
                 >
                   <CircleX /> {resolving ? "RESOLVING…" : "CLOSE & RESOLVE TICKET"}
                 </button>
-                <button onClick={() => setActiveId(null)} className="grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] text-[#c4c4c4] hover:text-[#f2f5fa] lg:hidden" aria-label="Back to tickets">
+                <button onClick={() => setActiveId(null)} className="grid h-9 w-9 place-items-center rounded-2xl border border-black/[.08] text-[#6B6558] hover:text-[#101010] lg:hidden" aria-label="Back to tickets">
                   <ArrowLeft />
                 </button>
               </div>
@@ -197,10 +197,10 @@ export default function AdminTicketsPanel({ onToast }: { onToast?: (message: str
           </>
         ) : (
           <div className="p-10 text-center">
-            <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#7879f1]/[.08] text-2xl text-[#7879f1]"><MessageSquare /></span>
-            <p className="mt-4 text-sm font-semibold text-[#f2f5fa]">Select a ticket to open the chat</p>
-            <p className="mt-1 text-xs text-[#c4c4c4]">Customer tickets from &quot;Chat with Admin&quot; appear here in real time.</p>
-            <p className="mt-4 inline-flex items-center gap-1.5 rounded-2xl border border-[#ef5da8]/25 bg-[#ef5da8]/10 px-3 py-1.5 text-[11px] font-bold text-[#ef5da8]">
+            <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#B8351F]/[.08] text-2xl text-[#B8351F]"><MessageSquare /></span>
+            <p className="mt-4 text-sm font-semibold text-[#101010]">Select a ticket to open the chat</p>
+            <p className="mt-1 text-xs text-[#6B6558]">Customer tickets from &quot;Chat with Admin&quot; appear here in real time.</p>
+            <p className="mt-4 inline-flex items-center gap-1.5 rounded-2xl border border-[#B8351F]/25 bg-[#B8351F]/10 px-3 py-1.5 text-[11px] font-bold text-[#B8351F]">
               <CircleCheck /> Resolved tickets are permanently deleted from both dashboards
             </p>
           </div>

@@ -144,8 +144,8 @@ export default function HomePage({ initialShelf = [] }: { initialShelf?: ShelfIt
             primary={{ label: "Browse accounts", href: "/accounts" }}
             secondary={{ label: "Talk to support", href: "/support" }}
           >
-            <p className="flex items-center gap-2 text-[11px] text-[#7e8aa0]">
-              <Clock className="h-3.5 w-3.5 text-[#ef5da8]" />
+            <p className="flex items-center gap-2 text-[11px] text-[#867E6E]">
+              <Clock className="h-3.5 w-3.5 text-[#B8351F]" />
               Replies during support hours, usually within the hour
             </p>
           </CtaBand>

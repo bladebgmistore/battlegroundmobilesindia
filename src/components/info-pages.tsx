@@ -1,12 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FaWhatsapp } from "react-icons/fa";
 import { GridBackdrop, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { AcmeHero } from "@/components/ui/acme-hero";
 import { useStoreSettings } from "@/lib/use-store-settings";
 
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, MessageCircle } from "lucide-react";
 
 type InfoKind = "how" | "terms" | "refund";
 
@@ -75,12 +74,12 @@ function HowContent() {
       <div className="grid gap-8 lg:grid-cols-[.6fr_1.4fr] lg:gap-12">
         <div>
           <div className="wm-eyebrow">Process</div>
-          <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#c4c4c4]">
+          <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#6B6558]">
             Four steps from selection to delivery. No hidden stages, no offline negotiation.
           </p>
         </div>
 
-        <div className="border-t border-white/[.09]">
+        <div className="border-t border-black/[.09]">
           {steps.map(([heading, body], i) => (
             <motion.div
               key={heading}
@@ -88,12 +87,12 @@ function HowContent() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.45, delay: i * 0.06, ease: [0.2, 0.7, 0.3, 1] }}
-              className="group border-b border-white/[.09] py-6 transition-colors hover:bg-white/[.02]"
+              className="group border-b border-black/[.09] py-6 transition-colors hover:bg-white/[.72]"
             >
-              <h2 className="text-[16px] font-semibold leading-[1.2] tracking-[-.015em] text-[#f2f5fa]">
+              <h2 className="text-[16px] font-semibold leading-[1.2] tracking-[-.015em] text-[#101010]">
                 {heading}
               </h2>
-              <p className="mt-2 max-w-xl text-[13px] leading-6 text-[#c4c4c4]">{body}</p>
+              <p className="mt-2 max-w-xl text-[13px] leading-6 text-[#6B6558]">{body}</p>
             </motion.div>
           ))}
         </div>
@@ -110,13 +109,13 @@ function TermsContent() {
       <div className="grid gap-8 lg:grid-cols-[.6fr_1.4fr] lg:gap-12">
         <div>
           <div className="wm-eyebrow">Clauses</div>
-          <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#c4c4c4]">
+          <p className="mt-4 max-w-xs text-[13px] leading-6 text-[#6B6558]">
             Five clauses covering marketplace status, listing accuracy, buyer obligations, delivery
             and conduct.
           </p>
         </div>
 
-        <div className="border-t border-white/[.09]">
+        <div className="border-t border-black/[.09]">
           {[
             ["Independent marketplace", "Battleground Official India Store is an independent BGMI digital marketplace. It is not affiliated with, endorsed by, or sponsored by Krafton or BGMI."],
             ["Product information", "Listings are provided with material inventory details. Buyers should read a listing and clarify any concerns with support before payment."],
@@ -130,11 +129,11 @@ function TermsContent() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="border-b border-white/[.09] py-5"
+              className="border-b border-black/[.09] py-5"
             >
               <div>
-                <h2 className="font-sans text-[15px] font-bold tracking-[-.024em] text-[#f2f5fa]">{h}</h2>
-                <p className="mt-1.5 text-[12.5px] leading-6 text-[#c4c4c4]">{b}</p>
+                <h2 className="font-sans text-[15px] font-bold tracking-[-.024em] text-[#101010]">{h}</h2>
+                <p className="mt-1.5 text-[12.5px] leading-6 text-[#6B6558]">{b}</p>
               </div>
             </motion.article>
           ))}
@@ -149,17 +148,17 @@ function TermsContent() {
 function RefundContent() {
   return (
     <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
-      <div className="relative overflow-hidden border border-[#ff7b7b]/25 bg-white/[.045] p-6 sm:p-8">
-        <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#ff7b7b]" />
+      <div className="relative overflow-hidden border border-[#C0392B]/25 bg-black/[.045] p-6 sm:p-8">
+        <span className="absolute -left-px -top-px h-4 w-4 border-l border-t border-[#C0392B]" />
         <span className="absolute inset-0 bg-[linear-gradient(115deg,rgba(255,91,91,.06),transparent_55%)]" />
         <div className="relative">
-          <p className="font-mono text-[11px] font-medium text-[#ff7b7b]">
+          <p className="font-mono text-[11px] font-medium text-[#C0392B]">
             Digital goods policy
           </p>
-          <h2 className="mt-3 max-w-2xl font-sans text-[clamp(1.5rem,3.4vw,2.3rem)] font-semibold leading-[1.04] tracking-[-.038em] text-[#f2f5fa]">
+          <h2 className="mt-3 max-w-2xl font-sans text-[clamp(1.5rem,3.4vw,2.3rem)] font-semibold leading-[1.04] tracking-[-.038em] text-[#101010]">
             No refund after successful delivery.
           </h2>
-          <p className="mt-3 max-w-2xl text-[13px] leading-6 text-[#c4c4c4]">
+          <p className="mt-3 max-w-2xl text-[13px] leading-6 text-[#6B6558]">
             Because products are digital and account ownership can transfer immediately, we cannot
             reverse a completed delivery. Please inspect the listing and ask support any questions
             before making payment.
@@ -172,14 +171,14 @@ function RefundContent() {
           ["Before delivery", "If a confirmed item becomes unavailable before delivery, our support team will offer an alternative option or discuss the appropriate resolution."],
           ["Record the process", "We strongly recommend a continuous screen recording during account handover. It provides useful evidence for all parties."],
         ].map(([h, b], i) => (
-          <article key={h} className="bg-white/[.04] backdrop-blur-xl p-5">
-            <p className="font-mono text-[11px] font-medium text-[#7e8aa0]">
+          <article key={h} className="bg-black/[.04] backdrop-blur-xl p-5">
+            <p className="font-mono text-[11px] font-medium text-[#867E6E]">
               {String(i + 1).padStart(2, "0")}
             </p>
-            <h2 className="mt-2 font-sans text-[15px] font-bold tracking-[-.024em] text-[#f2f5fa]">
+            <h2 className="mt-2 font-sans text-[15px] font-bold tracking-[-.024em] text-[#101010]">
               {h}
             </h2>
-            <p className="mt-2 text-[12.5px] leading-6 text-[#c4c4c4]">{b}</p>
+            <p className="mt-2 text-[12.5px] leading-6 text-[#6B6558]">{b}</p>
           </article>
         ))}
       </div>
@@ -194,35 +193,35 @@ function Rules() {
   const { whatsapp, whatsappEnabled } = useStoreSettings();
 
   return (
-    <div className="mt-12 bg-white/[.04] backdrop-blur-xl">
-      <div className="border-b border-white/[.09] px-5 py-2.5">
+    <div className="mt-12 bg-black/[.04] backdrop-blur-xl">
+      <div className="border-b border-black/[.09] px-5 py-2.5">
         <div className="wm-eyebrow">
           <span className="text-white/25">R</span>
           Important rules
         </div>
       </div>
-      <div className="grid divide-y divide-white/[.09] md:grid-cols-2 md:divide-x md:divide-y-0">
+      <div className="grid divide-y divide-black/[.09] md:grid-cols-2 md:divide-x md:divide-y-0">
         {rules.map((rule, i) => (
           <p
             key={rule}
-            className={`flex items-start gap-2.5 px-5 py-4 text-[12.5px] leading-5 text-[#c4c4c4] ${
- i > 1 ? "md:border-t md:border-white/[.09]" : ""
+            className={`flex items-start gap-2.5 px-5 py-4 text-[12.5px] leading-5 text-[#6B6558] ${
+ i > 1 ? "md:border-t md:border-black/[.09]" : ""
  } ${i === 2 ? "md:border-l-0" : ""}`}
           >
-            <Check className="mt-0.5 shrink-0 text-[11px] text-[#7879f1]" />
+            <Check className="mt-0.5 shrink-0 text-[11px] text-[#B8351F]" />
             {rule}
           </p>
         ))}
       </div>
       {whatsappEnabled && whatsapp && (
-        <div className="border-t border-white/[.09] px-5 py-3.5">
+        <div className="border-t border-black/[.09] px-5 py-3.5">
           <a
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 text-[11px] font-semibold text-[#7879f1] transition-colors hover:text-[#f2f5fa]"
+            className="group inline-flex items-center gap-2 text-[11px] font-semibold text-[#B8351F] transition-colors hover:text-[#101010]"
           >
-            <FaWhatsapp className="text-[13px]" /> Ask support a question
+            <MessageCircle className="text-[13px]" /> Ask support a question
             <ArrowUpRight className="text-[11px] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>

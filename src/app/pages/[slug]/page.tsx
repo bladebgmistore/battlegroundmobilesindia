@@ -41,21 +41,21 @@ export default async function DynamicPage({ params }: PageProps) {
         />
         <section className="mx-auto max-w-4xl px-5 pb-20 lg:px-8">
           {page.image && (
-            <div className="mb-8 overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl">
+            <div className="mb-8 overflow-hidden rounded-2xl bg-black/[.04] backdrop-blur-xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={page.image} alt={page.title} className="max-h-[420px] w-full object-cover" />
             </div>
           )}
-          <article className="rounded-2xl bg-white/[.04] backdrop-blur-xl p-6 sm:p-9">
+          <article className="rounded-2xl bg-black/[.04] backdrop-blur-xl p-6 sm:p-9">
             <div className="space-y-5">
               {paragraphs.length ? (
                 paragraphs.map((paragraph, index) => (
-                  <p key={`${page.id}-${index}`} className="whitespace-pre-line text-sm leading-7 text-[#c4c4c4]">
+                  <p key={`${page.id}-${index}`} className="whitespace-pre-line text-sm leading-7 text-[#6B6558]">
                     {paragraph}
                   </p>
                 ))
               ) : (
-                <p className="text-sm text-[#c4c4c4]">This page has no content yet.</p>
+                <p className="text-sm text-[#6B6558]">This page has no content yet.</p>
               )}
             </div>
           </article>

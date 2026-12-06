@@ -107,7 +107,7 @@ export default function VerifyPage() {
       <GridBackdrop />
       <SiteHeader />
       <main className="mx-auto max-w-[1100px] px-5 py-10 lg:px-8 lg:py-14">
-        <Link href="/account" className="inline-flex items-center gap-2 text-[11px] font-semibold text-[#c4c4c4] transition-colors hover:text-[#f2f5fa]">
+        <Link href="/account" className="inline-flex items-center gap-2 text-[11px] font-semibold text-[#6B6558] transition-colors hover:text-[#101010]">
           <ArrowLeft /> BACK TO ORDERS
         </Link>
 
@@ -115,31 +115,31 @@ export default function VerifyPage() {
           {/* Left: QR */}
           <div className="premium-card fade-in p-6 sm:p-8">
             <div className="flex items-center gap-3">
-              <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#7879f1]/[.08] text-[#7879f1]">{isAccount ? <CreditCard className="text-xl" /> : <Zap className="text-xl" />}</div>
+              <div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#B8351F]/[.08] text-[#B8351F]">{isAccount ? <CreditCard className="text-xl" /> : <Zap className="text-xl" />}</div>
               <div>
-                <p className="text-[11px] font-semibold text-[#7879f1]">{title.toUpperCase()}</p>
-                <h1 className="text-xl font-semibold text-[#f2f5fa]">{heading} · {formatINR(amount)}</h1>
+                <p className="text-[11px] font-semibold text-[#B8351F]">{title.toUpperCase()}</p>
+                <h1 className="text-xl font-semibold text-[#101010]">{heading} · {formatINR(amount)}</h1>
               </div>
             </div>
 
             <div className="mt-6 flex flex-col items-center">
-              <div className="rounded-2xl bg-white/[.04] backdrop-blur-xl p-4">
+              <div className="rounded-2xl bg-black/[.04] backdrop-blur-xl p-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={qrUrl} alt={`UPI QR for ${formatINR(amount)}`} width={280} height={280} className="h-[280px] w-[280px] object-contain" />
               </div>
-              <p className="mt-4 flex items-center gap-2 rounded-2xl bg-[#7879f1]/[.08] px-3 py-1.5 text-[11px] font-semibold tracking-[0.005em] text-[#7879f1]"><Clock /> QR valid for this order • Amount fixed</p>
+              <p className="mt-4 flex items-center gap-2 rounded-2xl bg-[#B8351F]/[.08] px-3 py-1.5 text-[11px] font-semibold tracking-[0.005em] text-[#B8351F]"><Clock /> QR valid for this order • Amount fixed</p>
 
-              <div className="mt-6 w-full rounded-2xl bg-white/[.04] backdrop-blur-xl p-4">
-                <p className="text-[11px] font-semibold text-[#c4c4c4]">UPI ID</p>
+              <div className="mt-6 w-full rounded-2xl bg-black/[.04] backdrop-blur-xl p-4">
+                <p className="text-[11px] font-semibold text-[#6B6558]">UPI ID</p>
                 <div className="mt-2 flex items-center justify-between gap-3">
-                  <p className="truncate text-sm font-semibold text-[#f2f5fa]">{upiId}</p>
-                  <button onClick={copyUpi} className="inline-flex items-center gap-1.5 rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl px-3 py-2 text-[11px] font-semibold text-[#f2f5fa] transition-colors hover:border-[#7879f1]/40 hover:bg-white/[.045]">
+                  <p className="truncate text-sm font-semibold text-[#101010]">{upiId}</p>
+                  <button onClick={copyUpi} className="inline-flex items-center gap-1.5 rounded-2xl border border-black/[.08] bg-black/[.04] backdrop-blur-xl px-3 py-2 text-[11px] font-semibold text-[#101010] transition-colors hover:border-[#B8351F]/40 hover:bg-white/[.72]">
                     <Copy /> {copied ? "COPIED" : "COPY"}
                   </button>
                 </div>
                 <div className="mt-3 flex items-center justify-between text-xs">
-                  <span className="text-[#c4c4c4]">Amount</span>
-                  <span className="text-lg font-semibold text-[#7879f1]">{formatINR(amount)}</span>
+                  <span className="text-[#6B6558]">Amount</span>
+                  <span className="text-lg font-semibold text-[#B8351F]">{formatINR(amount)}</span>
                 </div>
               </div>
 
@@ -148,72 +148,72 @@ export default function VerifyPage() {
                 <a href={qrUrl} download={`charge-${orderCode}.png`} target="_blank" rel="noopener noreferrer" className="btn-outline !py-3.5 text-center text-xs"><Download /> DOWNLOAD QR</a>
               </div>
 
-              <p className="mt-4 text-center text-[11px] leading-4 text-[#7e8aa0]">UPI apps: Google Pay • PhonePe • Paytm • BHIM • Any UPI app<br />Scanning will open your UPI app with amount pre-filled</p>
+              <p className="mt-4 text-center text-[11px] leading-4 text-[#867E6E]">UPI apps: Google Pay • PhonePe • Paytm • BHIM • Any UPI app<br />Scanning will open your UPI app with amount pre-filled</p>
             </div>
           </div>
 
           {/* Right: details + note + proof */}
           <div className="space-y-5">
             <div className="premium-card slide-up p-6">
-              <p className="text-[11px] font-bold text-[#7879f1]">ORDER REFERENCE</p>
-              <h2 className="mt-3 text-2xl font-semibold leading-6 text-[#f2f5fa]">{product}</h2>
-              <div className="mt-5 space-y-2.5 rounded-2xl bg-white/[.04] backdrop-blur-xl p-4 text-sm">
-                <div className="flex justify-between"><span className="text-[#c4c4c4]">Order ID</span><span className="font-semibold text-[#7879f1]">{orderCode}</span></div>
-                <div className="flex justify-between"><span className="text-[#c4c4c4]">Charge type</span><span className="font-bold text-[#f2f5fa]">{title}</span></div>
-                <div className="my-2 h-px bg-white/[.06] backdrop-blur-xl" />
-                <div className="flex justify-between text-base"><span className="font-bold text-[#f2f5fa]">Payable</span><span className="text-xl font-semibold text-[#7879f1]">{formatINR(amount)}</span></div>
+              <p className="text-[11px] font-bold text-[#B8351F]">ORDER REFERENCE</p>
+              <h2 className="mt-3 text-2xl font-semibold leading-6 text-[#101010]">{product}</h2>
+              <div className="mt-5 space-y-2.5 rounded-2xl bg-black/[.04] backdrop-blur-xl p-4 text-sm">
+                <div className="flex justify-between"><span className="text-[#6B6558]">Order ID</span><span className="font-semibold text-[#B8351F]">{orderCode}</span></div>
+                <div className="flex justify-between"><span className="text-[#6B6558]">Charge type</span><span className="font-bold text-[#101010]">{title}</span></div>
+                <div className="my-2 h-px bg-black/[.06] backdrop-blur-xl" />
+                <div className="flex justify-between text-base"><span className="font-bold text-[#101010]">Payable</span><span className="text-xl font-semibold text-[#B8351F]">{formatINR(amount)}</span></div>
               </div>
 
-              <div className="mt-5 rounded-2xl bg-white/[.04] backdrop-blur-xl p-4">
-                <p className="flex items-center gap-2 text-xs font-semibold text-[#7879f1]"><ShieldCheck /> REFUNDABLE VERIFICATION PAYMENT</p>
-                <p className="mt-3 text-xs leading-6 text-[#c6cfdd]">{note}</p>
+              <div className="mt-5 rounded-2xl bg-black/[.04] backdrop-blur-xl p-4">
+                <p className="flex items-center gap-2 text-xs font-semibold text-[#B8351F]"><ShieldCheck /> REFUNDABLE VERIFICATION PAYMENT</p>
+                <p className="mt-3 text-xs leading-6 text-[#3A3730]">{note}</p>
               </div>
 
               {/* Re-payment guidance applies only to account OTP generation. */}
               {isAccount && (
-                <div className="mt-4 rounded-2xl border border-[#282344] bg-white/[.045] p-4">
-                  <p className="flex items-center gap-2 text-[11px] font-semibold text-[#7879f1]"><RefreshCw /> ALREADY GENERATED A CODE BEFORE?</p>
-                  <p className="mt-2 text-[11px] leading-5 text-[#c6cfdd]">
+                <div className="mt-4 rounded-2xl border border-[#E8E3D7] bg-black/[.045] p-4">
+                  <p className="flex items-center gap-2 text-[11px] font-semibold text-[#B8351F]"><RefreshCw /> ALREADY GENERATED A CODE BEFORE?</p>
+                  <p className="mt-2 text-[11px] leading-5 text-[#3A3730]">
                     If you already generated a code earlier and it did not work, you can safely pay again on this page.
-                    <b className="text-[#f2f5fa]"> All of your previous payments for this order will be refunded to your UPI within 24 hours.</b>
+                    <b className="text-[#101010]"> All of your previous payments for this order will be refunded to your UPI within 24 hours.</b>
                   </p>
                 </div>
               )}
 
               {/* Screenshot upload */}
-              <div className={`mt-5 rounded-2xl border p-4 transition-colors duration-300 ${screenshotUploaded ? "border-[#211d3c] bg-[#1c1834]" : "border-white/[.1] bg-white/[.045]"}`}>
-                <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#7879f1]">
-                  <Upload /> UPLOAD PAYMENT SCREENSHOT <span className="text-[#ff7b7b]">*REQUIRED</span>
+              <div className={`mt-5 rounded-2xl border p-4 transition-colors duration-300 ${screenshotUploaded ? "border-[#E1DBCC] bg-[#E4DFD2]" : "border-black/[.1] bg-black/[.045]"}`}>
+                <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#B8351F]">
+                  <Upload /> UPLOAD PAYMENT SCREENSHOT <span className="text-[#C0392B]">*REQUIRED</span>
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-3">
                   {screenshot && (
                     /* eslint-disable-next-line @next/next/no-img-element */
-                    <img src={screenshot} alt="Payment screenshot preview" className="fade-in h-16 w-16 rounded-2xl border border-white/[.08] object-cover" />
+                    <img src={screenshot} alt="Payment screenshot preview" className="fade-in h-16 w-16 rounded-2xl border border-black/[.08] object-cover" />
                   )}
-                  <label className={`inline-flex cursor-pointer items-center gap-2 rounded-2xl border px-4 py-3 text-xs font-bold transition-[color,background-color,border-color,opacity,transform] duration-200 ${uploadState === "compressing" || uploadState === "uploading" ? "border-white/[.1] bg-white/[.045] text-[#7e8aa0]" : "border-white/[.1] text-[#7879f1] hover:border-[#7879f1]/40 hover:bg-white/[.045]"}`}>
+                  <label className={`inline-flex cursor-pointer items-center gap-2 rounded-2xl border px-4 py-3 text-xs font-bold transition-[color,background-color,border-color,opacity,transform] duration-200 ${uploadState === "compressing" || uploadState === "uploading" ? "border-black/[.1] bg-black/[.045] text-[#867E6E]" : "border-black/[.1] text-[#B8351F] hover:border-[#B8351F]/40 hover:bg-white/[.72]"}`}>
                     {uploadState === "compressing" || uploadState === "uploading" ? <Loader className="animate-spin" /> : <Upload />}
                     {uploadState === "compressing" ? "COMPRESSING…" : uploadState === "uploading" ? "UPLOADING…" : screenshotUploaded ? "CHANGE IMAGE" : "CHOOSE IMAGE"}
                     <input type="file" accept="image/*" className="hidden" disabled={uploadState === "compressing" || uploadState === "uploading"} onChange={(e) => { void uploadScreenshot(e.target.files?.[0]); e.target.value = ""; }} />
                   </label>
                   {screenshotUploaded && (
-                    <span className="fade-in inline-flex items-center gap-1.5 rounded-2xl bg-[#ef5da8]/10 px-3 py-1.5 text-[11px] font-semibold text-[#ef5da8]"><CircleCheck /> UPLOADED • {formatBytes(screenshotBytes)}</span>
+                    <span className="fade-in inline-flex items-center gap-1.5 rounded-2xl bg-[#B8351F]/10 px-3 py-1.5 text-[11px] font-semibold text-[#B8351F]"><CircleCheck /> UPLOADED • {formatBytes(screenshotBytes)}</span>
                   )}
                 </div>
-                {uploadState === "error" && uploadError && <p className="fade-in mt-3 rounded-2xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-[11px] font-semibold text-[#ff7b7b]">{uploadError}</p>}
-                {!screenshotUploaded && uploadState !== "error" && <p className="mt-3 text-[11px] leading-4 text-[#7e8aa0]">Image is auto-compressed under 2 MB in your browser. The <b>I Have Paid</b> button unlocks after a successful upload.</p>}
+                {uploadState === "error" && uploadError && <p className="fade-in mt-3 rounded-2xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-[11px] font-semibold text-[#C0392B]">{uploadError}</p>}
+                {!screenshotUploaded && uploadState !== "error" && <p className="mt-3 text-[11px] leading-4 text-[#867E6E]">Image is auto-compressed under 2 MB in your browser. The <b>I Have Paid</b> button unlocks after a successful upload.</p>}
               </div>
 
-              <button onClick={handlePaid} disabled={!screenshotUploaded || busy || submitted} className={`mt-5 flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-sm font-semibold tracking-[0.005em] transition-[color,background-color,border-color,opacity,transform] duration-300 ${screenshotUploaded ? "bg-[#7879f1] text-[#ffffff] hover:-translate-y-0.5 hover:bg-[#211d3c]" : "cursor-not-allowed bg-white/[.08] text-[#7e8aa0]"}`}>
+              <button onClick={handlePaid} disabled={!screenshotUploaded || busy || submitted} className={`mt-5 flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-sm font-semibold tracking-[0.005em] transition-[color,background-color,border-color,opacity,transform] duration-300 ${screenshotUploaded ? "bg-[#B8351F] text-[#FFFFFF] hover:-translate-y-0.5 hover:bg-[#E1DBCC]" : "cursor-not-allowed bg-black/[.08] text-[#867E6E]"}`}>
                 {busy ? <Loader className="animate-spin text-lg" /> : screenshotUploaded ? <CircleCheck className="text-lg" /> : <Lock className="text-lg" />}
                 {submitted ? "PAYMENT SUBMITTED" : screenshotUploaded ? "I HAVE PAID - SUBMIT" : "UPLOAD SCREENSHOT TO UNLOCK"}
               </button>
-              <p className="mt-3 text-center text-[11px] text-[#7e8aa0]">Your refundable payment will be verified by the admin. The amount is refunded to your UPI within 15–20 minutes.</p>
+              <p className="mt-3 text-center text-[11px] text-[#867E6E]">Your refundable payment will be verified by the admin. The amount is refunded to your UPI within 15–20 minutes.</p>
             </div>
 
             {isAccount && (
               <div className="premium-card p-5">
-                <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.005em] text-[#c4c4c4]"><RefreshCw className="text-[#7879f1]" /> Already paid?</p>
-                <p className="mt-2 text-xs leading-5 text-[#c4c4c4]">If a previous code did not work, pay again here without worry — your earlier payments for this order are refunded to your UPI <b className="text-[#f2f5fa]">within 24 hours</b>. You can also tap <b className="text-[#f2f5fa]">GENERATE AGAIN</b> from your orders.</p>
+                <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.005em] text-[#6B6558]"><RefreshCw className="text-[#B8351F]" /> Already paid?</p>
+                <p className="mt-2 text-xs leading-5 text-[#6B6558]">If a previous code did not work, pay again here without worry — your earlier payments for this order are refunded to your UPI <b className="text-[#101010]">within 24 hours</b>. You can also tap <b className="text-[#101010]">GENERATE AGAIN</b> from your orders.</p>
               </div>
             )}
           </div>
@@ -221,17 +221,17 @@ export default function VerifyPage() {
 
         {showPaidModal && (
           <div className="modal-overlay fixed inset-0 z-50 grid place-items-center bg-black/60 p-4 backdrop-blur-sm" onClick={() => setShowPaidModal(false)}>
-            <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-md rounded-2xl bg-white/[.04] backdrop-blur-xl p-6 text-center shadow-[0_30px_80px_rgba(0,0,0,.25)]">
-              <button onClick={() => setShowPaidModal(false)} aria-label="Close" className="ml-auto grid h-8 w-8 place-items-center rounded-2xl text-[#7e8aa0] transition-colors hover:bg-white/[.045] hover:text-[#f2f5fa]"><X /></button>
-              <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#ef5da8]/12 text-2xl text-[#ef5da8]"><CircleCheck /></div>
-              <h3 className="mt-4 text-xl font-semibold text-[#f2f5fa]">
+            <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-md rounded-2xl bg-black/[.04] backdrop-blur-xl p-6 text-center shadow-[0_30px_80px_rgba(16, 16, 16, .25)]">
+              <button onClick={() => setShowPaidModal(false)} aria-label="Close" className="ml-auto grid h-8 w-8 place-items-center rounded-2xl text-[#867E6E] transition-colors hover:bg-white/[.72] hover:text-[#101010]"><X /></button>
+              <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#B8351F]/12 text-2xl text-[#B8351F]"><CircleCheck /></div>
+              <h3 className="mt-4 text-xl font-semibold text-[#101010]">
                 {isAccount ? "OTP Request Submitted" : "Payment Noted!"}
               </h3>
-              <p className="mt-2 text-sm leading-6 text-[#c4c4c4]">
-                Your {title.toLowerCase()} payment of <b className="text-[#f2f5fa]">{formatINR(amount)}</b> for order <b className="text-[#f2f5fa]">{orderCode}</b> has been saved. The amount will be refunded to your UPI within 15–20 minutes.
+              <p className="mt-2 text-sm leading-6 text-[#6B6558]">
+                Your {title.toLowerCase()} payment of <b className="text-[#101010]">{formatINR(amount)}</b> for order <b className="text-[#101010]">{orderCode}</b> has been saved. The amount will be refunded to your UPI within 15–20 minutes.
                 {isAccount && " As soon as the store team approves the request, a brand-new 6-digit OTP appears automatically in My Orders. If you paid before, all earlier payments are refunded within 24 hours."}
               </p>
-              <p className="mt-3 flex items-center justify-center gap-2 text-[11px] font-semibold text-[#7879f1]"><Loader className="animate-spin" /> TAKING YOU TO MY ORDERS…</p>
+              <p className="mt-3 flex items-center justify-center gap-2 text-[11px] font-semibold text-[#B8351F]"><Loader className="animate-spin" /> TAKING YOU TO MY ORDERS…</p>
               <Link href="/account" className="btn-primary mt-4 inline-flex w-full justify-center !py-3 text-xs">GO TO MY ORDERS</Link>
             </div>
           </div>

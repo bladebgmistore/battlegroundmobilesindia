@@ -31,18 +31,18 @@ type AccountOrder = {
 };
 
 const STATUS_STYLE: Record<string, string> = {
-  awaiting_contact: "border-[#7879f1]/30 bg-[#7879f1]/10 text-[#7879f1]",
+  awaiting_contact: "border-[#B8351F]/30 bg-[#B8351F]/10 text-[#B8351F]",
   payment_review: "border-sky-500/30 bg-sky-500/10 text-sky-400",
   payment_confirmed: "border-violet-200 bg-violet-50 text-violet-700",
   delivered: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
-  cancelled: "border-red-500/30 bg-red-500/10 text-[#ff7b7b]",
+  cancelled: "border-red-500/30 bg-red-500/10 text-[#C0392B]",
 };
 
 const REQUEST_STYLE: Record<string, string> = {
-  pending: "border-[#7879f1]/30 bg-[#7879f1]/10 text-[#7879f1]",
+  pending: "border-[#B8351F]/30 bg-[#B8351F]/10 text-[#B8351F]",
   approved: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
-  rejected: "border-red-500/30 bg-red-500/10 text-[#ff7b7b]",
-  none: "border-white/[.1] bg-[#1c1834] text-[#c4c4c4]",
+  rejected: "border-red-500/30 bg-red-500/10 text-[#C0392B]",
+  none: "border-black/[.1] bg-[#E4DFD2] text-[#6B6558]",
 };
 
 const label = (value: string) => value.replaceAll("_", " ").toUpperCase();
@@ -189,27 +189,27 @@ export default function AdminAccountOrdersPanel({
           { label: "OTP active", value: rows.filter((row) => row.otpCode).length, copy: "Codes issued" },
           { label: "Payment confirmed", value: rows.filter(isPaid).length, copy: "Paid orders" },
         ].map((card) => (
-          <article key={card.label} className="rounded-2xl bg-white/[.04] backdrop-blur-xl p-5">
-            <p className="text-xs font-bold text-[#c4c4c4]">{card.label}</p>
-            <p className="mt-3 text-2xl font-semibold tracking-[-.04em] text-[#f2f5fa]">{card.value}</p>
-            <p className="mt-1 flex items-center gap-1.5 text-[11px] font-semibold text-[#7879f1]">
-              <span className="h-1.5 w-1.5 rounded-2xl bg-[#ef5da8]" /> {card.copy.toUpperCase()}
+          <article key={card.label} className="rounded-2xl bg-black/[.04] backdrop-blur-xl p-5">
+            <p className="text-xs font-bold text-[#6B6558]">{card.label}</p>
+            <p className="mt-3 text-2xl font-semibold tracking-[-.04em] text-[#101010]">{card.value}</p>
+            <p className="mt-1 flex items-center gap-1.5 text-[11px] font-semibold text-[#B8351F]">
+              <span className="h-1.5 w-1.5 rounded-2xl bg-[#B8351F]" /> {card.copy.toUpperCase()}
             </p>
           </article>
         ))}
       </div>
 
-      <section className="overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[.1] p-5">
+      <section className="overflow-hidden rounded-2xl bg-black/[.04] backdrop-blur-xl">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[.1] p-5">
           <div>
-            <h2 className="font-semibold text-[#f2f5fa]">Account Orders</h2>
-            <p className="mt-1 text-xs text-[#c4c4c4]">
+            <h2 className="font-semibold text-[#101010]">Account Orders</h2>
+            <p className="mt-1 text-xs text-[#6B6558]">
               Credentials, active OTP, OTP request status and payment confirmation{offline ? " (demo store)" : ""}.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative">
-              <Search size={14} strokeWidth={2.2} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7e8aa0]" />
+              <Search size={14} strokeWidth={2.2} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#867E6E]" />
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
@@ -228,15 +228,15 @@ export default function AdminAccountOrdersPanel({
               <option value="rejected">REJECTED</option>
               <option value="none">NO REQUEST</option>
             </select>
-            <span className="rounded-xl bg-white/[.045] px-2 py-1 text-[11px] font-bold text-[#c4c4c4]">{filtered.length} ORDERS</span>
-            <button onClick={() => void load()} className="grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] text-[#c4c4c4] transition hover:text-[#7879f1]" title="Refresh">
+            <span className="rounded-xl bg-black/[.045] px-2 py-1 text-[11px] font-bold text-[#6B6558]">{filtered.length} ORDERS</span>
+            <button onClick={() => void load()} className="grid h-9 w-9 place-items-center rounded-2xl border border-black/[.08] text-[#6B6558] transition hover:text-[#B8351F]" title="Refresh">
               <RefreshCw className={loading ? "animate-spin" : ""} />
             </button>
           </div>
         </div>
 
         {filtered.length ? (
-          <div className="divide-y divide-[#282344]">
+          <div className="divide-y divide-[#E8E3D7]">
             {filtered.map((order) => {
               const request = order.otpRequestStatus ?? "none";
               const showPassword = Boolean(revealed[order.id]);
@@ -245,23 +245,23 @@ export default function AdminAccountOrdersPanel({
                 <article key={order.id} className="p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[#7879f1]">{order.orderCode}</p>
-                      <h3 className="mt-1 text-sm font-semibold text-[#f2f5fa]">{order.productName}</h3>
-                      <div className="mt-2 flex flex-wrap gap-3 text-[11px] text-[#c4c4c4]">
-                        <span className="inline-flex items-center gap-1"><User className="text-[#7879f1]" /> {order.customerName}</span>
+                      <p className="text-xs font-semibold text-[#B8351F]">{order.orderCode}</p>
+                      <h3 className="mt-1 text-sm font-semibold text-[#101010]">{order.productName}</h3>
+                      <div className="mt-2 flex flex-wrap gap-3 text-[11px] text-[#6B6558]">
+                        <span className="inline-flex items-center gap-1"><User className="text-[#B8351F]" /> {order.customerName}</span>
                         <span className="inline-flex items-center gap-1 font-mono">{order.customerWhatsapp}</span>
                         <span className="inline-flex items-center gap-1"><Clock /> {when(order.createdAt)}</span>
-                        <span className="font-semibold text-[#f2f5fa]">{formatINR(order.amount)}</span>
+                        <span className="font-semibold text-[#101010]">{formatINR(order.amount)}</span>
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`rounded-2xl border px-2.5 py-1 text-[11px] font-semibold ${STATUS_STYLE[order.status] ?? "border-white/[.1] bg-white/[.045] text-[#c4c4c4]"}`}>
+                      <span className={`rounded-2xl border px-2.5 py-1 text-[11px] font-semibold ${STATUS_STYLE[order.status] ?? "border-black/[.1] bg-black/[.045] text-[#6B6558]"}`}>
                         {label(order.status)}
                       </span>
                       <span className={`rounded-2xl border px-2.5 py-1 text-[11px] font-semibold ${REQUEST_STYLE[request] ?? REQUEST_STYLE.none}`}>
                         OTP REQUEST: {label(request)}
                       </span>
-                      <span className={`rounded-2xl border px-2.5 py-1 text-[11px] font-semibold ${isPaid(order) ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-[#7879f1]/30 bg-[#7879f1]/10 text-[#7879f1]"}`}>
+                      <span className={`rounded-2xl border px-2.5 py-1 text-[11px] font-semibold ${isPaid(order) ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-[#B8351F]/30 bg-[#B8351F]/10 text-[#B8351F]"}`}>
                         {isPaid(order) ? "PAYMENT CONFIRMED" : "PAYMENT PENDING"}
                       </span>
                     </div>
@@ -269,26 +269,26 @@ export default function AdminAccountOrdersPanel({
 
                   <div className="mt-4 grid gap-3 lg:grid-cols-3">
                     {/* Credentials */}
-                    <div className="rounded-2xl bg-white/[.04] backdrop-blur-xl p-4">
-                      <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#7879f1]"><KeyRound /> ACCOUNT ID &amp; PASSWORD</p>
+                    <div className="rounded-2xl bg-black/[.04] backdrop-blur-xl p-4">
+                      <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#B8351F]"><KeyRound /> ACCOUNT ID &amp; PASSWORD</p>
                       {order.accountEmail && order.accountPassword ? (
                         <dl className="mt-3 space-y-2 text-[11px]">
                           <div className="flex items-center justify-between gap-2">
-                            <dt className="text-[#c4c4c4]">Login type</dt>
-                            <dd className="font-semibold text-[#f2f5fa]">{order.accountLoginType || "—"}</dd>
+                            <dt className="text-[#6B6558]">Login type</dt>
+                            <dd className="font-semibold text-[#101010]">{order.accountLoginType || "—"}</dd>
                           </div>
                           <div className="flex items-center justify-between gap-2">
-                            <dt className="text-[#c4c4c4]">Account ID</dt>
-                            <dd className="truncate font-semibold text-[#f2f5fa]">{order.accountEmail}</dd>
+                            <dt className="text-[#6B6558]">Account ID</dt>
+                            <dd className="truncate font-semibold text-[#101010]">{order.accountEmail}</dd>
                           </div>
                           <div className="flex items-center justify-between gap-2">
-                            <dt className="text-[#c4c4c4]">Password</dt>
-                            <dd className="flex items-center gap-1.5 font-semibold text-[#f2f5fa]">
+                            <dt className="text-[#6B6558]">Password</dt>
+                            <dd className="flex items-center gap-1.5 font-semibold text-[#101010]">
                               {showPassword ? order.accountPassword : "•".repeat(Math.min(order.accountPassword.length, 12))}
                               <button
                                 onClick={() => setRevealed((current) => ({ ...current, [order.id]: !showPassword }))}
                                 aria-label={showPassword ? "Hide password" : "Show password"}
-                                className="text-[#7e8aa0] transition hover:text-[#7879f1]"
+                                className="text-[#867E6E] transition hover:text-[#B8351F]"
                               >
                                 {showPassword ? <EyeOff /> : <Eye />}
                               </button>
@@ -296,37 +296,37 @@ export default function AdminAccountOrdersPanel({
                           </div>
                         </dl>
                       ) : (
-                        <p className="mt-2 text-[11px] leading-5 text-[#7e8aa0]">
+                        <p className="mt-2 text-[11px] leading-5 text-[#867E6E]">
                           No credentials saved yet. Add the account ID &amp; password to deliver this purchase.
                         </p>
                       )}
                       <button
                         onClick={() => openEditor(order)}
-                        className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-2xl border border-[#7879f1] px-3 py-2 text-[11px] font-semibold text-[#7879f1] transition hover:bg-[#7879f1] hover:text-[#ffffff]"
+                        className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-2xl border border-[#B8351F] px-3 py-2 text-[11px] font-semibold text-[#B8351F] transition hover:bg-[#B8351F] hover:text-[#FFFFFF]"
                       >
                         <KeyRound /> {order.accountEmail ? "EDIT CREDENTIALS" : "SET CREDENTIALS"}
                       </button>
                     </div>
 
                     {/* OTP */}
-                    <div className="rounded-2xl bg-white/[.04] backdrop-blur-xl p-4">
-                      <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#7879f1]"><ShieldCheck /> CURRENT ACTIVE OTP</p>
+                    <div className="rounded-2xl bg-black/[.04] backdrop-blur-xl p-4">
+                      <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#B8351F]"><ShieldCheck /> CURRENT ACTIVE OTP</p>
                       {order.otpCode ? (
                         <>
-                          <p className="mt-2 text-2xl font-semibold text-[#f2f5fa]">{order.otpCode}</p>
-                          <p className="mt-1 text-[11px] text-[#c4c4c4]">Issued {when(order.otpIssuedAt)}</p>
+                          <p className="mt-2 text-2xl font-semibold text-[#101010]">{order.otpCode}</p>
+                          <p className="mt-1 text-[11px] text-[#6B6558]">Issued {when(order.otpIssuedAt)}</p>
                         </>
                       ) : (
-                        <p className="mt-2 text-sm font-semibold text-[#7e8aa0]">Not generated yet</p>
+                        <p className="mt-2 text-sm font-semibold text-[#867E6E]">Not generated yet</p>
                       )}
-                      <p className="mt-2 text-[11px] leading-4 text-[#c4c4c4]">
+                      <p className="mt-2 text-[11px] leading-4 text-[#6B6558]">
                         Generated automatically by the server — never typed manually.
                       </p>
                       <div className="mt-3 flex flex-wrap gap-2">
                         <button
                           onClick={() => void runOtpAction(order, request === "pending" ? "approve_otp" : "generate_otp")}
                           disabled={busy}
-                          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-[#7879f1] px-3 py-2 text-[11px] font-semibold text-[#0d0b1e] transition hover:bg-[#a5a6f6] disabled:opacity-50"
+                          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-[#B8351F] px-3 py-2 text-[11px] font-semibold text-[#101010] transition hover:bg-[#D9633F] disabled:opacity-50"
                         >
                           <Zap /> {request === "pending" ? "APPROVE REQUEST" : order.otpCode ? "NEW OTP" : "GENERATE OTP"}
                         </button>
@@ -334,36 +334,36 @@ export default function AdminAccountOrdersPanel({
                           <button
                             onClick={() => void runOtpAction(order, "reject_otp")}
                             disabled={busy}
-                            className="rounded-2xl border border-red-500/30 px-3 py-2 text-[11px] font-semibold text-[#ff7b7b] transition hover:bg-red-600 hover:text-[#f2f5fa] disabled:opacity-50"
+                            className="rounded-2xl border border-red-500/30 px-3 py-2 text-[11px] font-semibold text-[#C0392B] transition hover:bg-red-600 hover:text-[#101010] disabled:opacity-50"
                           >
                             REJECT
                           </button>
                         )}
                       </div>
                       {request === "pending" && (
-                        <p className="mt-2 rounded-2xl bg-[#7879f1]/[.08] px-2.5 py-1.5 text-[11px] font-bold text-[#a5a6f6]">
+                        <p className="mt-2 rounded-2xl bg-[#B8351F]/[.08] px-2.5 py-1.5 text-[11px] font-bold text-[#B8351F]">
                           Requested {when(order.otpRequestedAt)} · verification payment {order.otpRequestPaid ? "received" : "pending"}
                         </p>
                       )}
                     </div>
 
                     {/* Payment + delivery */}
-                    <div className="rounded-2xl bg-white/[.04] backdrop-blur-xl p-4">
-                      <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#7879f1]"><CircleCheck /> PAYMENT &amp; DELIVERY</p>
+                    <div className="rounded-2xl bg-black/[.04] backdrop-blur-xl p-4">
+                      <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#B8351F]"><CircleCheck /> PAYMENT &amp; DELIVERY</p>
                       <dl className="mt-3 space-y-2 text-[11px]">
                         <div className="flex items-center justify-between gap-2">
-                          <dt className="text-[#c4c4c4]">Purchase payment</dt>
-                          <dd className="font-semibold text-[#f2f5fa]">{order.paidAt ? when(order.paidAt) : "Not confirmed"}</dd>
+                          <dt className="text-[#6B6558]">Purchase payment</dt>
+                          <dd className="font-semibold text-[#101010]">{order.paidAt ? when(order.paidAt) : "Not confirmed"}</dd>
                         </div>
                         <div className="flex items-center justify-between gap-2">
-                          <dt className="text-[#c4c4c4]">OTP fee</dt>
-                          <dd className="font-semibold text-[#f2f5fa]">
+                          <dt className="text-[#6B6558]">OTP fee</dt>
+                          <dd className="font-semibold text-[#101010]">
                             {order.verificationPaid || order.otpRequestPaid ? when(order.verificationPaidAt ?? order.otpRequestPaidAt) : "Not paid"}
                           </dd>
                         </div>
                         <div className="flex items-center justify-between gap-2">
-                          <dt className="text-[#c4c4c4]">Order status</dt>
-                          <dd className="font-semibold text-[#f2f5fa]">{label(order.status)}</dd>
+                          <dt className="text-[#6B6558]">Order status</dt>
+                          <dd className="font-semibold text-[#101010]">{label(order.status)}</dd>
                         </div>
                       </dl>
                       <div className="mt-3 grid gap-2">
@@ -371,7 +371,7 @@ export default function AdminAccountOrdersPanel({
                           <button
                             onClick={() => void patchOrder(order, { status: "payment_confirmed" }, `Payment confirmed for ${order.orderCode}.`)}
                             disabled={busy}
-                            className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-white/22 px-3 py-2 text-[11px] font-semibold text-[#c6cfdd] transition hover:border-[#7879f1] hover:text-[#f2f5fa] disabled:opacity-50"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-black/22 px-3 py-2 text-[11px] font-semibold text-[#3A3730] transition hover:border-[#B8351F] hover:text-[#101010] disabled:opacity-50"
                           >
                             <CircleCheck /> CONFIRM PAYMENT
                           </button>
@@ -380,13 +380,13 @@ export default function AdminAccountOrdersPanel({
                           <button
                             onClick={() => void patchOrder(order, { status: "delivered" }, `${order.orderCode} marked delivered.`)}
                             disabled={busy}
-                            className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-[#ef5da8]/40 px-3 py-2 text-[11px] font-semibold text-[#ef5da8] transition hover:bg-[#ef5da8] hover:text-[#f2f5fa] disabled:opacity-50"
+                            className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-[#B8351F]/40 px-3 py-2 text-[11px] font-semibold text-[#B8351F] transition hover:bg-[#B8351F] hover:text-[#101010] disabled:opacity-50"
                           >
                             <Zap /> MARK DELIVERED
                           </button>
                         )}
                       </div>
-                      <p className="mt-2 flex items-center gap-1 text-[11px] font-bold text-[#7e8aa0]">
+                      <p className="mt-2 flex items-center gap-1 text-[11px] font-bold text-[#867E6E]">
                         <Lock /> Confirming payment auto-generates the first OTP.
                       </p>
                     </div>
@@ -397,11 +397,11 @@ export default function AdminAccountOrdersPanel({
           </div>
         ) : (
           <div className="p-12 text-center">
-            <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#7879f1]/[.08] text-2xl text-[#7879f1]"><KeyRound /></span>
-            <p className="mt-4 text-sm font-semibold text-[#f2f5fa]">
+            <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#B8351F]/[.08] text-2xl text-[#B8351F]"><KeyRound /></span>
+            <p className="mt-4 text-sm font-semibold text-[#101010]">
               {loading ? "Loading account orders…" : rows.length ? "No account orders match this filter." : "No account orders yet."}
             </p>
-            <p className="mt-1 text-xs text-[#c4c4c4]">Every gaming-account purchase creates a detailed entry here.</p>
+            <p className="mt-1 text-xs text-[#6B6558]">Every gaming-account purchase creates a detailed entry here.</p>
           </div>
         )}
       </section>
@@ -409,26 +409,26 @@ export default function AdminAccountOrdersPanel({
       {/* Credentials editor */}
       {editing && (
         <div className="modal-overlay fixed inset-0 z-[90] grid place-items-center bg-black/60 p-4 backdrop-blur-sm" onClick={() => setEditing(null)}>
-          <div onClick={(event) => event.stopPropagation()} className="modal-card w-full max-w-lg rounded-2xl bg-white/[.04] backdrop-blur-xl p-6 shadow-[0_30px_80px_rgba(0,0,0,.3)]">
+          <div onClick={(event) => event.stopPropagation()} className="modal-card w-full max-w-lg rounded-2xl bg-black/[.04] backdrop-blur-xl p-6 shadow-[0_30px_80px_rgba(16, 16, 16, .3)]">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-[11px] font-semibold text-[#7879f1]">ACCOUNT CREDENTIALS</p>
-                <p className="mt-1 text-sm font-semibold text-[#f2f5fa]">{editing.orderCode}</p>
-                <p className="mt-1 text-xs text-[#c4c4c4]">{editing.productName}</p>
+                <p className="text-[11px] font-semibold text-[#B8351F]">ACCOUNT CREDENTIALS</p>
+                <p className="mt-1 text-sm font-semibold text-[#101010]">{editing.orderCode}</p>
+                <p className="mt-1 text-xs text-[#6B6558]">{editing.productName}</p>
               </div>
-              <button onClick={() => setEditing(null)} aria-label="Close" className="glass relative grid h-9 w-9 place-items-center rounded-2xl text-[#c4c4c4] transition hover:hover:text-[#f2f5fa]"><X /></button>
+              <button onClick={() => setEditing(null)} aria-label="Close" className="glass relative grid h-9 w-9 place-items-center rounded-2xl text-[#6B6558] transition hover:hover:text-[#101010]"><X /></button>
             </div>
-            <p className="mt-4 rounded-2xl bg-white/[.04] backdrop-blur-xl px-3 py-2 text-[11px] leading-5 text-[#c4c4c4]">
+            <p className="mt-4 rounded-2xl bg-black/[.04] backdrop-blur-xl px-3 py-2 text-[11px] leading-5 text-[#6B6558]">
               Saved credentials are revealed to the buyer (with their auto-generated OTP) as soon as the order is payment-confirmed or delivered.
             </p>
             <div className="mt-5 grid gap-3">
-              <label className="grid gap-2 text-[11px] font-semibold text-[#c4c4c4]">ACCOUNT LOGIN TYPE
+              <label className="grid gap-2 text-[11px] font-semibold text-[#6B6558]">ACCOUNT LOGIN TYPE
                 <input value={form.accountLoginType} onChange={(event) => setForm({ ...form, accountLoginType: event.target.value })} placeholder="FACEBOOK / GOOGLE / PLAYER ID" className="admin-input" />
               </label>
-              <label className="grid gap-2 text-[11px] font-semibold text-[#c4c4c4]">ACCOUNT ID / MAIL
+              <label className="grid gap-2 text-[11px] font-semibold text-[#6B6558]">ACCOUNT ID / MAIL
                 <input value={form.accountEmail} onChange={(event) => setForm({ ...form, accountEmail: event.target.value })} placeholder="account id or email" className="admin-input" />
               </label>
-              <label className="grid gap-2 text-[11px] font-semibold text-[#c4c4c4]">PASSWORD
+              <label className="grid gap-2 text-[11px] font-semibold text-[#6B6558]">PASSWORD
                 <input value={form.accountPassword} onChange={(event) => setForm({ ...form, accountPassword: event.target.value })} placeholder="account password" className="admin-input font-mono" />
               </label>
             </div>
@@ -453,7 +453,7 @@ export default function AdminAccountOrdersPanel({
                   setEditing(null);
                   void patchOrder(order, form, `Credentials saved for ${order.orderCode}.`);
                 }}
-                className="glass relative rounded-2xl px-4 py-3 text-[11px] font-semibold text-[#c4c4c4] transition hover:hover:text-[#f2f5fa]"
+                className="glass relative rounded-2xl px-4 py-3 text-[11px] font-semibold text-[#6B6558] transition hover:hover:text-[#101010]"
               >
                 SAVE ONLY
               </button>

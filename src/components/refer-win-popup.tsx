@@ -53,21 +53,21 @@ export default function ReferWinPopup() {
         aria-modal="true"
         aria-labelledby="refer-win-title"
         onClick={(event) => event.stopPropagation()}
-        className="modal-card w-full max-w-md overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl shadow-[0_30px_80px_rgba(0,0,0,.3)]"
+        className="modal-card w-full max-w-md overflow-hidden rounded-2xl bg-black/[.04] backdrop-blur-xl shadow-[0_30px_80px_rgba(16, 16, 16, .3)]"
       >
-        <div className="relative bg-gradient-to-br from-[#ef5da8] to-[#ef5da8] p-6 text-white">
+        <div className="relative bg-gradient-to-br from-[#B8351F] to-[#B8351F] p-6 text-white">
           <button
             type="button"
             onClick={close}
             aria-label="Close"
-            className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-2xl bg-white/[.04] text-white transition hover:bg-white/[.04]"
+            className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-2xl bg-black/[.04] text-white transition hover:bg-white/[.72]"
           >
             <X />
           </button>
-          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/[.04] text-2xl">
+          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-black/[.04] text-2xl">
             <Gift />
           </span>
-          <p className="mt-4 text-[11px] font-semibold text-[#a5a6f6]">REFER &amp; WIN</p>
+          <p className="mt-4 text-[11px] font-semibold text-[#B8351F]">REFER &amp; WIN</p>
           <h2 id="refer-win-title" className="mt-1 text-2xl font-semibold tracking-[-.03em]">
             Invite friends, earn points
           </h2>
@@ -78,7 +78,7 @@ export default function ReferWinPopup() {
 
         <div className="space-y-4 p-6">
           <div>
-            <p className="mb-2 text-[11px] font-semibold text-[#c4c4c4]">YOUR REFERRAL LINK</p>
+            <p className="mb-2 text-[11px] font-semibold text-[#6B6558]">YOUR REFERRAL LINK</p>
             <ReferralLinkBox code={code} />
           </div>
 

@@ -112,7 +112,7 @@ export default function HeroSection({
             {/* numbered eyebrow — replaces the retired `//` convention */}
             <motion.p
               variants={itemVariants}
-              className="flex items-center gap-2 text-[12px] font-medium text-[#c4c4c4]"
+              className="flex items-center gap-2 text-[12px] font-medium text-[#6B6558]"
             >
               <span>{eyebrow}</span>
             </motion.p>
@@ -120,14 +120,14 @@ export default function HeroSection({
             <motion.h1
               id="hero-title"
               variants={itemVariants}
-              className="mt-6 font-sans text-[clamp(2.5rem,6vw,4.25rem)] font-semibold leading-[0.98] tracking-[-0.028em] text-[#f2f5fa]"
+              className="mt-6 font-sans text-[clamp(2.5rem,6vw,4.25rem)] font-semibold leading-[0.98] tracking-[-0.028em] text-[#101010]"
             >
               {title}
             </motion.h1>
 
             <motion.p
               variants={itemVariants}
-              className="mt-6 max-w-[46ch] text-[15px] leading-relaxed text-[#c6cfdd] sm:text-base"
+              className="mt-6 max-w-[46ch] text-[15px] leading-relaxed text-[#3A3730] sm:text-base"
             >
               {subtitle}
             </motion.p>
@@ -149,22 +149,22 @@ export default function HeroSection({
             {/* stat rail — a rule-separated row, not three boxes */}
             <motion.dl
               variants={itemVariants}
-              className="mt-12 flex w-full flex-wrap items-stretch gap-x-8 gap-y-6 border-t border-white/[.07] pt-7"
+              className="mt-12 flex w-full flex-wrap items-stretch gap-x-8 gap-y-6 border-t border-black/[.07] pt-7"
             >
               {stats.map((stat) => (
                 <div key={stat.label + stat.value} className="flex items-center gap-3">
                   <span
                     aria-hidden
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/[.045] text-[#7879f1] ring-1 ring-white/[.06]"
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black/[.045] text-[#B8351F] ring-1 ring-black/[.06]"
                   >
                     {stat.icon}
                   </span>
                   <div>
                     <dt className="sr-only">{stat.label}</dt>
-                    <dd className="font-sans text-xl font-semibold leading-none tracking-[-0.02em] text-[#f2f5fa] tabular-nums">
+                    <dd className="font-sans text-xl font-semibold leading-none tracking-[-0.02em] text-[#101010] tabular-nums">
                       {stat.value}
                     </dd>
-                    <dd className="mt-1.5 font-mono text-[11px] font-medium text-[#7e8aa0]">{stat.label}</dd>
+                    <dd className="mt-1.5 font-mono text-[11px] font-medium text-[#867E6E]">{stat.label}</dd>
                   </div>
                 </div>
               ))}
@@ -187,7 +187,7 @@ export default function HeroSection({
               className="pointer-events-none absolute inset-0 -z-10"
               style={{
                 background:
-                  "radial-gradient(ellipse 70% 55% at 55% 45%, rgba(120,121,241,.13) 0%, rgba(126,227,216,.07) 45%, transparent 72%)",
+                  "radial-gradient(ellipse 70% 55% at 55% 45%, rgba(184, 53, 31,.13) 0%, rgba(126,227,216,.07) 45%, transparent 72%)",
                 filter: "blur(18px)",
               }}
             />
@@ -264,7 +264,7 @@ export default function HeroSection({
             {/* a quiet amber rim so the stack has an edge without a border */}
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-x-6 bottom-2 h-px bg-gradient-to-r from-transparent via-[#7879f1]/35 to-transparent"
+              className="pointer-events-none absolute inset-x-6 bottom-2 h-px bg-gradient-to-r from-transparent via-[#B8351F]/35 to-transparent"
             />
           </motion.div>
         </div>

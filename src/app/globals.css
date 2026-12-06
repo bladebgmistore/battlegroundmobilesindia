@@ -25,27 +25,27 @@
    ════════════════════════════════════════════════════════════════════ */
 
 :root {
-  /* Night ground — Iris-tinted (Figma team library) */
-  --bg: #0b0a18;
-  --bg-2: #080714;
-  --panel: rgba(21, 18, 39, .55);
-  --panel-2: rgba(28, 24, 52, .62);
-  --panel-3: rgba(40, 35, 68, .7);
+  /* Paper ground — bone, warm enough to feel printed, cool enough to read */
+  --bg: #F4F1EA;
+  --bg-2: #EDE9DF;
+  --panel: rgba(255, 253, 248, .72);
+  --panel-2: rgba(252, 250, 244, .82);
+  --panel-3: rgba(250, 247, 240, .9);
 
-  /* Ink */
-  --text: #f2f5fa;
-  --text-soft: #c6cfdd;
-  --text-muted: #c4c4c4;
-  --text-faint: #7e8aa0;
+  /* Ink — near-black, stepped so hierarchy survives without relying on weight */
+  --text: #101010;
+  --text-soft: #3A3730;
+  --text-muted: #6B6558;
+  --text-faint: #8C8474;
 
-  /* Signal — Figma Iris + Fuschia */
-  --accent: #7879f1;
-  --accent-ink: #0d0b1e;
-  --accent-strong: #a5a6f6;
-  --brand: #ef5da8;         /* Figma Fuschia — secondary/brand moments */
-  --success: #6fe0b4;      /* status only — stock/confirmed */
-  --danger: #ff7b7b;
-  --warn: #ef5da8;         /* Figma Fuschia as caution */
+  /* Signal — vermilion is the only saturated colour on the site */
+  --accent: #B8351F;
+  --accent-ink: #FFFFFF;
+  --accent-strong: #9C2C19;
+  --brand: #B8351F;
+  --success: #2F7D4F;
+  --danger: #C0392B;
+  --warn: #B8351F;
 
   /* Curves */
   --r-xs: 8px;
@@ -55,25 +55,27 @@
   --r-xl: 34px;
   --r-pill: 999px;
 
-  /* Glass — surface, edge light, and the blur that makes it read */
-  --glass-bg: rgba(255, 255, 255, .045);
-  --glass-bg-strong: rgba(255, 255, 255, .075);
-  --glass-bg-soft: rgba(255, 255, 255, .025);
-  --glass-edge: rgba(255, 255, 255, .12);
-  --glass-edge-soft: rgba(255, 255, 255, .07);
-  --glass-blur: 22px;
-  --glass-blur-sm: 14px;
-  --glass-tint: rgba(20, 28, 44, .42);
+  /* Glass — on paper the surface lifts *lighter* than the ground; the edge is
+     a warm hairline rather than a light catch. Blur is what keeps it reading
+     as glass instead of a flat card. */
+  --glass-bg: rgba(255, 254, 250, .58);
+  --glass-bg-strong: rgba(255, 254, 250, .78);
+  --glass-bg-soft: rgba(255, 254, 250, .38);
+  --glass-edge: rgba(58, 44, 26, 0.13);
+  --glass-edge-soft: rgba(58, 44, 26, 0.07);
+  --glass-blur: 20px;
+  --glass-blur-sm: 12px;
+  --glass-tint: rgba(244, 241, 234, .55);
 
   /* Structure */
-  --hair: rgba(255, 255, 255, .09);
-  --hair-strong: rgba(255, 255, 255, .18);
-  --hair-accent: rgba(120, 121, 241, .38);
+  --hair: rgba(58, 44, 26, 0.11);
+  --hair-strong: rgba(58, 44, 26, 0.22);
+  --hair-accent: rgba(184, 53, 31, .34);
 
-  /* Depth — soft, wide, never a hard offset */
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, .28), 0 8px 24px rgba(0, 0, 0, .22);
-  --shadow-2: 0 2px 4px rgba(0, 0, 0, .3), 0 18px 48px rgba(0, 0, 0, .32);
-  --shadow-lift: 0 24px 70px rgba(0, 0, 0, .42);
+  /* Depth — paper does not float 70px above itself. One tight warm shadow. */
+  --shadow-1: 0 1px 2px rgba(58, 44, 26, .06), 0 2px 8px rgba(58, 44, 26, .05);
+  --shadow-2: 0 2px 4px rgba(58, 44, 26, .07), 0 10px 30px rgba(58, 44, 26, .08);
+  --shadow-lift: 0 18px 50px rgba(58, 44, 26, .12);
 
   /* Type — Work Sans throughout (Figma: Header 1/2 Bold, Body Regular), JetBrains Mono for figures */
   --font-display: var(--ff-display, 'Work Sans'), system-ui, sans-serif;
@@ -110,9 +112,9 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(56rem 40rem at 12% -8%, rgba(239, 93, 168, .16), transparent 60%),
-    radial-gradient(48rem 38rem at 88% 6%, rgba(120, 121, 241, .11), transparent 62%),
-    radial-gradient(64rem 48rem at 50% 108%, rgba(239, 93, 168, .14), transparent 62%),
+    radial-gradient(56rem 40rem at 12% -8%, rgba(184, 53, 31, .055), transparent 60%),
+    radial-gradient(48rem 38rem at 88% 6%, rgba(184, 53, 31, .04), transparent 62%),
+    radial-gradient(64rem 48rem at 50% 108%, rgba(184, 53, 31, .045), transparent 62%),
     var(--bg);
 }
 html { background: var(--bg); }
@@ -133,8 +135,8 @@ button { cursor: pointer; }
 
 ::-webkit-scrollbar { width: 9px; height: 9px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: #1c1834; }
-::-webkit-scrollbar-thumb:hover { background: #332c52; }
+::-webkit-scrollbar-thumb { background: #E4DFD2; }
+::-webkit-scrollbar-thumb:hover { background: #D9D3C4; }
 
 /* ── Editorial type scale ────────────────────────────────────────── */
 .t-display {
@@ -209,7 +211,7 @@ button { cursor: pointer; }
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.7);
   border: 1px solid var(--glass-edge);
   border-radius: var(--r-lg);
-  box-shadow: var(--shadow-2), inset 0 1px 0 rgba(255, 255, 255, .1);
+  box-shadow: var(--shadow-2), inset 0 1px 0 rgba(58, 44, 26, 0.09);
 }
 /* The inner highlight is what makes a frosted sheet read as glass rather than
    as a translucent rectangle, so it lives on a pseudo-element that survives
@@ -220,7 +222,7 @@ button { cursor: pointer; }
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .07), transparent 42%);
+  background: linear-gradient(180deg, rgba(58, 44, 26, .06), transparent 42%);
 }
 
 .premium-card {
@@ -231,7 +233,7 @@ button { cursor: pointer; }
   -webkit-backdrop-filter: blur(var(--glass-blur-sm)) saturate(1.5);
   border: 1px solid var(--glass-edge-soft);
   border-radius: var(--r-lg);
-  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, .08);
+  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(58, 44, 26, 0.07);
   transition:
     border-color .28s ease,
     box-shadow .28s ease,
@@ -244,12 +246,12 @@ button { cursor: pointer; }
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .06), transparent 38%);
+  background: linear-gradient(180deg, rgba(58, 44, 26, 0.05), transparent 38%);
 }
 .premium-card:hover {
   border-color: var(--glass-edge);
   background: linear-gradient(165deg, var(--glass-bg-strong), var(--glass-bg));
-  box-shadow: var(--shadow-2), inset 0 1px 0 rgba(255, 255, 255, .12);
+  box-shadow: var(--shadow-2), inset 0 1px 0 rgba(58, 44, 26, 0.11);
   transform: translateY(-4px);
 }
 
@@ -267,7 +269,7 @@ button { cursor: pointer; }
   top: -30%; left: -20%;
   width: 70%; height: 70%;
   border-radius: var(--r-pill);
-  background: radial-gradient(circle, rgba(120, 121, 241, .18), transparent 68%);
+  background: radial-gradient(circle, rgba(184, 53, 31, .18), transparent 68%);
   opacity: 0;
   z-index: 3;
   pointer-events: none;
@@ -278,8 +280,8 @@ button { cursor: pointer; }
 .premium-card.gaming-card:hover,
 .premium-card.gaming-card:focus-within {
   transform: translateY(-6px);
-  border-color: rgba(120, 121, 241, .3);
-  box-shadow: var(--shadow-lift), inset 0 1px 0 rgba(255, 255, 255, .14);
+  border-color: rgba(184, 53, 31, .3);
+  box-shadow: var(--shadow-lift), inset 0 1px 0 rgba(58, 44, 26, 0.13);
 }
 .premium-card.gaming-card:hover::before { opacity: 1; }
 .premium-card.gaming-card:active { transform: translateY(-2px); }
@@ -294,7 +296,7 @@ button { cursor: pointer; }
   opacity: 0;
   background: radial-gradient(
     320px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 255, 255, .1),
+    rgba(58, 44, 26, 0.09),
     transparent 66%
   );
   transition: opacity .3s ease;
@@ -334,49 +336,49 @@ button { cursor: pointer; }
    an opaque block on a glass page. */
 .btn-primary {
   background:
-    linear-gradient(180deg, rgba(197, 198, 250, .95), rgba(120, 121, 241, .82));
+    linear-gradient(180deg, #C4452A, #A62E19);
   backdrop-filter: blur(var(--glass-blur-sm));
   -webkit-backdrop-filter: blur(var(--glass-blur-sm));
   color: var(--accent-ink);
-  border: 1px solid rgba(255, 255, 255, .45);
+  border: 1px solid rgba(255, 255, 255, .22);
   box-shadow:
     var(--shadow-1),
-    inset 0 1px 0 rgba(255, 255, 255, .65),
-    inset 0 -1px 0 rgba(3, 20, 29, .08);
+    inset 0 1px 0 rgba(255, 255, 255, .28),
+    inset 0 -1px 0 rgba(0, 0, 0, .12);
 }
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-2), inset 0 1px 0 rgba(255, 255, 255, .5);
+  box-shadow: var(--shadow-2), inset 0 1px 0 rgba(255, 255, 255, .28);
 }
 .btn-primary:active { transform: translateY(0); box-shadow: var(--shadow-1); }
 
 .btn-gold {
-  background: linear-gradient(180deg, rgba(168, 204, 255, .9), rgba(239, 93, 168, .74));
+  background: linear-gradient(180deg, #D9633F, #B8351F);
   backdrop-filter: blur(var(--glass-blur-sm));
   -webkit-backdrop-filter: blur(var(--glass-blur-sm));
-  color: #0d0b1e;
-  border: 1px solid rgba(255, 255, 255, .42);
-  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, .6);
+  color: #101010;
+  border: 1px solid rgba(255, 255, 255, .22);
+  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, .28);
 }
 .btn-gold:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-2), inset 0 1px 0 rgba(255, 255, 255, .5);
+  box-shadow: var(--shadow-2), inset 0 1px 0 rgba(255, 255, 255, .28);
 }
 .btn-gold:active { transform: translateY(0); box-shadow: var(--shadow-1); }
 
 .btn-whatsapp {
-  background: rgba(239, 93, 168, .1);
+  background: rgba(184, 53, 31, .1);
   backdrop-filter: blur(var(--glass-blur-sm));
   -webkit-backdrop-filter: blur(var(--glass-blur-sm));
-  color: #ef5da8;
-  border: 1px solid rgba(239, 93, 168, .32);
+  color: #B8351F;
+  border: 1px solid rgba(184, 53, 31, .32);
 }
 .btn-whatsapp:hover {
-  background: rgba(239, 93, 168, .18);
-  border-color: rgba(239, 93, 168, .5);
-  color: #ef5da8;
+  background: rgba(184, 53, 31, .18);
+  border-color: rgba(184, 53, 31, .5);
+  color: #B8351F;
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(239, 93, 168, .16);
+  box-shadow: 0 12px 30px rgba(184, 53, 31, .16);
 }
 
 .btn-outline {
@@ -385,14 +387,14 @@ button { cursor: pointer; }
   -webkit-backdrop-filter: blur(var(--glass-blur-sm));
   color: var(--text-soft);
   border: 1px solid var(--glass-edge);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+  box-shadow: inset 0 1px 0 rgba(58, 44, 26, 0.07);
 }
 .btn-outline:hover {
   background: var(--glass-bg-strong);
   color: var(--text);
-  border-color: rgba(255, 255, 255, .24);
+  border-color: rgba(58, 44, 26, 0.22);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, .12);
+  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(58, 44, 26, 0.11);
 }
 .btn-outline:active { transform: translateY(0); }
 
@@ -403,21 +405,21 @@ button { cursor: pointer; }
 }
 .btn-proof:hover {
   color: var(--text);
-  border-color: rgba(120, 121, 241, .4);
+  border-color: rgba(184, 53, 31, .4);
   background: var(--glass-bg);
 }
 
 .admin-primary {
   background: linear-gradient(180deg, var(--accent-strong), var(--accent));
   color: var(--accent-ink);
-  border: 1px solid rgba(255, 255, 255, .3);
+  border: 1px solid rgba(58, 44, 26, 0.27);
   padding: 11px 18px;
   border-radius: var(--r-pill);
-  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, .45);
+  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, .28);
 }
 .admin-primary:hover {
   transform: translateY(-1px);
-  box-shadow: var(--shadow-2), inset 0 1px 0 rgba(255, 255, 255, .5);
+  box-shadow: var(--shadow-2), inset 0 1px 0 rgba(255, 255, 255, .28);
 }
 
 .btn-primary:disabled,
@@ -454,11 +456,11 @@ textarea.form-input { height: auto; padding: 15px 18px; line-height: 1.65; font-
 .form-input:focus,
 .admin-input:focus {
   outline: none;
-  border-color: rgba(120, 121, 241, .55);
+  border-color: rgba(184, 53, 31, .55);
   background: var(--glass-bg);
-  box-shadow: 0 0 0 4px rgba(120, 121, 241, .1);
+  box-shadow: 0 0 0 4px rgba(184, 53, 31, .1);
 }
-select.form-input option { background: #151227; color: var(--text); }
+select.form-input option { background: #FBFAF6; color: var(--text); }
 
 /* ── Bare form elements ──────────────────────────────────────────────
    ~65 <input>, <select> and <textarea> tags ship without a className.
@@ -492,14 +494,14 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 select:focus-visible,
 textarea:focus-visible {
   outline: none;
-  border-color: rgba(120, 121, 241, .55);
+  border-color: rgba(184, 53, 31, .55);
   background: var(--glass-bg);
-  box-shadow: 0 0 0 4px rgba(120, 121, 241, .1);
+  box-shadow: 0 0 0 4px rgba(184, 53, 31, .1);
 }
 
 /* Native dropdown panels are painted by the OS, so they need the ground
    colour spelled out or they flash white on open. */
-select option { background: #151227; color: var(--text); }
+select option { background: #FBFAF6; color: var(--text); }
 
 /* Checkboxes and radios stay native but pick up the accent. */
 input[type="checkbox"],
@@ -524,9 +526,9 @@ input[type="search"]::-webkit-search-cancel-button { filter: invert(1) opacity(.
   backdrop-filter: blur(var(--glass-blur-sm));
   -webkit-backdrop-filter: blur(var(--glass-blur-sm));
 }
-.chip-accent { background: rgba(120, 121, 241, .13); color: var(--accent-strong); border: 1px solid rgba(120, 121, 241, .3); }
-.chip-success { background: rgba(111, 224, 180, .12); color: var(--success); border: 1px solid rgba(111, 224, 180, .28); }
-.chip-gold { background: rgba(239, 93, 168, .12); color: var(--brand); border: 1px solid rgba(239, 93, 168, .28); }
+.chip-accent { background: rgba(184, 53, 31, .13); color: var(--accent-strong); border: 1px solid rgba(184, 53, 31, .3); }
+.chip-success { background: rgba(47, 125, 79, .12); color: var(--success); border: 1px solid rgba(47, 125, 79, .28); }
+.chip-gold { background: rgba(184, 53, 31, .12); color: var(--brand); border: 1px solid rgba(184, 53, 31, .28); }
 
 /* ── Motion utilities ────────────────────────────────────────────── */
 .fade-in { animation: fadeIn .4s ease-out both; }
@@ -543,11 +545,11 @@ input[type="search"]::-webkit-search-cancel-button { filter: invert(1) opacity(.
    they reported no state and broke Hallmark Floor 7 / unslop pass 9.
    The marquee above stays — it carries content and pauses on hover. */
 .text-gradient-lime {
-  background: linear-gradient(96deg, #141126 0%, #ef5da8 55%, #ef5da8 100%);
+  background: linear-gradient(96deg, #101010 0%, #B8351F 55%, #8E2415 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .text-gradient-gold {
-  background: linear-gradient(96deg, #141126 0%, #7879f1 55%, #7879f1 100%);
+  background: linear-gradient(96deg, #101010 0%, #B8351F 55%, #8E2415 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
@@ -603,7 +605,7 @@ img { transition: opacity .3s ease; }
 
 /* Dot-grid field (hero.tsx: radial-gradient 1px dots, 24px pitch) */
 .wm-dotgrid {
-  background-image: radial-gradient(circle at center, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-image: radial-gradient(circle at center, rgba(58, 44, 26, 0.04) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -613,17 +615,17 @@ img { transition: opacity .3s ease; }
   display: grid;
   place-items: center;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, .06);
+  border: 1px solid rgba(58, 44, 26, 0.05);
 }
 .wm-rings::before,
 .wm-rings::after {
   content: "";
   position: absolute;
   border-radius: 9999px;
-  border: 1px dashed rgba(255, 255, 255, .09);
+  border: 1px dashed rgba(58, 44, 26, 0.08);
 }
 .wm-rings::before { inset: 12.5%; }
-.wm-rings::after { inset: 25%; border-style: solid; border-color: rgba(255, 255, 255, .05); }
+.wm-rings::after { inset: 25%; border-style: solid; border-color: rgba(58, 44, 26, 0.05); }
 
 /* Edge light — the glass rim. `wm-corners` used to draw four square corner
    brackets; it is kept as a class name so markup keeps working, but it now
@@ -638,7 +640,7 @@ img { transition: opacity .3s ease; }
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1);
+  box-shadow: inset 0 1px 0 rgba(58, 44, 26, 0.09);
 }
 /* The corner spans in the markup stay in the DOM but no longer draw anything. */
 .wm-corners::after,
@@ -648,13 +650,13 @@ img { transition: opacity .3s ease; }
 }
 
 .wm-corners-accent::before {
-  box-shadow: inset 0 1px 0 rgba(120, 121, 241, .5);
+  box-shadow: inset 0 1px 0 rgba(184, 53, 31, .5);
 }
 
 /* Soft crosshair — a light cross, not a technical mark */
 .wm-cross { position: absolute; width: 16px; height: 16px; pointer-events: none; opacity: .5; }
 .wm-cross::before,
-.wm-cross::after { content: ""; position: absolute; background: rgba(255, 255, 255, .16); border-radius: 2px; }
+.wm-cross::after { content: ""; position: absolute; background: rgba(58, 44, 26, 0.14); border-radius: 2px; }
 .wm-cross::before { top: 50%; left: 0; right: 0; height: 1px; }
 .wm-cross::after { left: 50%; top: 0; bottom: 0; width: 1px; }
 .wm-cross-accent::before,
@@ -683,7 +685,7 @@ img { transition: opacity .3s ease; }
   top: 0;
   bottom: 0;
   width: 1px;
-  background: rgba(255, 255, 255, .055);
+  background: rgba(58, 44, 26, 0.05);
   pointer-events: none;
 }
 .wm-guides::before { left: 0; }
@@ -702,7 +704,7 @@ img { transition: opacity .3s ease; }
 
 /* ── Watermelon shadcn token bridge ───────────────────────────────
    The imported Watermelon blocks use `bg-background`, `text-foreground`,
-   `text-primary`, `border-white/10`, `font-heading`. Map them onto this
+   `text-primary`, `border-black/10`, `font-heading`. Map them onto this
    store's palette so the source components work unmodified. */
 @theme inline {
   --color-background: var(--bg);
@@ -756,34 +758,34 @@ body {
    components ship with, so pasted components need no colour edits.
    ════════════════════════════════════════════════════════════════════ */
 @theme inline {
-  --color-background: #0b0a18;
-  --color-foreground: #f2f5fa;
+  --color-background: #F4F1EA;
+  --color-foreground: #101010;
 
-  --color-card: #120f22;
-  --color-card-foreground: #f2f5fa;
+  --color-card: #F0ECE1;
+  --color-card-foreground: #101010;
 
-  --color-popover: #120f22;
-  --color-popover-foreground: #f2f5fa;
+  --color-popover: #F0ECE1;
+  --color-popover-foreground: #101010;
 
-  --color-primary: #7879f1;
-  --color-primary-foreground: #ffffff;
+  --color-primary: #B8351F;
+  --color-primary-foreground: #FFFFFF;
 
-  --color-secondary: #1c1834;
-  --color-secondary-foreground: #c6cfdd;
+  --color-secondary: #E4DFD2;
+  --color-secondary-foreground: #3A3730;
 
-  --color-muted: #151227;
-  --color-muted-foreground: #c4c4c4;
+  --color-muted: #FBFAF6;
+  --color-muted-foreground: #6B6558;
 
-  --color-accent: #ef5da8;
-  --color-accent-foreground: #0a0917;
+  --color-accent: #B8351F;
+  --color-accent-foreground: #100F0C;
 
-  --color-destructive: #ff7b7b;
-  --color-destructive-foreground: #1e0f18;
+  --color-destructive: #C0392B;
+  --color-destructive-foreground: #F6E6E1;
 
-  --color-success: #ef5da8;
-  --color-border: rgba(255, 255, 255, .10);
-  --color-input: rgba(255, 255, 255, .12);
-  --color-ring: #7879f1;
+  --color-success: #B8351F;
+  --color-border: rgba(58, 44, 26, 0.09);
+  --color-input: rgba(58, 44, 26, 0.11);
+  --color-ring: #B8351F;
 
   /* Curves: nested, never uniform. Cards ride at 18px, chips at 12px, and
      the hero bezel at the large end. 34px on a data table cell was reading
@@ -837,7 +839,7 @@ body {
   border-radius: inherit;
   background: radial-gradient(
     24rem 18rem at var(--mx, 50%) var(--my, 0%),
-    rgba(120, 121, 241, .13),
+    rgba(184, 53, 31, .13),
     transparent 62%
   );
   opacity: 0;

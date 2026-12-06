@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FaWhatsapp } from "react-icons/fa";
 import { isVisible } from "@/lib/catalog";
 import { PriceTag } from "@/components/price-tag";
 import { AddToCartButton } from "@/components/add-to-cart-button";
@@ -12,7 +11,7 @@ import { useStoreSettings } from "@/lib/use-store-settings";
 import { addToCart } from "@/lib/fpixel";
 import { navigateToCheckout } from "@/lib/checkout-auth";
 
-import { ArrowLeft, ArrowRight, Check, RefreshCw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, RefreshCw, MessageCircle } from "lucide-react";
 
 type Props = {
   category: string;
@@ -49,7 +48,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
         <div className="mx-auto max-w-[1400px] px-5 pt-10 lg:px-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[11px] font-semibold text-[#c4c4c4] hover:text-[#f2f5fa]"
+            className="inline-flex items-center gap-2 text-[11px] font-semibold text-[#6B6558] hover:text-[#101010]"
           >
             <ArrowLeft /> BACK TO STORE
           </Link>
@@ -62,22 +61,22 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
 
         <section className="mx-auto max-w-[1400px] px-5 pb-20 lg:px-8">
           {!catalogLoaded ? (
-            <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.06] py-20 text-center" data-aos="fade-up">
-              <p className="text-lg font-semibold text-[#f2f5fa]">Loading live products…</p>
-              <p className="mt-2 text-sm text-[#c4c4c4]">Only database products are shown here.</p>
+            <div className="rounded-2xl border border-dashed border-black/[.12] bg-black/[.06] py-20 text-center" data-aos="fade-up">
+              <p className="text-lg font-semibold text-[#101010]">Loading live products…</p>
+              <p className="mt-2 text-sm text-[#6B6558]">Only database products are shown here.</p>
             </div>
           ) : error ? (
-            <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.06] py-20 text-center">
-              <p className="text-lg font-semibold text-[#f2f5fa]">Live products could not be loaded.</p>
-              <p className="mt-2 text-sm text-[#c4c4c4]">This is usually a temporary database connection issue.</p>
+            <div className="rounded-2xl border border-dashed border-black/[.12] bg-black/[.06] py-20 text-center">
+              <p className="text-lg font-semibold text-[#101010]">Live products could not be loaded.</p>
+              <p className="mt-2 text-sm text-[#6B6558]">This is usually a temporary database connection issue.</p>
               <button onClick={() => void refresh()} className="btn-outline mt-6 inline-flex items-center gap-2">
                 <RefreshCw /> RETRY
               </button>
             </div>
           ) : unavailable ? (
-            <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.06] py-20 text-center">
-              <p className="text-lg font-semibold text-[#f2f5fa]">This category is temporarily unavailable.</p>
-              <p className="mt-2 text-sm text-[#c4c4c4]">Please check back soon or contact the official support desk.</p>
+            <div className="rounded-2xl border border-dashed border-black/[.12] bg-black/[.06] py-20 text-center">
+              <p className="text-lg font-semibold text-[#101010]">This category is temporarily unavailable.</p>
+              <p className="mt-2 text-sm text-[#6B6558]">Please check back soon or contact the official support desk.</p>
               <Link href="/" className="btn-primary mt-6 inline-flex items-center gap-2"><ArrowLeft /> BACK TO STORE</Link>
             </div>
           ) : items.length ? (
@@ -87,9 +86,9 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                   key={item.id}
                   data-aos={index % 2 === 0 ? "fade-up" : "zoom-in"}
                   data-aos-delay={Math.min(index * 80, 360)}
-                  className="premium-card gaming-card group overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl"
+                  className="premium-card gaming-card group overflow-hidden rounded-2xl bg-black/[.04] backdrop-blur-xl"
                 >
-                  <div className="relative aspect-[1.25] overflow-hidden bg-white/[.045] p-1.5">
+                  <div className="relative aspect-[1.25] overflow-hidden bg-black/[.045] p-1.5">
                     <img
                       src={item.image}
                       alt={item.title}
@@ -97,23 +96,23 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
                     {item.badge && (
-                      <span className="absolute left-4 top-4 rounded-2xl bg-[#7879f1] px-2.5 py-1 text-[11px] font-bold text-[#ffffff]">
+                      <span className="absolute left-4 top-4 rounded-2xl bg-[#B8351F] px-2.5 py-1 text-[11px] font-bold text-[#FFFFFF]">
                         {item.badge}
                       </span>
                     )}
-                    <span className="absolute bottom-4 right-4 rounded-2xl bg-white/[.075] px-3 py-1.5">
-                      <PriceTag price={item.price} priceClass="text-sm font-semibold text-[#f2f5fa]" />
+                    <span className="absolute bottom-4 right-4 rounded-2xl bg-black/[.075] px-3 py-1.5">
+                      <PriceTag price={item.price} priceClass="text-sm font-semibold text-[#101010]" />
                     </span>
                   </div>
                   <div className="p-5">
-                    <h2 className="text-lg font-semibold text-[#f2f5fa]">{item.title}</h2>
+                    <h2 className="text-lg font-semibold text-[#101010]">{item.title}</h2>
                     <div className="mt-4 space-y-2">
                       {item.features.map((feature) => (
                         <div
                           key={feature}
-                          className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#c6cfdd]"
+                          className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#3A3730]"
                         >
-                          <Check className="shrink-0 text-[#ef5da8]" />
+                          <Check className="shrink-0 text-[#B8351F]" />
                           {feature}
                         </div>
                       ))}
@@ -143,14 +142,14 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.06] py-20 text-center">
-              <p className="text-lg font-semibold text-[#f2f5fa]">No packages available right now.</p>
-              <p className="mt-2 text-sm text-[#c4c4c4]">Please check back soon or contact support.</p>
+            <div className="rounded-2xl border border-dashed border-black/[.12] bg-black/[.06] py-20 text-center">
+              <p className="text-lg font-semibold text-[#101010]">No packages available right now.</p>
+              <p className="mt-2 text-sm text-[#6B6558]">Please check back soon or contact support.</p>
             </div>
           )}
 
-          <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl bg-white/[.04] backdrop-blur-xl p-5 text-center sm:flex-row sm:text-left">
-            <p className="text-sm text-[#c4c4c4]">
+          <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl bg-black/[.04] backdrop-blur-xl p-5 text-center sm:flex-row sm:text-left">
+            <p className="text-sm text-[#6B6558]">
               Need help choosing a package? Talk to our official support desk.
             </p>
             {whatsappEnabled && whatsapp ? (
@@ -160,7 +159,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                 rel="noopener noreferrer"
                 className="btn-outline !px-4 !py-2.5 text-[11px]"
               >
-                <FaWhatsapp className="text-sm" /> WHATSAPP SUPPORT
+                <MessageCircle className="text-sm" /> WHATSAPP SUPPORT
               </a>
             ) : (
               <Link href="/contact" className="btn-outline !px-4 !py-2.5 text-[11px]">

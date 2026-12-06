@@ -21,28 +21,28 @@ export function Stats({
 }) {
   return (
     <section className={`mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 ${className}`}>
-      <section className="lift relative overflow-hidden rounded-[26px] bg-white/[.028] px-6 py-8 backdrop-blur-xl sm:px-10 sm:py-10">
+      <section className="lift relative overflow-hidden rounded-[26px] bg-black/[.028] px-6 py-8 backdrop-blur-xl sm:px-10 sm:py-10">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 70% 120% at 0% 0%, rgba(120,121,241,.09), transparent 60%), radial-gradient(ellipse 60% 120% at 100% 100%, rgba(126,227,216,.07), transparent 60%)",
+              "radial-gradient(ellipse 70% 120% at 0% 0%, rgba(184, 53, 31,.09), transparent 60%), radial-gradient(ellipse 60% 120% at 100% 100%, rgba(126,227,216,.07), transparent 60%)",
           }}
         />
         <div className="relative">
-          <p className="flex items-center gap-2 text-[11px] font-medium text-[#c4c4c4]">
+          <p className="flex items-center gap-2 text-[11px] font-medium text-[#6B6558]">
             {eyebrow}
           </p>
 
-          <dl className="mt-7 grid grid-cols-2 gap-y-8 sm:grid-cols-4 sm:divide-x sm:divide-white/[.08]">
+          <dl className="mt-7 grid grid-cols-2 gap-y-8 sm:grid-cols-4 sm:divide-x sm:divide-black/[.08]">
             {items.map((item) => (
               <div key={item.label} className="sm:px-5 sm:first:pl-0 sm:last:pr-0">
-                <dd className="font-sans text-[clamp(1.7rem,4vw,2.6rem)] font-semibold leading-none tracking-[-0.03em] text-[#f2f5fa] tabular-nums">
+                <dd className="font-sans text-[clamp(1.7rem,4vw,2.6rem)] font-semibold leading-none tracking-[-0.03em] text-[#101010] tabular-nums">
                   {item.value}
                 </dd>
-                <dt className="mt-2.5 font-mono text-[11px] font-medium text-[#7e8aa0]">{item.label}</dt>
-                {item.hint && <p className="mt-1 text-[12px] leading-5 text-[#7e8aa0]">{item.hint}</p>}
+                <dt className="mt-2.5 font-mono text-[11px] font-medium text-[#867E6E]">{item.label}</dt>
+                {item.hint && <p className="mt-1 text-[12px] leading-5 text-[#867E6E]">{item.hint}</p>}
               </div>
             ))}
           </dl>

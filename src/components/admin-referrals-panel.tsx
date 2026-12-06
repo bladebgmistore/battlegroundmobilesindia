@@ -201,19 +201,19 @@ export default function AdminReferralsPanel() {
           { label: "Points credited", value: formatPoints(stats?.creditedPoints ?? 0), sub: `${money(stats?.referredSales ?? 0)} referred sales`, icon: Award },
           { label: "Pending redemptions", value: pendingCount, sub: `${formatPoints(counts?.pending.points ?? 0)} points waiting`, icon: RefreshCw },
         ].map(({ label, value, sub, icon: Icon }) => (
-          <article key={label} className="rounded-2xl bg-white/[.04] backdrop-blur-xl p-5">
+          <article key={label} className="rounded-2xl bg-black/[.04] backdrop-blur-xl p-5">
             <div className="flex items-start justify-between">
-              <p className="text-xs font-bold text-[#c4c4c4]">{label}</p>
-              <Icon className="text-[#7879f1]" />
+              <p className="text-xs font-bold text-[#6B6558]">{label}</p>
+              <Icon className="text-[#B8351F]" />
             </div>
-            <p className="mt-3 text-3xl font-semibold tracking-[-.04em] text-[#f2f5fa]">{value}</p>
-            <p className="mt-1 text-[11px] font-bold text-[#7e8aa0]">{sub.toUpperCase()}</p>
+            <p className="mt-3 text-3xl font-semibold tracking-[-.04em] text-[#101010]">{value}</p>
+            <p className="mt-1 text-[11px] font-bold text-[#867E6E]">{sub.toUpperCase()}</p>
           </article>
         ))}
       </div>
 
       {notice && (
-        <div className={`rounded-2xl border px-4 py-3 text-xs font-bold ${notice.kind === "ok" ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-red-500/30 bg-red-500/10 text-[#ff7b7b]"}`}>
+        <div className={`rounded-2xl border px-4 py-3 text-xs font-bold ${notice.kind === "ok" ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-red-500/30 bg-red-500/10 text-[#C0392B]"}`}>
           {notice.text}
         </div>
       )}
@@ -228,28 +228,28 @@ export default function AdminReferralsPanel() {
               key={id}
               onClick={() => setTab(id)}
               className={`inline-flex items-center gap-2 rounded-2xl border px-4 py-2.5 text-[11px] font-semibold transition ${
- active ? "border-[#7879f1]/40 bg-[#7879f1] text-[#ffffff]" : "border-white/[.1] bg-white/[.045] text-[#c6cfdd] hover:border-[#7879f1]/40"
+ active ? "border-[#B8351F]/40 bg-[#B8351F] text-[#FFFFFF]" : "border-black/[.1] bg-black/[.045] text-[#3A3730] hover:border-[#B8351F]/40"
  }`}
             >
               <Icon /> {label.toUpperCase()}
               {badge > 0 && (
-                <span className={`rounded-2xl px-1.5 text-[11px] ${active ? "bg-white/[.045] text-[#7879f1]" : "bg-[#a5a6f6] text-[#1d1430]"}`}>{badge}</span>
+                <span className={`rounded-2xl px-1.5 text-[11px] ${active ? "bg-black/[.045] text-[#B8351F]" : "bg-[#D9633F] text-[#3A3730]"}`}>{badge}</span>
               )}
             </button>
           );
         })}
-        <button onClick={() => void load()} className="ml-auto inline-flex items-center gap-1 rounded-2xl bg-white/[.04] backdrop-blur-xl px-3 py-2.5 text-[11px] font-semibold text-[#c4c4c4]">
+        <button onClick={() => void load()} className="ml-auto inline-flex items-center gap-1 rounded-2xl bg-black/[.04] backdrop-blur-xl px-3 py-2.5 text-[11px] font-semibold text-[#6B6558]">
           <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
         </button>
       </div>
 
       {/* ── Redemptions ──────────────────────────────────────────── */}
       {tab === "redemptions" && (
-        <section className="overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[.1] p-5">
+        <section className="overflow-hidden rounded-2xl bg-black/[.04] backdrop-blur-xl">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/[.1] p-5">
             <div>
-              <h2 className="font-semibold text-[#f2f5fa]">Points → UC redemptions</h2>
-              <p className="mt-1 text-xs text-[#c4c4c4]">Deliver the UC to the character ID, then mark it completed. Rejecting refunds the points.</p>
+              <h2 className="font-semibold text-[#101010]">Points → UC redemptions</h2>
+              <p className="mt-1 text-xs text-[#6B6558]">Deliver the UC to the character ID, then mark it completed. Rejecting refunds the points.</p>
             </div>
             <div className="flex flex-wrap gap-2">
               {FILTERS.map((item) => {
@@ -259,7 +259,7 @@ export default function AdminReferralsPanel() {
                     key={item}
                     onClick={() => setFilter(item)}
                     className={`rounded-2xl border px-3 py-2 text-[11px] font-semibold ${
- filter === item ? "border-[#7879f1]/40 bg-[#7879f1]/[.08] text-[#7879f1]" : "border-white/[.1] text-[#c4c4c4]"
+ filter === item ? "border-[#B8351F]/40 bg-[#B8351F]/[.08] text-[#B8351F]" : "border-black/[.1] text-[#6B6558]"
  }`}
                   >
                     {item.toUpperCase()} · {count}
@@ -270,11 +270,11 @@ export default function AdminReferralsPanel() {
           </div>
 
           {redemptions.length === 0 ? (
-            <p className="p-9 text-center text-sm text-[#c4c4c4]">{loading ? "Loading…" : "No redemption requests in this view."}</p>
+            <p className="p-9 text-center text-sm text-[#6B6558]">{loading ? "Loading…" : "No redemption requests in this view."}</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1020px] text-left text-sm">
-                <thead className="bg-white/[.045] text-[11px] font-semibold text-[#c4c4c4]">
+                <thead className="bg-black/[.045] text-[11px] font-semibold text-[#6B6558]">
                   <tr>
                     <th className="px-4 py-3">Requested</th>
                     <th className="px-4 py-3">Customer</th>
@@ -286,28 +286,28 @@ export default function AdminReferralsPanel() {
                     <th className="px-4 py-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#151227]">
+                <tbody className="divide-y divide-[#FBFAF6]">
                   {redemptions.map((row) => (
-                    <tr key={row.id} className="align-top hover:bg-white/[.045]">
-                      <td className="whitespace-nowrap px-4 py-3 text-xs text-[#c4c4c4]">{formatDateTime(row.createdAt)}</td>
+                    <tr key={row.id} className="align-top hover:bg-white/[.72]">
+                      <td className="whitespace-nowrap px-4 py-3 text-xs text-[#6B6558]">{formatDateTime(row.createdAt)}</td>
                       <td className="px-4 py-3">
-                        <p className="font-bold text-[#f2f5fa]">{row.userName || "—"}</p>
-                        <p className="text-[11px] text-[#c4c4c4]">{row.userEmail}</p>
+                        <p className="font-bold text-[#101010]">{row.userName || "—"}</p>
+                        <p className="text-[11px] text-[#6B6558]">{row.userEmail}</p>
                       </td>
                       <td className="px-4 py-3">
-                        <p className="font-bold text-[#f2f5fa]">{formatPoints(row.ucAmount)} UC</p>
-                        <p className="text-[11px] text-[#c4c4c4]">{row.rewardTitle}</p>
+                        <p className="font-bold text-[#101010]">{formatPoints(row.ucAmount)} UC</p>
+                        <p className="text-[11px] text-[#6B6558]">{row.rewardTitle}</p>
                       </td>
                       <td className="px-4 py-3">
-                        <p className="text-xs font-bold text-[#f2f5fa]">{row.playerUid}</p>
-                        <p className="text-[11px] text-[#c4c4c4]">{row.playerName ?? "name not verified"}</p>
+                        <p className="text-xs font-bold text-[#101010]">{row.playerUid}</p>
+                        <p className="text-[11px] text-[#6B6558]">{row.playerName ?? "name not verified"}</p>
                       </td>
-                      <td className="px-4 py-3 text-right font-semibold text-[#f2f5fa]">{formatSignedPoints(row.status === "rejected" ? 0 : -row.pointsCost)}</td>
+                      <td className="px-4 py-3 text-right font-semibold text-[#101010]">{formatSignedPoints(row.status === "rejected" ? 0 : -row.pointsCost)}</td>
                       <td className="px-4 py-3">
                         <StatusChip status={row.status} />
-                        {row.adminNote && <p className="mt-1 max-w-[180px] text-[11px] text-[#c4c4c4]">{row.adminNote}</p>}
+                        {row.adminNote && <p className="mt-1 max-w-[180px] text-[11px] text-[#6B6558]">{row.adminNote}</p>}
                       </td>
-                      <td className="px-4 py-3 text-[11px] text-[#c4c4c4]">
+                      <td className="px-4 py-3 text-[11px] text-[#6B6558]">
                         {row.processedAt ? (
                           <>
                             <p>{formatDateTime(row.processedAt)}</p>
@@ -323,20 +323,20 @@ export default function AdminReferralsPanel() {
                             <button
                               disabled={busyId === row.id}
                               onClick={() => void act(row.id, "completed")}
-                              className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-[#ef5da8]/40 px-2 py-1.5 text-[11px] font-semibold text-[#ef5da8] hover:bg-[#ef5da8] hover:text-[#f2f5fa] disabled:opacity-50"
+                              className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-[#B8351F]/40 px-2 py-1.5 text-[11px] font-semibold text-[#B8351F] hover:bg-[#B8351F] hover:text-[#101010] disabled:opacity-50"
                             >
                               <CircleCheck /> COMPLETED
                             </button>
                             <button
                               disabled={busyId === row.id}
                               onClick={() => void act(row.id, "rejected")}
-                              className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-red-500/30 px-2 py-1.5 text-[11px] font-semibold text-[#ff7b7b] hover:bg-red-500/10 disabled:opacity-50"
+                              className="inline-flex items-center gap-1 whitespace-nowrap rounded-xl border border-red-500/30 px-2 py-1.5 text-[11px] font-semibold text-[#C0392B] hover:bg-red-500/10 disabled:opacity-50"
                             >
                               <CircleX /> REJECT &amp; REFUND
                             </button>
                           </div>
                         ) : (
-                          <span className="text-[11px] font-bold text-[#7e8aa0]">{row.status === "completed" ? "DONE" : "REFUNDED"}</span>
+                          <span className="text-[11px] font-bold text-[#867E6E]">{row.status === "completed" ? "DONE" : "REFUNDED"}</span>
                         )}
                       </td>
                     </tr>
@@ -350,17 +350,17 @@ export default function AdminReferralsPanel() {
 
       {/* ── Referral tree ────────────────────────────────────────── */}
       {tab === "referrals" && (
-        <section className="overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl">
-          <div className="border-b border-white/[.1] p-5">
-            <h2 className="font-semibold text-[#f2f5fa]">Who referred whom</h2>
-            <p className="mt-1 text-xs text-[#c4c4c4]">Each row is a signed-up friend and the account that referred them.</p>
+        <section className="overflow-hidden rounded-2xl bg-black/[.04] backdrop-blur-xl">
+          <div className="border-b border-black/[.1] p-5">
+            <h2 className="font-semibold text-[#101010]">Who referred whom</h2>
+            <p className="mt-1 text-xs text-[#6B6558]">Each row is a signed-up friend and the account that referred them.</p>
           </div>
           {!overview || overview.referrals.length === 0 ? (
-            <p className="p-9 text-center text-sm text-[#c4c4c4]">{loading ? "Loading…" : "No referred sign-ups yet."}</p>
+            <p className="p-9 text-center text-sm text-[#6B6558]">{loading ? "Loading…" : "No referred sign-ups yet."}</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[900px] text-left text-sm">
-                <thead className="bg-white/[.045] text-[11px] font-semibold text-[#c4c4c4]">
+                <thead className="bg-black/[.045] text-[11px] font-semibold text-[#6B6558]">
                   <tr>
                     <th className="px-4 py-3">Friend (referred)</th>
                     <th className="px-4 py-3">Referred by</th>
@@ -370,20 +370,20 @@ export default function AdminReferralsPanel() {
                     <th className="px-4 py-3 text-right">Points credited</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#151227]">
+                <tbody className="divide-y divide-[#FBFAF6]">
                   {overview.referrals.map((row) => (
-                    <tr key={row.referredId} className="hover:bg-white/[.045]">
+                    <tr key={row.referredId} className="hover:bg-white/[.72]">
                       <td className="px-4 py-3">
-                        <p className="font-bold text-[#f2f5fa]">{row.referredName}</p>
-                        <p className="text-[11px] text-[#c4c4c4]">{row.referredEmail}</p>
+                        <p className="font-bold text-[#101010]">{row.referredName}</p>
+                        <p className="text-[11px] text-[#6B6558]">{row.referredEmail}</p>
                       </td>
                       <td className="px-4 py-3">
-                        <p className="font-bold text-[#f2f5fa]">{row.referrerName}</p>
-                        <p className="text-[11px] text-[#c4c4c4]">{row.referrerEmail}</p>
+                        <p className="font-bold text-[#101010]">{row.referrerName}</p>
+                        <p className="text-[11px] text-[#6B6558]">{row.referrerEmail}</p>
                       </td>
-                      <td className="px-4 py-3 text-xs font-bold text-[#7879f1]">{row.referrerCode ?? "—"}</td>
-                      <td className="whitespace-nowrap px-4 py-3 text-xs text-[#c4c4c4]">{formatDateTime(row.joinedAt)}</td>
-                      <td className="px-4 py-3 text-right font-bold text-[#c6cfdd]">{row.purchases}</td>
+                      <td className="px-4 py-3 text-xs font-bold text-[#B8351F]">{row.referrerCode ?? "—"}</td>
+                      <td className="whitespace-nowrap px-4 py-3 text-xs text-[#6B6558]">{formatDateTime(row.joinedAt)}</td>
+                      <td className="px-4 py-3 text-right font-bold text-[#3A3730]">{row.purchases}</td>
                       <td className="px-4 py-3 text-right font-semibold text-emerald-400">{formatSignedPoints(row.earnedPoints)}</td>
                     </tr>
                   ))}
@@ -396,19 +396,19 @@ export default function AdminReferralsPanel() {
 
       {/* ── Commission logs ──────────────────────────────────────── */}
       {tab === "commissions" && (
-        <section className="overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl">
-          <div className="border-b border-white/[.1] p-5">
-            <h2 className="font-semibold text-[#f2f5fa]">Commission logs</h2>
-            <p className="mt-1 text-xs text-[#c4c4c4]">
+        <section className="overflow-hidden rounded-2xl bg-black/[.04] backdrop-blur-xl">
+          <div className="border-b border-black/[.1] p-5">
+            <h2 className="font-semibold text-[#101010]">Commission logs</h2>
+            <p className="mt-1 text-xs text-[#6B6558]">
               {overview?.commissions.length ?? 0} entries · credited when an order is confirmed as paid · reversed if it is cancelled or deleted.
             </p>
           </div>
           {!overview || overview.commissions.length === 0 ? (
-            <p className="p-9 text-center text-sm text-[#c4c4c4]">{loading ? "Loading…" : "No commissions yet. They appear once a referred friend's order is confirmed."}</p>
+            <p className="p-9 text-center text-sm text-[#6B6558]">{loading ? "Loading…" : "No commissions yet. They appear once a referred friend's order is confirmed."}</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1000px] text-left text-sm">
-                <thead className="bg-white/[.045] text-[11px] font-semibold text-[#c4c4c4]">
+                <thead className="bg-black/[.045] text-[11px] font-semibold text-[#6B6558]">
                   <tr>
                     <th className="px-4 py-3">Date</th>
                     <th className="px-4 py-3">Order</th>
@@ -420,27 +420,27 @@ export default function AdminReferralsPanel() {
                     <th className="px-4 py-3">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#151227]">
+                <tbody className="divide-y divide-[#FBFAF6]">
                   {overview.commissions.map((row) => (
-                    <tr key={row.id} className="hover:bg-white/[.045]">
-                      <td className="whitespace-nowrap px-4 py-3 text-xs text-[#c4c4c4]">{formatDateTime(row.createdAt)}</td>
-                      <td className="px-4 py-3 text-xs font-bold text-[#f2f5fa]">#{row.orderCode}</td>
+                    <tr key={row.id} className="hover:bg-white/[.72]">
+                      <td className="whitespace-nowrap px-4 py-3 text-xs text-[#6B6558]">{formatDateTime(row.createdAt)}</td>
+                      <td className="px-4 py-3 text-xs font-bold text-[#101010]">#{row.orderCode}</td>
                       <td className="px-4 py-3">
-                        <p className="font-bold text-[#f2f5fa]">{row.buyerName || "—"}</p>
-                        <p className="text-[11px] text-[#c4c4c4]">{row.buyerEmail}</p>
+                        <p className="font-bold text-[#101010]">{row.buyerName || "—"}</p>
+                        <p className="text-[11px] text-[#6B6558]">{row.buyerEmail}</p>
                       </td>
                       <td className="px-4 py-3">
-                        <p className="font-bold text-[#f2f5fa]">{row.referrerName || "—"}</p>
-                        <p className="text-[11px] text-[#c4c4c4]">{row.referrerEmail}</p>
+                        <p className="font-bold text-[#101010]">{row.referrerName || "—"}</p>
+                        <p className="text-[11px] text-[#6B6558]">{row.referrerEmail}</p>
                       </td>
-                      <td className="px-4 py-3 text-right font-bold text-[#c6cfdd]">{money(row.purchaseAmount)}</td>
-                      <td className="px-4 py-3 text-right text-xs text-[#c4c4c4]">{row.commissionPercent}%</td>
-                      <td className={`px-4 py-3 text-right font-semibold ${row.status === "credited" ? "text-emerald-400" : "text-[#7e8aa0] line-through"}`}>
+                      <td className="px-4 py-3 text-right font-bold text-[#3A3730]">{money(row.purchaseAmount)}</td>
+                      <td className="px-4 py-3 text-right text-xs text-[#6B6558]">{row.commissionPercent}%</td>
+                      <td className={`px-4 py-3 text-right font-semibold ${row.status === "credited" ? "text-emerald-400" : "text-[#867E6E] line-through"}`}>
                         {formatSignedPoints(row.points)}
                       </td>
                       <td className="px-4 py-3">
                         <StatusChip status={row.status} />
-                        {row.reversedAt && <p className="mt-1 text-[11px] text-[#c4c4c4]">{formatDateTime(row.reversedAt)}</p>}
+                        {row.reversedAt && <p className="mt-1 text-[11px] text-[#6B6558]">{formatDateTime(row.reversedAt)}</p>}
                       </td>
                     </tr>
                   ))}
@@ -454,35 +454,35 @@ export default function AdminReferralsPanel() {
       {/* ── Store items ──────────────────────────────────────────── */}
       {tab === "items" && (
         <div className="grid gap-5 xl:grid-cols-[360px_1fr]">
-          <section className="h-fit rounded-2xl bg-white/[.04] backdrop-blur-xl p-5">
-            <h2 className="font-semibold text-[#f2f5fa]">{editingId ? "Edit reward" : "Add a reward"}</h2>
-            <p className="mt-1 text-xs text-[#c4c4c4]">Customers spend points on these packages in the Points Store.</p>
+          <section className="h-fit rounded-2xl bg-black/[.04] backdrop-blur-xl p-5">
+            <h2 className="font-semibold text-[#101010]">{editingId ? "Edit reward" : "Add a reward"}</h2>
+            <p className="mt-1 text-xs text-[#6B6558]">Customers spend points on these packages in the Points Store.</p>
             <div className="mt-5 space-y-4">
-              <label className="block text-[11px] font-semibold text-[#c4c4c4]">
+              <label className="block text-[11px] font-semibold text-[#6B6558]">
                 TITLE
                 <input className="admin-input mt-1" value={form.title} maxLength={180} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="e.g. 3800 UC Package" />
               </label>
               <div className="grid grid-cols-2 gap-3">
-                <label className="block text-[11px] font-semibold text-[#c4c4c4]">
+                <label className="block text-[11px] font-semibold text-[#6B6558]">
                   UC AMOUNT
                   <input className="admin-input mt-1" inputMode="numeric" value={form.ucAmount} onChange={(e) => setForm({ ...form, ucAmount: e.target.value.replace(/\D/g, "") })} placeholder="3800" />
                 </label>
-                <label className="block text-[11px] font-semibold text-[#c4c4c4]">
+                <label className="block text-[11px] font-semibold text-[#6B6558]">
                   POINTS COST
                   <input className="admin-input mt-1" inputMode="numeric" value={form.pointsCost} onChange={(e) => setForm({ ...form, pointsCost: e.target.value.replace(/\D/g, "") })} placeholder="2000" />
                 </label>
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <label className="block text-[11px] font-semibold text-[#c4c4c4]">
+                <label className="block text-[11px] font-semibold text-[#6B6558]">
                   BADGE (OPTIONAL)
                   <input className="admin-input mt-1" value={form.badge} maxLength={48} onChange={(e) => setForm({ ...form, badge: e.target.value })} placeholder="POPULAR" />
                 </label>
-                <label className="block text-[11px] font-semibold text-[#c4c4c4]">
+                <label className="block text-[11px] font-semibold text-[#6B6558]">
                   SORT ORDER
                   <input className="admin-input mt-1" inputMode="numeric" value={form.sortOrder} onChange={(e) => setForm({ ...form, sortOrder: e.target.value.replace(/[^\d-]/g, "") })} />
                 </label>
               </div>
-              <label className="flex items-center gap-2 text-xs font-bold text-[#c6cfdd]">
+              <label className="flex items-center gap-2 text-xs font-bold text-[#3A3730]">
                 <input type="checkbox" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} /> Visible to customers
               </label>
               <div className="flex gap-2 pt-1">
@@ -490,23 +490,23 @@ export default function AdminReferralsPanel() {
                   {saving ? "SAVING…" : editingId ? "SAVE CHANGES" : "ADD REWARD"}
                 </button>
                 {editingId && (
-                  <button onClick={resetForm} className="rounded-2xl border border-white/[.08] px-4 py-3 text-[11px] font-semibold text-[#c4c4c4]">CANCEL</button>
+                  <button onClick={resetForm} className="rounded-2xl border border-black/[.08] px-4 py-3 text-[11px] font-semibold text-[#6B6558]">CANCEL</button>
                 )}
               </div>
             </div>
           </section>
 
-          <section className="overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl">
-            <div className="border-b border-white/[.1] p-5">
-              <h2 className="font-semibold text-[#f2f5fa]">Points store catalogue</h2>
-              <p className="mt-1 text-xs text-[#c4c4c4]">{items.length} rewards · {items.filter((i) => i.isActive).length} visible to customers</p>
+          <section className="overflow-hidden rounded-2xl bg-black/[.04] backdrop-blur-xl">
+            <div className="border-b border-black/[.1] p-5">
+              <h2 className="font-semibold text-[#101010]">Points store catalogue</h2>
+              <p className="mt-1 text-xs text-[#6B6558]">{items.length} rewards · {items.filter((i) => i.isActive).length} visible to customers</p>
             </div>
             {items.length === 0 ? (
-              <p className="p-9 text-center text-sm text-[#c4c4c4]">{loading ? "Loading…" : "No rewards yet. Add the first one on the left."}</p>
+              <p className="p-9 text-center text-sm text-[#6B6558]">{loading ? "Loading…" : "No rewards yet. Add the first one on the left."}</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="bg-white/[.045] text-[11px] font-semibold text-[#c4c4c4]">
+                  <thead className="bg-black/[.045] text-[11px] font-semibold text-[#6B6558]">
                     <tr>
                       <th className="px-4 py-3">Reward</th>
                       <th className="px-4 py-3 text-right">UC</th>
@@ -515,24 +515,24 @@ export default function AdminReferralsPanel() {
                       <th className="px-4 py-3 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#151227]">
+                  <tbody className="divide-y divide-[#FBFAF6]">
                     {items.map((item) => (
-                      <tr key={item.id} className={`hover:bg-white/[.045] ${editingId === item.id ? "bg-[#ef5da8]/10" : ""}`}>
+                      <tr key={item.id} className={`hover:bg-white/[.72] ${editingId === item.id ? "bg-[#B8351F]/10" : ""}`}>
                         <td className="px-4 py-3">
-                          <p className="font-bold text-[#f2f5fa]">{item.title}</p>
-                          <p className="text-[11px] text-[#c4c4c4]">{item.badge ?? "no badge"} · sort {item.sortOrder}</p>
+                          <p className="font-bold text-[#101010]">{item.title}</p>
+                          <p className="text-[11px] text-[#6B6558]">{item.badge ?? "no badge"} · sort {item.sortOrder}</p>
                         </td>
-                        <td className="px-4 py-3 text-right font-bold text-[#c6cfdd]">{formatPoints(item.ucAmount)}</td>
-                        <td className="px-4 py-3 text-right font-semibold text-[#f2f5fa]">{formatPoints(item.pointsCost)}</td>
+                        <td className="px-4 py-3 text-right font-bold text-[#3A3730]">{formatPoints(item.ucAmount)}</td>
+                        <td className="px-4 py-3 text-right font-semibold text-[#101010]">{formatPoints(item.pointsCost)}</td>
                         <td className="px-4 py-3">
-                          <button onClick={() => void toggleItem(item)} className={`rounded-2xl border px-2 py-1 text-[11px] font-semibold ${item.isActive ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-white/[.1] bg-white/[.045] text-[#c4c4c4]"}`}>
+                          <button onClick={() => void toggleItem(item)} className={`rounded-2xl border px-2 py-1 text-[11px] font-semibold ${item.isActive ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-black/[.1] bg-black/[.045] text-[#6B6558]"}`}>
                             {item.isActive ? "VISIBLE" : "HIDDEN"}
                           </button>
                         </td>
                         <td className="px-4 py-3">
                           <div className="flex justify-end gap-2">
-                            <button onClick={() => startEdit(item)} className="inline-flex items-center gap-1 rounded-xl border border-white/[.08] px-2 py-1 text-[11px] font-semibold text-[#c4c4c4]"><PenLine /> EDIT</button>
-                            <button onClick={() => void removeItem(item)} className="inline-flex items-center gap-1 rounded-xl border border-red-500/30 px-2 py-1 text-[11px] font-semibold text-[#ff7b7b]"><Trash2 /> DELETE</button>
+                            <button onClick={() => startEdit(item)} className="inline-flex items-center gap-1 rounded-xl border border-black/[.08] px-2 py-1 text-[11px] font-semibold text-[#6B6558]"><PenLine /> EDIT</button>
+                            <button onClick={() => void removeItem(item)} className="inline-flex items-center gap-1 rounded-xl border border-red-500/30 px-2 py-1 text-[11px] font-semibold text-[#C0392B]"><Trash2 /> DELETE</button>
                           </div>
                         </td>
                       </tr>

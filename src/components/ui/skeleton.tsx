@@ -9,7 +9,7 @@ import type { ReactNode } from "react";
 
 export function Skeleton({ className = "", children }: { className?: string; children?: ReactNode }) {
   return (
-    <div className={`animate-pulse rounded-xl bg-white/[.06] ${className}`} aria-hidden>
+    <div className={`animate-pulse rounded-xl bg-black/[.06] ${className}`} aria-hidden>
       {children}
     </div>
   );
@@ -17,7 +17,7 @@ export function Skeleton({ className = "", children }: { className?: string; chi
 
 export function ProductCardSkeleton() {
   return (
-    <div className="overflow-hidden rounded-2xl bg-white/[.03] backdrop-blur-lg">
+    <div className="overflow-hidden rounded-2xl bg-black/[.03] backdrop-blur-lg">
       <Skeleton className="aspect-[1.22] w-full rounded-2xl" />
       <div className="space-y-3 p-5">
         <Skeleton className="h-4 w-3/4" />

@@ -16,13 +16,13 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(({ className, type,
     type={type}
     ref={ref}
     className={cn(
-      "flex h-11 w-full rounded-full border border-white/[.07] bg-white/[.025] px-4 py-2 text-[13.5px] text-[#f2f5fa]",
-      "backdrop-blur-sm transition-colors placeholder:text-[#7e8aa0]",
-      "hover:border-white/[.12]",
-      "focus-visible:border-[#7879f1]/55 focus-visible:bg-white/[.045] focus-visible:outline-none",
-      "focus-visible:ring-4 focus-visible:ring-[#7879f1]/10",
+      "flex h-11 w-full rounded-full border border-black/[.07] bg-black/[.025] px-4 py-2 text-[13.5px] text-[#101010]",
+      "backdrop-blur-sm transition-colors placeholder:text-[#867E6E]",
+      "hover:border-black/[.12]",
+      "focus-visible:border-[#B8351F]/55 focus-visible:bg-black/[.045] focus-visible:outline-none",
+      "focus-visible:ring-4 focus-visible:ring-[#B8351F]/10",
       "disabled:cursor-not-allowed disabled:opacity-50",
-      "file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-[#f2f5fa]",
+      "file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-[#101010]",
       className,
     )}
     {...props}

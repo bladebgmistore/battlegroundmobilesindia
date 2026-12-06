@@ -21,9 +21,9 @@ type TargetUser = { id: string; email: string; name: string };
 const BADGES = ["General", "Offer", "Urgent Maintenance", "Update"] as const;
 
 const BADGE_STYLE: Record<string, string> = {
-  General: "border-white/[.1] bg-[#1c1834] text-[#c4c4c4]",
+  General: "border-black/[.1] bg-[#E4DFD2] text-[#6B6558]",
   Offer: "border-pink-200 bg-pink-50 text-pink-600",
-  "Urgent Maintenance": "border-red-500/30 bg-red-500/10 text-[#ff7b7b]",
+  "Urgent Maintenance": "border-red-500/30 bg-red-500/10 text-[#C0392B]",
   Update: "border-indigo-200 bg-indigo-50 text-indigo-600",
 };
 
@@ -131,64 +131,64 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
   return (
     <div className="grid gap-5 xl:grid-cols-[.8fr_1.2fr]">
       {/* Composer */}
-      <section className="h-fit rounded-2xl bg-white/[.04] backdrop-blur-xl p-5">
-        <div className="flex items-center gap-2 text-[#7879f1]">
+      <section className="h-fit rounded-2xl bg-black/[.04] backdrop-blur-xl p-5">
+        <div className="flex items-center gap-2 text-[#B8351F]">
           <Radio />
           <p className="text-[11px] font-semibold">BROADCAST</p>
         </div>
-        <h2 className="mt-3 text-xl font-semibold text-[#f2f5fa]">New Announcement</h2>
-        <p className="mt-2 text-xs leading-5 text-[#c4c4c4]">
+        <h2 className="mt-3 text-xl font-semibold text-[#101010]">New Announcement</h2>
+        <p className="mt-2 text-xs leading-5 text-[#6B6558]">
           Publishes instantly to the notification bell of every targeted user.
         </p>
 
         <div className="mt-5 grid gap-3">
-          <label className="grid gap-2 text-[11px] font-semibold text-[#c4c4c4]">TITLE
+          <label className="grid gap-2 text-[11px] font-semibold text-[#6B6558]">TITLE
             <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g. Flash Sale this weekend" className="admin-input" maxLength={180} />
           </label>
-          <label className="grid gap-2 text-[11px] font-semibold text-[#c4c4c4]">MESSAGE
+          <label className="grid gap-2 text-[11px] font-semibold text-[#6B6558]">MESSAGE
             <textarea value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Write the announcement content…" rows={5} className="admin-input resize-none py-3" style={{ height: "auto" }} />
           </label>
-          <label className="grid gap-2 text-[11px] font-semibold text-[#c4c4c4]">NOTIFICATION TYPE
+          <label className="grid gap-2 text-[11px] font-semibold text-[#6B6558]">NOTIFICATION TYPE
             <div className="grid grid-cols-2 gap-2">
               {BADGES.map((b) => (
                 <button
                   key={b}
                   type="button"
                   onClick={() => setBadge(b)}
-                  className={`rounded-2xl border px-3 py-2.5 text-[11px] font-semibold transition ${badge === b ? "border-[#7879f1]/40 bg-[#7879f1] text-[#ffffff]" : "border-white/[.1] bg-white/[.045] text-[#c4c4c4] hover:text-[#f2f5fa]"}`}
+                  className={`rounded-2xl border px-3 py-2.5 text-[11px] font-semibold transition ${badge === b ? "border-[#B8351F]/40 bg-[#B8351F] text-[#FFFFFF]" : "border-black/[.1] bg-black/[.045] text-[#6B6558] hover:text-[#101010]"}`}
                 >
                   {b.toUpperCase()}
                 </button>
               ))}
             </div>
           </label>
-          <label className="grid gap-2 text-[11px] font-semibold text-[#c4c4c4]">TARGET
+          <label className="grid gap-2 text-[11px] font-semibold text-[#6B6558]">TARGET
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => setTarget("all")}
-                className={`inline-flex items-center justify-center gap-1.5 rounded-2xl border px-3 py-2.5 text-[11px] font-semibold transition ${target === "all" ? "border-[#7879f1]/40 bg-[#7879f1] text-[#ffffff]" : "border-white/[.1] bg-white/[.045] text-[#c4c4c4] hover:text-[#f2f5fa]"}`}
+                className={`inline-flex items-center justify-center gap-1.5 rounded-2xl border px-3 py-2.5 text-[11px] font-semibold transition ${target === "all" ? "border-[#B8351F]/40 bg-[#B8351F] text-[#FFFFFF]" : "border-black/[.1] bg-black/[.045] text-[#6B6558] hover:text-[#101010]"}`}
               >
                 <Users /> ALL USERS
               </button>
               <button
                 type="button"
                 onClick={() => setTarget("user")}
-                className={`rounded-2xl border px-3 py-2.5 text-[11px] font-semibold transition ${target === "user" ? "border-[#7879f1]/40 bg-[#7879f1] text-[#ffffff]" : "border-white/[.1] bg-white/[.045] text-[#c4c4c4] hover:text-[#f2f5fa]"}`}
+                className={`rounded-2xl border px-3 py-2.5 text-[11px] font-semibold transition ${target === "user" ? "border-[#B8351F]/40 bg-[#B8351F] text-[#FFFFFF]" : "border-black/[.1] bg-black/[.045] text-[#6B6558] hover:text-[#101010]"}`}
               >
                 SPECIFIC USER
               </button>
             </div>
           </label>
           {target === "user" && (
-            <label className="grid gap-2 text-[11px] font-semibold text-[#c4c4c4]">SELECT USER
+            <label className="grid gap-2 text-[11px] font-semibold text-[#6B6558]">SELECT USER
               <select value={targetUserId} onChange={(e) => setTargetUserId(e.target.value)} className="admin-input">
                 <option value="">-- Choose a user --</option>
                 {users.map((u) => <option key={u.id} value={u.id}>{u.name} · {u.email}</option>)}
               </select>
             </label>
           )}
-          {error && <p className="rounded-2xl bg-red-500/10 px-3 py-2 text-[11px] font-bold text-[#ff7b7b]">{error}</p>}
+          {error && <p className="rounded-2xl bg-red-500/10 px-3 py-2 text-[11px] font-bold text-[#C0392B]">{error}</p>}
           <button onClick={() => void publish()} disabled={publishing} className="admin-primary">
             {publishing ? <RefreshCw className="animate-spin" /> : <Plus />} {publishing ? "PUBLISHING…" : "PUBLISH ANNOUNCEMENT"}
           </button>
@@ -196,43 +196,43 @@ export default function AdminAnnouncementsPanel({ onToast }: { onToast?: (messag
       </section>
 
       {/* Broadcast log */}
-      <section className="overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl">
-        <div className="flex items-center justify-between border-b border-white/[.1] p-5">
+      <section className="overflow-hidden rounded-2xl bg-black/[.04] backdrop-blur-xl">
+        <div className="flex items-center justify-between border-b border-black/[.1] p-5">
           <div>
-            <h2 className="font-semibold text-[#f2f5fa]">Announcement Log</h2>
-            <p className="mt-1 text-xs text-[#c4c4c4]">Everything published so far</p>
+            <h2 className="font-semibold text-[#101010]">Announcement Log</h2>
+            <p className="mt-1 text-xs text-[#6B6558]">Everything published so far</p>
           </div>
-          <span className="rounded-xl bg-white/[.045] px-2 py-1 text-[11px] font-bold text-[#c4c4c4]">{announcements.length} TOTAL</span>
+          <span className="rounded-xl bg-black/[.045] px-2 py-1 text-[11px] font-bold text-[#6B6558]">{announcements.length} TOTAL</span>
         </div>
-        <div className="max-h-[70vh] divide-y divide-[#282344] overflow-y-auto">
+        <div className="max-h-[70vh] divide-y divide-[#E8E3D7] overflow-y-auto">
           {announcements.length ? announcements.map((a) => (
             <article key={a.id} className="p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="grid h-8 w-8 place-items-center rounded-2xl bg-[#7879f1]/[.08] text-[#7879f1]"><Bell /></span>
-                    <p className="text-sm font-semibold text-[#f2f5fa]">{a.title}</p>
+                    <span className="grid h-8 w-8 place-items-center rounded-2xl bg-[#B8351F]/[.08] text-[#B8351F]"><Bell /></span>
+                    <p className="text-sm font-semibold text-[#101010]">{a.title}</p>
                     <span className={`rounded-2xl border px-2 py-0.5 text-[11px] font-semibold ${BADGE_STYLE[a.badge] ?? BADGE_STYLE.General}`}>{a.badge}</span>
-                    <span className={`inline-flex items-center gap-1 rounded-2xl border px-2 py-0.5 text-[11px] font-semibold ${a.target === "all" ? "border-[#7879f1] bg-[#7879f1]/[.08] text-[#7879f1]" : "border-white/[.1] bg-white/[.045] text-[#c4c4c4]"}`}>
+                    <span className={`inline-flex items-center gap-1 rounded-2xl border px-2 py-0.5 text-[11px] font-semibold ${a.target === "all" ? "border-[#B8351F] bg-[#B8351F]/[.08] text-[#B8351F]" : "border-black/[.1] bg-black/[.045] text-[#6B6558]"}`}>
                       <Users /> {a.target === "all" ? "ALL USERS" : a.targetEmail ?? "SPECIFIC USER"}
                     </span>
                   </div>
-                  <p className="mt-2 text-sm leading-6 text-[#c4c4c4]">{a.message}</p>
-                  <p className="mt-2 text-[11px] font-semibold text-[#7e8aa0]">
+                  <p className="mt-2 text-sm leading-6 text-[#6B6558]">{a.message}</p>
+                  <p className="mt-2 text-[11px] font-semibold text-[#867E6E]">
                     {new Date(a.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}
                     {a.createdBy ? ` · by ${a.createdBy}` : ""}
                   </p>
                 </div>
                 <button
                   onClick={() => void remove(a.id)}
-                  className="inline-flex items-center gap-1 rounded-xl border border-red-500/30 px-2 py-1 text-[11px] font-semibold text-[#ff7b7b] transition-colors hover:bg-red-500/10"
+                  className="inline-flex items-center gap-1 rounded-xl border border-red-500/30 px-2 py-1 text-[11px] font-semibold text-[#C0392B] transition-colors hover:bg-red-500/10"
                 >
                   <Trash2 /> DELETE
                 </button>
               </div>
             </article>
           )) : (
-            <p className="p-9 text-center text-sm text-[#c4c4c4]">
+            <p className="p-9 text-center text-sm text-[#6B6558]">
               {loading ? "Loading announcements…" : "No announcements published yet."}
             </p>
           )}

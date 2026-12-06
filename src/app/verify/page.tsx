@@ -5,7 +5,7 @@ export const metadata = { title: "Verification Payment | Battleground Official I
 
 export default function Page() {
   return (
-    <Suspense fallback={<div className="grid min-h-[60vh] place-items-center text-sm font-bold text-[#c4c4c4]">Loading…</div>}>
+    <Suspense fallback={<div className="grid min-h-[60vh] place-items-center text-sm font-bold text-[#6B6558]">Loading…</div>}>
       <VerifyPage />
     </Suspense>
   );

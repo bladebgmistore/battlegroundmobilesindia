@@ -39,29 +39,29 @@ export function CtaBand({
     <section className={`mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 ${className}`}>
       <div
         onPointerMove={trackPointer}
-        className="glow-follow lift relative overflow-hidden rounded-[30px] bg-white/[.035] px-6 py-12 backdrop-blur-xl sm:px-12 sm:py-16"
+        className="glow-follow lift relative overflow-hidden rounded-[30px] bg-black/[.035] px-6 py-12 backdrop-blur-xl sm:px-12 sm:py-16"
       >
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 80% 140% at 50% 0%, rgba(120,121,241,.16), transparent 62%)",
+              "radial-gradient(ellipse 80% 140% at 50% 0%, rgba(184, 53, 31,.16), transparent 62%)",
           }}
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#7879f1]/50 to-transparent"
+          className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#B8351F]/50 to-transparent"
         />
 
         <div className="relative flex flex-col items-start gap-6">
-          <p className="flex items-center gap-2 text-[11px] font-medium text-[#c4c4c4]">
+          <p className="flex items-center gap-2 text-[11px] font-medium text-[#6B6558]">
             {eyebrow}
           </p>
-          <h2 className="max-w-[22ch] text-balance font-sans text-[clamp(1.7rem,4vw,2.9rem)] font-semibold leading-[1.04] tracking-[-0.028em] text-[#f2f5fa]">
+          <h2 className="max-w-[22ch] text-balance font-sans text-[clamp(1.7rem,4vw,2.9rem)] font-semibold leading-[1.04] tracking-[-0.028em] text-[#101010]">
             {heading}
           </h2>
-          {body && <p className="max-w-[52ch] text-[14px] leading-7 text-[#c4c4c4]">{body}</p>}
+          {body && <p className="max-w-[52ch] text-[14px] leading-7 text-[#6B6558]">{body}</p>}
           {children}
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">
             <Button asChild variant="primary" size="lg" className="rounded-full px-7">

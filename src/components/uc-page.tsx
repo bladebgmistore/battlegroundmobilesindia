@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { FaBolt, FaWhatsapp } from "react-icons/fa";
 import { isVisible } from "@/lib/catalog";
 import { PriceTag } from "@/components/price-tag";
 import { AddToCartButton } from "@/components/add-to-cart-button";
@@ -13,7 +12,7 @@ import { useStoreSettings } from "@/lib/use-store-settings";
 import { addToCart } from "@/lib/fpixel";
 import { navigateToCheckout } from "@/lib/checkout-auth";
 
-import { ArrowLeft, ArrowRight, Clock, Layers, RefreshCw, ShieldCheck, Wallet, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, Layers, RefreshCw, ShieldCheck, Wallet, Zap, MessageCircle } from "lucide-react";
 import { Features, type FeatureItem } from "@/components/sections/features";
 
 /**
@@ -73,25 +72,25 @@ export default function UcPage() {
 
         <section className="mx-auto max-w-[1400px] px-4 pb-20 sm:px-6 lg:px-10">
           {/* ── Status bar ─────────────────────────────────────── */}
-          <div className="grid grid-cols-2 bg-white/[.04] backdrop-blur-xl lg:grid-cols-4">
+          <div className="grid grid-cols-2 bg-black/[.04] backdrop-blur-xl lg:grid-cols-4">
             {[
-              { icon: FaBolt, label: "Instant Route", value: "Admin verified" },
+              { icon: Zap, label: "Instant Route", value: "Admin verified" },
               { icon: ShieldCheck, label: "Handover", value: "Guided by team" },
               { icon: Zap, label: "Bundles Live", value: String(packs.length).padStart(2, "0") },
-              { icon: FaWhatsapp, label: "Support", value: whatsappEnabled ? "WhatsApp" : "Order desk" },
+              { icon: MessageCircle, label: "Support", value: whatsappEnabled ? "WhatsApp" : "Order desk" },
             ].map(({ icon: Icon, label, value }, i) => (
               <div
                 key={label}
                 className={`flex items-start gap-2.5 px-3.5 py-3 ${
- i % 2 !== 0 ? "border-l border-white/[.09]" : ""
- } ${i > 1 ? "border-t border-white/[.09] lg:border-t-0" : ""} ${
- i === 2 ? "lg:border-l lg:border-white/[.09]" : ""
+ i % 2 !== 0 ? "border-l border-black/[.09]" : ""
+ } ${i > 1 ? "border-t border-black/[.09] lg:border-t-0" : ""} ${
+ i === 2 ? "lg:border-l lg:border-black/[.09]" : ""
  }`}
               >
-                <Icon className="mt-0.5 shrink-0 text-[12px] text-[#7879f1]" />
+                <Icon className="mt-0.5 shrink-0 text-[12px] text-[#B8351F]" />
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] text-[#7e8aa0]">{label}</p>
-                  <p className="mt-0.5 truncate font-mono text-[12px] font-medium text-[#c6cfdd]">
+                  <p className="font-mono text-[11px] text-[#867E6E]">{label}</p>
+                  <p className="mt-0.5 truncate font-mono text-[12px] font-medium text-[#3A3730]">
                     {value}
                   </p>
                 </div>
@@ -103,17 +102,17 @@ export default function UcPage() {
           {!catalogLoaded ? (
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="bg-white/[.045] p-5">
-                  <div className="h-8 w-2/3 animate-pulse bg-white/[.05]" />
-                  <div className="mt-4 h-2 w-1/3 animate-pulse bg-white/[.04]" />
-                  <div className="mt-6 h-10 w-full animate-pulse bg-white/[.05]" />
+                <div key={i} className="bg-black/[.045] p-5">
+                  <div className="h-8 w-2/3 animate-pulse bg-black/[.05]" />
+                  <div className="mt-4 h-2 w-1/3 animate-pulse bg-black/[.04]" />
+                  <div className="mt-6 h-10 w-full animate-pulse bg-black/[.05]" />
                 </div>
               ))}
             </div>
           ) : error ? (
-            <div className="mt-8 border border-[#ff7b7b]/30 bg-[#ff7b7b]/[.04] p-6">
-              <p className="text-[11px] font-semibold text-[#ff7b7b]">Packages Offline</p>
-              <p className="mt-2 text-[13px] leading-6 text-[#c6cfdd]">
+            <div className="mt-8 border border-[#C0392B]/30 bg-[#C0392B]/[.04] p-6">
+              <p className="text-[11px] font-semibold text-[#C0392B]">Packages Offline</p>
+              <p className="mt-2 text-[13px] leading-6 text-[#3A3730]">
                 UC packages could not be loaded. This is usually a temporary database connection issue.
               </p>
               <button onClick={() => void refresh()} className="btn-outline mt-4">
@@ -121,21 +120,21 @@ export default function UcPage() {
               </button>
             </div>
           ) : unavailable ? (
-            <div className="mt-8 border border-dashed border-white/15 px-6 py-16 text-center">
-              <p className="font-mono text-[12px] font-medium text-[#c6cfdd]">
+            <div className="mt-8 border border-dashed border-black/15 px-6 py-16 text-center">
+              <p className="font-mono text-[12px] font-medium text-[#3A3730]">
                 UC Purchase temporarily unavailable
               </p>
-              <p className="mt-2 text-[12px] text-[#7e8aa0]">Please check back soon or contact the support desk.</p>
+              <p className="mt-2 text-[12px] text-[#867E6E]">Please check back soon or contact the support desk.</p>
               <Link href="/" className="btn-primary mt-6">
                 <ArrowLeft /> Back to Store
               </Link>
             </div>
           ) : packs.length === 0 ? (
-            <div className="mt-8 border border-dashed border-white/15 px-6 py-16 text-center">
-              <p className="font-mono text-[12px] font-medium text-[#c6cfdd]">
+            <div className="mt-8 border border-dashed border-black/15 px-6 py-16 text-center">
+              <p className="font-mono text-[12px] font-medium text-[#3A3730]">
                 No UC packages live
               </p>
-              <p className="mt-2 text-[12px] text-[#7e8aa0]">
+              <p className="mt-2 text-[12px] text-[#867E6E]">
                 Add active UC packages in admin to show them here.
               </p>
             </div>
@@ -150,31 +149,31 @@ export default function UcPage() {
                   className="premium-card gaming-card group relative flex flex-col overflow-hidden p-5"
                 >
                   {/* gold hairline accent for UC */}
-                  <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#ef5da8] via-[#ef5da8]/40 to-transparent" />
+                  <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#B8351F] via-[#B8351F]/40 to-transparent" />
 
                   <div className="flex items-start justify-between gap-3">
-                    <span className="font-mono text-[11px] font-medium text-[#ef5da8]">
+                    <span className="font-mono text-[11px] font-medium text-[#B8351F]">
                       {pack.bonusLabel ?? "UC Bundle"}
                     </span>
-                    <span className="font-mono text-[11px] text-[#7e8aa0]">
+                    <span className="font-mono text-[11px] text-[#867E6E]">
                       #{String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
 
                   <div className="mt-5">
-                    <p className="font-display text-[clamp(1.75rem,3.4vw,2.4rem)] font-semibold leading-none tracking-[-.04em] text-[#f2f5fa]">
+                    <p className="font-display text-[clamp(1.75rem,3.4vw,2.4rem)] font-semibold leading-none tracking-[-.04em] text-[#101010]">
                       {pack.ucAmount.toLocaleString("en-IN")}
-                      <span className="ml-1.5 font-mono text-[12px] font-medium text-[#ef5da8]">UC</span>
+                      <span className="ml-1.5 font-mono text-[12px] font-medium text-[#B8351F]">UC</span>
                     </p>
-                    <p className="mt-1.5 font-mono text-[11px] text-[#7e8aa0]">
+                    <p className="mt-1.5 font-mono text-[11px] text-[#867E6E]">
                       Unknown Cash
                     </p>
                   </div>
 
-                  <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-white/[.09] pt-4">
+                  <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-black/[.09] pt-4">
                     <div>
-                      <p className="font-mono text-[11px] text-[#7e8aa0]">Price</p>
-                      <PriceTag price={pack.price} align="start" priceClass="mt-0.5 font-mono text-[17px] font-bold text-[#f2f5fa]" />
+                      <p className="font-mono text-[11px] text-[#867E6E]">Price</p>
+                      <PriceTag price={pack.price} align="start" priceClass="mt-0.5 font-mono text-[17px] font-bold text-[#101010]" />
                     </div>
                     <div className="flex items-center gap-1.5">
                       <AddToCartButton
@@ -201,36 +200,36 @@ export default function UcPage() {
 
 
           {/* ── Process steps ──────────────────────────────────── */}
-          <div className="mt-12 bg-white/[.04] backdrop-blur-xl">
-            <div className="border-b border-white/[.09] px-4 py-2.5">
-              <div className="section-mark !text-[#c4c4c4]">Purchase Flow</div>
+          <div className="mt-12 bg-black/[.04] backdrop-blur-xl">
+            <div className="border-b border-black/[.09] px-4 py-2.5">
+              <div className="section-mark !text-[#6B6558]">Purchase Flow</div>
             </div>
-            <div className="grid divide-y divide-white/[.09] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div className="grid divide-y divide-black/[.09] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               {[
                 ["Select Package", "Choose the UC bundle that fits your target."],
                 ["Enter Player UID", "Confirm the BGMI UID that receives the currency."],
                 ["Complete Payment", "Pay, upload proof, and track approval in your dashboard."],
               ].map(([no, title, copy]) => (
                 <div key={no} className="p-4">
-                  <p className="font-display text-[24px] font-semibold leading-none tracking-[-.04em] text-[#7879f1]/25">{no}</p>
-                  <p className="mt-2 font-mono text-[11px] font-medium text-[#f2f5fa]">{title}</p>
-                  <p className="mt-1.5 text-[12px] leading-5 text-[#c4c4c4]">{copy}</p>
+                  <p className="font-display text-[24px] font-semibold leading-none tracking-[-.04em] text-[#B8351F]/25">{no}</p>
+                  <p className="mt-2 font-mono text-[11px] font-medium text-[#101010]">{title}</p>
+                  <p className="mt-1.5 text-[12px] leading-5 text-[#6B6558]">{copy}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* ── Support strip ──────────────────────────────────── */}
-          <div className="mt-4 flex flex-col items-start justify-between gap-4 bg-white/[.04] backdrop-blur-xl p-4 sm:flex-row sm:items-center">
+          <div className="mt-4 flex flex-col items-start justify-between gap-4 bg-black/[.04] backdrop-blur-xl p-4 sm:flex-row sm:items-center">
             <div>
-              <p className="font-mono text-[11px] font-medium text-[#f2f5fa]">
+              <p className="font-mono text-[11px] font-medium text-[#101010]">
                 Need help choosing a quantity?
               </p>
-              <p className="mt-1 text-[12px] text-[#c4c4c4]">Speak to the official support desk before you pay.</p>
+              <p className="mt-1 text-[12px] text-[#6B6558]">Speak to the official support desk before you pay.</p>
             </div>
             {whatsappEnabled && whatsapp ? (
               <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn-whatsapp shrink-0">
-                <FaWhatsapp className="text-sm" /> WhatsApp Support
+                <MessageCircle className="text-sm" /> WhatsApp Support
               </a>
             ) : (
               <Link href="/contact" className="btn-outline shrink-0">

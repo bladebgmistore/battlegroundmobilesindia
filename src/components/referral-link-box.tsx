@@ -1,11 +1,10 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { FaWhatsapp } from "react-icons/fa";
 import { copyToClipboard } from "@/lib/clipboard";
 import { referralLinkPath } from "@/lib/referral-config";
 
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, MessageCircle } from "lucide-react";
 
 const subscribeToNothing = () => () => undefined;
 const readOrigin = () => window.location.origin;
@@ -32,19 +31,19 @@ export function ReferralLinkBox({ code, variant = "light" }: { code: string; var
 
   return (
     <div className="space-y-3">
-      <div className={`flex flex-col gap-2 rounded-2xl border p-2 sm:flex-row ${dark ? "border-white/25 bg-white/[.04]" : "border-white/[.1] bg-white/[.045]"}`}>
+      <div className={`flex flex-col gap-2 rounded-2xl border p-2 sm:flex-row ${dark ? "border-black/25 bg-black/[.04]" : "border-black/[.1] bg-black/[.045]"}`}>
         <input
           readOnly
           aria-label="Your referral link"
           value={link}
           onFocus={(event) => event.currentTarget.select()}
-          className={`min-w-0 flex-1 rounded-2xl bg-transparent px-3 py-2.5 text-sm font-semibold outline-none ${dark ? "text-white placeholder:text-white/60" : "text-[#f2f5fa]"}`}
+          className={`min-w-0 flex-1 rounded-2xl bg-transparent px-3 py-2.5 text-sm font-semibold outline-none ${dark ? "text-white placeholder:text-white/60" : "text-[#101010]"}`}
         />
         <button
           type="button"
           onClick={copy}
           className={`flex items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-xs font-semibold transition ${
- dark ? "bg-white/[.045] text-[#7879f1] hover:bg-[#7879f1]/[.08]" : "btn-primary !py-2.5"
+ dark ? "bg-black/[.045] text-[#B8351F] hover:bg-[#B8351F]/[.08]" : "btn-primary !py-2.5"
  }`}
         >
           {copied ? <Check /> : <Copy />} {copied ? "COPIED" : "COPY LINK"}
@@ -54,9 +53,9 @@ export function ReferralLinkBox({ code, variant = "light" }: { code: string; var
         href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex items-center gap-2 text-xs font-semibold ${dark ? "text-white/90 hover:text-white" : "text-[#ef5da8] hover:text-[#211d3c]"}`}
+        className={`inline-flex items-center gap-2 text-xs font-semibold ${dark ? "text-white/90 hover:text-white" : "text-[#B8351F] hover:text-[#3A3730]"}`}
       >
-        <FaWhatsapp className="text-base" /> SHARE ON WHATSAPP
+        <MessageCircle className="text-base" /> SHARE ON WHATSAPP
       </a>
     </div>
   );

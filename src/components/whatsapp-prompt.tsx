@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { FaWhatsapp } from "react-icons/fa";
 import { WhatsappInput, isCompleteWhatsapp } from "@/components/whatsapp-input";
 import { formatWhatsapp, splitWhatsapp } from "@/lib/phone";
 import { CircleAlert, CircleCheck, MessageCircle, X } from "lucide-react";
@@ -162,23 +161,23 @@ export default function WhatsappPrompt() {
         aria-modal="true"
         aria-labelledby="whatsapp-prompt-title"
         onClick={(event) => event.stopPropagation()}
-        className="my-auto w-full max-w-md overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl shadow-[0_30px_80px_rgba(0,0,0,.3)]"
+        className="my-auto w-full max-w-md overflow-hidden rounded-2xl bg-black/[.04] backdrop-blur-xl shadow-[0_30px_80px_rgba(16, 16, 16, .3)]"
       >
-        <div className="relative bg-gradient-to-br from-[#ef5da8] to-[#ef5da8] p-6 text-white">
+        <div className="relative bg-gradient-to-br from-[#B8351F] to-[#B8351F] p-6 text-white">
           {!saved && (
             <button
               type="button"
               onClick={() => close(true)}
               aria-label="Close"
-              className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-2xl bg-white/[.04] transition hover:bg-white/[.04]"
+              className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-2xl bg-black/[.04] transition hover:bg-white/[.72]"
             >
               <X />
             </button>
           )}
-          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/[.04] text-2xl">
-            <FaWhatsapp />
+          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-black/[.04] text-2xl">
+            <MessageCircle />
           </span>
-          <p className="mt-4 text-[11px] font-semibold text-[#a5a6f6]">
+          <p className="mt-4 text-[11px] font-semibold text-[#B8351F]">
             {isNewAccount ? "WELCOME TO THE STORE" : "ONE QUICK THING"}
           </p>
           <h2 id="whatsapp-prompt-title" className="mt-1 text-2xl font-semibold tracking-[-.03em]">
@@ -193,9 +192,9 @@ export default function WhatsappPrompt() {
         <div className="space-y-4 p-6">
           {saved ? (
             <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center">
-              <CircleCheck className="mx-auto text-2xl text-[#ef5da8]" />
-              <p className="mt-2 text-sm font-semibold text-[#f2f5fa]">WhatsApp number saved</p>
-              <p className="mt-1 text-sm font-bold text-[#ef5da8]">{saved}</p>
+              <CircleCheck className="mx-auto text-2xl text-[#B8351F]" />
+              <p className="mt-2 text-sm font-semibold text-[#101010]">WhatsApp number saved</p>
+              <p className="mt-1 text-sm font-bold text-[#B8351F]">{saved}</p>
             </div>
           ) : (
             <form
@@ -206,7 +205,7 @@ export default function WhatsappPrompt() {
               }}
             >
               <div>
-                <label htmlFor="signup-whatsapp" className="mb-2 block text-[11px] font-semibold text-[#c6cfdd]">
+                <label htmlFor="signup-whatsapp" className="mb-2 block text-[11px] font-semibold text-[#3A3730]">
                   ACTIVE WHATSAPP NUMBER
                 </label>
                 <WhatsappInput
@@ -220,20 +219,20 @@ export default function WhatsappPrompt() {
                 <p
                   aria-live="polite"
                   className={`mt-2 flex items-start gap-1.5 text-[11px] leading-4 ${
- complete ? "font-bold text-[#ef5da8]" : "text-[#c4c4c4]"
+ complete ? "font-bold text-[#B8351F]" : "text-[#6B6558]"
  }`}
                 >
                   {complete ? (
                     <CircleCheck className="mt-0.5 shrink-0" />
                   ) : (
-                    <CircleAlert className="mt-0.5 shrink-0 text-[#7879f1]" />
+                    <CircleAlert className="mt-0.5 shrink-0 text-[#B8351F]" />
                   )}
                   <span>{hint}</span>
                 </p>
               </div>
 
               {error && (
-                <p className="flex items-center gap-2 rounded-2xl bg-red-500/10 px-3 py-2 text-[11px] font-bold text-[#ff7b7b]">
+                <p className="flex items-center gap-2 rounded-2xl bg-red-500/10 px-3 py-2 text-[11px] font-bold text-[#C0392B]">
                   <CircleAlert /> {error}
                 </p>
               )}
@@ -248,11 +247,11 @@ export default function WhatsappPrompt() {
               <button
                 type="button"
                 onClick={() => close(true)}
-                className="w-full text-center text-[11px] font-semibold text-[#7e8aa0] transition hover:text-[#f2f5fa]"
+                className="w-full text-center text-[11px] font-semibold text-[#867E6E] transition hover:text-[#101010]"
               >
                 SKIP FOR NOW
               </button>
-              <p className="text-center text-[11px] leading-4 text-[#7e8aa0]">
+              <p className="text-center text-[11px] leading-4 text-[#867E6E]">
                 You can change or remove this number anytime from Profile &amp; Security.
               </p>
             </form>

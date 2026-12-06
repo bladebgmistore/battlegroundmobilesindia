@@ -62,8 +62,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       }
     >
       <head>
-        <meta name="theme-color" content="#0b0a18" />
-        <meta name="color-scheme" content="dark" />
+        <meta name="theme-color" content="#F4F1EA" />
+        <meta name="color-scheme" content="light" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

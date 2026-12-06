@@ -94,27 +94,27 @@ export function AcmeHero({
             {title ? (
               <motion.h1
                 {...rise(0.05, 20)}
-                className="max-w-3xl text-balance font-sans text-[clamp(2.25rem,6vw,4rem)] font-semibold leading-[1.02] tracking-[-0.028em] text-[#f2f5fa]"
+                className="max-w-3xl text-balance font-sans text-[clamp(2.25rem,6vw,4rem)] font-semibold leading-[1.02] tracking-[-0.028em] text-[#101010]"
               >
                 {title}
               </motion.h1>
             ) : (
               <motion.h1
                 {...rise(0.05, 20)}
-                className="max-w-3xl text-balance font-sans text-[clamp(2.25rem,6vw,4rem)] font-semibold leading-[1.02] tracking-[-0.028em] text-[#f2f5fa]"
+                className="max-w-3xl text-balance font-sans text-[clamp(2.25rem,6vw,4rem)] font-semibold leading-[1.02] tracking-[-0.028em] text-[#101010]"
               >
                 Accounts, UC and care
                 <br />
-                <span className="text-[#7879f1]">handled end to end</span>
+                <span className="text-[#B8351F]">handled end to end</span>
               </motion.h1>
             )}
 
-            <motion.p {...rise(0.12)} className="mx-auto max-w-xl text-pretty text-[15px] leading-7 text-[#c4c4c4]">
+            <motion.p {...rise(0.12)} className="mx-auto max-w-xl text-pretty text-[15px] leading-7 text-[#6B6558]">
               {subtitle ?? (
                 <>
                   Every listing is inspected before it reaches the shelf. Clear inventories,{" "}
-                  <span className="font-medium text-[#c6cfdd]">guided handovers</span> and{" "}
-                  <span className="font-medium text-[#c6cfdd]">verified support</span> on every order.
+                  <span className="font-medium text-[#3A3730]">guided handovers</span> and{" "}
+                  <span className="font-medium text-[#3A3730]">verified support</span> on every order.
                 </>
               )}
             </motion.p>
@@ -129,18 +129,18 @@ export function AcmeHero({
               <Button asChild variant="outline" size="lg" className="rounded-full px-7">
                 <Link href={secondaryAction.href}>
                   {secondaryAction.label}
-                  <Zap className="h-3.5 w-3.5 text-[#ef5da8]" />
+                  <Zap className="h-3.5 w-3.5 text-[#B8351F]" />
                 </Link>
               </Button>
             </motion.div>
 
             {/* quiet proof strip — a rule-separated row, not three boxes */}
             <motion.div {...rise(0.24)} className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-2">
-              <span className="text-[11.5px] font-medium text-[#ef5da8]">Verified listings</span>
-              <span aria-hidden className="h-3 w-px bg-white/15" />
-              <span className="text-[11.5px] font-medium text-[#7e8aa0]">Guided handover</span>
-              <span aria-hidden className="h-3 w-px bg-white/15" />
-              <span className="text-[11.5px] font-medium text-[#ef5da8]">48h replacement</span>
+              <span className="text-[11.5px] font-medium text-[#B8351F]">Verified listings</span>
+              <span aria-hidden className="h-3 w-px bg-black/15" />
+              <span className="text-[11.5px] font-medium text-[#867E6E]">Guided handover</span>
+              <span aria-hidden className="h-3 w-px bg-black/15" />
+              <span className="text-[11.5px] font-medium text-[#B8351F]">48h replacement</span>
             </motion.div>
 
             {/* product shot in a glass bezel */}
@@ -151,12 +151,12 @@ export function AcmeHero({
                   <div
                     aria-hidden
                     className="pointer-events-none absolute inset-x-8 -bottom-4 h-16 rounded-[50%] blur-2xl"
-                    style={{ background: "radial-gradient(ellipse, rgba(120,121,241,.28), transparent 70%)" }}
+                    style={{ background: "radial-gradient(ellipse, rgba(184, 53, 31,.28), transparent 70%)" }}
                   />
                 </DepthLayer>
 
-                <div className="glass relative overflow-hidden rounded-[26px] p-2 shadow-[0_40px_90px_-40px_rgba(0,0,0,.9)]">
-                  <div className="relative overflow-hidden rounded-[20px] bg-white/[.05]">
+                <div className="glass relative overflow-hidden rounded-[26px] p-2 shadow-[0_40px_90px_-40px_rgba(16, 16, 16, .9)]">
+                  <div className="relative overflow-hidden rounded-[20px] bg-black/[.05]">
                     {previewSrc ? (
                       <img
                         src={previewSrc}
@@ -172,23 +172,23 @@ export function AcmeHero({
                     <div
                       aria-hidden
                       className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
-                      style={{ background: "linear-gradient(to top, #0b0a18, transparent)" }}
+                      style={{ background: "linear-gradient(to top, #F4F1EA, transparent)" }}
                     />
                   </div>
                 </div>
 
                 {/* a floating chip in front of the frame, for real depth */}
                 <DepthLayer z={55} className="pointer-events-none absolute -right-2 top-6 hidden sm:block">
-                  <div className="rounded-2xl bg-[#120f22]/70 px-3.5 py-2.5 ring-1 ring-white/[.1] backdrop-blur-xl">
-                    <p className="text-[11px] leading-tight text-[#7e8aa0]">Handover</p>
-                    <p className="mt-0.5 text-[12.5px] font-semibold leading-tight text-[#f2f5fa]">Guided by team</p>
+                  <div className="rounded-2xl bg-[#F0ECE1]/70 px-3.5 py-2.5 ring-1 ring-black/[.1] backdrop-blur-xl">
+                    <p className="text-[11px] leading-tight text-[#867E6E]">Handover</p>
+                    <p className="mt-0.5 text-[12.5px] font-semibold leading-tight text-[#101010]">Guided by team</p>
                   </div>
                 </DepthLayer>
 
                 <DepthLayer z={35} className="pointer-events-none absolute -left-3 bottom-10 hidden sm:block">
-                  <div className="flex items-center gap-2 rounded-full bg-[#120f22]/70 px-3 py-1.5 ring-1 ring-white/[.1] backdrop-blur-xl">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#ef5da8]" />
-                    <span className="text-[11px] font-medium text-[#c6cfdd]">Admin verified</span>
+                  <div className="flex items-center gap-2 rounded-full bg-[#F0ECE1]/70 px-3 py-1.5 ring-1 ring-black/[.1] backdrop-blur-xl">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#B8351F]" />
+                    <span className="text-[11px] font-medium text-[#3A3730]">Admin verified</span>
                   </div>
                 </DepthLayer>
               </TiltStage>
@@ -216,7 +216,7 @@ function PreviewPlaceholder({
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(120,121,241,.16), transparent 70%), radial-gradient(ellipse 50% 60% at 85% 90%, rgba(127,182,255,.12), transparent 70%)",
+            "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(184, 53, 31,.16), transparent 70%), radial-gradient(ellipse 50% 60% at 85% 90%, rgba(196, 69, 42,.12), transparent 70%)",
         }}
       />
 
@@ -225,7 +225,7 @@ function PreviewPlaceholder({
           {shown.map((item) => (
             <div
               key={item.id}
-              className="group relative flex flex-col overflow-hidden rounded-2xl bg-white/[.05] ring-1 ring-white/[.08]"
+              className="group relative flex flex-col overflow-hidden rounded-2xl bg-black/[.05] ring-1 ring-black/[.08]"
             >
               {item.image ? (
                 <img
@@ -236,12 +236,12 @@ function PreviewPlaceholder({
                   decoding="async"
                 />
               ) : (
-                <div className="h-full w-full bg-white/[.04]" />
+                <div className="h-full w-full bg-black/[.04]" />
               )}
               {/* caption plate: glass, so the text never sits on bare pixels */}
-              <div className="absolute inset-x-1.5 bottom-1.5 rounded-xl bg-[#080714]/55 px-2.5 py-2 backdrop-blur-md ring-1 ring-white/[.08]">
-                <p className="truncate text-[11px] font-medium leading-tight text-[#f2f5fa]">{item.title}</p>
-                <p className="mt-0.5 text-[11px] leading-none text-[#7879f1]">{item.price}</p>
+              <div className="absolute inset-x-1.5 bottom-1.5 rounded-xl bg-[#EDE9DF]/55 px-2.5 py-2 backdrop-blur-md ring-1 ring-black/[.08]">
+                <p className="truncate text-[11px] font-medium leading-tight text-[#101010]">{item.title}</p>
+                <p className="mt-0.5 text-[11px] leading-none text-[#B8351F]">{item.price}</p>
               </div>
             </div>
           ))}
@@ -251,20 +251,20 @@ function PreviewPlaceholder({
           {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className="flex flex-col justify-end rounded-2xl bg-white/[.035] p-3 ring-1 ring-white/[.07]"
+              className="flex flex-col justify-end rounded-2xl bg-black/[.035] p-3 ring-1 ring-black/[.07]"
               aria-hidden
             >
-              <div className="mb-2 h-1.5 w-8 rounded-full bg-[#7879f1]/50" />
-              <div className="h-2 w-3/4 rounded-full bg-white/15" />
-              <div className="mt-1.5 h-2 w-1/2 rounded-full bg-white/10" />
+              <div className="mb-2 h-1.5 w-8 rounded-full bg-[#B8351F]/50" />
+              <div className="h-2 w-3/4 rounded-full bg-black/15" />
+              <div className="mt-1.5 h-2 w-1/2 rounded-full bg-black/10" />
             </div>
           ))}
         </div>
       )}
 
       <div className="absolute inset-x-4 bottom-2 flex items-center gap-2 sm:inset-x-6">
-        <FingerprintIcon className="h-3.5 w-3.5 text-[#7879f1]" />
-        <span className="text-[11px] text-[#c4c4c4]">
+        <FingerprintIcon className="h-3.5 w-3.5 text-[#B8351F]" />
+        <span className="text-[11px] text-[#6B6558]">
           {shown.length > 0 ? `${shown.length} listings on the shelf` : "Shelf syncing with admin"}
         </span>
       </div>

@@ -3,9 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { FcGoogle } from "react-icons/fc";
 
-import { Award, ChevronDown, Gift, LayoutGrid, LogOut, Package, RefreshCw, ShieldCheck } from "lucide-react";
+import { Award, ChevronDown, Gift, LayoutGrid, LogOut, Package, RefreshCw, ShieldCheck, LogIn } from "lucide-react";
 
 type User = {
   id: string;
@@ -52,7 +51,7 @@ export function UserNav() {
 
   if (loading) {
     return (
-      <span className="grid h-9 w-9 place-items-center rounded-2xl border border-white/[.08] text-[#7e8aa0]">
+      <span className="grid h-9 w-9 place-items-center rounded-2xl border border-black/[.08] text-[#867E6E]">
         <RefreshCw className="animate-spin text-sm" />
       </span>
     );
@@ -64,9 +63,9 @@ export function UserNav() {
       <div className="hidden items-center gap-2 sm:flex">
         <Link
           href="/login?next=/dashboard"
-          className="flex items-center gap-1.5 rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl px-3.5 py-2 text-xs font-semibold text-[#f2f5fa] shadow-sm transition hover:border-[#7879f1]/40 hover:shadow-md"
+          className="flex items-center gap-1.5 rounded-2xl border border-black/[.08] bg-black/[.04] backdrop-blur-xl px-3.5 py-2 text-xs font-semibold text-[#101010] shadow-sm transition hover:border-[#B8351F]/40 hover:shadow-md"
         >
-          <FcGoogle className="text-base" /> LOGIN
+          <LogIn className="text-base" /> LOGIN
         </Link>
       </div>
     );
@@ -79,13 +78,13 @@ export function UserNav() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-2xl border border-white/[.08] bg-white/[.04] backdrop-blur-xl px-3 py-2 text-xs font-bold text-[#c6cfdd] transition hover:border-[#7879f1]/40 hover:text-[#7879f1]"
+        className="flex items-center gap-2 rounded-2xl border border-black/[.08] bg-black/[.04] backdrop-blur-xl px-3 py-2 text-xs font-bold text-[#3A3730] transition hover:border-[#B8351F]/40 hover:text-[#B8351F]"
       >
         {user.picture ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={user.picture} alt="" referrerPolicy="no-referrer" className="h-6 w-6 rounded-2xl" />
         ) : (
-          <span className="grid h-6 w-6 place-items-center rounded-2xl bg-[#7879f1] text-[11px] font-semibold text-[#ffffff]">{initial}</span>
+          <span className="grid h-6 w-6 place-items-center rounded-2xl bg-[#B8351F] text-[11px] font-semibold text-[#FFFFFF]">{initial}</span>
         )}
         <span className="max-w-[10rem] truncate">{user.name.split(" ")[0]}</span>
         <ChevronDown />
@@ -94,29 +93,29 @@ export function UserNav() {
       {open && (
         <>
           <div className="fixed inset-0 z-30" onClick={close} />
-          <div className="absolute right-0 z-40 mt-2 w-60 overflow-hidden rounded-2xl bg-white/[.04] backdrop-blur-xl shadow-xl">
-            <div className="border-b border-[#151227] px-4 py-3">
-              <p className="text-sm font-semibold text-[#f2f5fa]">{user.name}</p>
-              <p className="mt-0.5 truncate text-xs text-[#c4c4c4]">{user.email}</p>
+          <div className="absolute right-0 z-40 mt-2 w-60 overflow-hidden rounded-2xl bg-black/[.04] backdrop-blur-xl shadow-xl">
+            <div className="border-b border-[#FBFAF6] px-4 py-3">
+              <p className="text-sm font-semibold text-[#101010]">{user.name}</p>
+              <p className="mt-0.5 truncate text-xs text-[#6B6558]">{user.email}</p>
             </div>
-            <Link href="/dashboard" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#c6cfdd] hover:bg-white/[.045]">
-              <LayoutGrid className="text-[#7879f1]" /> My Dashboard
+            <Link href="/dashboard" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#3A3730] hover:bg-white/[.72]">
+              <LayoutGrid className="text-[#B8351F]" /> My Dashboard
             </Link>
-            <Link href="/account" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#c6cfdd] hover:bg-white/[.045]">
-              <Package className="text-[#7879f1]" /> My Orders
+            <Link href="/account" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#3A3730] hover:bg-white/[.72]">
+              <Package className="text-[#B8351F]" /> My Orders
             </Link>
-            <Link href="/refer-earn" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#c6cfdd] hover:bg-white/[.045]">
-              <Gift className="text-[#7879f1]" /> Refer &amp; Earn
+            <Link href="/refer-earn" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#3A3730] hover:bg-white/[.72]">
+              <Gift className="text-[#B8351F]" /> Refer &amp; Earn
             </Link>
-            <Link href="/rewards" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#c6cfdd] hover:bg-white/[.045]">
-              <Award className="text-[#7879f1]" /> Points Store
+            <Link href="/rewards" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#3A3730] hover:bg-white/[.72]">
+              <Award className="text-[#B8351F]" /> Points Store
             </Link>
             {(user.adminAccess ?? user.isOwner) && (
-              <Link href="/admin" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm font-bold text-[#7879f1] hover:bg-white/[.045]">
+              <Link href="/admin" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm font-bold text-[#B8351F] hover:bg-white/[.72]">
                 <ShieldCheck /> Admin Panel
               </Link>
             )}
-            <a href="/auth/logout" className="flex w-full items-center gap-3 border-t border-[#151227] px-4 py-3 text-start text-sm text-[#ff7b7b] hover:bg-red-500/10">
+            <a href="/auth/logout" className="flex w-full items-center gap-3 border-t border-[#FBFAF6] px-4 py-3 text-start text-sm text-[#C0392B] hover:bg-red-500/10">
               <LogOut /> Sign Out
             </a>
           </div>
@@ -151,16 +150,16 @@ export function UserMobileAuth() {
 
   if (!user) {
     return (
-      <div className="mt-3 grid gap-2 border-t border-white/[.1] pt-4 lg:hidden">
+      <div className="mt-3 grid gap-2 border-t border-black/[.1] pt-4 lg:hidden">
         <Link href="/login?next=/dashboard" className="btn-primary flex items-center justify-center gap-2 py-3 text-xs font-semibold">
-          <FcGoogle className="text-base" /> SIGN IN TO ACCOUNT
+          <LogIn className="text-base" /> SIGN IN TO ACCOUNT
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="mt-3 grid gap-2 border-t border-white/[.1] pt-4 lg:hidden">
+    <div className="mt-3 grid gap-2 border-t border-black/[.1] pt-4 lg:hidden">
       <Link href="/dashboard" className="btn-primary flex items-center justify-center gap-2 py-3 text-xs font-semibold">MY DASHBOARD</Link>
       <Link href="/account" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold">MY ORDERS</Link>
       <Link href="/refer-earn" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold">REFER &amp; EARN</Link>
@@ -168,7 +167,7 @@ export function UserMobileAuth() {
       {(user.adminAccess ?? user.isOwner) && (
         <Link href="/admin" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold">ADMIN PANEL</Link>
       )}
-      <a href="/auth/logout" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold !text-[#ff7b7b]">SIGN OUT</a>
+      <a href="/auth/logout" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold !text-[#C0392B]">SIGN OUT</a>
     </div>
   );
 }

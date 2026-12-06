@@ -90,6 +90,12 @@ export default function HomePage() {
           ]}
           primaryAction={{ label: "Browse accounts", href: "/accounts" }}
           secondaryAction={{ label: "Buy UC", href: "/uc" }}
+          listings={live.slice(0, 3).map((item) => ({
+            id: item.id,
+            title: item.title,
+            price: formatINR(item.price ?? 0),
+            image: item.image,
+          }))}
         />
 
         <div className="space-y-20 sm:space-y-24">

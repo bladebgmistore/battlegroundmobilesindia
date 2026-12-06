@@ -207,7 +207,7 @@ export function SupportChat({
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={m.attachment} alt={m.attachmentName ?? "Attachment"} className="max-h-64 rounded-2xl border border-white/20 object-contain" />
                       ) : (
-                        <a href={m.attachment ?? "#"} download={m.attachmentName ?? "attachment"} className={`inline-flex items-center gap-2 rounded-2xl px-3 py-2 text-xs font-bold ${mine ? "bg-white/[.045]/15 text-white" : "bg-white/[.045] text-[#8fdcff]"}`}>
+                        <a href={m.attachment ?? "#"} download={m.attachmentName ?? "attachment"} className={`inline-flex items-center gap-2 rounded-2xl px-3 py-2 text-xs font-bold ${mine ? "bg-white/[.04] text-white" : "bg-white/[.045] text-[#8fdcff]"}`}>
                           <Download /> {m.attachmentName ?? "Download file"}
                         </a>
                       )}

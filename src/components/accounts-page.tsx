@@ -276,7 +276,7 @@ export default function AccountsPage() {
 
                       {/* top strip */}
                       <div className="absolute inset-x-0 top-0 flex items-start justify-between p-2.5">
-                        <span className="bg-white/[.035]/92 px-1.5 py-0.5 text-[11px] font-medium text-[#9aa6bc]">
+                        <span className="bg-white/[.075] px-1.5 py-0.5 text-[11px] font-medium text-[#9aa6bc]">
                           {item.id.slice(0, 5).toUpperCase()}
                         </span>
                         {item.badge && (
@@ -293,7 +293,7 @@ export default function AccountsPage() {
                           className={`grid h-7 w-7 place-items-center border transition-colors ${
  liked
  ? "border-[#ff7b7b]/50 bg-[#ff7b7b]/15 text-[#ff7b7b]"
- : "border-white/15 bg-white/[.035]/92 text-[#9aa6bc] hover:border-[#ff7b7b]/40 hover:text-[#ff7b7b]"
+ : "border-white/15 bg-white/[.075] text-[#9aa6bc] hover:border-[#ff7b7b]/40 hover:text-[#ff7b7b]"
  }`}
                           aria-label={liked ? "Remove from wishlist" : "Add to wishlist"}
                         >
@@ -303,12 +303,12 @@ export default function AccountsPage() {
 
                       <button
                         onClick={() => setSelected(item)}
-                        className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 bg-white/[.035]/95 px-2 py-1.5 text-[11px] font-medium text-[#c6cfdd] transition-colors hover:border-[#8fdcff]/50 hover:text-[#8fdcff]"
+                        className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/[.07] px-2 py-1.5 text-[11px] backdrop-blur-md font-medium text-[#c6cfdd] transition-colors hover:border-[#8fdcff]/50 hover:text-[#8fdcff]"
                       >
                         <Maximize2 className="text-[11px]" /> Quick View
                       </button>
 
-                      <div className="absolute bottom-0 right-0 border-l border-t border-white/15 bg-white/[.035]/92 px-2.5 py-1.5">
+                      <div className="absolute bottom-0 right-0 border-l border-t border-white/15 bg-white/[.075] px-2.5 py-1.5">
                         <PriceTag price={item.price} align="start" priceClass="font-mono text-[14px] font-bold text-[#8fdcff]" />
                       </div>
                     </div>
@@ -388,7 +388,7 @@ export default function AccountsPage() {
             initial={false}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-white/[.035]/95 p-4"
+            className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-[#04070c]/75 p-4 backdrop-blur-xl"
             onMouseDown={() => setSelected(null)}
           >
             <motion.div
@@ -416,7 +416,7 @@ export default function AccountsPage() {
                 <div className="relative aspect-[4/3] overflow-hidden border-b border-white/[.09] md:aspect-auto md:border-b-0 md:border-r">
                   <img src={selected.image} alt={selected.title} className="absolute inset-0 h-full w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0f1826] via-transparent to-transparent" />
-                  <div className="absolute bottom-3 left-3 bg-white/[.035]/90 px-3 py-2">
+                  <div className="absolute bottom-3 left-3 rounded-xl bg-white/[.07] px-3 py-2 backdrop-blur-md ring-1 ring-white/[.08]">
                     <p className="text-[11px] text-[#7e8aa0]">Price</p>
                     <PriceTag price={selected.price} align="start" priceClass="mt-0.5 font-sans text-[20px] font-semibold text-[#8fdcff]" />
                   </div>

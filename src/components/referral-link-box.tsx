@@ -32,7 +32,7 @@ export function ReferralLinkBox({ code, variant = "light" }: { code: string; var
 
   return (
     <div className="space-y-3">
-      <div className={`flex flex-col gap-2 rounded-2xl border p-2 sm:flex-row ${dark ? "border-white/25 bg-white/[.045]/10" : "border-white/[.1] bg-white/[.045]"}`}>
+      <div className={`flex flex-col gap-2 rounded-2xl border p-2 sm:flex-row ${dark ? "border-white/25 bg-white/[.04]" : "border-white/[.1] bg-white/[.045]"}`}>
         <input
           readOnly
           aria-label="Your referral link"

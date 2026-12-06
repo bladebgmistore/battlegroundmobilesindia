@@ -148,8 +148,8 @@ export function SiteHeader() {
         transition={{ duration: 0.5, ease: [0.2, 0.7, 0.3, 1] }}
         className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
  scrolled
- ? "border-white/[.09] bg-white/[.035]/92 backdrop-blur-xl"
- : "border-transparent bg-white/[.035]/60 backdrop-blur-md"
+ ? "border-white/[.09] bg-white/[.075] backdrop-blur-xl"
+ : "border-transparent bg-white/[.06] backdrop-blur-md"
  }`}
       >
         <div className="mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">

@@ -114,7 +114,7 @@ export default function RewardsPage() {
             {loading && items.length === 0 ? (
               <div className="grid place-items-center py-20"><div className="spinner" /></div>
             ) : items.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.045]/60 py-20 text-center">
+              <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.06] py-20 text-center">
                 <p className="text-lg font-semibold text-[#f2f5fa]">No rewards are live right now.</p>
                 <p className="mt-2 text-sm text-[#9aa6bc]">Check back soon — new UC packages are added regularly.</p>
               </div>

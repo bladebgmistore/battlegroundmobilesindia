@@ -523,9 +523,9 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
   return <main className="min-h-screen bg-white/[.035] text-[#f2f5fa]">
     <div className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-white/[.09] bg-white/[.03] lg:flex lg:flex-col">{side}</div>
     <div className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-white/[.09] bg-white/[.03] transition-transform duration-300 lg:hidden ${drawer ? "translate-x-0" : "-translate-x-full"}`}>{side}</div>
-    {drawer && <div className="fixed inset-0 z-40 bg-white/[.035]/80 backdrop-blur-sm lg:hidden" onClick={() => setDrawer(false)} />}
+    {drawer && <div className="fixed inset-0 z-40 bg-white/[.06] backdrop-blur-sm lg:hidden" onClick={() => setDrawer(false)} />}
     <div className="lg:pl-64">
-      <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-white/[.09] bg-white/[.035]/92 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-white/[.09] bg-white/[.075] px-4 backdrop-blur-xl sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
           <button onClick={() => setDrawer(true)} className="grid h-9 w-9 place-items-center border border-white/15 text-[#c6cfdd] lg:hidden" aria-label="Open menu"><Menu /></button>
           {/* Website logo at the top of the dashboard (mobile) */}
@@ -932,7 +932,7 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
             />
           )
         ) : (
-          <div className="rounded-2xl border border-dashed border-[#2a3a4c] bg-white/[.03]/60 p-10 text-center text-sm text-[#9aa6bc]">
+          <div className="rounded-2xl border border-dashed border-[#2a3a4c] bg-white/[.06] p-10 text-center text-sm text-[#9aa6bc]">
             Create a category first, then use <strong className="text-[#f2f5fa]">Manage Products</strong> to publish listings into it.
           </div>
         )}
@@ -1338,7 +1338,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
                         <button onClick={() => setPreview(o)} className="group relative block overflow-hidden rounded-2xl border border-[#22303f] transition-transform hover:scale-105" title="Click to preview full screenshot">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={o.paymentScreenshot} alt={`Payment proof ${o.orderCode}`} className="h-14 w-14 object-cover" />
-                          <span className="absolute inset-0 grid place-items-center bg-white/[.07]/0 text-[#c6cfdd] opacity-0 transition-[color,background-color,border-color,opacity,transform] group-hover:bg-white/[.07]/40 group-hover:opacity-100"><Eye /></span>
+                          <span className="absolute inset-0 grid place-items-center bg-white/[.07] text-[#c6cfdd] opacity-0 transition-[color,background-color,border-color,opacity,transform] group-hover:bg-white/[.05] group-hover:opacity-100"><Eye /></span>
                         </button>
                       ) : <span className="rounded-xl bg-white/[.045] px-2 py-1 text-[11px] font-semibold text-[#7e8aa0]">NO PROOF</span>}
                     </td>

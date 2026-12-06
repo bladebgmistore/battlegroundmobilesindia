@@ -60,11 +60,11 @@ export default function ReferWinPopup() {
             type="button"
             onClick={close}
             aria-label="Close"
-            className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-2xl bg-white/[.045]/15 text-white transition hover:bg-white/[.045]/25"
+            className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-2xl bg-white/[.04] text-white transition hover:bg-white/[.04]"
           >
             <X />
           </button>
-          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/[.045]/15 text-2xl">
+          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/[.04] text-2xl">
             <Gift />
           </span>
           <p className="mt-4 text-[11px] font-semibold text-[#b6ecff]">REFER &amp; WIN</p>

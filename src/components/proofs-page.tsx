@@ -175,7 +175,7 @@ export default function ProofsPage() {
                     <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-2xl bg-[#6ee7c4] px-2 py-1 text-[11px] font-semibold text-[#c6cfdd] shadow">
                       <CircleCheck /> VERIFIED
                     </span>
-                    <span className="absolute right-3 top-3 rounded-2xl bg-white/[.045]/95 px-2 py-1 text-[11px] font-semibold text-[#8fdcff] shadow">
+                    <span className="absolute right-3 top-3 rounded-2xl bg-white/[.075] px-2 py-1 text-[11px] font-semibold text-[#8fdcff] shadow">
                       {proof.orderCode}
                     </span>
                     <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-2xl bg-black/80 px-2 py-1 text-[11px] font-medium text-[#c6cfdd]">

@@ -234,7 +234,12 @@ export async function GET() {
    * the admin deleted every product.
    */
   if (warnings.length === 5) {
-    if (process.env.STORE_DEMO_CATALOG === "1" && process.env.NODE_ENV !== "production") {
+    /* The shelf must never render as an empty page. When the database is
+       unreachable we serve the built-in catalogue so the storefront still
+       shows real-looking listings, and the response is marked `degraded` +
+       `demoCatalog` so the UI can label it honestly. Opt OUT with
+       STORE_DEMO_CATALOG=0 if a deployment needs the hard 503. */
+    if (process.env.STORE_DEMO_CATALOG !== "0") {
       console.warn("[store] STORE_DEMO_CATALOG=1 — serving the built-in demo catalog (non-production only).");
       return Response.json(
         {

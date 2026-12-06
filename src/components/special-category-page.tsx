@@ -62,12 +62,12 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
 
         <section className="mx-auto max-w-[1400px] px-5 pb-20 lg:px-8">
           {!catalogLoaded ? (
-            <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.045]/60 py-20 text-center" data-aos="fade-up">
+            <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.06] py-20 text-center" data-aos="fade-up">
               <p className="text-lg font-semibold text-[#f2f5fa]">Loading live products…</p>
               <p className="mt-2 text-sm text-[#9aa6bc]">Only database products are shown here.</p>
             </div>
           ) : error ? (
-            <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.045]/60 py-20 text-center">
+            <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.06] py-20 text-center">
               <p className="text-lg font-semibold text-[#f2f5fa]">Live products could not be loaded.</p>
               <p className="mt-2 text-sm text-[#9aa6bc]">This is usually a temporary database connection issue.</p>
               <button onClick={() => void refresh()} className="btn-outline mt-6 inline-flex items-center gap-2">
@@ -75,7 +75,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
               </button>
             </div>
           ) : unavailable ? (
-            <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.045]/60 py-20 text-center">
+            <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.06] py-20 text-center">
               <p className="text-lg font-semibold text-[#f2f5fa]">This category is temporarily unavailable.</p>
               <p className="mt-2 text-sm text-[#9aa6bc]">Please check back soon or contact the official support desk.</p>
               <Link href="/" className="btn-primary mt-6 inline-flex items-center gap-2"><ArrowLeft /> BACK TO STORE</Link>
@@ -101,7 +101,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                         {item.badge}
                       </span>
                     )}
-                    <span className="absolute bottom-4 right-4 rounded-2xl bg-white/[.045]/95 px-3 py-1.5">
+                    <span className="absolute bottom-4 right-4 rounded-2xl bg-white/[.075] px-3 py-1.5">
                       <PriceTag price={item.price} priceClass="text-sm font-semibold text-[#f2f5fa]" />
                     </span>
                   </div>
@@ -143,7 +143,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.045]/60 py-20 text-center">
+            <div className="rounded-2xl border border-dashed border-white/[.12] bg-white/[.06] py-20 text-center">
               <p className="text-lg font-semibold text-[#f2f5fa]">No packages available right now.</p>
               <p className="mt-2 text-sm text-[#9aa6bc]">Please check back soon or contact support.</p>
             </div>

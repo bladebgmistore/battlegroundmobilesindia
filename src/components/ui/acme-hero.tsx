@@ -31,6 +31,7 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { DepthLayer, TiltStage } from "@/components/ui/tilt-stage";
 import { useMounted } from "@/lib/use-mounted";
 
 export interface AcmeHeroLink {
@@ -47,6 +48,8 @@ export interface AcmeHeroProps {
   secondaryAction?: { label: string; href: string };
   previewSrc?: string;
   previewAlt?: string;
+  /** Real listings rendered inside the bezel when no single preview image is given. */
+  listings?: { id: string; title: string; price: string; image?: string }[];
   className?: string;
 }
 
@@ -66,6 +69,7 @@ export function AcmeHero({
   secondaryAction = { label: "Buy UC", href: "/uc" },
   previewSrc,
   previewAlt = "Storefront preview",
+  listings = [],
   className,
 }: AcmeHeroProps) {
   const [open, setOpen] = useState(false);
@@ -81,99 +85,7 @@ export function AcmeHero({
 
   return (
     <div className={cn("mx-auto w-full max-w-5xl px-4 sm:px-6", className)}>
-      {/* ── Floating navbar ────────────────────────────────────────── */}
-      <header className="relative pt-5">
-        <nav
-          className={cn(
-            "flex items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2",
-            "border border-white/[.07] bg-white/[.035] backdrop-blur-xl",
-            "shadow-[0_12px_40px_-18px_rgba(0,0,0,.8)]",
-          )}
-          aria-label="Primary"
-        >
-          <div className="flex min-w-0 items-center gap-7">
-            <Link href="/" className="group flex shrink-0 items-center gap-2.5">
-              <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-[11px] bg-white/[.045] ring-1 ring-white/[.08] transition-shadow duration-300 group-hover:ring-[#8fdcff]/45">
-                <img src={images.logo} alt="" className="h-full w-full object-cover" />
-              </span>
-              <span className="flex flex-col leading-none">
-                <span className="font-sans text-[15px] leading-[1.05] text-[#f2f5fa] transition-colors group-hover:text-[#8fdcff]">
-                  Battleground
-                </span>
-                <span className="mt-0.5 flex items-baseline gap-1">
-                  <span className="text-[9.5px] font-medium uppercase leading-none tracking-[0.14em] text-[#8fdcff]">
-                    BGMI
-                  </span>
-                  <span className="h-px w-2.5 bg-[#8fdcff]/40" aria-hidden />
-                  <span className="text-[9.5px] leading-none text-[#9aa6bc]">Store</span>
-                </span>
-              </span>
-            </Link>
-
-            <div className="hidden items-center gap-1 md:flex">
-              {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="rounded-full px-3 py-1.5 text-[13px] font-medium text-[#9aa6bc] transition-colors hover:bg-white/[.05] hover:text-[#f2f5fa]"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <Button
-              asChild
-              variant="ghost"
-              className="hidden h-9 rounded-full px-3 text-[13px] font-medium md:inline-flex"
-            >
-              <Link href="/login">Sign in</Link>
-            </Button>
-
-            <Button asChild variant="primary" size="sm" className="hidden h-9 rounded-full px-4 md:inline-flex">
-              <Link href={primaryAction.href}>Get access</Link>
-            </Button>
-
-            <Sheet open={open} onOpenChange={setOpen}>
-              <SheetTrigger asChild>
-                <button
-                  type="button"
-                  className="grid h-9 w-9 place-items-center rounded-full text-[#9aa6bc] transition-colors hover:bg-white/[.06] hover:text-[#f2f5fa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8fdcff]/60 md:hidden"
-                  aria-label="Open menu"
-                >
-                  <Menu className="h-4 w-4" />
-                </button>
-              </SheetTrigger>
-              <SheetContent side="right" className="w-[280px] sm:w-[320px]">
-                <SheetTitle>Menu</SheetTitle>
-                <nav className="mt-6 flex flex-col gap-1">
-                  {links.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setOpen(false)}
-                      className="rounded-xl px-3 py-2.5 text-[14px] font-medium text-[#c6cfdd] transition-colors hover:bg-white/[.06] hover:text-[#f2f5fa]"
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
-                </nav>
-                <Separator className="my-5" />
-                <div className="flex flex-col gap-2">
-                  <Button asChild variant="outline" size="sm" onClick={() => setOpen(false)}>
-                    <Link href="/login">Sign in</Link>
-                  </Button>
-                  <Button asChild variant="primary" size="sm" onClick={() => setOpen(false)}>
-                    <Link href={primaryAction.href}>{primaryAction.label}</Link>
-                  </Button>
-                </div>
-              </SheetContent>
-            </Sheet>
-          </div>
-        </nav>
-      </header>
+      {/* Navbar lives in SiteHeader. This block starts at the hero copy only. */}
 
       {/* ── Hero ──────────────────────────────────────────────────── */}
       <main className="relative">
@@ -232,28 +144,54 @@ export function AcmeHero({
             </motion.div>
 
             {/* product shot in a glass bezel */}
-            <motion.div {...rise(0.3, 30)} className="mt-6 w-full">
-              <div className="glass relative overflow-hidden rounded-[26px] /* bezel */ p-2">
-                <div className="relative overflow-hidden rounded-[20px] /* frame */ bg-white/[.05]">
-                  {previewSrc ? (
-                    <img
-                      src={previewSrc}
-                      alt={previewAlt}
-                      className="h-auto w-full rounded-[20px] /* frame */ object-cover"
-                      loading="eager"
-                      decoding="async"
-                    />
-                  ) : (
-                    <PreviewPlaceholder />
-                  )}
-                  {/* scrim into the page ground */}
+            <motion.div {...rise(0.3, 30)} className="mt-8 w-full">
+              <TiltStage intensity={5} className="w-full">
+                {/* the bezel sits back; the shelf floats above it */}
+                <DepthLayer z={-20}>
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
-                    style={{ background: "linear-gradient(to top, #060a12, transparent)" }}
+                    className="pointer-events-none absolute inset-x-8 -bottom-4 h-16 rounded-[50%] blur-2xl"
+                    style={{ background: "radial-gradient(ellipse, rgba(143,220,255,.28), transparent 70%)" }}
                   />
+                </DepthLayer>
+
+                <div className="glass relative overflow-hidden rounded-[26px] p-2 shadow-[0_40px_90px_-40px_rgba(0,0,0,.9)]">
+                  <div className="relative overflow-hidden rounded-[20px] bg-white/[.05]">
+                    {previewSrc ? (
+                      <img
+                        src={previewSrc}
+                        alt={previewAlt}
+                        className="h-auto w-full rounded-[20px] object-cover"
+                        loading="eager"
+                        decoding="async"
+                      />
+                    ) : (
+                      <PreviewPlaceholder listings={listings} />
+                    )}
+                    {/* scrim into the page ground */}
+                    <div
+                      aria-hidden
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2"
+                      style={{ background: "linear-gradient(to top, #060a12, transparent)" }}
+                    />
+                  </div>
                 </div>
-              </div>
+
+                {/* a floating chip in front of the frame, for real depth */}
+                <DepthLayer z={55} className="pointer-events-none absolute -right-2 top-6 hidden sm:block">
+                  <div className="rounded-2xl bg-[#0b1420]/70 px-3.5 py-2.5 ring-1 ring-white/[.1] backdrop-blur-xl">
+                    <p className="text-[11px] leading-tight text-[#7e8aa0]">Handover</p>
+                    <p className="mt-0.5 text-[12.5px] font-semibold leading-tight text-[#f2f5fa]">Guided by team</p>
+                  </div>
+                </DepthLayer>
+
+                <DepthLayer z={35} className="pointer-events-none absolute -left-3 bottom-10 hidden sm:block">
+                  <div className="flex items-center gap-2 rounded-full bg-[#0b1420]/70 px-3 py-1.5 ring-1 ring-white/[.1] backdrop-blur-xl">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#6ee7c4]" />
+                    <span className="text-[11px] font-medium text-[#c6cfdd]">Admin verified</span>
+                  </div>
+                </DepthLayer>
+              </TiltStage>
             </motion.div>
           </div>
         </section>
@@ -262,9 +200,15 @@ export function AcmeHero({
   );
 }
 
-/* A drawn stand-in so the block never depends on a remote CDN image.
-   Mirrors the shelf: a tinted canvas with listing rows. */
-function PreviewPlaceholder() {
+/* The bezel shows the live shelf. When the catalogue has nothing published yet
+   it falls back to a drawn rack, never to three empty grey rectangles. */
+function PreviewPlaceholder({
+  listings,
+}: {
+  listings: { id: string; title: string; price: string; image?: string }[];
+}) {
+  const shown = listings.slice(0, 3);
+
   return (
     <div className="relative aspect-[16/10] w-full">
       <div
@@ -272,25 +216,57 @@ function PreviewPlaceholder() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(143,220,255,.16), transparent 70%), radial-gradient(ellipse 50% 60% at 85% 90%, rgba(126,227,216,.12), transparent 70%)",
+            "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(143,220,255,.16), transparent 70%), radial-gradient(ellipse 50% 60% at 85% 90%, rgba(127,182,255,.12), transparent 70%)",
         }}
       />
-      <div className="relative grid h-full grid-cols-3 gap-3 p-5 sm:gap-4 sm:p-7">
-        {[0, 1, 2].map((i) => (
-          <div
-            key={i}
-            className="glass relative flex flex-col justify-end overflow-hidden rounded-2xl p-3"
-            style={{ opacity: 1 - i * 0.12 }}
-          >
-            <div className="mb-2 h-1.5 w-8 rounded-full bg-[#8fdcff]/50" />
-            <div className="h-2 w-3/4 rounded-full bg-white/15" />
-            <div className="mt-1.5 h-2 w-1/2 rounded-full bg-white/10" />
-          </div>
-        ))}
-      </div>
-      <div className="absolute inset-x-5 bottom-4 flex items-center gap-2 sm:inset-x-7">
+
+      {shown.length > 0 ? (
+        <div className="relative grid h-full grid-cols-3 gap-2.5 p-4 sm:gap-3 sm:p-6">
+          {shown.map((item) => (
+            <div
+              key={item.id}
+              className="group relative flex flex-col overflow-hidden rounded-2xl bg-white/[.05] ring-1 ring-white/[.08]"
+            >
+              {item.image ? (
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div className="h-full w-full bg-white/[.04]" />
+              )}
+              {/* caption plate: glass, so the text never sits on bare pixels */}
+              <div className="absolute inset-x-1.5 bottom-1.5 rounded-xl bg-[#04070c]/55 px-2.5 py-2 backdrop-blur-md ring-1 ring-white/[.08]">
+                <p className="truncate text-[11px] font-medium leading-tight text-[#f2f5fa]">{item.title}</p>
+                <p className="mt-0.5 text-[11px] leading-none text-[#8fdcff]">{item.price}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="relative grid h-full grid-cols-3 gap-2.5 p-4 sm:gap-3 sm:p-6">
+          {[0, 1, 2].map((i) => (
+            <div
+              key={i}
+              className="flex flex-col justify-end rounded-2xl bg-white/[.035] p-3 ring-1 ring-white/[.07]"
+              aria-hidden
+            >
+              <div className="mb-2 h-1.5 w-8 rounded-full bg-[#8fdcff]/50" />
+              <div className="h-2 w-3/4 rounded-full bg-white/15" />
+              <div className="mt-1.5 h-2 w-1/2 rounded-full bg-white/10" />
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="absolute inset-x-4 bottom-2 flex items-center gap-2 sm:inset-x-6">
         <FingerprintIcon className="h-3.5 w-3.5 text-[#8fdcff]" />
-        <span className="text-[11px] text-[#7e8aa0]">Live inventory · updated from admin</span>
+        <span className="text-[11px] text-[#9aa6bc]">
+          {shown.length > 0 ? `${shown.length} listings on the shelf` : "Shelf syncing with admin"}
+        </span>
       </div>
     </div>
   );

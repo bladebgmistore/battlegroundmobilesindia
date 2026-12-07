@@ -12,8 +12,10 @@ import { useStoreSettings } from "@/lib/use-store-settings";
 import { addToCart } from "@/lib/fpixel";
 import { navigateToCheckout } from "@/lib/checkout-auth";
 
-import { ArrowLeft, ArrowRight, Clock, Layers, RefreshCw, ShieldCheck, Wallet, Zap, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, Layers, RefreshCw, ShieldCheck, Wallet, Zap, MessageCircle , Coins} from "lucide-react";
 import { Features, type FeatureItem } from "@/components/sections/features";
+import { UC_ART, UC_ART_SM } from "@/lib/brand";
+import { formatINR } from "@/lib/store-data";
 
 /**
  * UC purchase pillars — same Watermelon bento used on the landing page, but
@@ -98,6 +100,53 @@ export default function UcPage() {
             ))}
           </div>
 
+          {/* ── Coin showcase ─────────────────────────────────── */}
+          <div className="mt-4 grid items-center gap-6 rounded-[26px] bg-white/60 p-5 ring-1 ring-black/[.09] lg:grid-cols-[1.1fr_.9fr] lg:gap-10 lg:p-8">
+            <div className="relative order-2 lg:order-1">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-6 bottom-2 h-24 rounded-[50%] blur-2xl"
+                style={{ background: "radial-gradient(ellipse, rgba(184, 53, 31,.16), transparent 70%)" }}
+              />
+              <img
+                src={UC_ART}
+                alt="Stacks of BGMI Unknown Cash coins"
+                width={768}
+                height={716}
+                className="relative mx-auto w-full max-w-[380px] object-contain"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+
+            <div className="order-1 lg:order-2">
+              <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.14em] text-[#B8351F]">
+                <Coins className="h-3.5 w-3.5" aria-hidden />
+                Unknown Cash
+              </p>
+              <h2 className="mt-2 font-display text-[26px] leading-[1.1] tracking-[-.03em] text-[#101010] sm:text-[32px]">
+                Credit lands on the UID you give at checkout.
+              </h2>
+              <p className="mt-3 max-w-[46ch] text-[13px] leading-6 text-[#655F52]">
+                Pick a bundle, confirm your player UID, and the credit is applied by the team.
+                Most orders land within minutes; the listing price already includes the bonus UC
+                shown on each pack.
+              </p>
+
+              <dl className="mt-5 grid max-w-md grid-cols-2 gap-3">
+                {[
+                  ["Bundles live", String(packs.length)],
+                  ["Starting at", packs.length ? formatINR(Math.min(...packs.map((p) => p.price))) : "—"],
+                ].map(([k, v]) => (
+                  <div key={k} className="rounded-2xl bg-black/[.04] px-3 py-2.5">
+                    <dt className="text-[10.5px] uppercase tracking-[.1em] text-[#867E6E]">{k}</dt>
+                    <dd className="mt-1 font-mono text-[16px] font-semibold text-[#101010]">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+
           {/* ── Package grid ───────────────────────────────────── */}
           {!catalogLoaded ? (
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -160,14 +209,26 @@ export default function UcPage() {
                     </span>
                   </div>
 
-                  <div className="mt-5">
-                    <p className="font-display text-[clamp(1.75rem,3.4vw,2.4rem)] font-semibold leading-none tracking-[-.04em] text-[#101010]">
-                      {pack.ucAmount.toLocaleString("en-IN")}
-                      <span className="ml-1.5 font-mono text-[12px] font-medium text-[#B8351F]">UC</span>
-                    </p>
-                    <p className="mt-1.5 font-mono text-[11px] text-[#867E6E]">
-                      Unknown Cash
-                    </p>
+                  <div className="mt-4 flex items-center gap-3">
+                    <span className="relative grid h-[58px] w-[58px] shrink-0 place-items-center overflow-hidden rounded-2xl bg-[#EDE9DF]/70 ring-1 ring-black/[.07]">
+                      <img
+                        src={UC_ART_SM}
+                        alt=""
+                        aria-hidden
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full scale-[1.08] object-contain transition-transform duration-500 group-hover:scale-[1.16]"
+                      />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-display text-[clamp(1.5rem,2.8vw,2rem)] font-semibold leading-none tracking-[-.04em] text-[#101010]">
+                        {pack.ucAmount.toLocaleString("en-IN")}
+                        <span className="ml-1.5 font-mono text-[12px] font-medium text-[#B8351F]">UC</span>
+                      </p>
+                      <p className="mt-1.5 font-mono text-[11px] text-[#867E6E]">
+                        Unknown Cash
+                      </p>
+                    </div>
                   </div>
 
                   <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-black/[.09] pt-4">

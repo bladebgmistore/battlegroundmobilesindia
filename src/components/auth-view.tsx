@@ -8,6 +8,7 @@ import { images } from "@/lib/store-data";
 import { safeAuthRedirect } from "@/lib/auth-redirect";
 
 import { ArrowLeft, Check, Lock, ShieldCheck, LogIn } from "lucide-react";
+import { BRAND_LOGO } from "@/lib/brand";
 
 const ERRORS: Record<string, string> = {
   config:
@@ -63,8 +64,8 @@ export default function AuthView({ next = "/dashboard", error, signedOut }: Auth
 
               <div className="relative">
                 <div className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center overflow-hidden bg-black/[.035]">
-                    <img src={images.logo} alt="" className="h-full w-full object-cover" />
+                  <span className="grid h-9 w-[52px] place-items-center overflow-hidden rounded-[7px] bg-black/[.03] px-1 py-0.5 ring-1 ring-black/[.09]">
+                    <img src={BRAND_LOGO} alt="BGMI" className="h-full w-full object-contain" />
                   </span>
                   <div>
                     <p className="text-[11px] text-[#867E6E]">Battlegrounds</p>

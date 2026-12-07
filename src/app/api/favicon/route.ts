@@ -1,6 +1,6 @@
 import { db2 } from "@/db";
 import { siteSettings } from "@/db/schema";
-import { images } from "@/lib/store-data";
+import { BRAND_FAVICON } from "@/lib/brand";
 import { ensureStoreTables } from "@/lib/store-tables";
 import { inArray } from "drizzle-orm";
 
@@ -30,7 +30,10 @@ function decodeDataUrl(dataUrl: string): { bytes: Buffer; contentType: string } 
  *   1. `favicon_url`  — the DEDICATED favicon set in Admin → Site Controls
  *                       (independent image, PNG transparency supported).
  *   2. `logo_url`     — fallback for stores that never set a separate favicon.
- *   3. the bundled default logo, then a 1x1 transparent PNG.
+ *   3. the bundled brand icon, then a 1x1 transparent PNG.
+ *
+ * The bundled default is served from /brand by redirect rather than proxied:
+ * it is a static file on the same origin, so there is nothing to fetch.
  */
 export async function GET() {
   let faviconUrl = "";
@@ -63,9 +66,7 @@ export async function GET() {
     }
   }
 
-  const candidates = [...sources, images.logo].filter(
-    (url) => url && /^https?:\/\//i.test(url),
-  );
+  const candidates = sources.filter((url) => url && /^https?:\/\//i.test(url));
 
   for (const url of candidates) {
     try {
@@ -85,12 +86,11 @@ export async function GET() {
     }
   }
 
-  // Absolute last resort: a tiny transparent PNG so the tab never 404s.
-  const transparentPng = Buffer.from(
-    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
-    "base64",
-  );
-  return new Response(new Uint8Array(transparentPng), {
-    headers: { "Content-Type": "image/png", ...CACHE_HEADERS },
+  /* Nothing configured — hand back the bundled brand icon. A relative
+     redirect keeps this one line and lets the CDN cache the static file. */
+  return new Response(null, {
+    status: 307,
+    headers: { Location: BRAND_FAVICON, ...CACHE_HEADERS },
   });
+
 }

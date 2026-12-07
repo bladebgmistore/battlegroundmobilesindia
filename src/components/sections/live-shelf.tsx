@@ -5,6 +5,8 @@ import { ArrowUpRight, Car, Coins, Package } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { UC_ART } from "@/lib/brand";
+
 export type ShelfCard = {
   id: string;
   title: string;
@@ -293,13 +295,15 @@ function ShelfTile({ item, active }: { item: ShelfCard; active: boolean }) {
         className="relative aspect-[4/3] overflow-hidden bg-[#EDE9DF]"
         style={{ perspective: "900px" }}
       >
-        {item.image ? (
+        {item.image || kind === "uc" ? (
           <img
-            src={item.image}
+            src={item.image || UC_ART}
             alt=""
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-contain p-2 transition-transform duration-500 ease-out"
+            className={`h-full w-full object-contain transition-transform duration-500 ease-out ${
+              item.image ? "p-2" : "scale-[1.12] p-1"
+            }`}
             style={{ transform: "rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))" }}
           />
         ) : (

@@ -16,6 +16,7 @@ import {
 } from "@/lib/catalog";
 import type { Category, StorePage } from "@/lib/store-data";
 import { images } from "@/lib/store-data";
+import { BRAND_LOGO } from "@/lib/brand";
 import { useStoreCatalog } from "@/lib/use-store-catalog";
 import { useStoreSettings } from "@/lib/use-store-settings";
 
@@ -154,8 +155,14 @@ export function SiteHeader() {
         <div className="mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
           {/* ── Wordmark ── */}
           <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label="Battleground Official India Store home">
-            <span className="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-[14px] bg-black/[.045] ring-1 ring-black/[.08] transition-shadow duration-300 group-hover:ring-[#B8351F]/45 group-hover:shadow-[0_0_0_4px_rgba(184, 53, 31,.08)]">
-              <img src={logoUrl || images.logo} alt="" className="h-full w-full object-cover" />
+            <span className="relative grid h-10 w-[58px] shrink-0 place-items-center overflow-hidden rounded-[10px] bg-black/[.03] px-1.5 py-1 ring-1 ring-black/[.09] transition-shadow duration-300 group-hover:ring-[#B8351F]/45 group-hover:shadow-[0_0_0_4px_rgba(184, 53, 31,.08)]">
+              <img
+                src={logoUrl || BRAND_LOGO}
+                alt="BGMI"
+                width={58}
+                height={40}
+                className="h-full w-full object-contain"
+              />
             </span>
             <span className="flex flex-col justify-center leading-none">
               <span className="text-[15px] font-semibold leading-[1.12] tracking-[-0.012em] text-[#101010] transition-colors group-hover:text-[#B8351F]">
@@ -397,8 +404,8 @@ export function SiteFooter() {
         <div className="flex flex-col items-start justify-between gap-6 pt-10 xl:flex-row xl:items-center">
           <div className="flex w-full flex-col gap-6 md:flex-row md:items-center md:gap-10 xl:w-auto">
             <div className="flex items-center gap-3">
-              <span className="grid h-8 w-8 place-items-center overflow-hidden rounded-full ring-1 ring-black/[.08]">
-                <img src={settings.logo_url || images.logo} alt="" className="h-full w-full object-cover" />
+              <span className="grid h-7 w-10 place-items-center overflow-hidden rounded-[7px] bg-black/[.03] px-1 ring-1 ring-black/[.09]">
+                <img src={settings.logo_url || BRAND_LOGO} alt="BGMI" className="h-full w-full object-contain" />
               </span>
               <span className="text-[15px] font-semibold tracking-[-0.01em] text-[#101010]">Battleground Official India Store</span>
             </div>

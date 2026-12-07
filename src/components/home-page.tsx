@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { CtaBand } from "@/components/sections/cta-band";
 import { Features, type FeatureItem } from "@/components/sections/features";
 import { LiveShelf, type ShelfCard } from "@/components/sections/live-shelf";
+import { ShopRail, type RailDepartment } from "@/components/sections/shop-rail";
 import { Stats } from "@/components/sections/stats";
 import { Reviews } from "@/components/sections/reviews";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
@@ -126,6 +127,65 @@ export default function HomePage({
     return [...accounts, ...uc];
   }, [live, initialShelf, ucPackages, initialUc]);
 
+  /* Departments for the band under the hero. Counts are read off the same
+     catalogue the shelf renders, so the numbers cannot drift apart. */
+  const departments: RailDepartment[] = useMemo(() => {
+    /* Counts come from the raw catalogue, not from the shelf window. The shelf
+       only carries what it is about to render; these numbers are about total
+       stock, so reading them off the rail would undercount. */
+    const accountsSrc = live.length > 0 ? live : initialShelf;
+    const ucSrc = ucPackages.length > 0 ? ucPackages : initialUc;
+
+    const categoryOf = (slug: string) => slug?.toLowerCase() ?? "";
+
+    const accounts = accountsSrc.filter((p) => categoryOf(p.categorySlug).includes("account"));
+    const cars = accountsSrc.filter((p) => {
+      const c = categoryOf(p.categorySlug);
+      return c.includes("car") || c.includes("supercar");
+    });
+    /* An account whose category is a premium skin collection still counts as an
+       account; only cars and UC are pulled out. */
+    const accountCount = accountsSrc.length - cars.length;
+
+    const lowest = (prices: number[]) => {
+      const valid = prices.filter((p) => p > 0);
+      return valid.length === 0 ? "—" : formatINR(Math.min(...valid));
+    };
+
+    return [
+      {
+        key: "accounts",
+        label: "BGMI accounts",
+        blurb: "Level, skins, UC balance and garage written down before you buy.",
+        count: Math.max(0, accountCount),
+        countLabel: "live now",
+        price: lowest(accountsSrc.filter((p) => !cars.includes(p)).map((p) => p.price ?? 0)),
+        priceLabel: "from",
+        href: "/accounts",
+      },
+      {
+        key: "uc",
+        label: "UC bundles",
+        blurb: "Credited to the UID you give at checkout, usually within minutes.",
+        count: ucSrc.length,
+        countLabel: "bundles",
+        price: lowest(ucSrc.map((p) => p.price ?? 0)),
+        priceLabel: "from",
+        href: "/uc",
+      },
+      {
+        key: "cars",
+        label: "Supercars",
+        blurb: "Single and multi-car garages, verified against the listing.",
+        count: cars.length,
+        countLabel: "in stock",
+        price: lowest(cars.map((p) => p.price ?? 0)),
+        priceLabel: "from",
+        href: "/special/super-cars",
+      },
+    ];
+  }, [live, initialShelf, ucPackages, initialUc]);
+
   return (
     <>
       <SiteHeader />
@@ -148,6 +208,8 @@ export default function HomePage({
         />
 
         <div className="space-y-20 sm:space-y-24">
+          <ShopRail departments={departments} />
+
           <Stats
             items={[
               { value: loading ? "—" : String(live.length).padStart(2, "0"), label: "Listings live" },

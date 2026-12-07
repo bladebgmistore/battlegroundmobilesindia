@@ -553,6 +553,18 @@ input[type="search"]::-webkit-search-cancel-button { filter: invert(1) opacity(.
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
+/* Horizontal rails (home shelf): a real scroller with no visible bar. The
+   snap points live on the children; this only hides the chrome so the rail
+   reads as a band of cards rather than a browser scrollbox. */
+.shelf-track {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  scroll-padding-left: 0;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.shelf-track::-webkit-scrollbar { display: none; }
+
 /* Live-inventory pip: a slow breath, one element only. It reports that the
    shelf is genuinely live, so it earns its motion; reduced-motion drops it. */
 @keyframes shelf-pip {

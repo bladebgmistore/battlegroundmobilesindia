@@ -51,6 +51,8 @@ export interface AcmeHeroProps {
   /** Real listings rendered inside the bezel when no single preview image is given. */
   listings?: { id: string; title: string; price: string; image?: string }[];
   className?: string;
+  /** Interior pages pass false to drop the product bezel entirely. */
+  showPreview?: boolean;
 }
 
 const DEFAULT_LINKS: AcmeHeroLink[] = [
@@ -71,6 +73,7 @@ export function AcmeHero({
   previewAlt = "Storefront preview",
   listings = [],
   className,
+  showPreview = true,
 }: AcmeHeroProps) {
   const [open, setOpen] = useState(false);
   const mounted = useMounted();
@@ -144,6 +147,7 @@ export function AcmeHero({
             </motion.div>
 
             {/* product shot in a glass bezel */}
+            {showPreview && (
             <motion.div {...rise(0.3, 30)} className="mt-8 w-full">
               <TiltStage intensity={5} className="w-full">
                 {/* the bezel sits back; the shelf floats above it */}
@@ -193,6 +197,7 @@ export function AcmeHero({
                 </DepthLayer>
               </TiltStage>
             </motion.div>
+            )}
           </div>
         </section>
       </main>

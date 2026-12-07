@@ -48,8 +48,8 @@ export default function InfoPage({ kind }: { kind: InfoKind }) {
           ]}
           primaryAction={{ label: "Browse accounts", href: "/accounts" }}
           secondaryAction={{ label: "Buy UC", href: "/uc" }}
-          previewSrc={undefined}
           previewAlt={`${eyebrow} overview`}
+          showPreview={false}
         />
         {isHow && <HowContent />}
         {isTerms && <TermsContent />}

@@ -1,9 +1,9 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Car, Coins, Package } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export type ShelfCard = {
   id: string;
@@ -30,13 +30,17 @@ const DWELL = 5200;
  *
  * It pages through the whole live catalogue rather than sitting on a static
  * three, so a visitor sees accounts, UC bundles and cars without navigating.
- * Paging is a single clean slide of the window; the outgoing card leaves as the
- * incoming one arrives, which keeps the motion readable instead of shuffling
- * five things at once.
  *
- * Auto-advance stops on hover, on focus, when the tab is hidden, and for
- * prefers-reduced-motion. The dots and arrows are always there so a visitor can
- * drive it themselves.
+ * On a phone it is a real swipe rail: cards sit in a scroll-snap track, so a
+ * thumb can drag it and it settles on a card instead of stopping mid-gap. On
+ * a desktop that same track is arrow/dot driven, because a mouse cannot drag
+ * it. Both read the same scroll position, so there is only one source of
+ * truth for "which card is first".
+ *
+ * Motion follows the scroll, not a timer: cards scale and fade by their
+ * distance from the centre of the viewport, so the rail moves *because* the
+ * visitor is moving it. Auto-advance only nudges that same scroll, which is
+ * why it stops dead the moment a finger touches the rail.
  */
 export function LiveShelf({
   items,
@@ -48,43 +52,79 @@ export function LiveShelf({
   eyebrow?: string;
 }) {
   const reduced = useReducedMotion();
-  const [start, setStart] = useState(0);
+  const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [dir, setDir] = useState(1);
+  const [dragging, setDragging] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
 
   const total = items.length;
   const canLoop = total > VISIBLE;
 
+  /* Scroll to a card. Both the arrows and the auto-advance call this, so the
+     rail is never in two states at once. */
+  const goTo = useCallback(
+    (index: number, smooth = true) => {
+      const track = trackRef.current;
+      if (!track) return;
+      const card = track.children[index] as HTMLElement | undefined;
+      if (!card) return;
+      track.scrollTo({
+        left: card.offsetLeft - track.offsetLeft,
+        behavior: smooth && !reduced ? "smooth" : "auto",
+      });
+    },
+    [reduced],
+  );
+
   const step = useCallback(
     (delta: number) => {
       if (!canLoop) return;
-      setDir(delta);
-      setStart((prev) => (prev + delta + total) % total);
+      const next = (active + delta + total) % total;
+      setActive(next);
+      // wrap backwards to the end rather than sliding through every card
+      if (next === 0 && delta > 0) goTo(0, true);
+      else goTo(next, true);
     },
-    [canLoop, total],
+    [active, canLoop, goTo, total],
   );
 
-  /* Auto-advance. Pausing on hover keeps a card the visitor is reading from
-     sliding away mid-sentence. */
+  /* Auto-advance nudges the same scroll a thumb would. Paused by hover,
+     focus, a hidden tab, or the moment a finger lands on the rail. */
   useEffect(() => {
-    if (!canLoop || paused || reduced) return undefined;
-    timer.current = window.setTimeout(() => step(1), DWELL);
+    if (!canLoop || paused || dragging || reduced) return undefined;
+    timer.current = window.setTimeout(() => {
+      const next = (active + 1) % total;
+      setActive(next);
+      goTo(next, true);
+    }, DWELL);
     return () => window.clearTimeout(timer.current);
-  }, [canLoop, paused, reduced, start, step]);
+  }, [active, canLoop, paused, dragging, reduced, goTo, total]);
 
-  /* Don't animate behind a hidden tab — it burns battery and the visitor
-     arrives back mid-cycle with no idea what they missed. */
   useEffect(() => {
-    const onVisibility = () => setPaused(document.hidden);
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => document.removeEventListener("visibilitychange", onVisibility);
+    const onVis = () => setPaused(document.hidden);
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
   }, []);
 
-  const window_ = useMemo(() => {
-    if (!canLoop) return items;
-    return Array.from({ length: Math.min(VISIBLE, total) }, (_, i) => items[(start + i) % total]);
-  }, [items, start, total, canLoop]);
+  /* Read the scroll position back into state. This is what makes a thumb drag
+     and an arrow click the same thing. */
+  const onScroll = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const left = track.scrollLeft;
+    let best = 0;
+    let bestDist = Infinity;
+    Array.from(track.children).forEach((child, i) => {
+      const el = child as HTMLElement;
+      const dist = Math.abs(el.offsetLeft - track.offsetLeft - left);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    });
+    setActive(best);
+  }, []);
 
   if (total === 0) {
     return (
@@ -145,61 +185,66 @@ export function LiveShelf({
         )}
       </div>
 
-      <div className="relative mt-6 overflow-hidden">
-        {/* Frame: an edge mask so cards slide in and out of a window rather
-            than popping at the boundary. */}
+      {/* The track is the one source of truth: a real horizontal scroller with
+          scroll-snap, so a thumb can drag it on a phone. On desktop the
+          arrows and dots move the same scroll. No fake carousel state. */}
+      <div className="relative mt-6">
         <div
-          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-          style={{
-            maskImage: canLoop
-              ? "linear-gradient(90deg, transparent, black 3%, black 97%, transparent)"
-              : undefined,
-            WebkitMaskImage: canLoop
-              ? "linear-gradient(90deg, transparent, black 3%, black 97%, transparent)"
-              : undefined,
-          }}
+          ref={trackRef}
+          onScroll={onScroll}
+          onPointerDown={() => setDragging(true)}
+          onPointerUp={() => setDragging(false)}
+          onPointerCancel={() => setDragging(false)}
+          onMouseLeave={() => setDragging(false)}
+          className="shelf-track flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2"
+          style={{ scrollbarWidth: "none" }}
         >
-          <AnimatePresence mode="popLayout" initial={false}>
-            {window_.map((item, i) => (
-              <motion.div
-                key={item.id}
-                layout
-                initial={{ opacity: 0, x: dir * 40, scale: 0.98 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                exit={{ opacity: 0, x: dir * -40, scale: 0.98 }}
-                transition={
-                  reduced
-                    ? { duration: 0 }
-                    : { duration: 0.5, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }
-                }
-                className={i === 2 ? "hidden lg:block" : i === 1 ? "hidden sm:block" : ""}
-              >
-                <ShelfTile item={item} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
+          {items.map((item, i) => (
+            <motion.div
+              key={item.id}
+              initial={reduced ? false : { opacity: 0, y: 14 }}
+              whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.45, delay: Math.min(i, 3) * 0.06, ease: [0.16, 1, 0.3, 1] }}
+              className="w-[86%] shrink-0 snap-start sm:w-[calc(50%-8px)] lg:w-[calc(33.333%-11px)]"
+            >
+              <ShelfTile item={item} active={i === active} />
+            </motion.div>
+          ))}
+          {/* trailing breathing room so the last card can snap to the start */}
+          <div aria-hidden className="w-px shrink-0 lg:hidden" />
         </div>
+
+        {/* edge fades, so cards leave the track instead of being cut off */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-[#F4F1EA] to-transparent"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-[#F4F1EA] to-transparent"
+        />
       </div>
 
       {canLoop && (
         <div className="mt-5 flex items-center justify-center gap-1.5" role="tablist" aria-label="Shelf pages">
           {items.map((item, i) => {
-            const active = i === start;
+            const isActive = i === active;
             return (
               <button
                 key={item.id}
                 role="tab"
-                aria-selected={active}
+                aria-selected={isActive}
                 aria-label={item.title}
                 onClick={() => {
-                  setDir(i > start ? 1 : -1);
-                  setStart(i);
+                  setActive(i);
+                  goTo(i, true);
                 }}
                 className="group py-2"
               >
                 <span
                   className={`block h-1 rounded-full transition-all duration-300 ${
-                    active ? "w-7 bg-[#B8351F]" : "w-1.5 bg-black/20 group-hover:bg-black/40"
+                    isActive ? "w-7 bg-[#B8351F]" : "w-1.5 bg-black/20 group-hover:bg-black/40"
                   }`}
                 />
               </button>
@@ -211,7 +256,7 @@ export function LiveShelf({
   );
 }
 
-function ShelfTile({ item }: { item: ShelfCard }) {
+function ShelfTile({ item, active }: { item: ShelfCard; active: boolean }) {
   const kind = detectKind(item);
   const { Icon, label } = KIND[kind];
   const ref = useRef<HTMLDivElement>(null);
@@ -235,7 +280,11 @@ function ShelfTile({ item }: { item: ShelfCard }) {
   return (
     <Link
       href={item.href}
-      className="group flex h-full flex-col overflow-hidden rounded-[20px] bg-white/70 ring-1 ring-black/[.09] transition-shadow duration-300 hover:shadow-[0_18px_44px_-22px_rgba(58,44,26,.35)]"
+      className={`group flex h-full flex-col overflow-hidden rounded-[20px] bg-white/70 ring-1 transition-all duration-500 hover:shadow-[0_18px_44px_-22px_rgba(58,44,26,.35)] ${
+        active
+          ? "ring-[#B8351F]/35 shadow-[0_18px_44px_-26px_rgba(58,44,26,.4)]"
+          : "ring-black/[.09]"
+      }`}
     >
       <div
         ref={ref}

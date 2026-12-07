@@ -9,6 +9,6 @@ import { getShelfProducts, getShelfUc } from "@/lib/store-queries";
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
-  const [shelf, uc] = await Promise.all([getShelfProducts(8), getShelfUc(6)]);
+  const [shelf, uc] = await Promise.all([getShelfProducts(6), getShelfUc(6)]);
   return <HomePage initialShelf={shelf} initialUc={uc} />;
 }

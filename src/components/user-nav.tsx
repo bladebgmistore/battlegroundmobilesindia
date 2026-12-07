@@ -51,7 +51,7 @@ export function UserNav() {
 
   if (loading) {
     return (
-      <span className="grid h-9 w-9 place-items-center rounded-2xl border border-black/[.08] text-[#867E6E]">
+      <span className="grid h-9 w-9 place-items-center rounded-2xl border border-black/[.08] text-[var(--text-faint)]">
         <RefreshCw className="animate-spin text-sm" />
       </span>
     );
@@ -63,7 +63,7 @@ export function UserNav() {
       <div className="hidden items-center gap-2 sm:flex">
         <Link
           href="/login?next=/dashboard"
-          className="flex items-center gap-1.5 rounded-2xl border border-black/[.08] bg-black/[.04] backdrop-blur-xl px-3.5 py-2 text-xs font-semibold text-[#101010] shadow-sm transition hover:border-[#B8351F]/40 hover:shadow-md"
+          className="flex items-center gap-1.5 rounded-2xl border border-black/[.08] bg-black/[.04] backdrop-blur-xl px-3.5 py-2 text-xs font-semibold text-[var(--text)] shadow-sm transition hover:border-[var(--accent)]/40 hover:shadow-md"
         >
           <LogIn className="text-base" /> LOGIN
         </Link>
@@ -78,13 +78,13 @@ export function UserNav() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-2 rounded-2xl border border-black/[.08] bg-black/[.04] backdrop-blur-xl px-3 py-2 text-xs font-bold text-[#3A3730] transition hover:border-[#B8351F]/40 hover:text-[#B8351F]"
+        className="flex items-center gap-2 rounded-2xl border border-black/[.08] bg-black/[.04] backdrop-blur-xl px-3 py-2 text-xs font-bold text-[var(--text-soft)] transition hover:border-[var(--accent)]/40 hover:text-[var(--accent)]"
       >
         {user.picture ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={user.picture} alt="" referrerPolicy="no-referrer" className="h-6 w-6 rounded-2xl" />
         ) : (
-          <span className="grid h-6 w-6 place-items-center rounded-2xl bg-[#B8351F] text-[11px] font-semibold text-[#FFFFFF]">{initial}</span>
+          <span className="grid h-6 w-6 place-items-center rounded-2xl bg-[var(--accent)] text-[11px] font-semibold text-[var(--sheet)]">{initial}</span>
         )}
         <span className="max-w-[10rem] truncate">{user.name.split(" ")[0]}</span>
         <ChevronDown />
@@ -94,28 +94,28 @@ export function UserNav() {
         <>
           <div className="fixed inset-0 z-30" onClick={close} />
           <div className="absolute right-0 z-40 mt-2 w-60 overflow-hidden rounded-2xl bg-black/[.04] backdrop-blur-xl shadow-xl">
-            <div className="border-b border-[#FBFAF6] px-4 py-3">
-              <p className="text-sm font-semibold text-[#101010]">{user.name}</p>
-              <p className="mt-0.5 truncate text-xs text-[#6B6558]">{user.email}</p>
+            <div className="border-b border-[var(--bg)] px-4 py-3">
+              <p className="text-sm font-semibold text-[var(--text)]">{user.name}</p>
+              <p className="mt-0.5 truncate text-xs text-[var(--text-muted)]">{user.email}</p>
             </div>
-            <Link href="/dashboard" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#3A3730] hover:bg-white/[.72]">
-              <LayoutGrid className="text-[#B8351F]" /> My Dashboard
+            <Link href="/dashboard" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[var(--text-soft)] hover:bg-white/[.72]">
+              <LayoutGrid className="text-[var(--accent)]" /> My Dashboard
             </Link>
-            <Link href="/account" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#3A3730] hover:bg-white/[.72]">
-              <Package className="text-[#B8351F]" /> My Orders
+            <Link href="/account" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[var(--text-soft)] hover:bg-white/[.72]">
+              <Package className="text-[var(--accent)]" /> My Orders
             </Link>
-            <Link href="/refer-earn" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#3A3730] hover:bg-white/[.72]">
-              <Gift className="text-[#B8351F]" /> Refer &amp; Earn
+            <Link href="/refer-earn" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[var(--text-soft)] hover:bg-white/[.72]">
+              <Gift className="text-[var(--accent)]" /> Refer &amp; Earn
             </Link>
-            <Link href="/rewards" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[#3A3730] hover:bg-white/[.72]">
-              <Award className="text-[#B8351F]" /> Points Store
+            <Link href="/rewards" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm text-[var(--text-soft)] hover:bg-white/[.72]">
+              <Award className="text-[var(--accent)]" /> Points Store
             </Link>
             {(user.adminAccess ?? user.isOwner) && (
-              <Link href="/admin" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm font-bold text-[#B8351F] hover:bg-white/[.72]">
+              <Link href="/admin" onClick={close} className="flex items-center gap-3 px-4 py-3 text-sm font-bold text-[var(--accent)] hover:bg-white/[.72]">
                 <ShieldCheck /> Admin Panel
               </Link>
             )}
-            <a href="/auth/logout" className="flex w-full items-center gap-3 border-t border-[#FBFAF6] px-4 py-3 text-start text-sm text-[#C0392B] hover:bg-red-500/10">
+            <a href="/auth/logout" className="flex w-full items-center gap-3 border-t border-[var(--bg)] px-4 py-3 text-start text-sm text-[var(--danger)] hover:bg-red-500/10">
               <LogOut /> Sign Out
             </a>
           </div>
@@ -167,7 +167,7 @@ export function UserMobileAuth() {
       {(user.adminAccess ?? user.isOwner) && (
         <Link href="/admin" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold">ADMIN PANEL</Link>
       )}
-      <a href="/auth/logout" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold !text-[#C0392B]">SIGN OUT</a>
+      <a href="/auth/logout" className="btn-outline flex items-center justify-center gap-2 py-3 text-xs font-semibold !text-[var(--danger)]">SIGN OUT</a>
     </div>
   );
 }

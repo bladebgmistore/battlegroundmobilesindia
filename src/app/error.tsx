@@ -26,23 +26,23 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
     <main className="relative grid min-h-screen place-items-center overflow-hidden px-4 text-center">
       <GridBackdrop />
       <div className="relative w-full max-w-md">
-        <div className="mx-auto grid h-14 w-14 place-items-center border border-[#B8351F]/35 bg-[#B8351F]/[.08]">
-          <TriangleAlert className="text-xl text-[#B8351F]" />
+        <div className="mx-auto grid h-14 w-14 place-items-center border border-[var(--accent)]/35 bg-[var(--accent)]/[.08]">
+          <TriangleAlert className="text-xl text-[var(--accent)]" />
         </div>
 
-        <p className="mt-5 text-[11px] font-semibold text-[#B8351F]">
+        <p className="mt-5 text-[11px] font-semibold text-[var(--accent)]">
           Something went wrong
         </p>
-        <h1 className="mt-2.5 font-sans text-[clamp(1.7rem,5vw,2.4rem)] font-bold leading-[1.02] tracking-[-.01em] text-[#101010]">
+        <h1 className="mt-2.5 font-sans text-[clamp(1.7rem,5vw,2.4rem)] font-bold leading-[1.02] tracking-[-.01em] text-[var(--text)]">
           This section could not load
         </h1>
-        <p className="mx-auto mt-3 max-w-sm text-[13px] leading-6 text-[#6B6558]">
+        <p className="mx-auto mt-3 max-w-sm text-[13px] leading-6 text-[var(--text-muted)]">
           The rest of the store is still working. Try this page again, or head back to the
           storefront and pick up where you left off.
         </p>
 
         {isDev && (
-          <pre className="glass relative mt-4 max-h-32 overflow-auto border border-black/10 p-3 text-left text-[11px] leading-4 text-[#B8351F]">
+          <pre className="glass relative mt-4 max-h-32 overflow-auto border border-black/10 p-3 text-left text-[11px] leading-4 text-[var(--accent)]">
             {error.message}
           </pre>
         )}
@@ -56,12 +56,12 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
           </Link>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-[#867E6E]">
-          <Link href="/accounts" className="transition-colors hover:text-[#B8351F]">Accounts</Link>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-[var(--text-faint)]">
+          <Link href="/accounts" className="transition-colors hover:text-[var(--accent)]">Accounts</Link>
           <span aria-hidden>·</span>
-          <Link href="/uc-purchase" className="transition-colors hover:text-[#B8351F]">UC store</Link>
+          <Link href="/uc-purchase" className="transition-colors hover:text-[var(--accent)]">UC store</Link>
           <span aria-hidden>·</span>
-          <Link href="/contact" className="transition-colors hover:text-[#B8351F]">Support</Link>
+          <Link href="/contact" className="transition-colors hover:text-[var(--accent)]">Support</Link>
         </div>
       </div>
     </main>

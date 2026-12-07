@@ -37,13 +37,13 @@ export function ReferralLinkBox({ code, variant = "light" }: { code: string; var
           aria-label="Your referral link"
           value={link}
           onFocus={(event) => event.currentTarget.select()}
-          className={`min-w-0 flex-1 rounded-2xl bg-transparent px-3 py-2.5 text-sm font-semibold outline-none ${dark ? "text-[#101010] placeholder:text-[#6B6558]" : "text-[#101010]"}`}
+          className={`min-w-0 flex-1 rounded-2xl bg-transparent px-3 py-2.5 text-sm font-semibold outline-none ${dark ? "text-[var(--text)] placeholder:text-[var(--text-muted)]" : "text-[var(--text)]"}`}
         />
         <button
           type="button"
           onClick={copy}
           className={`flex items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-xs font-semibold transition ${
- dark ? "bg-black/[.045] text-[#B8351F] hover:bg-[#B8351F]/[.08]" : "btn-primary !py-2.5"
+ dark ? "bg-black/[.045] text-[var(--accent)] hover:bg-[var(--accent)]/[.08]" : "btn-primary !py-2.5"
  }`}
         >
           {copied ? <Check /> : <Copy />} {copied ? "COPIED" : "COPY LINK"}
@@ -53,7 +53,7 @@ export function ReferralLinkBox({ code, variant = "light" }: { code: string; var
         href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex items-center gap-2 text-xs font-semibold ${dark ? "text-[#101010] hover:text-[#B8351F]" : "text-[#B8351F] hover:text-[#3A3730]"}`}
+        className={`inline-flex items-center gap-2 text-xs font-semibold ${dark ? "text-[var(--text)] hover:text-[var(--accent)]" : "text-[var(--accent)] hover:text-[var(--text-soft)]"}`}
       >
         <MessageCircle className="text-base" /> SHARE ON WHATSAPP
       </a>

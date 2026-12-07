@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Car, Coins, Package, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Car, Coins, Package, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -11,7 +11,12 @@ import { useEffect, useRef, useState } from "react";
  * Deliberately not the inventory shelf: the shelf further down already shows
  * individual listings. This answers the question a visitor has *before* they
  * browse anything — what does this shop actually sell, and how many of each
- * thing is live right now. Three departments, each opening onto its own page.
+ * thing is live right now.
+ *
+ * Layout is a counter, not three equal cards. Accounts is the deepest shelf in
+ * the shop and gets the wide column with its own price ladder; UC and cars sit
+ * stacked beside it. Equal thirds made the account card look as thin as a UC
+ * bundle, which is exactly the wrong thing to say about the main product.
  */
 
 export type RailDepartment = {
@@ -25,68 +30,64 @@ export type RailDepartment = {
   href: string;
 };
 
-const ART = {
-  accounts: {
-    Icon: Package,
-    tint: "linear-gradient(150deg, rgba(184,53,31,.10), rgba(184,53,31,.02) 60%)",
-    ring: "rgba(184,53,31,.28)",
-  },
-  uc: {
-    Icon: Coins,
-    tint: "linear-gradient(150deg, rgba(217,99,63,.13), rgba(217,99,63,.02) 60%)",
-    ring: "rgba(217,99,63,.30)",
-  },
-  cars: {
-    Icon: Car,
-    tint: "linear-gradient(150deg, rgba(58,55,48,.10), rgba(58,55,48,.02) 60%)",
-    ring: "rgba(58,55,48,.22)",
-  },
+const ICONS = {
+  accounts: Package,
+  uc: Coins,
+  cars: Car,
 } as const;
 
 export function ShopRail({ departments }: { departments: RailDepartment[] }) {
+  const lead = departments.find((d) => d.key === "accounts") ?? departments[0];
+  const rest = departments.filter((d) => d !== lead);
+
   return (
     <section
       aria-labelledby="shoprail-heading"
       className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10"
     >
-      <div className="flex flex-wrap items-end justify-between gap-3 pb-5">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 pb-5">
         <div>
-          <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.14em] text-[#B8351F]">
+          <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.14em] text-[var(--accent)]">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
             What this shop sells
           </p>
           <h2
             id="shoprail-heading"
-            className="mt-2 font-display text-[24px] leading-[1.1] tracking-[-.03em] text-[#101010] sm:text-[30px]"
+            className="mt-2 font-display text-[24px] leading-[1.1] tracking-[-.03em] text-[var(--text)] sm:text-[30px]"
           >
             Three counters, one handover desk.
           </h2>
         </div>
-        <p className="max-w-[34ch] text-[12.5px] leading-6 text-[#6B6558]">
+        <p className="max-w-[34ch] text-[12.5px] leading-6 text-[var(--text-muted)]">
           Accounts, UC bundles and supercars, each with its own stock and its own
           price range.
         </p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3">
-        {departments.map((dept, i) => (
-          <RailCard key={dept.key} dept={dept} index={i} />
-        ))}
+      <div className="grid gap-3 lg:grid-cols-[1.32fr_1fr]">
+        {lead && <LeadCard dept={lead} />}
+        <div className="grid gap-3">
+          {rest.map((dept, i) => (
+            <RailCard key={dept.key} dept={dept} index={i + 1} />
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
-function RailCard({ dept, index }: { dept: RailDepartment; index: number }) {
+/* ── The lead counter ───────────────────────────────────────────────
+   Wider, quieter, and carrying the things that actually matter about
+   accounts: how many are live, the floor price, and a direct door. */
+function LeadCard({ dept }: { dept: RailDepartment }) {
   const reduced = useReducedMotion();
-  const cardRef = useRef<HTMLAnchorElement>(null);
-  const glowRef = useRef<HTMLSpanElement>(null);
+  const ref = useRef<HTMLAnchorElement>(null);
   const [shown, setShown] = useState(false);
+  const Icon = ICONS[dept.key];
+  const display = useCountUp(dept.count, shown && !reduced);
 
-  /* Counts animate from zero once, when the card first comes into view. The
-     number is the only thing that moves, so the card never feels busy. */
   useEffect(() => {
-    const el = cardRef.current;
+    const el = ref.current;
     if (!el) return undefined;
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -95,31 +96,95 @@ function RailCard({ dept, index }: { dept: RailDepartment; index: number }) {
           io.disconnect();
         }
       },
-      { threshold: 0.35 },
+      { threshold: 0.3 },
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
+  return (
+    <motion.div
+      initial={reduced ? false : { opacity: 0, y: 16 }}
+      whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      className="h-full"
+    >
+      <Link
+        ref={ref}
+        href={dept.href}
+        className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[24px] bg-[var(--sheet)]/70 p-5 ring-1 ring-black/[.10] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_56px_-30px_var(--hair-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:p-7"
+      >
+        <div className="relative flex items-start justify-between gap-4">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-black/[.05] ring-1 ring-black/[.09]">
+            <Icon className="h-5 w-5 text-[var(--text-soft)]" aria-hidden />
+          </span>
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-black/[.05] text-[var(--text-soft)] transition group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-ink)]">
+            <ArrowUpRight className="h-4 w-4" aria-hidden />
+          </span>
+        </div>
+
+        <div className="relative mt-7 flex items-baseline gap-3">
+          <span className="font-display text-[clamp(2.6rem,7vw,3.6rem)] font-semibold leading-none tracking-[-.045em] text-[var(--text)] tabular-nums">
+            {dept.count > 0 ? display : "—"}
+          </span>
+          <span className="pb-1 text-[11px] font-medium uppercase tracking-[.12em] text-[var(--text-faint)]">
+            {dept.countLabel}
+          </span>
+        </div>
+
+        <div className="relative mt-5">
+          <h3 className="text-[15px] font-semibold tracking-[-.015em] text-[var(--text)]">
+            {dept.label}
+          </h3>
+          <p className="mt-1 max-w-[40ch] text-[12.5px] leading-[1.65] text-[var(--text-muted)]">
+            {dept.blurb}
+          </p>
+        </div>
+
+        <div className="relative mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-black/[.09] pt-4">
+          <span className="flex items-baseline gap-2">
+            <span className="text-[11.5px] text-[var(--text-faint)]">{dept.priceLabel}</span>
+            <span className="font-mono text-[15px] font-semibold text-[var(--text)]">
+              {dept.price}
+            </span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--accent)]">
+            Browse
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+          </span>
+        </div>
+      </Link>
+    </motion.div>
+  );
+}
+
+/* ── The two narrow counters ────────────────────────────────────────
+   A row each: icon, label and count on one line, price and door at the
+   end. No tall card, because a UC bundle and a car listing are both
+   one-line decisions. */
+function RailCard({ dept, index }: { dept: RailDepartment; index: number }) {
+  const reduced = useReducedMotion();
+  const ref = useRef<HTMLAnchorElement>(null);
+  const [shown, setShown] = useState(false);
+  const Icon = ICONS[dept.key];
   const display = useCountUp(dept.count, shown && !reduced);
 
-  /* Pointer-tracked sheen. Coarse pointers never fire this, so touch gets the
-     static card and nothing is lost. */
-  const onMove = (e: React.PointerEvent) => {
-    if (reduced || e.pointerType !== "mouse") return;
-    const r = cardRef.current?.getBoundingClientRect();
-    const g = glowRef.current;
-    if (!r || !g) return;
-    g.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
-    g.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
-    g.style.opacity = "1";
-  };
-  const onLeave = () => {
-    if (glowRef.current) glowRef.current.style.opacity = "0";
-  };
-
-  const art = ART[dept.key];
-  const { Icon } = art;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <motion.div
@@ -127,58 +192,38 @@ function RailCard({ dept, index }: { dept: RailDepartment; index: number }) {
       whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
+      className="h-full"
     >
       <Link
-        ref={cardRef}
+        ref={ref}
         href={dept.href}
-        onPointerMove={onMove}
-        onPointerLeave={onLeave}
-        className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[22px] bg-white/70 p-4 ring-1 ring-black/[.10] transition-shadow duration-300 hover:shadow-[0_20px_46px_-26px_rgba(58,44,26,.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B8351F]"
+        className="group relative flex h-full items-center gap-4 overflow-hidden rounded-[20px] bg-[var(--sheet)]/70 px-4 py-4 ring-1 ring-black/[.10] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_var(--hair-strong)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] sm:px-5"
       >
-        <span
-          ref={glowRef}
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
-          style={{
-            background:
-              "radial-gradient(18rem 12rem at var(--mx,50%) var(--my,0%), rgba(184,53,31,.09), transparent 70%)",
-          }}
-        />
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-black/[.05] ring-1 ring-black/[.09]">
+          <Icon className="h-[18px] w-[18px] text-[var(--text-soft)]" aria-hidden />
+        </span>
 
-        <div className="relative flex items-start justify-between gap-3">
-          <span
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl ring-1"
-            style={{ background: art.tint, borderColor: art.ring, boxShadow: `inset 0 0 0 1px ${art.ring}` }}
-          >
-            <Icon className="h-5 w-5 text-[#3A3730]" aria-hidden />
-          </span>
-
-          <span className="text-right">
-            <span className="block font-mono text-[26px] font-semibold leading-none tracking-[-.03em] text-[#101010] tabular-nums">
+        <div className="min-w-0 flex-1">
+          <div className="flex items-baseline gap-2">
+            <h3 className="truncate text-[13.5px] font-semibold tracking-[-.01em] text-[var(--text)]">
+              {dept.label}
+            </h3>
+            <span className="shrink-0 font-mono text-[13px] font-semibold text-[var(--text)] tabular-nums">
               {dept.count > 0 ? display : "—"}
             </span>
-            <span className="mt-1 block text-[10px] uppercase tracking-[.1em] text-[#867E6E]">
+            <span className="hidden shrink-0 text-[10.5px] uppercase tracking-[.08em] text-[var(--text-faint)] sm:inline">
               {dept.countLabel}
             </span>
-          </span>
+          </div>
+          <p className="mt-0.5 truncate text-[11.5px] text-[var(--text-faint)]">
+            {dept.priceLabel} <span className="text-[var(--text-muted)]">{dept.price}</span>
+          </p>
         </div>
 
-        <div className="relative mt-5">
-          <h3 className="text-[15px] font-semibold tracking-[-.015em] text-[#101010]">
-            {dept.label}
-          </h3>
-          <p className="mt-1 line-clamp-2 text-[12px] leading-5 text-[#6B6558]">{dept.blurb}</p>
-        </div>
-
-        <div className="relative mt-4 flex items-center justify-between border-t border-black/[.08] pt-3">
-          <span className="text-[11.5px] text-[#867E6E]">
-            <span className="text-[#3A3730]">{dept.priceLabel}</span>{" "}
-            <span className="font-mono text-[#B8351F]">{dept.price}</span>
-          </span>
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-black/[.05] text-[#3A3730] transition group-hover:bg-[#B8351F] group-hover:text-white">
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-          </span>
-        </div>
+        <ArrowRight
+          className="h-4 w-4 shrink-0 text-[var(--text-faint)] transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[var(--accent)]"
+          aria-hidden
+        />
       </Link>
     </motion.div>
   );

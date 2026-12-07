@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SettingsProvider } from "@/components/settings-provider";
 import { CartProvider } from "@/components/cart-provider";
+import { ThemeProvider } from "@/components/theme/theme-provider";
 import { CartDrawer } from "@/components/cart-drawer";
 import { getPublicSettings } from "@/lib/site-settings";
 import { Suspense } from "react";
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     description: "Premium digital marketplace for the BGMI community.",
     type: "website",
     locale: "en_IN",
-    images: ["/logo.png"],
+    images: ["/og-card.png"],
   },
   robots: { index: true, follow: true },
 };
@@ -53,7 +54,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html
       lang="en"
-      className="dark"
+      data-theme="light"
+      suppressHydrationWarning
       style={
         {
           "--ff-display": "'Work Sans', system-ui, sans-serif",
@@ -62,8 +64,19 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       }
     >
       <head>
-        <meta name="theme-color" content="#F4F1EA" />
-        <meta name="color-scheme" content="light" />
+        <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#070707" media="(prefers-color-scheme: dark)" />
+        <meta name="color-scheme" content="light dark" />
+
+        {/* Runs before first paint: adopts the saved theme (or the system
+            preference when nothing is saved) and only then reveals the page.
+            Without this the browser paints the light ground for one frame and
+            the dark theme flashes white. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var s=localStorage.getItem("bgmi-theme");var d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}})();`,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -84,10 +97,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         </Suspense>
         {/* Shopping cart — React Context + localStorage. Wraps the whole app so
             the navbar badge and the slide-over drawer stay in sync everywhere. */}
-        <CartProvider>
-          <SettingsProvider value={values}>{children}</SettingsProvider>
-          <CartDrawer />
-        </CartProvider>
+        <ThemeProvider>
+          <CartProvider>
+            <SettingsProvider value={values}>{children}</SettingsProvider>
+            <CartDrawer />
+          </CartProvider>
+        </ThemeProvider>
         <GamingEnhancements />
         {/* "Refer & Win" pop-up — appears once, right after a Google sign-in. */}
         <ReferWinPopup />

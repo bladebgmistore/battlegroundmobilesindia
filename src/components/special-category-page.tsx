@@ -48,7 +48,7 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
         <div className="mx-auto max-w-[1400px] px-5 pt-10 lg:px-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[11px] font-semibold text-[#6B6558] hover:text-[#101010]"
+            className="inline-flex items-center gap-2 text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text)]"
           >
             <ArrowLeft /> BACK TO STORE
           </Link>
@@ -62,21 +62,21 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
         <section className="mx-auto max-w-[1400px] px-5 pb-20 lg:px-8">
           {!catalogLoaded ? (
             <div className="rounded-2xl border border-dashed border-black/[.12] bg-black/[.06] py-20 text-center" data-aos="fade-up">
-              <p className="text-lg font-semibold text-[#101010]">Loading live products…</p>
-              <p className="mt-2 text-sm text-[#6B6558]">Only database products are shown here.</p>
+              <p className="text-lg font-semibold text-[var(--text)]">Loading live products…</p>
+              <p className="mt-2 text-sm text-[var(--text-muted)]">Only database products are shown here.</p>
             </div>
           ) : error ? (
             <div className="rounded-2xl border border-dashed border-black/[.12] bg-black/[.06] py-20 text-center">
-              <p className="text-lg font-semibold text-[#101010]">Live products could not be loaded.</p>
-              <p className="mt-2 text-sm text-[#6B6558]">This is usually a temporary database connection issue.</p>
+              <p className="text-lg font-semibold text-[var(--text)]">Live products could not be loaded.</p>
+              <p className="mt-2 text-sm text-[var(--text-muted)]">This is usually a temporary database connection issue.</p>
               <button onClick={() => void refresh()} className="btn-outline mt-6 inline-flex items-center gap-2">
                 <RefreshCw /> RETRY
               </button>
             </div>
           ) : unavailable ? (
             <div className="rounded-2xl border border-dashed border-black/[.12] bg-black/[.06] py-20 text-center">
-              <p className="text-lg font-semibold text-[#101010]">This category is temporarily unavailable.</p>
-              <p className="mt-2 text-sm text-[#6B6558]">Please check back soon or contact the official support desk.</p>
+              <p className="text-lg font-semibold text-[var(--text)]">This category is temporarily unavailable.</p>
+              <p className="mt-2 text-sm text-[var(--text-muted)]">Please check back soon or contact the official support desk.</p>
               <Link href="/" className="btn-primary mt-6 inline-flex items-center gap-2"><ArrowLeft /> BACK TO STORE</Link>
             </div>
           ) : items.length ? (
@@ -96,23 +96,23 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
                     {item.badge && (
-                      <span className="absolute left-4 top-4 rounded-2xl bg-[#B8351F] px-2.5 py-1 text-[11px] font-bold text-[#FFFFFF]">
+                      <span className="absolute left-4 top-4 rounded-2xl bg-[var(--accent)] px-2.5 py-1 text-[11px] font-bold text-[var(--sheet)]">
                         {item.badge}
                       </span>
                     )}
                     <span className="absolute bottom-4 right-4 rounded-2xl bg-black/[.075] px-3 py-1.5">
-                      <PriceTag price={item.price} priceClass="text-sm font-semibold text-[#101010]" />
+                      <PriceTag price={item.price} priceClass="text-sm font-semibold text-[var(--text)]" />
                     </span>
                   </div>
                   <div className="p-5">
-                    <h2 className="text-lg font-semibold text-[#101010]">{item.title}</h2>
+                    <h2 className="text-lg font-semibold text-[var(--text)]">{item.title}</h2>
                     <div className="mt-4 space-y-2">
                       {item.features.map((feature) => (
                         <div
                           key={feature}
-                          className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#3A3730]"
+                          className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.005em] text-[var(--text-soft)]"
                         >
-                          <Check className="shrink-0 text-[#B8351F]" />
+                          <Check className="shrink-0 text-[var(--accent)]" />
                           {feature}
                         </div>
                       ))}
@@ -143,13 +143,13 @@ export default function SpecialCategoryPage({ category, eyebrow, title, copy }: 
             </div>
           ) : (
             <div className="rounded-2xl border border-dashed border-black/[.12] bg-black/[.06] py-20 text-center">
-              <p className="text-lg font-semibold text-[#101010]">No packages available right now.</p>
-              <p className="mt-2 text-sm text-[#6B6558]">Please check back soon or contact support.</p>
+              <p className="text-lg font-semibold text-[var(--text)]">No packages available right now.</p>
+              <p className="mt-2 text-sm text-[var(--text-muted)]">Please check back soon or contact support.</p>
             </div>
           )}
 
           <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl bg-black/[.04] backdrop-blur-xl p-5 text-center sm:flex-row sm:text-left">
-            <p className="text-sm text-[#6B6558]">
+            <p className="text-sm text-[var(--text-muted)]">
               Need help choosing a package? Talk to our official support desk.
             </p>
             {whatsappEnabled && whatsapp ? (

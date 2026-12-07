@@ -163,7 +163,7 @@ export default function WhatsappPrompt() {
         onClick={(event) => event.stopPropagation()}
         className="my-auto w-full max-w-md overflow-hidden rounded-2xl bg-black/[.04] backdrop-blur-xl shadow-[0_30px_80px_rgba(16, 16, 16, .3)]"
       >
-        <div className="relative bg-gradient-to-br from-[#B8351F] to-[#B8351F] p-6 text-white">
+        <div className="relative bg-gradient-to-br from-[var(--accent)] to-[var(--accent)] p-6 text-[#FFFFFF]">
           {!saved && (
             <button
               type="button"
@@ -177,13 +177,13 @@ export default function WhatsappPrompt() {
           <span className="grid h-12 w-12 place-items-center rounded-2xl bg-black/[.04] text-2xl">
             <MessageCircle />
           </span>
-          <p className="mt-4 text-[11px] font-semibold text-[#B8351F]">
+          <p className="mt-4 text-[11px] font-semibold text-[var(--accent)]">
             {isNewAccount ? "WELCOME TO THE STORE" : "ONE QUICK THING"}
           </p>
           <h2 id="whatsapp-prompt-title" className="mt-1 text-2xl font-semibold tracking-[-.03em]">
             {isNewAccount ? "Add your WhatsApp number" : "Keep your orders updated"}
           </h2>
-          <p className="mt-2 text-sm leading-6 text-[#101010]">
+          <p className="mt-2 text-sm leading-6 text-[var(--text)]">
             We send order confirmations, delivery updates and UC receipts on WhatsApp.
             {isNewAccount ? " Save your active number now so nothing gets missed." : " No number is saved on your account yet."}
           </p>
@@ -192,9 +192,9 @@ export default function WhatsappPrompt() {
         <div className="space-y-4 p-6">
           {saved ? (
             <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center">
-              <CircleCheck className="mx-auto text-2xl text-[#B8351F]" />
-              <p className="mt-2 text-sm font-semibold text-[#101010]">WhatsApp number saved</p>
-              <p className="mt-1 text-sm font-bold text-[#B8351F]">{saved}</p>
+              <CircleCheck className="mx-auto text-2xl text-[var(--accent)]" />
+              <p className="mt-2 text-sm font-semibold text-[var(--text)]">WhatsApp number saved</p>
+              <p className="mt-1 text-sm font-bold text-[var(--accent)]">{saved}</p>
             </div>
           ) : (
             <form
@@ -205,7 +205,7 @@ export default function WhatsappPrompt() {
               }}
             >
               <div>
-                <label htmlFor="signup-whatsapp" className="mb-2 block text-[11px] font-semibold text-[#3A3730]">
+                <label htmlFor="signup-whatsapp" className="mb-2 block text-[11px] font-semibold text-[var(--text-soft)]">
                   ACTIVE WHATSAPP NUMBER
                 </label>
                 <WhatsappInput
@@ -219,20 +219,20 @@ export default function WhatsappPrompt() {
                 <p
                   aria-live="polite"
                   className={`mt-2 flex items-start gap-1.5 text-[11px] leading-4 ${
- complete ? "font-bold text-[#B8351F]" : "text-[#6B6558]"
+ complete ? "font-bold text-[var(--accent)]" : "text-[var(--text-muted)]"
  }`}
                 >
                   {complete ? (
                     <CircleCheck className="mt-0.5 shrink-0" />
                   ) : (
-                    <CircleAlert className="mt-0.5 shrink-0 text-[#B8351F]" />
+                    <CircleAlert className="mt-0.5 shrink-0 text-[var(--accent)]" />
                   )}
                   <span>{hint}</span>
                 </p>
               </div>
 
               {error && (
-                <p className="flex items-center gap-2 rounded-2xl bg-red-500/10 px-3 py-2 text-[11px] font-bold text-[#C0392B]">
+                <p className="flex items-center gap-2 rounded-2xl bg-red-500/10 px-3 py-2 text-[11px] font-bold text-[var(--danger)]">
                   <CircleAlert /> {error}
                 </p>
               )}
@@ -247,11 +247,11 @@ export default function WhatsappPrompt() {
               <button
                 type="button"
                 onClick={() => close(true)}
-                className="w-full text-center text-[11px] font-semibold text-[#867E6E] transition hover:text-[#101010]"
+                className="w-full text-center text-[11px] font-semibold text-[var(--text-faint)] transition hover:text-[var(--text)]"
               >
                 SKIP FOR NOW
               </button>
-              <p className="text-center text-[11px] leading-4 text-[#867E6E]">
+              <p className="text-center text-[11px] leading-4 text-[var(--text-faint)]">
                 You can change or remove this number anytime from Profile &amp; Security.
               </p>
             </form>

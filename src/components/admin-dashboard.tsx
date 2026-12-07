@@ -126,11 +126,11 @@ const MENU: MenuSection[] = [
 ];
 
 const ORDER_STATUS_STYLE: Record<string, string> = {
-  awaiting_contact: "bg-[#B8351F]/10 text-[#B8351F] border-[#B8351F]/30",
+  awaiting_contact: "bg-[var(--accent)]/10 text-[var(--accent)] border-[var(--accent)]/30",
   payment_review: "bg-sky-500/10 text-sky-400 border-sky-500/30",
   payment_confirmed: "bg-violet-50 text-violet-700 border-violet-200",
   delivered: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
-  cancelled: "bg-red-500/10 text-[#C0392B] border-red-500/30",
+  cancelled: "bg-red-500/10 text-[var(--danger)] border-red-500/30",
 };
 
 export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
@@ -436,8 +436,8 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
     return (
       <main className="grid min-h-screen place-items-center bg-black/[.035]">
         <div className="flex items-center gap-3 bg-black/[.04] backdrop-blur-xl px-5 py-4">
-          <span className="h-1.5 w-1.5 animate-pulse bg-[#B8351F]" />
-          <span className="text-[12px] font-medium text-[#6B6558]">
+          <span className="h-1.5 w-1.5 animate-pulse bg-[var(--accent)]" />
+          <span className="text-[12px] font-medium text-[var(--text-muted)]">
             Loading control centre
           </span>
         </div>
@@ -452,11 +452,11 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
         <img src={logoSrc} alt="Store logo" className="h-full w-full object-contain p-1" />
       </span>
       <div className="min-w-0">
-        <p className="truncate text-[11px] text-[#867E6E]">Battlegrounds Mobile</p>
-        <p className="truncate text-[12px] font-medium text-[#101010]">India Store</p>
-        <p className="mt-0.5 truncate text-[11px] text-[#B8351F]">Admin Control Centre</p>
+        <p className="truncate text-[11px] text-[var(--text-faint)]">Battlegrounds Mobile</p>
+        <p className="truncate text-[12px] font-medium text-[var(--text)]">India Store</p>
+        <p className="mt-0.5 truncate text-[11px] text-[var(--accent)]">Admin Control Centre</p>
       </div>
-      <button onClick={() => setDrawer(false)} className="ml-auto text-[#6B6558] lg:hidden" aria-label="Close menu">
+      <button onClick={() => setDrawer(false)} className="ml-auto text-[var(--text-muted)] lg:hidden" aria-label="Close menu">
         <X />
       </button>
     </div>
@@ -464,7 +464,7 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
     <nav className="flex-1 space-y-4 overflow-y-auto px-2 py-4">
       {visibleMenu.map((section) => (
         <div key={section.name}>
-          <p className="px-2.5 pb-1.5 font-mono text-[11px] font-medium text-[#867E6E]">
+          <p className="px-2.5 pb-1.5 font-mono text-[11px] font-medium text-[var(--text-faint)]">
             {section.name}
           </p>
           <div className="space-y-px">
@@ -475,14 +475,14 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
                 <button
                   key={itemView}
                   onClick={() => { setView(itemView); setDrawer(false); }}
-                  className={`group flex w-full items-center gap-2.5 px-2.5 py-2 text-left text-[12.5px] font-medium transition-colors ${ active ? "border-l-2 bg-[#B8351F]/[.07] text-[#B8351F]" : "border-l-2 border-transparent text-[#6B6558] hover:bg-white/[.72] hover:text-[#101010]" }`}
+                  className={`group flex w-full items-center gap-2.5 px-2.5 py-2 text-left text-[12.5px] font-medium transition-colors ${ active ? "border-l-2 bg-[var(--accent)]/[.07] text-[var(--accent)]" : "border-l-2 border-transparent text-[var(--text-muted)] hover:bg-white/[.72] hover:text-[var(--text)]" }`}
                 >
-                  <Icon className={`shrink-0 text-[13px] ${active ? "text-[#B8351F]" : "text-[#867E6E] group-hover:text-[#6B6558]"}`} />
+                  <Icon className={`shrink-0 text-[13px] ${active ? "text-[var(--accent)]" : "text-[var(--text-faint)] group-hover:text-[var(--text-muted)]"}`} />
                   <span className="truncate">{label}</span>
                   {badge > 0 && (
                     <span className={`ml-auto shrink-0 px-1.5 py-0.5 text-[11px] font-medium ${
- itemView === "feedbacks" ? "bg-[#B8351F] text-[#3A3730]" :
- itemView === "orders" ? "bg-[#B8351F] text-[#3A3730]" : "bg-[#B8351F] text-[#FFFFFF]"
+ itemView === "feedbacks" ? "bg-[var(--accent)] text-[var(--text-soft)]" :
+ itemView === "orders" ? "bg-[var(--accent)] text-[var(--text-soft)]" : "bg-[var(--accent)] text-[var(--sheet)]"
  }`}>
                       {badge}
                     </span>
@@ -502,31 +502,31 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={session.picture} alt="" referrerPolicy="no-referrer" className="h-8 w-8 shrink-0 border border-black/20 object-cover" />
         ) : (
-          <span className="grid h-8 w-8 shrink-0 place-items-center bg-[#B8351F] text-[12px] font-medium text-[#FFFFFF]">
+          <span className="grid h-8 w-8 shrink-0 place-items-center bg-[var(--accent)] text-[12px] font-medium text-[var(--sheet)]">
             {(session?.name ?? "U")[0]}
           </span>
         )}
         <div className="min-w-0">
-          <p className="truncate text-[11.5px] font-semibold text-[#101010]">{session?.name ?? "User"}</p>
-          <span className="mt-0.5 inline-block text-[11px] font-medium text-[#B8351F]">
+          <p className="truncate text-[11.5px] font-semibold text-[var(--text)]">{session?.name ?? "User"}</p>
+          <span className="mt-0.5 inline-block text-[11px] font-medium text-[var(--accent)]">
             {roleLabel(role)}
           </span>
         </div>
       </div>
-      <button onClick={signout} className="flex w-full items-center gap-2.5 border-l-2 border-transparent px-2.5 py-2 text-[11px] font-medium text-[#6B6558] transition-colors hover:border-[#C0392B] hover:text-[#C0392B]">
+      <button onClick={signout} className="flex w-full items-center gap-2.5 border-l-2 border-transparent px-2.5 py-2 text-[11px] font-medium text-[var(--text-muted)] transition-colors hover:border-[var(--danger)] hover:text-[var(--danger)]">
         <LogOut className="text-[12px]" /> Sign out
       </button>
     </div>
   </>;
 
-  return <main className="min-h-screen bg-black/[.035] text-[#101010]">
+  return <main className="min-h-screen bg-black/[.035] text-[var(--text)]">
     <div className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r border-black/[.09] bg-black/[.03] lg:flex lg:flex-col">{side}</div>
     <div className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-black/[.09] bg-black/[.03] transition-transform duration-300 lg:hidden ${drawer ? "translate-x-0" : "-translate-x-full"}`}>{side}</div>
     {drawer && <div className="fixed inset-0 z-40 bg-black/[.06] backdrop-blur-sm lg:hidden" onClick={() => setDrawer(false)} />}
     <div className="lg:pl-64">
       <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-black/[.09] bg-black/[.075] px-4 backdrop-blur-xl sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
-          <button onClick={() => setDrawer(true)} className="grid h-9 w-9 place-items-center border border-black/15 text-[#3A3730] lg:hidden" aria-label="Open menu"><Menu /></button>
+          <button onClick={() => setDrawer(true)} className="grid h-9 w-9 place-items-center border border-black/15 text-[var(--text-soft)] lg:hidden" aria-label="Open menu"><Menu /></button>
           {/* Website logo at the top of the dashboard (mobile) */}
           <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden bg-black/[.045] lg:hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -534,46 +534,46 @@ export default function AdminDashboard({ owner }: { owner: SessionInfo }) {
           </span>
           <div>
             {/* Breadcrumb: section / current workspace */}
-            <p className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#867E6E]">
+            <p className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-[var(--text-faint)]">
               {activeSection?.name ?? "Main"}
               <ChevronRight className="text-[11px]" />
-              <span className="text-[#B8351F]">{activeItem?.label ?? "Overview"}</span>
+              <span className="text-[var(--accent)]">{activeItem?.label ?? "Overview"}</span>
             </p>
-            <h1 className="mt-0.5 flex items-center gap-2 font-sans text-[15px] font-bold tracking-[-.024em] text-[#101010]">
+            <h1 className="mt-0.5 flex items-center gap-2 font-sans text-[15px] font-bold tracking-[-.024em] text-[var(--text)]">
               {activeItem?.label ?? "Overview"}
-              <span className="hidden border border-[#B8351F]/35 px-1.5 py-0.5 text-[11px] font-medium text-[#B8351F] sm:inline-block">
+              <span className="hidden border border-[var(--accent)]/35 px-1.5 py-0.5 text-[11px] font-medium text-[var(--accent)] sm:inline-block">
                 {roleLabel(role)}
               </span>
             </h1>
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <a href="/" target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1.5 border border-black/15 px-2.5 py-1.5 text-[11px] font-semibold text-[#3A3730] transition-colors hover:border-[#B8351F] hover:text-[#B8351F] md:inline-flex">
+          <a href="/" target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1.5 border border-black/15 px-2.5 py-1.5 text-[11px] font-semibold text-[var(--text-soft)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] md:inline-flex">
             <Eye className="text-[11px]" /> View site
           </a>
-          <button onClick={signout} title="Sign out" className="grid h-8 w-8 place-items-center border border-black/12 text-[#6B6558] transition-colors hover:border-[#C0392B]/50 hover:text-[#C0392B]">
+          <button onClick={signout} title="Sign out" className="grid h-8 w-8 place-items-center border border-black/12 text-[var(--text-muted)] transition-colors hover:border-[var(--danger)]/50 hover:text-[var(--danger)]">
             <LogOut className="text-[13px]" />
           </button>
         </div>
       </header>
       <div className="p-4 sm:p-6 lg:p-8">
-        {notice && <div className="fixed right-4 top-20 z-[60] border-l-2 border-[#B8351F] bg-black/[.045] px-3.5 py-2.5 text-[12px] font-medium text-[#B8351F]">{notice}</div>}
+        {notice && <div className="fixed right-4 top-20 z-[60] border-l-2 border-[var(--accent)] bg-black/[.045] px-3.5 py-2.5 text-[12px] font-medium text-[var(--accent)]">{notice}</div>}
         {databaseError && (
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border border-[#C0392B]/30 bg-[#C0392B]/[.05] p-3.5">
-            <span className="text-[12.5px] text-[#C0392B]">{databaseError}</span>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border border-[var(--danger)]/30 bg-[var(--danger)]/[.05] p-3.5">
+            <span className="text-[12.5px] text-[var(--danger)]">{databaseError}</span>
             <button
               onClick={() => { void load(); }}
-              className="inline-flex items-center gap-1.5 border border-[#C0392B]/40 px-2.5 py-1.5 text-[11px] font-medium text-[#C0392B]"
+              className="inline-flex items-center gap-1.5 border border-[var(--danger)]/40 px-2.5 py-1.5 text-[11px] font-medium text-[var(--danger)]"
             >
               <RefreshCw className="text-[11px]" /> Retry
             </button>
           </div>
         )}
         {role !== "owner" && (
-          <div className="mb-4 flex items-center gap-2.5 border-l-2 border-[#B8351F] bg-[#B8351F]/[.05] px-3.5 py-2.5">
-            <ShieldCheck className="shrink-0 text-[13px] text-[#B8351F]" />
-            <p className="text-[11.5px] text-[#3A3730]">
-              Signed in as <strong className="text-[#B8351F]">{roleLabel(role)}</strong> — your workspace shows only the sections your role can manage.
+          <div className="mb-4 flex items-center gap-2.5 border-l-2 border-[var(--accent)] bg-[var(--accent)]/[.05] px-3.5 py-2.5">
+            <ShieldCheck className="shrink-0 text-[13px] text-[var(--accent)]" />
+            <p className="text-[11.5px] text-[var(--text-soft)]">
+              Signed in as <strong className="text-[var(--accent)]">{roleLabel(role)}</strong> — your workspace shows only the sections your role can manage.
             </p>
           </div>
         )}
@@ -676,15 +676,15 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
       {/* KPI bento — 2 wide, 2 narrow; the number is the only coloured element */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {stats.map(({ label, value, sub, icon: IconComp, span, lead }) => (
-          <article className={`group relative border border-black/[.08] bg-black/[.04] backdrop-blur-xl p-4 transition-colors hover:border-[#B8351F]/35 ${span}`} key={label}>
-            <span className="absolute -left-px -top-px h-2 w-2 border-l border-t border-black/30 transition-colors group-hover:border-[#B8351F]" />
+          <article className={`group relative border border-black/[.08] bg-black/[.04] backdrop-blur-xl p-4 transition-colors hover:border-[var(--accent)]/35 ${span}`} key={label}>
+            <span className="absolute -left-px -top-px h-2 w-2 border-l border-t border-black/30 transition-colors group-hover:border-[var(--accent)]" />
             <div className="flex items-start justify-between">
-              <p className="text-[11px] font-medium text-[#6B6558]">{label}</p>
-              <IconComp className="text-[13px] text-[#867E6E]" />
+              <p className="text-[11px] font-medium text-[var(--text-muted)]">{label}</p>
+              <IconComp className="text-[13px] text-[var(--text-faint)]" />
             </div>
-            <p className={`mt-4 font-sans font-semibold leading-none tracking-[-.035em] ${lead ? "text-[clamp(1.7rem,3vw,2.4rem)] text-[#B8351F]" : "text-[clamp(1.4rem,2.4vw,1.85rem)] text-[#101010]"}`}>{value}</p>
-            <p className="mt-2 flex items-center gap-1.5 text-[11px] text-[#867E6E]">
-              <span className="h-1 w-1 bg-[#B8351F]" /> {sub}
+            <p className={`mt-4 font-sans font-semibold leading-none tracking-[-.035em] ${lead ? "text-[clamp(1.7rem,3vw,2.4rem)] text-[var(--accent)]" : "text-[clamp(1.4rem,2.4vw,1.85rem)] text-[var(--text)]"}`}>{value}</p>
+            <p className="mt-2 flex items-center gap-1.5 text-[11px] text-[var(--text-faint)]">
+              <span className="h-1 w-1 bg-[var(--accent)]" /> {sub}
             </p>
           </article>
         ))}
@@ -694,13 +694,13 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
       {visibleAttention.length > 0 && (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {visibleAttention.map(({ label, count, copy, view }) => (
-            <button key={label} onClick={() => go(view)} className="glass relative group flex items-center gap-3 border-l-2 border-l-[#B8351F] p-3.5 text-left transition-colors hover:">
-              <span className="grid h-9 w-9 shrink-0 place-items-center bg-[#B8351F]/[.12] text-[13px] font-bold text-[#B8351F]">{count}</span>
+            <button key={label} onClick={() => go(view)} className="glass relative group flex items-center gap-3 border-l-2 border-l-[var(--accent)] p-3.5 text-left transition-colors hover:">
+              <span className="grid h-9 w-9 shrink-0 place-items-center bg-[var(--accent)]/[.12] text-[13px] font-bold text-[var(--accent)]">{count}</span>
               <span className="min-w-0">
-                <span className="block text-[12px] font-semibold text-[#101010]">{label}</span>
-                <span className="mt-0.5 block truncate text-[11px] text-[#867E6E]">{copy}</span>
+                <span className="block text-[12px] font-semibold text-[var(--text)]">{label}</span>
+                <span className="mt-0.5 block truncate text-[11px] text-[var(--text-faint)]">{copy}</span>
               </span>
-              <ChevronRight className="ml-auto shrink-0 text-[#867E6E] transition-transform group-hover:translate-x-0.5" />
+              <ChevronRight className="ml-auto shrink-0 text-[var(--text-faint)] transition-transform group-hover:translate-x-0.5" />
             </button>
           ))}
         </div>
@@ -710,21 +710,21 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
         <section className="bg-black/[.04] backdrop-blur-xl">
           <div className="flex items-center justify-between border-b border-black/[.09] px-4 py-3">
             <div>
-              <h2 className="font-sans text-[13px] font-bold tracking-[-.022em] text-[#101010]">Checkout requests</h2>
-              <p className="mt-0.5 text-[11px] text-[#867E6E]">Last seven days</p>
+              <h2 className="font-sans text-[13px] font-bold tracking-[-.022em] text-[var(--text)]">Checkout requests</h2>
+              <p className="mt-0.5 text-[11px] text-[var(--text-faint)]">Last seven days</p>
             </div>
-            <ChartColumn className="text-[13px] text-[#B8351F]" />
+            <ChartColumn className="text-[13px] text-[var(--accent)]" />
           </div>
           <div className="h-60 px-2 py-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={charts}>
-                <XAxis dataKey="day" stroke="#867E6E" tickLine={false} axisLine={false} fontSize={10} />
-                <YAxis allowDecimals={false} stroke="#867E6E" tickLine={false} axisLine={false} fontSize={10} />
+                <XAxis dataKey="day" stroke="var(--text-faint)" tickLine={false} axisLine={false} fontSize={10} />
+                <YAxis allowDecimals={false} stroke="var(--text-faint)" tickLine={false} axisLine={false} fontSize={10} />
                 <Tooltip
-                  contentStyle={{ background: "#E4DFD2", border: "1px solid rgba(242,245,250,.14)", borderRadius: 2, fontFamily: "monospace", fontSize: 11, color: "#101010" }}
-                  cursor={{ fill: "rgba(184, 53, 31,.07)" }}
+                  contentStyle={{ background: "var(--bg-2)", border: "1px solid rgba(242,245,250,.14)", borderRadius: 2, fontFamily: "monospace", fontSize: 11, color: "var(--text)" }}
+                  cursor={{ fill: "var(--glow)" }}
                 />
-                <Bar dataKey="requests" fill="#B8351F" radius={[0, 0, 0, 0]} />
+                <Bar dataKey="requests" fill="var(--accent)" radius={[0, 0, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -733,11 +733,11 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
         <section className="overflow-hidden bg-black/[.04] backdrop-blur-xl">
           <div className="flex items-center justify-between border-b border-black/[.09] px-4 py-3">
             <div>
-              <h2 className="font-sans text-[13px] font-bold tracking-[-.022em] text-[#101010]">Latest orders</h2>
-              <p className="mt-0.5 text-[11px] text-[#867E6E]">Newest checkout requests</p>
+              <h2 className="font-sans text-[13px] font-bold tracking-[-.022em] text-[var(--text)]">Latest orders</h2>
+              <p className="mt-0.5 text-[11px] text-[var(--text-faint)]">Newest checkout requests</p>
             </div>
             {can("orders") && (
-              <button onClick={() => go("orders")} className="group inline-flex items-center gap-1 text-[11px] font-medium text-[#B8351F]">
+              <button onClick={() => go("orders")} className="group inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent)]">
                 View all <ChevronRight className="text-[11px] transition-transform group-hover:translate-x-0.5" />
               </button>
             )}
@@ -746,25 +746,25 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
             <div className="divide-y divide-black/[.07]">
               {recent.length ? recent.map((o) => (
                 <div key={o.id} className="flex items-center gap-2.5 px-4 py-2.5">
-                  <span className="grid h-7 w-7 shrink-0 place-items-center border border-black/[.09] text-[#867E6E]"><Clock className="text-[11px]" /></span>
+                  <span className="grid h-7 w-7 shrink-0 place-items-center border border-black/[.09] text-[var(--text-faint)]"><Clock className="text-[11px]" /></span>
                   <div className="min-w-0 grow">
-                    <p className="truncate text-[11.5px] font-semibold text-[#101010]">
-                      {o.customerName} <span className="text-[11px] font-normal text-[#B8351F]">· {o.orderCode}</span>
+                    <p className="truncate text-[11.5px] font-semibold text-[var(--text)]">
+                      {o.customerName} <span className="text-[11px] font-normal text-[var(--accent)]">· {o.orderCode}</span>
                     </p>
-                    <p className="mt-0.5 truncate text-[11px] text-[#867E6E]">{o.productName}</p>
+                    <p className="mt-0.5 truncate text-[11px] text-[var(--text-faint)]">{o.productName}</p>
                   </div>
                   <div className="shrink-0 text-right">
-                    <p className="text-[12px] font-medium text-[#101010]">{formatINR(o.amount)}</p>
-                    <span className={`mt-0.5 inline-block px-1.5 py-px text-[11px] font-medium ${ORDER_STATUS_STYLE[o.status] ?? "border-black/12 bg-black/[.05] text-[#6B6558]"}`}>{o.status.replaceAll("_", " ")}</span>
+                    <p className="text-[12px] font-medium text-[var(--text)]">{formatINR(o.amount)}</p>
+                    <span className={`mt-0.5 inline-block px-1.5 py-px text-[11px] font-medium ${ORDER_STATUS_STYLE[o.status] ?? "border-black/12 bg-black/[.05] text-[var(--text-muted)]"}`}>{o.status.replaceAll("_", " ")}</span>
                   </div>
                 </div>
-              )) : <p className="p-8 text-center text-[11px] text-[#867E6E]">No orders yet</p>}
+              )) : <p className="p-8 text-center text-[11px] text-[var(--text-faint)]">No orders yet</p>}
             </div>
           ) : (
             <div className="p-6">
-              <p className="text-[11px] font-semibold text-[#B8351F]">OPERATIONS</p>
+              <p className="text-[11px] font-semibold text-[var(--accent)]">OPERATIONS</p>
               <h3 className="mt-3 text-lg font-semibold">Storefront status</h3>
-              <div className="mt-5 space-y-4">{[["Catalog API", "Operational"], ["Admin session", "Protected"], ["Support channel", "Online"]].map(([a, b]) => <div className="flex items-center justify-between border-b border-[#E8E3D7] pb-3 text-xs" key={a}><span className="text-[#6B6558]">{a}</span><span className="font-bold text-[#B8351F]">{b}</span></div>)}</div>
+              <div className="mt-5 space-y-4">{[["Catalog API", "Operational"], ["Admin session", "Protected"], ["Support channel", "Online"]].map(([a, b]) => <div className="flex items-center justify-between border-b border-[var(--bg-2)] pb-3 text-xs" key={a}><span className="text-[var(--text-muted)]">{a}</span><span className="font-bold text-[var(--accent)]">{b}</span></div>)}</div>
             </div>
           )}
         </section>
@@ -774,15 +774,15 @@ function Overview({ role, go, productsCount, packsCount, orders, unreadMessages,
       {visibleQuickActions.length > 0 && (
         <section>
           <div className="section-mark mb-3">
-            <span className="text-[#867E6E]">Q</span>
+            <span className="text-[var(--text-faint)]">Q</span>
             Quick actions
           </div>
           <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-5">
             {visibleQuickActions.map(({ label, copy, view, icon: Icon }) => (
-              <button key={label} onClick={() => go(view)} className="group border border-black/[.08] bg-black/[.04] backdrop-blur-xl p-3.5 text-left transition-colors hover:border-[#B8351F]/40 hover:bg-white/[.72]">
-                <span className="grid h-8 w-8 place-items-center border border-black/[.08] text-[#6B6558] transition-colors group-hover:border-[#B8351F]/50 group-hover:text-[#B8351F]"><Icon className="text-[13px]" /></span>
-                <span className="mt-2.5 block text-[12px] font-semibold text-[#101010]">{label}</span>
-                <span className="mt-0.5 block text-[11px] leading-4 text-[#867E6E]">{copy}</span>
+              <button key={label} onClick={() => go(view)} className="group border border-black/[.08] bg-black/[.04] backdrop-blur-xl p-3.5 text-left transition-colors hover:border-[var(--accent)]/40 hover:bg-white/[.72]">
+                <span className="grid h-8 w-8 place-items-center border border-black/[.08] text-[var(--text-muted)] transition-colors group-hover:border-[var(--accent)]/50 group-hover:text-[var(--accent)]"><Icon className="text-[13px]" /></span>
+                <span className="mt-2.5 block text-[12px] font-semibold text-[var(--text)]">{label}</span>
+                <span className="mt-0.5 block text-[11px] leading-4 text-[var(--text-faint)]">{copy}</span>
               </button>
             ))}
           </div>
@@ -860,7 +860,7 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
   return (
     <div className="space-y-6">
       <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
-        <section className="h-fit rounded-2xl border border-[#E8E3D7] bg-black/[.03] p-5">
+        <section className="h-fit rounded-2xl border border-[var(--bg-2)] bg-black/[.03] p-5">
           <PanelTitle icon={editingId ? PenLine : Plus} title={editingId ? "Edit Category" : "Add New Category"} copy="Categories become public pages at /category/<slug> and appear in the store navigation automatically." />
           <div className="mt-5 grid gap-3">
             <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value, slug: editingId ? form.slug : normalizeSlug(e.target.value) })} placeholder="Category Name" className="admin-input" />
@@ -868,18 +868,18 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
             <ImageInput value={form.image} onChange={(image) => setForm({ ...form, image })} label="CATEGORY IMAGE / BANNER" />
             <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Public section description" rows={3} className="admin-input resize-none py-3" style={{ height: "auto" }} />
             <input value={form.sortOrder} onChange={(e) => setForm({ ...form, sortOrder: e.target.value })} type="number" placeholder="Catalog order (10, 20, 30...)" className="admin-input" />
-            <label className="flex items-center gap-2 rounded-2xl border border-[#E8E3D7] bg-black/[.045] px-3 py-2 text-xs font-bold text-[#3A3730]">
-              <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#B8351F]" />
+            <label className="flex items-center gap-2 rounded-2xl border border-[var(--bg-2)] bg-black/[.045] px-3 py-2 text-xs font-bold text-[var(--text-soft)]">
+              <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[var(--accent)]" />
               Publish this category on the storefront
             </label>
             <button onClick={submit} disabled={!form.name.trim()} className="admin-primary disabled:opacity-50">{editingId ? <PenLine /> : <Plus />} {editingId ? "SAVE CATEGORY" : "CREATE CATEGORY"}</button>
-            {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[11px] font-semibold text-[#6B6558] hover:text-[#101010]">CANCEL EDITING</button>}
+            {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text)]">CANCEL EDITING</button>}
           </div>
         </section>
 
-        <section className="overflow-hidden rounded-2xl border border-[#E8E3D7] bg-black/[.03]">
+        <section className="overflow-hidden rounded-2xl border border-[var(--bg-2)] bg-black/[.03]">
           <ListHeader title="Public Categories" count={categories.length} />
-          <div className="divide-y divide-[#E8E3D7]">
+          <div className="divide-y divide-[var(--bg-2)]">
             {categories.length ? categories.map((c) => {
               const published = c.isPublished ?? c.isActive !== false;
               return (
@@ -887,18 +887,18 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
                   <img src={c.image || images.logo} alt={c.name} className="h-14 w-14 shrink-0 rounded-2xl object-cover" />
                   <div className="min-w-0 grow">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-sm font-semibold text-[#101010]">{c.name}</p>
-                      <span className="rounded-xl bg-black/[.045] px-2 py-0.5 text-[11px] text-[#6B6558]">ORDER {c.sortOrder ?? 100}</span>
-                      <span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${published ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-[#E8E3D7] bg-black/[.045] text-[#6B6558]"}`}>{published ? "LIVE" : "HIDDEN"}</span>
+                      <p className="text-sm font-semibold text-[var(--text)]">{c.name}</p>
+                      <span className="rounded-xl bg-black/[.045] px-2 py-0.5 text-[11px] text-[var(--text-muted)]">ORDER {c.sortOrder ?? 100}</span>
+                      <span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${published ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-[var(--bg-2)] bg-black/[.045] text-[var(--text-muted)]"}`}>{published ? "LIVE" : "HIDDEN"}</span>
                     </div>
-                    <p className="mt-1 text-xs text-[#B8351F]">{categoryHref(c.slug)}</p>
-                    <p className="mt-1 truncate text-xs text-[#6B6558]">{c.description}</p>
+                    <p className="mt-1 text-xs text-[var(--accent)]">{categoryHref(c.slug)}</p>
+                    <p className="mt-1 truncate text-xs text-[var(--text-muted)]">{c.description}</p>
                     <div className="mt-2 flex flex-wrap gap-2">
                       <Action onClick={() => { setSelectedSlugState(c.slug); startEdit(c); }} label="Edit" icon={PenLine} />
                       <Action onClick={() => manageProducts(c.slug)} label="Manage Products" icon={Box} />
                       <Action onClick={() => void togglePublish(c)} label={published ? "Unpublish" : "Publish"} icon={Settings} />
                       <Action onClick={() => remove("category", c.id)} label="Delete" icon={Trash2} danger />
-                      <a href={categoryHref(c.slug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-xl border border-[#E8E3D7] px-2 py-1 text-[11px] font-semibold text-[#B8351F]">
+                      <a href={categoryHref(c.slug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-xl border border-[var(--bg-2)] px-2 py-1 text-[11px] font-semibold text-[var(--accent)]">
                         <ExternalLink /> VIEW
                       </a>
                     </div>
@@ -913,8 +913,8 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
       <div ref={productsPanelRef} className="scroll-mt-28">
         {selectedCategory ? (
           selectedCategory.slug === "uc" ? (
-            <div className="rounded-2xl border border-[#E8E3D7] bg-black/[.045] p-5 text-sm text-[#6B6558]">
-              UC products are managed in the dedicated <strong className="text-[#B8351F]">UC Packages</strong> tab. Category name, image, URL and description are edited above.
+            <div className="rounded-2xl border border-[var(--bg-2)] bg-black/[.045] p-5 text-sm text-[var(--text-muted)]">
+              UC products are managed in the dedicated <strong className="text-[var(--accent)]">UC Packages</strong> tab. Category name, image, URL and description are edited above.
             </div>
           ) : (
             <ProductsManager
@@ -931,8 +931,8 @@ function CategoryWorkspace({ categories, products, create, update, remove }: { c
             />
           )
         ) : (
-          <div className="rounded-2xl border border-dashed border-[#D9D3C4] bg-black/[.06] p-10 text-center text-sm text-[#6B6558]">
-            Create a category first, then use <strong className="text-[#101010]">Manage Products</strong> to publish listings into it.
+          <div className="rounded-2xl border border-dashed border-[var(--bg-2)] bg-black/[.06] p-10 text-center text-sm text-[var(--text-muted)]">
+            Create a category first, then use <strong className="text-[var(--text)]">Manage Products</strong> to publish listings into it.
           </div>
         )}
       </div>
@@ -999,7 +999,7 @@ function ProductsManager({ heading, fixedCategorySlug, products, categories, cre
 
   return (
     <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
-      <section className="h-fit rounded-2xl border border-[#E8E3D7] bg-black/[.03] p-5">
+      <section className="h-fit rounded-2xl border border-[var(--bg-2)] bg-black/[.03] p-5">
         <PanelTitle icon={editingId ? PenLine : Plus} title={editingId ? `Edit ${heading} Product` : `Add ${heading} Product`} copy="Published products are returned by /api/store immediately and render on the category page and homepage shelf." />
         <div className="mt-5 grid gap-3">
           {!fixedCategorySlug && (
@@ -1008,28 +1008,28 @@ function ProductsManager({ heading, fixedCategorySlug, products, categories, cre
               {categories.filter((c) => c.slug !== "uc").map((c) => <option key={c.id} value={c.slug}>{c.name}</option>)}
             </select>
           )}
-          {fixedCategorySlug && <div className="rounded-2xl border border-[#E8E3D7] bg-black/[.045] px-3 py-2 text-xs font-bold text-[#B8351F]">Category: {heading} · {categoryHref(fixedCategorySlug)}</div>}
+          {fixedCategorySlug && <div className="rounded-2xl border border-[var(--bg-2)] bg-black/[.045] px-3 py-2 text-xs font-bold text-[var(--accent)]">Category: {heading} · {categoryHref(fixedCategorySlug)}</div>}
           <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="Product / Deal Title" className="admin-input" />
           <input value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} type="number" placeholder="Price in INR" className="admin-input" />
           <ImageInput value={form.image} onChange={(image) => setForm({ ...form, image })} label="PRODUCT IMAGE" />
           <input value={form.badge} onChange={(e) => setForm({ ...form, badge: e.target.value })} placeholder="Badge Label (example: HOT DEAL)" className="admin-input" />
           <input value={form.sortOrder} onChange={(e) => setForm({ ...form, sortOrder: e.target.value })} type="number" placeholder="Product order" className="admin-input" />
           <textarea value={form.features} onChange={(e) => setForm({ ...form, features: e.target.value })} placeholder="Features — one per line" rows={5} className="admin-input resize-none py-3" style={{ height: "auto" }} />
-          <label className="flex items-center gap-2 rounded-2xl border border-[#E8E3D7] bg-black/[.045] px-3 py-2 text-xs font-bold text-[#3A3730]">
-            <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#B8351F]" />
+          <label className="flex items-center gap-2 rounded-2xl border border-[var(--bg-2)] bg-black/[.045] px-3 py-2 text-xs font-bold text-[var(--text-soft)]">
+            <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[var(--accent)]" />
             Publish on the live storefront
           </label>
           <button onClick={submit} disabled={!form.title.trim()} className="admin-primary disabled:opacity-50">
             {editingId ? <PenLine /> : <Plus />}
             {editingId ? (form.isPublished ? "SAVE PRODUCT" : "SAVE AS DRAFT") : (form.isPublished ? "PUBLISH PRODUCT" : "SAVE DRAFT")}
           </button>
-          {editingId && <button onClick={() => { setEditingId(null); setForm(makeEmpty()); }} className="text-[11px] font-semibold text-[#6B6558] hover:text-[#101010]">CANCEL EDITING</button>}
+          {editingId && <button onClick={() => { setEditingId(null); setForm(makeEmpty()); }} className="text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text)]">CANCEL EDITING</button>}
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-[#E8E3D7] bg-black/[.03]">
+      <section className="overflow-hidden rounded-2xl border border-[var(--bg-2)] bg-black/[.03]">
         <ListHeader title={`${heading} Deals`} count={products.length} />
-        <div className="divide-y divide-[#E8E3D7]">
+        <div className="divide-y divide-[var(--bg-2)]">
           {products.length ? products.map((p) => {
             const published = p.isPublished ?? p.isActive !== false;
             return (
@@ -1037,17 +1037,17 @@ function ProductsManager({ heading, fixedCategorySlug, products, categories, cre
                 <img src={p.image || images.logo} alt={p.title} className="h-16 w-16 shrink-0 rounded-2xl object-cover" />
                 <div className="min-w-0 grow">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate text-sm font-semibold text-[#101010]">{p.title}</p>
-                    {p.badge && <span className="rounded-xl bg-black/[.06] backdrop-blur-xl px-2 py-0.5 text-[11px] font-semibold text-[#B8351F]">{p.badge}</span>}
-                    <span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${published ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-[#B8351F]/30 bg-[#B8351F]/10 text-[#B8351F]"}`}>{published ? "LIVE" : "DRAFT"}</span>
+                    <p className="truncate text-sm font-semibold text-[var(--text)]">{p.title}</p>
+                    {p.badge && <span className="rounded-xl bg-black/[.06] backdrop-blur-xl px-2 py-0.5 text-[11px] font-semibold text-[var(--accent)]">{p.badge}</span>}
+                    <span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${published ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-[var(--accent)]/30 bg-[var(--accent)]/10 text-[var(--accent)]"}`}>{published ? "LIVE" : "DRAFT"}</span>
                   </div>
-                  <p className="mt-1 text-sm font-semibold text-[#B8351F]">{formatINR(p.price)}</p>
-                  <p className="mt-1 text-[11px] text-[#6B6558]">{p.features.length} features · Category {p.categorySlug} · Order {p.sortOrder ?? 0}</p>
+                  <p className="mt-1 text-sm font-semibold text-[var(--accent)]">{formatINR(p.price)}</p>
+                  <p className="mt-1 text-[11px] text-[var(--text-muted)]">{p.features.length} features · Category {p.categorySlug} · Order {p.sortOrder ?? 0}</p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     <Action onClick={() => startEdit(p)} label="Edit" icon={PenLine} />
                     <Action onClick={() => void togglePublish(p)} label={published ? "Unpublish" : "Publish"} icon={Settings} />
                     <Action onClick={() => remove("product", p.id)} label="Delete" icon={Trash2} danger />
-                    <a href={categoryHref(p.categorySlug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-xl border border-[#E8E3D7] px-2 py-1 text-[11px] font-semibold text-[#B8351F]">
+                    <a href={categoryHref(p.categorySlug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-xl border border-[var(--bg-2)] px-2 py-1 text-[11px] font-semibold text-[var(--accent)]">
                       <ExternalLink /> VIEW
                     </a>
                   </div>
@@ -1112,48 +1112,48 @@ function PagesManager({ pages, create, update, remove }: { pages: StorePage[]; c
 
   return (
     <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
-      <section className="h-fit rounded-2xl border border-[#E8E3D7] bg-black/[.03] p-5">
+      <section className="h-fit rounded-2xl border border-[var(--bg-2)] bg-black/[.03] p-5">
         <PanelTitle icon={editingId ? PenLine : Plus} title={editingId ? "Edit Page" : "Create Page"} copy="Pages get their own clean route at /pages/<slug>. They never appear as a product category." />
         <div className="mt-5 grid gap-3">
           <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value, slug: editingId ? form.slug : normalizeSlug(e.target.value) })} placeholder="Page title (example: Delivery Policy)" className="admin-input" />
           <input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value })} placeholder="URL slug (example: delivery-policy)" className="admin-input" />
-          <div className="rounded-2xl border border-[#E8E3D7] bg-black/[.045] px-3 py-2 text-[12px] font-medium text-[#B8351F]">/pages/{normalizeSlug(form.slug || form.title) || "page-slug"}</div>
+          <div className="rounded-2xl border border-[var(--bg-2)] bg-black/[.045] px-3 py-2 text-[12px] font-medium text-[var(--accent)]">/pages/{normalizeSlug(form.slug || form.title) || "page-slug"}</div>
           <ImageInput value={form.image} onChange={(image) => setForm({ ...form, image })} label="PAGE HEADER IMAGE (OPTIONAL)" />
           <textarea value={form.content} onChange={(e) => setForm({ ...form, content: e.target.value })} placeholder="Page content — separate paragraphs with a blank line" rows={8} className="admin-input resize-none py-3" style={{ height: "auto" }} />
           <input value={form.sortOrder} onChange={(e) => setForm({ ...form, sortOrder: e.target.value })} type="number" placeholder="Navigation order" className="admin-input" />
-          <label className="flex items-center gap-2 rounded-2xl border border-[#E8E3D7] bg-black/[.045] px-3 py-2 text-xs font-bold text-[#3A3730]">
-            <input type="checkbox" checked={form.showInNav} onChange={(e) => setForm({ ...form, showInNav: e.target.checked })} className="accent-[#B8351F]" />
+          <label className="flex items-center gap-2 rounded-2xl border border-[var(--bg-2)] bg-black/[.045] px-3 py-2 text-xs font-bold text-[var(--text-soft)]">
+            <input type="checkbox" checked={form.showInNav} onChange={(e) => setForm({ ...form, showInNav: e.target.checked })} className="accent-[var(--accent)]" />
             Show this page in the store header and footer
           </label>
-          <label className="flex items-center gap-2 rounded-2xl border border-[#E8E3D7] bg-black/[.045] px-3 py-2 text-xs font-bold text-[#3A3730]">
-            <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#B8351F]" />
+          <label className="flex items-center gap-2 rounded-2xl border border-[var(--bg-2)] bg-black/[.045] px-3 py-2 text-xs font-bold text-[var(--text-soft)]">
+            <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[var(--accent)]" />
             Publish this page
           </label>
           <button onClick={submit} disabled={!form.title.trim()} className="admin-primary disabled:opacity-50">{editingId ? <PenLine /> : <Plus />} {editingId ? "SAVE PAGE" : "CREATE PAGE"}</button>
-          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[11px] font-semibold text-[#6B6558] hover:text-[#101010]">CANCEL EDITING</button>}
+          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text)]">CANCEL EDITING</button>}
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-[#E8E3D7] bg-black/[.03]">
+      <section className="overflow-hidden rounded-2xl border border-[var(--bg-2)] bg-black/[.03]">
         <ListHeader title="Website Pages" count={pages.length} />
-        <div className="divide-y divide-[#E8E3D7]">
+        <div className="divide-y divide-[var(--bg-2)]">
           {pages.length ? pages.map((page) => {
             const published = page.isPublished ?? page.isActive !== false;
             return (
               <div className={`flex gap-3 p-4 ${published ? "" : "bg-black/[.045]"}`} key={page.id}>
                 <div className="min-w-0 grow">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate text-sm font-semibold text-[#101010]">{page.title}</p>
-                    <span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${published ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-[#B8351F]/30 bg-[#B8351F]/10 text-[#B8351F]"}`}>{published ? "LIVE" : "DRAFT"}</span>
-                    {page.showInNav && <span className="rounded-full border border-[#E8E3D7] bg-black/[.045] px-2 py-0.5 text-[11px] font-semibold text-[#B8351F]">IN NAV</span>}
+                    <p className="truncate text-sm font-semibold text-[var(--text)]">{page.title}</p>
+                    <span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${published ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400" : "border-[var(--accent)]/30 bg-[var(--accent)]/10 text-[var(--accent)]"}`}>{published ? "LIVE" : "DRAFT"}</span>
+                    {page.showInNav && <span className="rounded-full border border-[var(--bg-2)] bg-black/[.045] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent)]">IN NAV</span>}
                   </div>
-                  <p className="mt-1 text-xs text-[#B8351F]">{pageHref(page.slug)}</p>
-                  <p className="mt-1 line-clamp-2 text-xs text-[#6B6558]">{page.content || "No content yet."}</p>
+                  <p className="mt-1 text-xs text-[var(--accent)]">{pageHref(page.slug)}</p>
+                  <p className="mt-1 line-clamp-2 text-xs text-[var(--text-muted)]">{page.content || "No content yet."}</p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     <Action onClick={() => startEdit(page)} label="Edit" icon={PenLine} />
                     <Action onClick={() => void togglePublish(page)} label={published ? "Unpublish" : "Publish"} icon={Settings} />
                     <Action onClick={() => remove("page", page.id)} label="Delete" icon={Trash2} danger />
-                    <a href={pageHref(page.slug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-xl border border-[#E8E3D7] px-2 py-1 text-[11px] font-semibold text-[#B8351F]">
+                    <a href={pageHref(page.slug)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-xl border border-[var(--bg-2)] px-2 py-1 text-[11px] font-semibold text-[var(--accent)]">
                       <ExternalLink /> VIEW
                     </a>
                   </div>
@@ -1180,30 +1180,30 @@ function UcManager({ packs, create, update, remove }: { packs: UcPackageItem[]; 
 
   return (
     <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
-      <section className="h-fit rounded-2xl border border-[#E8E3D7] bg-black/[.03] p-5">
+      <section className="h-fit rounded-2xl border border-[var(--bg-2)] bg-black/[.03] p-5">
         <PanelTitle icon={editingId ? PenLine : Plus} title={editingId ? "Edit UC package" : "Add UC package"} copy="A published package becomes visible in the UC store immediately." />
         <div className="mt-5 grid gap-3">
           <input value={form.ucAmount} onChange={(e) => setForm({ ...form, ucAmount: e.target.value })} type="number" placeholder="UC quantity" className="admin-input" />
           <input value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} type="number" placeholder="Price in INR" className="admin-input" />
           <input value={form.bonusLabel} onChange={(e) => setForm({ ...form, bonusLabel: e.target.value })} placeholder="Badge label (e.g. BEST VALUE)" className="admin-input" />
-          <label className="flex items-center gap-2 rounded-2xl border border-[#E8E3D7] bg-black/[.045] px-3 py-2 text-xs font-bold text-[#3A3730]">
-            <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[#B8351F]" />
+          <label className="flex items-center gap-2 rounded-2xl border border-[var(--bg-2)] bg-black/[.045] px-3 py-2 text-xs font-bold text-[var(--text-soft)]">
+            <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} className="accent-[var(--accent)]" />
             Publish on the live storefront
           </label>
           <button onClick={submit} className="admin-primary">{editingId ? <PenLine /> : <Plus />} {editingId ? "SAVE CHANGES" : "ADD UC PACKAGE"}</button>
-          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[11px] font-semibold text-[#6B6558] hover:text-[#101010]">CANCEL EDITING</button>}
+          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text)]">CANCEL EDITING</button>}
         </div>
       </section>
-      <section className="overflow-hidden rounded-2xl border border-[#E8E3D7] bg-black/[.03]">
+      <section className="overflow-hidden rounded-2xl border border-[var(--bg-2)] bg-black/[.03]">
         <ListHeader title="UC packages" count={packs.length} />
-        <div className="divide-y divide-[#E8E3D7]">
+        <div className="divide-y divide-[var(--bg-2)]">
           {packs.length ? packs.map((p) => {
             const published = p.isPublished ?? p.isActive !== false;
             return (
               <div className={`flex flex-wrap items-center justify-between gap-3 p-4 ${published ? "" : "bg-black/[.045]"}`} key={p.id}>
                 <div>
-                  <p className="text-sm font-semibold text-[#101010]">{p.ucAmount.toLocaleString("en-IN")} UC</p>
-                  <p className="mt-1 text-xs font-bold text-[#B8351F]">{formatINR(p.price)} · {p.bonusLabel ?? "STANDARD"} · {published ? "LIVE" : "DRAFT"}</p>
+                  <p className="text-sm font-semibold text-[var(--text)]">{p.ucAmount.toLocaleString("en-IN")} UC</p>
+                  <p className="mt-1 text-xs font-bold text-[var(--accent)]">{formatINR(p.price)} · {p.bonusLabel ?? "STANDARD"} · {published ? "LIVE" : "DRAFT"}</p>
                 </div>
                 <div className="flex gap-2">
                   <Action onClick={() => {
@@ -1229,7 +1229,7 @@ function CouponManager({ coupons, create, update, remove }: { coupons: Coupon[];
     const ok = await create("coupon", { ...form, discountValue: Number(form.discountValue), usageLimit: form.usageLimit ? Number(form.usageLimit) : null });
     if (ok) setForm(empty);
   };
-  return <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]"><section className="h-fit rounded-2xl border border-[#E8E3D7] bg-black/[.03] p-5"><PanelTitle icon={Gift} title="Create coupon" copy="Users can apply coupon codes on the checkout page." /><div className="mt-5 grid gap-3"><input value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} placeholder="Coupon code" className="admin-input" /><div className="grid grid-cols-2 gap-3"><input value={form.discountValue} onChange={(e) => setForm({ ...form, discountValue: e.target.value })} type="number" placeholder="Discount" className="admin-input" /><select value={form.discountType} onChange={(e) => setForm({ ...form, discountType: e.target.value })} className="admin-input"><option value="percent">Percent %</option><option value="flat">Flat INR</option></select></div><input value={form.usageLimit} onChange={(e) => setForm({ ...form, usageLimit: e.target.value })} type="number" placeholder="Usage limit (optional)" className="admin-input" /><input value={form.expiresAt} onChange={(e) => setForm({ ...form, expiresAt: e.target.value })} type="date" className="admin-input" /><button onClick={add} className="admin-primary"><Plus /> CREATE COUPON</button></div></section><section className="overflow-hidden rounded-2xl border border-[#E8E3D7] bg-black/[.03]"><ListHeader title="Active coupons" count={coupons.length} /><div className="divide-y divide-[#E8E3D7]">{coupons.length ? coupons.map((c) => <div className="flex flex-wrap items-center justify-between gap-3 p-4" key={c.id}><div><p className="text-sm font-semibold text-[#B8351F]">{c.code}</p><p className="mt-1 text-xs text-[#6B6558]">{c.discountValue}{c.discountType === "percent" ? "%" : " INR"} off · {c.usageCount}/{c.usageLimit ?? "∞"} used · {c.expiresAt ? `expires ${new Date(c.expiresAt).toLocaleDateString("en-IN")}` : "no expiry"} · {c.isActive ? "Enabled" : "Disabled"}</p></div><div className="flex gap-2"><Action onClick={() => update("coupon", c.id, { discountType: c.discountType, discountValue: c.discountValue, usageLimit: c.usageLimit, expiresAt: c.expiresAt, isActive: !c.isActive })} label={c.isActive ? "Disable" : "Enable"} icon={Settings} /><Action onClick={() => remove("coupon", c.id)} label="Delete" icon={Trash2} danger /></div></div>) : <Empty text="No promotion coupons created." />}</div></section></div>;
+  return <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]"><section className="h-fit rounded-2xl border border-[var(--bg-2)] bg-black/[.03] p-5"><PanelTitle icon={Gift} title="Create coupon" copy="Users can apply coupon codes on the checkout page." /><div className="mt-5 grid gap-3"><input value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} placeholder="Coupon code" className="admin-input" /><div className="grid grid-cols-2 gap-3"><input value={form.discountValue} onChange={(e) => setForm({ ...form, discountValue: e.target.value })} type="number" placeholder="Discount" className="admin-input" /><select value={form.discountType} onChange={(e) => setForm({ ...form, discountType: e.target.value })} className="admin-input"><option value="percent">Percent %</option><option value="flat">Flat INR</option></select></div><input value={form.usageLimit} onChange={(e) => setForm({ ...form, usageLimit: e.target.value })} type="number" placeholder="Usage limit (optional)" className="admin-input" /><input value={form.expiresAt} onChange={(e) => setForm({ ...form, expiresAt: e.target.value })} type="date" className="admin-input" /><button onClick={add} className="admin-primary"><Plus /> CREATE COUPON</button></div></section><section className="overflow-hidden rounded-2xl border border-[var(--bg-2)] bg-black/[.03]"><ListHeader title="Active coupons" count={coupons.length} /><div className="divide-y divide-[var(--bg-2)]">{coupons.length ? coupons.map((c) => <div className="flex flex-wrap items-center justify-between gap-3 p-4" key={c.id}><div><p className="text-sm font-semibold text-[var(--accent)]">{c.code}</p><p className="mt-1 text-xs text-[var(--text-muted)]">{c.discountValue}{c.discountType === "percent" ? "%" : " INR"} off · {c.usageCount}/{c.usageLimit ?? "∞"} used · {c.expiresAt ? `expires ${new Date(c.expiresAt).toLocaleDateString("en-IN")}` : "no expiry"} · {c.isActive ? "Enabled" : "Disabled"}</p></div><div className="flex gap-2"><Action onClick={() => update("coupon", c.id, { discountType: c.discountType, discountValue: c.discountValue, usageLimit: c.usageLimit, expiresAt: c.expiresAt, isActive: !c.isActive })} label={c.isActive ? "Disable" : "Enable"} icon={Settings} /><Action onClick={() => remove("coupon", c.id)} label="Delete" icon={Trash2} danger /></div></div>) : <Empty text="No promotion coupons created." />}</div></section></div>;
 }
 
 const ORDER_STATUSES = ["awaiting_contact", "payment_review", "payment_confirmed", "delivered", "cancelled"];
@@ -1270,18 +1270,18 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
 
   return (
     <>
-      <section className="overflow-hidden rounded-2xl border border-[#E8E3D7] bg-black/[.03]">
-        <div className="flex items-center justify-between border-b border-[#E8E3D7] p-5">
+      <section className="overflow-hidden rounded-2xl border border-[var(--bg-2)] bg-black/[.03]">
+        <div className="flex items-center justify-between border-b border-[var(--bg-2)] p-5">
           <div>
-            <h2 className="font-semibold text-[#101010]">Order requests</h2>
-            <p className="mt-1 text-xs text-[#6B6558]">Full order details with player identity, buyer IP trace & payment proof.</p>
+            <h2 className="font-semibold text-[var(--text)]">Order requests</h2>
+            <p className="mt-1 text-xs text-[var(--text-muted)]">Full order details with player identity, buyer IP trace & payment proof.</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="rounded-xl bg-black/[.045] px-2 py-1 text-[11px] font-bold text-[#6B6558]">{orders.length} ITEMS</span>
+            <span className="rounded-xl bg-black/[.045] px-2 py-1 text-[11px] font-bold text-[var(--text-muted)]">{orders.length} ITEMS</span>
             {canDelete ? (
-              <button disabled={!selected.length} onClick={deleteSelected} className="rounded-xl border border-red-500/30 px-3 py-2 text-[11px] font-semibold text-[#C0392B] transition-colors hover:bg-red-500/10 disabled:opacity-40">DELETE SELECTED ({selected.length})</button>
+              <button disabled={!selected.length} onClick={deleteSelected} className="rounded-xl border border-red-500/30 px-3 py-2 text-[11px] font-semibold text-[var(--danger)] transition-colors hover:bg-red-500/10 disabled:opacity-40">DELETE SELECTED ({selected.length})</button>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded-xl border border-[#E8E3D7] px-3 py-2 text-[11px] font-semibold text-[#867E6E]" title="Only the owner can delete orders">
+              <span className="inline-flex items-center gap-1 rounded-xl border border-[var(--bg-2)] px-3 py-2 text-[11px] font-semibold text-[var(--text-faint)]" title="Only the owner can delete orders">
                 <Lock /> DELETE: OWNER ONLY
               </span>
             )}
@@ -1290,7 +1290,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
         {orders.length ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1360px] text-left">
-              <thead className="bg-black/[.045] text-[11px] font-semibold text-[#6B6558]">
+              <thead className="bg-black/[.045] text-[11px] font-semibold text-[var(--text-muted)]">
                 <tr>
                   {canDelete && <th className="p-4"><input type="checkbox" checked={allSelected} onChange={toggleAll} /></th>}
                   <th className="p-4">REFERENCE</th>
@@ -1304,61 +1304,61 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
                   <th className="p-4">STATUS</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8E3D7]">
+              <tbody className="divide-y divide-[var(--bg-2)]">
                 {orders.map((o) => (
                   <tr key={o.id} className={`text-xs transition-colors ${selected.includes(o.id) ? 'bg-black/[.06] backdrop-blur-xl' : 'hover:bg-white/[.72]'}`}>
                     {canDelete && <td className="p-4"><input type="checkbox" checked={selected.includes(o.id)} onChange={() => toggle(o.id)} /></td>}
-                    <td className="p-4 font-bold text-[#B8351F]">{o.orderCode}</td>
-                    <td className="p-4 text-[#6B6558]">
-                      <p className="font-bold text-[#101010]">{dateTime(o.createdAt)}</p>
-                      {o.paidAt && <p className="mt-1 text-[11px] text-[#B8351F]">Paid: {dateTime(o.paidAt)}</p>}
+                    <td className="p-4 font-bold text-[var(--accent)]">{o.orderCode}</td>
+                    <td className="p-4 text-[var(--text-muted)]">
+                      <p className="font-bold text-[var(--text)]">{dateTime(o.createdAt)}</p>
+                      {o.paidAt && <p className="mt-1 text-[11px] text-[var(--accent)]">Paid: {dateTime(o.paidAt)}</p>}
                     </td>
-                    <td className="p-4"><p className="font-bold text-[#101010]">{o.customerName}</p><p className="mt-1 text-[#6B6558]">{o.customerWhatsapp}</p></td>
-                    <td className="max-w-[220px] p-4 text-[#6B6558]">{o.productName}{o.couponCode && <p className="mt-1 text-[#B8351F]">Coupon: {o.couponCode}</p>}</td>
+                    <td className="p-4"><p className="font-bold text-[var(--text)]">{o.customerName}</p><p className="mt-1 text-[var(--text-muted)]">{o.customerWhatsapp}</p></td>
+                    <td className="max-w-[220px] p-4 text-[var(--text-muted)]">{o.productName}{o.couponCode && <p className="mt-1 text-[var(--accent)]">Coupon: {o.couponCode}</p>}</td>
                     <td className="p-4">
                       {o.playerUid ? (
                         <div>
-                          <span className="rounded-xl bg-black/[.06] backdrop-blur-xl px-2 py-1 font-semibold text-[#B8351F]">{o.playerUid}</span>
-                          {o.playerName && <p className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#B8351F]"><User /> {o.playerName}</p>}
+                          <span className="rounded-xl bg-black/[.06] backdrop-blur-xl px-2 py-1 font-semibold text-[var(--accent)]">{o.playerUid}</span>
+                          {o.playerName && <p className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--accent)]"><User /> {o.playerName}</p>}
                         </div>
-                      ) : <span className="text-[#867E6E]">—</span>}
+                      ) : <span className="text-[var(--text-faint)]">—</span>}
                     </td>
                     <td className="max-w-[190px] p-4">
                       {o.buyerIp ? (
                         <div>
-                          <p className="font-bold text-[#101010]">{o.buyerIp}</p>
-                          <p className="mt-1 inline-flex items-center gap-1 text-[11px] text-[#6B6558]"><MapPin className="shrink-0 text-[#B8351F]" /> {location(o) || "Location unavailable"}</p>
+                          <p className="font-bold text-[var(--text)]">{o.buyerIp}</p>
+                          <p className="mt-1 inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)]"><MapPin className="shrink-0 text-[var(--accent)]" /> {location(o) || "Location unavailable"}</p>
                         </div>
-                      ) : <span className="text-[#867E6E]">—</span>}
+                      ) : <span className="text-[var(--text-faint)]">—</span>}
                     </td>
-                    <td className="p-4 text-[#101010]"><p>Original: {formatINR(o.originalAmount ?? o.amount)}</p><p className="text-[#B8351F]">Discount: {formatINR(o.discountAmount ?? 0)}</p><p className="font-semibold">Final: {formatINR(o.amount)}</p></td>
+                    <td className="p-4 text-[var(--text)]"><p>Original: {formatINR(o.originalAmount ?? o.amount)}</p><p className="text-[var(--accent)]">Discount: {formatINR(o.discountAmount ?? 0)}</p><p className="font-semibold">Final: {formatINR(o.amount)}</p></td>
                     <td className="p-4">
                       {o.paymentScreenshot ? (
-                        <button onClick={() => setPreview(o)} className="group relative block overflow-hidden rounded-2xl border border-[#E8E3D7] transition-transform hover:scale-105" title="Click to preview full screenshot">
+                        <button onClick={() => setPreview(o)} className="group relative block overflow-hidden rounded-2xl border border-[var(--bg-2)] transition-transform hover:scale-105" title="Click to preview full screenshot">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={o.paymentScreenshot} alt={`Payment proof ${o.orderCode}`} className="h-14 w-14 object-cover" />
-                          <span className="absolute inset-0 grid place-items-center bg-black/[.07] text-[#3A3730] opacity-0 transition-[color,background-color,border-color,opacity,transform] group-hover:bg-white/[.72] group-hover:opacity-100"><Eye /></span>
+                          <span className="absolute inset-0 grid place-items-center bg-black/[.07] text-[var(--text-soft)] opacity-0 transition-[color,background-color,border-color,opacity,transform] group-hover:bg-white/[.72] group-hover:opacity-100"><Eye /></span>
                         </button>
-                      ) : <span className="rounded-xl bg-black/[.045] px-2 py-1 text-[11px] font-semibold text-[#867E6E]">NO PROOF</span>}
+                      ) : <span className="rounded-xl bg-black/[.045] px-2 py-1 text-[11px] font-semibold text-[var(--text-faint)]">NO PROOF</span>}
                     </td>
                     <td className="p-4">
                       <div className="flex flex-col gap-2">
                         <select value={o.status} onChange={(e) => setStatus(o.id, e.target.value)} className="admin-input !h-9 w-44 text-[11px]">{ORDER_STATUSES.map((s) => <option key={s} value={s}>{s.replaceAll("_", " ").toUpperCase()}</option>)}</select>
                         {o.categorySlug === "accounts" && (
-                          <button onClick={() => openCredModal(o)} className="inline-flex items-center justify-center gap-1 rounded-xl border border-[#B8351F]/30 px-2 py-1 text-[11px] font-semibold text-[#B8351F] transition-colors hover:bg-[#B8351F] hover:text-[#101010]">
+                          <button onClick={() => openCredModal(o)} className="inline-flex items-center justify-center gap-1 rounded-xl border border-[var(--accent)]/30 px-2 py-1 text-[11px] font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--text)]">
                             <KeyRound /> {o.status === "delivered" || o.status === "payment_confirmed" ? "EDIT ID/PASSWORD / OTP" : "SET CREDENTIALS + CONFIRM"}
                           </button>
                         )}
                         {o.status === "delivered" && (
-                          <button onClick={() => downloadInvoice(o, { upiId, whatsappNumber, whatsappEnabled })} className="inline-flex items-center justify-center gap-1 rounded-xl border border-[#B8351F]/30 px-2 py-1 text-[11px] font-semibold text-[#B8351F] transition-colors hover:bg-[#B8351F] hover:text-[#101010]" title="Generate & download invoice for this delivered order">
+                          <button onClick={() => downloadInvoice(o, { upiId, whatsappNumber, whatsappEnabled })} className="inline-flex items-center justify-center gap-1 rounded-xl border border-[var(--accent)]/30 px-2 py-1 text-[11px] font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--text)]" title="Generate & download invoice for this delivered order">
                             <Download /> INVOICE
                           </button>
                         )}
                         {o.categorySlug !== "accounts" && (
-                          <button onClick={() => setStatus(o.id, "payment_confirmed")} className="rounded-xl border border-[#B8351F]/30 px-2 py-1 text-[11px] font-semibold text-[#B8351F] transition-colors hover:bg-[#B8351F] hover:text-[#101010]">MARK CONFIRMED</button>
+                          <button onClick={() => setStatus(o.id, "payment_confirmed")} className="rounded-xl border border-[var(--accent)]/30 px-2 py-1 text-[11px] font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--text)]">MARK CONFIRMED</button>
                         )}
                         {canDelete && (
-                          <button onClick={async () => { if (!confirm('Delete this order permanently?')) return; const r = await fetch('/api/orders', { method: 'DELETE', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: o.id }) }); if (r.ok) window.location.reload(); }} className="rounded-xl border border-red-500/30 px-2 py-1 text-[11px] font-semibold text-[#C0392B] transition-colors hover:bg-red-500/10">DELETE ORDER</button>
+                          <button onClick={async () => { if (!confirm('Delete this order permanently?')) return; const r = await fetch('/api/orders', { method: 'DELETE', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: o.id }) }); if (r.ok) window.location.reload(); }} className="rounded-xl border border-red-500/30 px-2 py-1 text-[11px] font-semibold text-[var(--danger)] transition-colors hover:bg-red-500/10">DELETE ORDER</button>
                         )}
                       </div>
                     </td>
@@ -1372,25 +1372,25 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
 
       {preview?.paymentScreenshot && (
         <div className="modal-overlay fixed inset-0 z-[80] grid place-items-center bg-black/70 p-4 backdrop-blur-sm" onClick={() => setPreview(null)}>
-          <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-2xl overflow-hidden rounded-2xl border border-[#E8E3D7] bg-black/[.03] shadow-[0_30px_80px_rgba(16, 16, 16, .35)]">
-            <div className="flex items-center justify-between border-b border-[#E8E3D7] px-5 py-4">
+          <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-2xl overflow-hidden rounded-2xl border border-[var(--bg-2)] bg-black/[.03] shadow-[0_30px_80px_rgba(16, 16, 16, .35)]">
+            <div className="flex items-center justify-between border-b border-[var(--bg-2)] px-5 py-4">
               <div>
-                <p className="text-[11px] font-semibold text-[#B8351F]">PAYMENT SCREENSHOT</p>
-                <p className="mt-0.5 text-sm font-semibold text-[#101010]">{preview.orderCode} · {formatINR(preview.amount)}</p>
+                <p className="text-[11px] font-semibold text-[var(--accent)]">PAYMENT SCREENSHOT</p>
+                <p className="mt-0.5 text-sm font-semibold text-[var(--text)]">{preview.orderCode} · {formatINR(preview.amount)}</p>
               </div>
               <div className="flex items-center gap-2">
-                <a href={preview.paymentScreenshot} download={`payment-${preview.orderCode}.jpg`} className="inline-flex items-center gap-1.5 rounded-2xl border border-[#E8E3D7] px-3 py-2 text-[11px] font-semibold text-[#B8351F] transition-colors hover:bg-white/[.72]"><Download /> DOWNLOAD</a>
-                <button onClick={() => setPreview(null)} aria-label="Close preview" className="grid h-9 w-9 place-items-center rounded-2xl border border-[#E8E3D7] text-[#6B6558] transition-colors hover:bg-white/[.72] hover:text-[#101010]"><X /></button>
+                <a href={preview.paymentScreenshot} download={`payment-${preview.orderCode}.jpg`} className="inline-flex items-center gap-1.5 rounded-2xl border border-[var(--bg-2)] px-3 py-2 text-[11px] font-semibold text-[var(--accent)] transition-colors hover:bg-white/[.72]"><Download /> DOWNLOAD</a>
+                <button onClick={() => setPreview(null)} aria-label="Close preview" className="grid h-9 w-9 place-items-center rounded-2xl border border-[var(--bg-2)] text-[var(--text-muted)] transition-colors hover:bg-white/[.72] hover:text-[var(--text)]"><X /></button>
               </div>
             </div>
             <div className="max-h-[70vh] overflow-auto bg-black/[.045] p-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={preview.paymentScreenshot} alt={`Full payment proof for ${preview.orderCode}`} className="mx-auto max-h-[64vh] rounded-2xl border border-[#E8E3D7] object-contain" />
+              <img src={preview.paymentScreenshot} alt={`Full payment proof for ${preview.orderCode}`} className="mx-auto max-h-[64vh] rounded-2xl border border-[var(--bg-2)] object-contain" />
             </div>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[#E8E3D7] px-5 py-3 text-[11px] text-[#6B6558]">
-              <span><b className="text-[#101010]">{preview.customerName}</b> · {preview.customerWhatsapp}</span>
-              {preview.playerUid && <span>UID: <b className="text-[#B8351F]">{preview.playerUid}</b>{preview.playerName ? ` (${preview.playerName})` : ""}</span>}
-              {preview.buyerIp && <span className="inline-flex items-center gap-1"><MapPin className="text-[#B8351F]" /> {preview.buyerIp}{location(preview) ? ` · ${location(preview)}` : ""}</span>}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[var(--bg-2)] px-5 py-3 text-[11px] text-[var(--text-muted)]">
+              <span><b className="text-[var(--text)]">{preview.customerName}</b> · {preview.customerWhatsapp}</span>
+              {preview.playerUid && <span>UID: <b className="text-[var(--accent)]">{preview.playerUid}</b>{preview.playerName ? ` (${preview.playerName})` : ""}</span>}
+              {preview.buyerIp && <span className="inline-flex items-center gap-1"><MapPin className="text-[var(--accent)]" /> {preview.buyerIp}{location(preview) ? ` · ${location(preview)}` : ""}</span>}
             </div>
           </div>
         </div>
@@ -1399,34 +1399,34 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
       {/* Deliver + set account credentials */}
       {credModal && (
         <div className="modal-overlay fixed inset-0 z-[90] grid place-items-center bg-black/60 p-4 backdrop-blur-sm" onClick={() => setCredModal(null)}>
-          <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-lg rounded-2xl border border-[#E8E3D7] bg-black/[.03] p-6 shadow-[0_30px_80px_rgba(16, 16, 16, .3)]">
+          <div onClick={(e) => e.stopPropagation()} className="modal-card w-full max-w-lg rounded-2xl border border-[var(--bg-2)] bg-black/[.03] p-6 shadow-[0_30px_80px_rgba(16, 16, 16, .3)]">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-[11px] font-semibold text-[#B8351F]">ACCOUNT CREDENTIALS & OTP</p>
-                <p className="mt-1 text-sm font-semibold text-[#101010]">{credModal.orderCode}</p>
-                <p className="mt-1 text-xs text-[#6B6558]">{credModal.productName}</p>
+                <p className="text-[11px] font-semibold text-[var(--accent)]">ACCOUNT CREDENTIALS & OTP</p>
+                <p className="mt-1 text-sm font-semibold text-[var(--text)]">{credModal.orderCode}</p>
+                <p className="mt-1 text-xs text-[var(--text-muted)]">{credModal.productName}</p>
               </div>
-              <button onClick={() => setCredModal(null)} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-2xl border border-[#E8E3D7] text-[#6B6558] transition-colors hover:bg-white/[.72] hover:text-[#101010]"><X /></button>
+              <button onClick={() => setCredModal(null)} aria-label="Close" className="grid h-9 w-9 place-items-center rounded-2xl border border-[var(--bg-2)] text-[var(--text-muted)] transition-colors hover:bg-white/[.72] hover:text-[var(--text)]"><X /></button>
             </div>
-            <p className="mt-4 rounded-2xl border border-[#E8E3D7] bg-black/[.045] px-3 py-2 text-[11px] leading-5 text-[#6B6558]">
-              These credentials are revealed to the buyer together with their <b className="text-[#B8351F]">automatically generated 6-digit OTP</b> once the order is marked <b className="text-[#B8351F]">Payment Confirmed</b> or <b className="text-[#B8351F]">Delivered</b>. You never need to type an OTP — confirming issues one, and approving a &quot;Get New OTP&quot; request in <b className="text-[#B8351F]">Account Orders</b> issues a fresh one.
+            <p className="mt-4 rounded-2xl border border-[var(--bg-2)] bg-black/[.045] px-3 py-2 text-[11px] leading-5 text-[var(--text-muted)]">
+              These credentials are revealed to the buyer together with their <b className="text-[var(--accent)]">automatically generated 6-digit OTP</b> once the order is marked <b className="text-[var(--accent)]">Payment Confirmed</b> or <b className="text-[var(--accent)]">Delivered</b>. You never need to type an OTP — confirming issues one, and approving a &quot;Get New OTP&quot; request in <b className="text-[var(--accent)]">Account Orders</b> issues a fresh one.
             </p>
             <div className="mt-5 grid gap-3">
-              <label className="grid gap-2 text-[11px] font-semibold text-[#6B6558]">ACCOUNT LOGIN TYPE
+              <label className="grid gap-2 text-[11px] font-semibold text-[var(--text-muted)]">ACCOUNT LOGIN TYPE
                 <input value={credForm.accountLoginType} onChange={(e) => setCredForm({ ...credForm, accountLoginType: e.target.value })} placeholder="FACEBOOK / GOOGLE / PLAYER ID" className="admin-input" />
               </label>
-              <label className="grid gap-2 text-[11px] font-semibold text-[#6B6558]">MAIL
+              <label className="grid gap-2 text-[11px] font-semibold text-[var(--text-muted)]">MAIL
                 <input value={credForm.accountEmail} onChange={(e) => setCredForm({ ...credForm, accountEmail: e.target.value })} placeholder="Account ID or email" className="admin-input" />
               </label>
-              <label className="grid gap-2 text-[11px] font-semibold text-[#6B6558]">PASSWORD
+              <label className="grid gap-2 text-[11px] font-semibold text-[var(--text-muted)]">PASSWORD
                 <input value={credForm.accountPassword} onChange={(e) => setCredForm({ ...credForm, accountPassword: e.target.value })} placeholder="account password" className="admin-input" />
               </label>
-              <div className="rounded-2xl border border-[#E8E3D7] bg-black/[.045] p-3">
-                <p className="text-[11px] font-semibold text-[#B8351F]">CURRENT ACTIVE OTP (AUTO-GENERATED)</p>
-                <p className="mt-1 text-xl font-semibold text-[#101010]">
+              <div className="rounded-2xl border border-[var(--bg-2)] bg-black/[.045] p-3">
+                <p className="text-[11px] font-semibold text-[var(--accent)]">CURRENT ACTIVE OTP (AUTO-GENERATED)</p>
+                <p className="mt-1 text-xl font-semibold text-[var(--text)]">
                   {credModal.otpCode ?? "—"}
                 </p>
-                <p className="mt-1 text-[11px] leading-4 text-[#6B6558]">
+                <p className="mt-1 text-[11px] leading-4 text-[var(--text-muted)]">
                   {credModal.otpCode
                     ? "Issued by the server. Use Account Orders to approve a new-OTP request."
                     : "Saving as Payment Confirmed / Delivered issues a fresh 6-digit code automatically."}
@@ -1435,8 +1435,8 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
             </div>
             <div className="mt-5 flex flex-wrap gap-2">
               <button onClick={() => { deliver(credModal.id, credForm); setCredModal(null); }} className="admin-primary flex-[1.2]"><KeyRound /> CONFIRM & SAVE</button>
-              <button onClick={() => { deliver(credModal.id, credForm, "delivered"); setCredModal(null); }} className="rounded-2xl border border-[#B8351F]/40 px-4 py-3 text-[11px] font-semibold text-[#B8351F] transition-colors hover:bg-[#B8351F] hover:text-[#101010]">MARK DELIVERED</button>
-              <button onClick={() => { updateCreds(credModal.id, credForm); setCredModal(null); }} className="rounded-2xl border border-[#E8E3D7] px-4 py-3 text-[11px] font-semibold text-[#6B6558] transition-colors hover:bg-white/[.72] hover:text-[#101010]">SAVE ONLY (no status)</button>
+              <button onClick={() => { deliver(credModal.id, credForm, "delivered"); setCredModal(null); }} className="rounded-2xl border border-[var(--accent)]/40 px-4 py-3 text-[11px] font-semibold text-[var(--accent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--text)]">MARK DELIVERED</button>
+              <button onClick={() => { updateCreds(credModal.id, credForm); setCredModal(null); }} className="rounded-2xl border border-[var(--bg-2)] px-4 py-3 text-[11px] font-semibold text-[var(--text-muted)] transition-colors hover:bg-white/[.72] hover:text-[var(--text)]">SAVE ONLY (no status)</button>
             </div>
           </div>
         </div>
@@ -1448,7 +1448,7 @@ function OrdersPanel({ orders, setStatus, deliver, updateCreds, canDelete }: {
 function MessagePanel({ messages, refresh }: { messages: Message[]; refresh: () => void }) {
   const { whatsappEnabled } = useStoreSettings();
   const read = async (id: string) => { await fetch("/api/admin/management", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messageId: id, markRead: true }) }); refresh(); };
-  return <section className="overflow-hidden rounded-2xl border border-[#E8E3D7] bg-black/[.03]"><ListHeader title="Customer inbox" count={messages.length} /><div className="divide-y divide-[#E8E3D7]">{messages.length ? messages.map((m) => <article key={m.id} className={`p-5 ${!m.isRead ? "bg-black/[.045]" : ""}`}><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-sm font-semibold text-[#101010]">{m.name} <span className="ml-2 text-xs font-medium text-[#6B6558]">{m.whatsapp}</span></p><p className="mt-3 max-w-2xl text-sm leading-6 text-[#6B6558]">{m.message}</p></div><div className="flex items-center gap-3">{whatsappEnabled && <a href={`https://wa.me/91${m.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="text-[#B8351F]" title="Reply on WhatsApp"><MessageCircle /></a>}{!m.isRead && <button onClick={() => read(m.id)} className="rounded-xl border border-[#E8E3D7] px-2 py-1 text-[11px] font-semibold text-[#6B6558]">MARK READ</button>}</div></div></article>) : <Empty text="The customer inbox is clear." />}</div></section>;
+  return <section className="overflow-hidden rounded-2xl border border-[var(--bg-2)] bg-black/[.03]"><ListHeader title="Customer inbox" count={messages.length} /><div className="divide-y divide-[var(--bg-2)]">{messages.length ? messages.map((m) => <article key={m.id} className={`p-5 ${!m.isRead ? "bg-black/[.045]" : ""}`}><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-sm font-semibold text-[var(--text)]">{m.name} <span className="ml-2 text-xs font-medium text-[var(--text-muted)]">{m.whatsapp}</span></p><p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--text-muted)]">{m.message}</p></div><div className="flex items-center gap-3">{whatsappEnabled && <a href={`https://wa.me/91${m.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="text-[var(--accent)]" title="Reply on WhatsApp"><MessageCircle /></a>}{!m.isRead && <button onClick={() => read(m.id)} className="rounded-xl border border-[var(--bg-2)] px-2 py-1 text-[11px] font-semibold text-[var(--text-muted)]">MARK READ</button>}</div></div></article>) : <Empty text="The customer inbox is clear." />}</div></section>;
 }
 
 function SitePanel({ settings, save }: { settings: SettingRow[]; save: (k: string, v: unknown) => void }) {
@@ -1472,61 +1472,61 @@ function SitePanel({ settings, save }: { settings: SettingRow[]; save: (k: strin
   const upiPreview = `upi://pay?pa=${encodeURIComponent(upiId || "battlegroundstore@upi")}&pn=${encodeURIComponent("Battleground Official India Store")}&am=100&cu=INR`;
   const qrPreview = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiPreview)}`;
   return <div className="grid gap-5 xl:grid-cols-2">
-    <section className="rounded-2xl border border-[#E8E3D7] bg-black/[.03] p-6"><PanelTitle icon={LayoutDashboard} title="Homepage & contact" copy="Public headline, WhatsApp channel & socials. Change reflects instantly on site." />
+    <section className="rounded-2xl border border-[var(--bg-2)] bg-black/[.03] p-6"><PanelTitle icon={LayoutDashboard} title="Homepage & contact" copy="Public headline, WhatsApp channel & socials. Change reflects instantly on site." />
 <div className="mt-5 grid gap-3"><input value={hero} onChange={(e) => setHero(e.target.value)} className="admin-input" placeholder="Homepage headline" />
-<label className="flex items-center justify-between rounded-2xl border border-[#E8E3D7] bg-black/[.045] p-4 cursor-pointer"><span><span className="block text-sm font-semibold text-[#101010]">WhatsApp contact channel</span><span className="mt-1 block text-xs text-[#6B6558]">While OFF, every WhatsApp button, icon & link stays hidden site-wide (session / QR connection toggle).</span></span><input checked={whatsappEnabled} onChange={(e) => { setWhatsappEnabled(e.target.checked); save("whatsapp_enabled", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[#B8351F] cursor-pointer" /></label>
+<label className="flex items-center justify-between rounded-2xl border border-[var(--bg-2)] bg-black/[.045] p-4 cursor-pointer"><span><span className="block text-sm font-semibold text-[var(--text)]">WhatsApp contact channel</span><span className="mt-1 block text-xs text-[var(--text-muted)]">While OFF, every WhatsApp button, icon & link stays hidden site-wide (session / QR connection toggle).</span></span><input checked={whatsappEnabled} onChange={(e) => { setWhatsappEnabled(e.target.checked); save("whatsapp_enabled", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[var(--accent)] cursor-pointer" /></label>
 <input value={whatsapp} onChange={(e) => setWhatsapp(e.target.value)} className="admin-input" placeholder="WhatsApp number (10-digit)" disabled={!whatsappEnabled} /><ImageInput value={logo} onChange={setLogo} label="SITE LOGO (header + footer) — PNG transparency supported" placeholder="Logo URL or upload a PNG/JPG logo" transparent square maxDimension={512} /><input value={instagram} onChange={(e) => setInstagram(e.target.value)} className="admin-input" placeholder="Instagram URL" /><input value={youtube} onChange={(e) => setYoutube(e.target.value)} className="admin-input" placeholder="YouTube URL" /><button onClick={() => { save("homepage_headline", hero); save("whatsapp_number", whatsapp); save("logo_url", logo); save("instagram_url", instagram); save("youtube_url", youtube); }} className="admin-primary"><Settings /> SAVE PUBLIC SETTINGS</button></div></section>
-    <section className="rounded-2xl border border-[#E8E3D7] bg-black/[.03] p-6">
+    <section className="rounded-2xl border border-[var(--bg-2)] bg-black/[.03] p-6">
       <PanelTitle icon={Star} title="Browser favicon (separate from logo)" copy="Tab icon alag image se set hota hai — logo se independent. Square PNG (512x512 ya 256x256) best rehta hai, transparency bhi support hai." />
       <div className="mt-5 grid gap-3">
         <ImageInput value={favicon} onChange={setFavicon} label="FAVICON IMAGE (PNG / JPG / SVG)" placeholder="Favicon URL or upload a PNG" transparent square maxDimension={256} />
-        <div className="flex items-center gap-3 rounded-2xl border border-[#E8E3D7] bg-black/[.045] p-3">
+        <div className="flex items-center gap-3 rounded-2xl border border-[var(--bg-2)] bg-black/[.045] p-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={favicon || "/api/favicon"} alt="Favicon preview" className="h-8 w-8 rounded-xl border border-[#E8E3D7] bg-black/[.03] object-contain p-0.5" />
-          <p className="text-[11px] leading-4 text-[#6B6558]">
+          <img src={favicon || "/api/favicon"} alt="Favicon preview" className="h-8 w-8 rounded-xl border border-[var(--bg-2)] bg-black/[.03] object-contain p-0.5" />
+          <p className="text-[11px] leading-4 text-[var(--text-muted)]">
             {favicon ? "Yeh image browser tab me dikhegi." : "Abhi koi alag favicon set nahi hai — fallback me site logo use ho raha hai."}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button onClick={() => save("favicon_url", favicon)} className="admin-primary"><Settings /> SAVE FAVICON</button>
-          {favicon && <button onClick={() => { setFavicon(""); save("favicon_url", ""); }} className="rounded-2xl border border-[#E8E3D7] px-4 py-3 text-[11px] font-semibold text-[#6B6558] hover:text-[#101010]">RESET TO LOGO</button>}
+          {favicon && <button onClick={() => { setFavicon(""); save("favicon_url", ""); }} className="rounded-2xl border border-[var(--bg-2)] px-4 py-3 text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text)]">RESET TO LOGO</button>}
         </div>
-        <p className="text-[11px] leading-4 text-[#867E6E]">Tip: favicon update karne ke baad browser tab ko hard-refresh karein (Ctrl+Shift+R) — browsers icon 5 min cache karte hain.</p>
+        <p className="text-[11px] leading-4 text-[var(--text-faint)]">Tip: favicon update karne ke baad browser tab ko hard-refresh karein (Ctrl+Shift+R) — browsers icon 5 min cache karte hain.</p>
       </div>
     </section>
-    <section className="rounded-2xl border border-[#E8E3D7] bg-black/[.03] p-6"><PanelTitle icon={Image} title="Featured Drop (hero card)" copy="Homepage hero image ke upar wala badge — label, title aur image yahi se change hote hain." /><div className="mt-5 grid gap-3"><label className="grid gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#6B6558]">SMALL LABEL <span className="font-normal normal-case tracking-normal text-[#867E6E]">(default: FEATURED DROP)</span><input value={featuredLabel} onChange={(e) => setFeaturedLabel(e.target.value)} className="admin-input" placeholder="FEATURED DROP" /></label><label className="grid gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#6B6558]">BIG TITLE <span className="font-normal normal-case tracking-normal text-[#867E6E]">(default: ELITE INVENTORY)</span><input value={featuredTitle} onChange={(e) => setFeaturedTitle(e.target.value)} className="admin-input" placeholder="ELITE INVENTORY" /></label><ImageInput value={featuredImage} onChange={setFeaturedImage} label="HERO IMAGE (khaali chhoda to pehli category ki image dikhegi)" placeholder="Image URL or upload image" /><button onClick={() => { save("featured_drop_label", featuredLabel); save("featured_drop_title", featuredTitle); save("featured_drop_image", featuredImage); }} className="admin-primary"><Settings /> SAVE FEATURED DROP</button></div></section>
-    <section className="rounded-2xl border border-[#E8E3D7] bg-gradient-to-br from-[#FBFAF6] to-[#F4F1EA] p-6">
+    <section className="rounded-2xl border border-[var(--bg-2)] bg-black/[.03] p-6"><PanelTitle icon={Image} title="Featured Drop (hero card)" copy="Homepage hero image ke upar wala badge — label, title aur image yahi se change hote hain." /><div className="mt-5 grid gap-3"><label className="grid gap-2 text-[11px] font-semibold tracking-[0.005em] text-[var(--text-muted)]">SMALL LABEL <span className="font-normal normal-case tracking-normal text-[var(--text-faint)]">(default: FEATURED DROP)</span><input value={featuredLabel} onChange={(e) => setFeaturedLabel(e.target.value)} className="admin-input" placeholder="FEATURED DROP" /></label><label className="grid gap-2 text-[11px] font-semibold tracking-[0.005em] text-[var(--text-muted)]">BIG TITLE <span className="font-normal normal-case tracking-normal text-[var(--text-faint)]">(default: ELITE INVENTORY)</span><input value={featuredTitle} onChange={(e) => setFeaturedTitle(e.target.value)} className="admin-input" placeholder="ELITE INVENTORY" /></label><ImageInput value={featuredImage} onChange={setFeaturedImage} label="HERO IMAGE (khaali chhoda to pehli category ki image dikhegi)" placeholder="Image URL or upload image" /><button onClick={() => { save("featured_drop_label", featuredLabel); save("featured_drop_title", featuredTitle); save("featured_drop_image", featuredImage); }} className="admin-primary"><Settings /> SAVE FEATURED DROP</button></div></section>
+    <section className="rounded-2xl border border-[var(--bg-2)] bg-gradient-to-br from-[var(--bg)] to-[var(--bg)] p-6">
       <PanelTitle icon={Gift} title="Payment & Checkout Control" copy="Control Checkout button behaviour & UPI QR. Premium glassmorphism panel." />
       <div className="mt-5 grid gap-4">
-        <label className="grid gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#6B6558]">UPI ID <span className="font-normal normal-case tracking-normal text-[#867E6E]">QR isi se generate hoga</span>
+        <label className="grid gap-2 text-[11px] font-semibold tracking-[0.005em] text-[var(--text-muted)]">UPI ID <span className="font-normal normal-case tracking-normal text-[var(--text-faint)]">QR isi se generate hoga</span>
           <input value={upiId} onChange={(e) => setUpiId(e.target.value)} placeholder="yourname@upi" className="admin-input text-sm" />
         </label>
-        <label className="grid gap-2 text-[11px] font-semibold tracking-[0.005em] text-[#6B6558]">CHECKOUT BUTTON ACTION
+        <label className="grid gap-2 text-[11px] font-semibold tracking-[0.005em] text-[var(--text-muted)]">CHECKOUT BUTTON ACTION
           <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={() => setCheckoutMode("qr")} className={`rounded-2xl border px-3 py-3 text-[12px] font-medium transition ${checkoutMode === "qr" ? "border-[#B8351F] bg-[#B8351F] text-[#FFFFFF]" : "border-[#E8E3D7] bg-black/[.03] text-[#6B6558] hover:text-[#101010]"}`}>QR payment</button>
-            <button type="button" onClick={() => setCheckoutMode("whatsapp")} className={`rounded-2xl border px-3 py-3 text-[12px] font-medium transition ${checkoutMode === "whatsapp" ? "border-[#B8351F] bg-[#B8351F] text-[#FFFFFF]" : "border-[#E8E3D7] bg-black/[.03] text-[#6B6558] hover:text-[#101010]"}`}>WhatsApp</button>
+            <button type="button" onClick={() => setCheckoutMode("qr")} className={`rounded-2xl border px-3 py-3 text-[12px] font-medium transition ${checkoutMode === "qr" ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--sheet)]" : "border-[var(--bg-2)] bg-black/[.03] text-[var(--text-muted)] hover:text-[var(--text)]"}`}>QR payment</button>
+            <button type="button" onClick={() => setCheckoutMode("whatsapp")} className={`rounded-2xl border px-3 py-3 text-[12px] font-medium transition ${checkoutMode === "whatsapp" ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--sheet)]" : "border-[var(--bg-2)] bg-black/[.03] text-[var(--text-muted)] hover:text-[var(--text)]"}`}>WhatsApp</button>
           </div>
-          <p className="text-[11px] leading-4 text-[#6B6558]">{checkoutMode === "qr" ? "User details ke baad instant UPI QR generate hoga — exact payable amount ke saath. Order auto-save." : "User details ke baad direct WhatsApp redirect (old flow). QR nahi dikhega."}{!whatsappEnabled && checkoutMode === "whatsapp" ? " WhatsApp channel is currently OFF — checkout automatically uses the QR flow until it is enabled above." : ""}</p>
+          <p className="text-[11px] leading-4 text-[var(--text-muted)]">{checkoutMode === "qr" ? "User details ke baad instant UPI QR generate hoga — exact payable amount ke saath. Order auto-save." : "User details ke baad direct WhatsApp redirect (old flow). QR nahi dikhega."}{!whatsappEnabled && checkoutMode === "whatsapp" ? " WhatsApp channel is currently OFF — checkout automatically uses the QR flow until it is enabled above." : ""}</p>
         </label>
-        <div className="flex gap-3 rounded-2xl border border-[#E8E3D7] bg-black/[.045] p-4 items-center">
+        <div className="flex gap-3 rounded-2xl border border-[var(--bg-2)] bg-black/[.045] p-4 items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={qrPreview} alt="UPI QR preview" width={80} height={80} className="h-20 w-20 rounded-2xl bg-black/[.03] p-1 shrink-0" />
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold text-[#B8351F]">QR PREVIEW</p>
-            <p className="mt-1 truncate text-xs font-semibold text-[#101010]">{upiId || "—"}</p>
-            <p className="mt-1 text-[11px] leading-4 text-[#6B6558]">Har order ka QR alag amount pe auto-banta hai. Coupon discount ke baad ka final amount.</p>
+            <p className="text-[11px] font-semibold text-[var(--accent)]">QR PREVIEW</p>
+            <p className="mt-1 truncate text-xs font-semibold text-[var(--text)]">{upiId || "—"}</p>
+            <p className="mt-1 text-[11px] leading-4 text-[var(--text-muted)]">Har order ka QR alag amount pe auto-banta hai. Coupon discount ke baad ka final amount.</p>
           </div>
         </div>
         <button onClick={() => { save("upi_id", upiId); save("checkout_mode", checkoutMode); }} className="admin-primary w-full justify-center"><Settings /> SAVE PAYMENT SETTINGS</button>
       </div>
     </section>
-    <section className="rounded-2xl border border-[#E8E3D7] bg-black/[.03] p-6 xl:col-span-2"><PanelTitle icon={Image} title="Operations" copy="Maintenance & content areas." /><div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><label className="flex flex-1 items-center justify-between rounded-2xl border border-[#E8E3D7] bg-black/[.045] p-4 cursor-pointer"><span><span className="block text-sm font-semibold text-[#101010]">Maintenance mode</span><span className="mt-1 block text-xs text-[#6B6558]">Live notice banner across storefront.</span></span><input checked={maintenance} onChange={(e) => { setMaintenance(e.target.checked); save("maintenance_mode", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[#B8351F] cursor-pointer" /></label><p className="text-xs text-[#867E6E] hidden sm:block">Payment settings upar alag se save hote hain</p></div></section></div>;
+    <section className="rounded-2xl border border-[var(--bg-2)] bg-black/[.03] p-6 xl:col-span-2"><PanelTitle icon={Image} title="Operations" copy="Maintenance & content areas." /><div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><label className="flex flex-1 items-center justify-between rounded-2xl border border-[var(--bg-2)] bg-black/[.045] p-4 cursor-pointer"><span><span className="block text-sm font-semibold text-[var(--text)]">Maintenance mode</span><span className="mt-1 block text-xs text-[var(--text-muted)]">Live notice banner across storefront.</span></span><input checked={maintenance} onChange={(e) => { setMaintenance(e.target.checked); save("maintenance_mode", e.target.checked); }} type="checkbox" className="h-5 w-5 accent-[var(--accent)] cursor-pointer" /></label><p className="text-xs text-[var(--text-faint)] hidden sm:block">Payment settings upar alag se save hote hain</p></div></section></div>;
 }
 
-function PanelTitle({ icon: Icon, title, copy }: { icon: typeof Plus; title: string; copy: string }) { return <div><div className="flex items-center gap-2 text-[#B8351F]"><Icon /><p className="text-[11px] font-semibold">MANAGEMENT</p></div><h2 className="mt-3 text-xl font-semibold text-[#101010]">{title}</h2><p className="mt-2 text-xs leading-5 text-[#6B6558]">{copy}</p></div>; }
-function ListHeader({ title, count }: { title: string; count: number }) { return <div className="flex items-center justify-between border-b border-[#E8E3D7] p-5"><h2 className="font-semibold text-[#101010]">{title}</h2><span className="rounded-xl bg-black/[.045] px-2 py-1 text-[11px] font-bold text-[#6B6558]">{count} ITEMS</span></div>; }
-function Empty({ text }: { text: string }) { return <p className="p-9 text-center text-sm text-[#6B6558]">{text}</p>; }
-function Action({ onClick, label, icon: Icon, danger }: { onClick: () => void; label: string; icon: typeof Trash2; danger?: boolean }) { return <button onClick={onClick} className={`inline-flex items-center gap-1 rounded-xl border px-2 py-1 text-[11px] font-semibold ${danger ? "border-red-500/30 text-[#C0392B]" : "border-[#E8E3D7] text-[#6B6558]"}`}><Icon />{label}</button>; }
+function PanelTitle({ icon: Icon, title, copy }: { icon: typeof Plus; title: string; copy: string }) { return <div><div className="flex items-center gap-2 text-[var(--accent)]"><Icon /><p className="text-[11px] font-semibold">MANAGEMENT</p></div><h2 className="mt-3 text-xl font-semibold text-[var(--text)]">{title}</h2><p className="mt-2 text-xs leading-5 text-[var(--text-muted)]">{copy}</p></div>; }
+function ListHeader({ title, count }: { title: string; count: number }) { return <div className="flex items-center justify-between border-b border-[var(--bg-2)] p-5"><h2 className="font-semibold text-[var(--text)]">{title}</h2><span className="rounded-xl bg-black/[.045] px-2 py-1 text-[11px] font-bold text-[var(--text-muted)]">{count} ITEMS</span></div>; }
+function Empty({ text }: { text: string }) { return <p className="p-9 text-center text-sm text-[var(--text-muted)]">{text}</p>; }
+function Action({ onClick, label, icon: Icon, danger }: { onClick: () => void; label: string; icon: typeof Trash2; danger?: boolean }) { return <button onClick={onClick} className={`inline-flex items-center gap-1 rounded-xl border px-2 py-1 text-[11px] font-semibold ${danger ? "border-red-500/30 text-[var(--danger)]" : "border-[var(--bg-2)] text-[var(--text-muted)]"}`}><Icon />{label}</button>; }
 
 function FeedbacksManager({ create, update, remove, onCountsChange }: { create: CatalogMutation; update: CatalogUpdate; remove: CatalogDelete; onCountsChange?: (pending: number) => void }) {
   type FeedbackItem = {
@@ -1619,14 +1619,14 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
   const visible = tab === "all" ? feedbacks : feedbacks.filter((f) => statusOf(f) === tab);
 
   const STATUS_STYLE: Record<string, string> = {
-    pending: "border-[#B8351F]/30 bg-[#B8351F]/10 text-[#B8351F]",
+    pending: "border-[var(--accent)]/30 bg-[var(--accent)]/10 text-[var(--accent)]",
     approved: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
-    rejected: "border-red-500/30 bg-red-500/10 text-[#C0392B]",
+    rejected: "border-red-500/30 bg-red-500/10 text-[var(--danger)]",
   };
 
   return (
     <div className="grid gap-5 xl:grid-cols-[.75fr_1.25fr]">
-      <section className="h-fit rounded-2xl border border-[#E8E3D7] bg-black/[.03] p-5">
+      <section className="h-fit rounded-2xl border border-[var(--bg-2)] bg-black/[.03] p-5">
         <PanelTitle icon={editingId ? PenLine : Plus} title={editingId ? "Edit Feedback" : "Add Player Feedback"} copy="Yahan se khud review add karein (turant live). Players ke submit kiye reviews right side me approval ke liye aate hain." />
         <div className="mt-5 grid gap-3">
           <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Player name" className="admin-input" />
@@ -1636,33 +1636,33 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
             <ImageInput value={form.avatar} onChange={(avatar) => setForm({ ...form, avatar })} label="AVATAR IMAGE" />
           </div>
           <button onClick={submit} className="admin-primary">{editingId ? <PenLine /> : <Plus />} {editingId ? "UPDATE FEEDBACK" : "ADD FEEDBACK"}</button>
-          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[11px] font-semibold text-[#6B6558] hover:text-[#101010]">CANCEL</button>}
+          {editingId && <button onClick={() => { setEditingId(null); setForm(empty); }} className="text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--text)]">CANCEL</button>}
         </div>
 
         {counts.pending > 0 && (
-          <div className="mt-5 flex items-start gap-2 rounded-2xl border border-[#B8351F]/30 bg-[#B8351F]/10 p-3 text-[11px] font-bold leading-4 text-[#B8351F]">
+          <div className="mt-5 flex items-start gap-2 rounded-2xl border border-[var(--accent)]/30 bg-[var(--accent)]/10 p-3 text-[11px] font-bold leading-4 text-[var(--accent)]">
             <CircleAlert className="mt-0.5 shrink-0 text-sm" />
             {counts.pending} naya review approval ka wait kar raha hai. Accept karte hi website par live ho jayega.
           </div>
         )}
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-[#E8E3D7] bg-black/[.03]">
-        <div className="flex flex-wrap items-center gap-2 border-b border-[#E8E3D7] p-4">
-          <h2 className="mr-auto font-semibold text-[#101010]">Player Feedbacks</h2>
+      <section className="overflow-hidden rounded-2xl border border-[var(--bg-2)] bg-black/[.03]">
+        <div className="flex flex-wrap items-center gap-2 border-b border-[var(--bg-2)] p-4">
+          <h2 className="mr-auto font-semibold text-[var(--text)]">Player Feedbacks</h2>
           {([["pending", "Pending"], ["approved", "Live"], ["rejected", "Denied"], ["all", "All"]] as const).map(([key, label]) => (
             <button
               key={key}
               onClick={() => setTab(key)}
               className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold transition ${
- tab === key ? "border-[#B8351F] bg-[#B8351F] text-[#FFFFFF]" : "border-[#E8E3D7] bg-black/[.03] text-[#6B6558] hover:text-[#101010]"
+ tab === key ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--sheet)]" : "border-[var(--bg-2)] bg-black/[.03] text-[var(--text-muted)] hover:text-[var(--text)]"
  }`}
             >
               {label} ({counts[key]})
             </button>
           ))}
         </div>
-        <div className="divide-y divide-[#E8E3D7]">
+        <div className="divide-y divide-[var(--bg-2)]">
           {visible.length ? visible.map((f) => {
             const status = statusOf(f);
             return (
@@ -1670,17 +1670,17 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
                 {f.avatar
                   // eslint-disable-next-line @next/next/no-img-element
                   ? <img src={f.avatar} alt={f.name} className="h-12 w-12 shrink-0 rounded-full object-cover" />
-                  : <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-black/[.06] backdrop-blur-xl text-sm font-semibold text-[#B8351F]">{f.name?.[0]?.toUpperCase() ?? "?"}</span>}
+                  : <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-black/[.06] backdrop-blur-xl text-sm font-semibold text-[var(--accent)]">{f.name?.[0]?.toUpperCase() ?? "?"}</span>}
                 <div className="min-w-0 grow">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-semibold text-[#101010]">{f.name}</p>
-                    <span className="text-[#B8351F]">{"★".repeat(Math.max(1, Math.min(5, f.rating || 5)))}</span>
+                    <p className="text-sm font-semibold text-[var(--text)]">{f.name}</p>
+                    <span className="text-[var(--accent)]">{"★".repeat(Math.max(1, Math.min(5, f.rating || 5)))}</span>
                     <span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${STATUS_STYLE[status]}`}>{status}</span>
-                    {f.isActive === false && <span className="rounded-full border border-[#E8E3D7] px-2 py-0.5 text-[11px] font-semibold text-[#6B6558]">HIDDEN</span>}
+                    {f.isActive === false && <span className="rounded-full border border-[var(--bg-2)] px-2 py-0.5 text-[11px] font-semibold text-[var(--text-muted)]">HIDDEN</span>}
                   </div>
-                  <p className="mt-1 text-xs leading-5 text-[#6B6558]">{f.review}</p>
+                  <p className="mt-1 text-xs leading-5 text-[var(--text-muted)]">{f.review}</p>
                   {(f.submittedByEmail || f.createdAt) && (
-                    <p className="mt-1 text-[11px] font-semibold text-[#867E6E]">
+                    <p className="mt-1 text-[11px] font-semibold text-[var(--text-faint)]">
                       {f.submittedByEmail ? `Submitted by ${f.submittedByEmail}` : "Added by admin"}
                       {f.createdAt ? ` · ${new Date(f.createdAt).toLocaleString("en-IN")}` : ""}
                     </p>
@@ -1699,7 +1699,7 @@ function FeedbacksManager({ create, update, remove, onCountsChange }: { create: 
                       <button
                         disabled={busyId === f.id}
                         onClick={() => moderate(f.id, "rejected")}
-                        className="inline-flex items-center gap-1 rounded-xl border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[11px] font-semibold text-[#C0392B] disabled:opacity-50"
+                        className="inline-flex items-center gap-1 rounded-xl border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[11px] font-semibold text-[var(--danger)] disabled:opacity-50"
                       >
                         <ThumbsDown /> DENY
                       </button>

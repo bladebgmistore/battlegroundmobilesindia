@@ -33,7 +33,7 @@ const SheetOverlay = React.forwardRef<
   <SheetPrimitive.Overlay
     className={cn(
       "fixed inset-0 z-50",
-      "bg-[#EDE9DF]/70 backdrop-blur-sm",
+      "bg-[var(--bg-2)]/70 backdrop-blur-sm",
       "data-[state=open]:animate-in data-[state=closed]:animate-out",
       "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
       className,
@@ -47,7 +47,7 @@ SheetOverlay.displayName = SheetPrimitive.Overlay.displayName;
 const sheetVariants = cva(
   [
     "fixed z-50 flex flex-col gap-4 p-6",
-    "bg-[#F0ECE1]/92 text-[#101010] backdrop-blur-xl",
+    "bg-[var(--bg-2)]/92 text-[var(--text)] backdrop-blur-xl",
     "shadow-[0_24px_80px_-20px_rgba(16, 16, 16, .85)]",
     "transition ease-in-out",
     "data-[state=open]:animate-in data-[state=closed]:animate-out",
@@ -81,9 +81,9 @@ const SheetContent = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Con
         <SheetPrimitive.Close
           className={cn(
             "absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full",
-            "text-[#6B6558] transition-colors",
-            "hover:bg-white/[.72] hover:text-[#101010]",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8351F]/60",
+            "text-[var(--text-muted)] transition-colors",
+            "hover:bg-white/[.72] hover:text-[var(--text)]",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60",
           )}
         >
           <X className="h-4 w-4" />
@@ -111,7 +111,7 @@ const SheetTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SheetPrimitive.Title
     ref={ref}
-    className={cn("font-sans text-[19px] font-semibold tracking-[-0.02em] text-[#101010]", className)}
+    className={cn("font-sans text-[19px] font-semibold tracking-[-0.02em] text-[var(--text)]", className)}
     {...props}
   />
 ));
@@ -121,7 +121,7 @@ const SheetDescription = React.forwardRef<
   React.ElementRef<typeof SheetPrimitive.Description>,
   React.ComponentPropsWithoutRef<typeof SheetPrimitive.Description>
 >(({ className, ...props }, ref) => (
-  <SheetPrimitive.Description ref={ref} className={cn("text-[13px] leading-6 text-[#6B6558]", className)} {...props} />
+  <SheetPrimitive.Description ref={ref} className={cn("text-[13px] leading-6 text-[var(--text-muted)]", className)} {...props} />
 ));
 SheetDescription.displayName = SheetPrimitive.Description.displayName;
 

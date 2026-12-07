@@ -150,22 +150,22 @@ export default function VisitorLogsPanel() {
       <div className="grid gap-4 sm:grid-cols-3">
         {cards.map(({ label, value, icon: Icon }) => (
           <div key={label} className="rounded-2xl bg-black/[.04] backdrop-blur-xl p-5">
-            <div className="flex items-center gap-2 text-[#B8351F]">
+            <div className="flex items-center gap-2 text-[var(--accent)]">
               <Icon />
               <p className="text-[11px] font-semibold">{label.toUpperCase()}</p>
             </div>
-            <p className="mt-3 text-3xl font-semibold text-[#101010]">{value.toLocaleString("en-IN")}</p>
+            <p className="mt-3 text-3xl font-semibold text-[var(--text)]">{value.toLocaleString("en-IN")}</p>
           </div>
         ))}
       </div>
 
       {stats?.topPages?.length ? (
         <div className="rounded-2xl bg-black/[.04] backdrop-blur-xl p-5">
-          <p className="text-[11px] font-semibold text-[#B8351F]">MOST VISITED PAGES</p>
+          <p className="text-[11px] font-semibold text-[var(--accent)]">MOST VISITED PAGES</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {stats.topPages.map((item) => (
-              <span key={item.pageUrl} className="rounded-2xl bg-black/[.045] px-3 py-1.5 text-xs font-bold text-[#3A3730]">
-                {item.pageUrl} <span className="text-[#B8351F]">· {item.views}</span>
+              <span key={item.pageUrl} className="rounded-2xl bg-black/[.045] px-3 py-1.5 text-xs font-bold text-[var(--text-soft)]">
+                {item.pageUrl} <span className="text-[var(--accent)]">· {item.views}</span>
               </span>
             ))}
           </div>
@@ -175,7 +175,7 @@ export default function VisitorLogsPanel() {
       <div className="overflow-hidden rounded-2xl bg-black/[.04] backdrop-blur-xl">
         <div className="flex flex-wrap items-center gap-3 border-b border-black/[.1] p-4">
           <div className="flex items-center gap-2 rounded-2xl border border-black/[.08] px-3 py-2">
-            <Search className="text-[#867E6E]" />
+            <Search className="text-[var(--text-faint)]" />
             <input
               value={emailFilter}
               onChange={(event) => {
@@ -187,7 +187,7 @@ export default function VisitorLogsPanel() {
             />
           </div>
           <div className="flex items-center gap-2 rounded-2xl border border-black/[.08] px-3 py-2">
-            <Search className="text-[#867E6E]" />
+            <Search className="text-[var(--text-faint)]" />
             <input
               value={pathFilter}
               onChange={(event) => {
@@ -198,33 +198,33 @@ export default function VisitorLogsPanel() {
               className="w-40 text-xs outline-none"
             />
           </div>
-          <label className="flex items-center gap-2 text-xs font-bold text-[#6B6558]">
+          <label className="flex items-center gap-2 text-xs font-bold text-[var(--text-muted)]">
             <input type="checkbox" checked={autoRefresh} onChange={(event) => setAutoRefresh(event.target.checked)} />
             Auto refresh (15s)
           </label>
           <div className="ml-auto flex items-center gap-2">
-            <button onClick={load} className="inline-flex items-center gap-1 rounded-xl border border-black/[.08] px-3 py-2 text-[11px] font-semibold text-[#6B6558]">
+            <button onClick={load} className="inline-flex items-center gap-1 rounded-xl border border-black/[.08] px-3 py-2 text-[11px] font-semibold text-[var(--text-muted)]">
               <RefreshCw className={loading ? "animate-spin" : ""} /> REFRESH
             </button>
-            <button onClick={exportCsv} className="inline-flex items-center gap-1 rounded-xl border border-black/[.08] px-3 py-2 text-[11px] font-semibold text-[#6B6558]">
+            <button onClick={exportCsv} className="inline-flex items-center gap-1 rounded-xl border border-black/[.08] px-3 py-2 text-[11px] font-semibold text-[var(--text-muted)]">
               <Download /> CSV
             </button>
-            <button onClick={purge} className="inline-flex items-center gap-1 rounded-xl border border-red-500/30 px-3 py-2 text-[11px] font-semibold text-[#C0392B]">
+            <button onClick={purge} className="inline-flex items-center gap-1 rounded-xl border border-red-500/30 px-3 py-2 text-[11px] font-semibold text-[var(--danger)]">
               <Trash2 /> PURGE 30d+
             </button>
           </div>
         </div>
 
         {error ? (
-          <p className="p-9 text-center text-sm font-bold text-[#C0392B]">{error}</p>
+          <p className="p-9 text-center text-sm font-bold text-[var(--danger)]">{error}</p>
         ) : logs.length === 0 ? (
-          <p className="p-9 text-center text-sm text-[#6B6558]">
+          <p className="p-9 text-center text-sm text-[var(--text-muted)]">
             {loading ? "Loading visitor logs…" : "No page views logged yet."}
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-left text-sm">
-              <thead className="bg-black/[.045] text-[11px] font-semibold text-[#6B6558]">
+              <thead className="bg-black/[.045] text-[11px] font-semibold text-[var(--text-muted)]">
                 <tr>
                   <th className="px-4 py-3">#</th>
                   <th className="px-4 py-3">User</th>
@@ -235,18 +235,18 @@ export default function VisitorLogsPanel() {
                   <th className="px-4 py-3">Timestamp</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#FBFAF6]">
+              <tbody className="divide-y divide-[var(--bg)]">
                 {logs.map((log, index) => (
                   <tr key={log.id} className="hover:bg-white/[.72]">
-                    <td className="px-4 py-3 text-xs text-[#867E6E]">{page * PAGE_SIZE + index + 1}</td>
-                    <td className="px-4 py-3 font-bold text-[#101010]">{log.userName ?? "Guest"}</td>
-                    <td className="px-4 py-3 text-xs text-[#3A3730]">
-                      {log.userEmail ?? <span className="rounded-xl bg-black/[.045] px-2 py-1 text-[11px] font-semibold text-[#867E6E]">NOT SIGNED IN</span>}
+                    <td className="px-4 py-3 text-xs text-[var(--text-faint)]">{page * PAGE_SIZE + index + 1}</td>
+                    <td className="px-4 py-3 font-bold text-[var(--text)]">{log.userName ?? "Guest"}</td>
+                    <td className="px-4 py-3 text-xs text-[var(--text-soft)]">
+                      {log.userEmail ?? <span className="rounded-xl bg-black/[.045] px-2 py-1 text-[11px] font-semibold text-[var(--text-faint)]">NOT SIGNED IN</span>}
                     </td>
-                    <td className="px-4 py-3 text-xs text-[#3A3730]">{log.ipAddress ?? "—"}</td>
-                    <td className="px-4 py-3 text-xs font-semibold text-[#B8351F]">{log.pageUrl}</td>
-                    <td className="px-4 py-3 text-xs text-[#6B6558]">{deviceOf(log.userAgent)}</td>
-                    <td className="px-4 py-3 whitespace-nowrap text-xs text-[#6B6558]">{formatWhen(log.createdAt)}</td>
+                    <td className="px-4 py-3 text-xs text-[var(--text-soft)]">{log.ipAddress ?? "—"}</td>
+                    <td className="px-4 py-3 text-xs font-semibold text-[var(--accent)]">{log.pageUrl}</td>
+                    <td className="px-4 py-3 text-xs text-[var(--text-muted)]">{deviceOf(log.userAgent)}</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-xs text-[var(--text-muted)]">{formatWhen(log.createdAt)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -254,7 +254,7 @@ export default function VisitorLogsPanel() {
           </div>
         )}
 
-        <div className="flex items-center justify-between border-t border-black/[.1] p-4 text-xs font-bold text-[#6B6558]">
+        <div className="flex items-center justify-between border-t border-black/[.1] p-4 text-xs font-bold text-[var(--text-muted)]">
           <span>
             {total.toLocaleString("en-IN")} total rows · page {page + 1} of {pages}
           </span>

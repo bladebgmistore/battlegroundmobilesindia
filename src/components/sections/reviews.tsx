@@ -31,7 +31,7 @@ function Stars({ rating }: { rating: number }) {
         <Star
           key={i}
           aria-hidden
-          className={`h-3 w-3 ${i < whole ? "fill-[#B8351F] text-[#B8351F]" : "text-[#6B6558]"}`}
+          className={`h-3 w-3 ${i < whole ? "fill-[var(--accent)] text-[var(--accent)]" : "text-[var(--text-muted)]"}`}
           strokeWidth={1.5}
         />
       ))}
@@ -66,17 +66,17 @@ export function Reviews({
     <section className={`mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 ${className}`}>
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-black/[.07] pb-5">
         <div className="flex flex-col gap-2">
-          <p className="flex items-center gap-2 text-[11px] font-medium text-[#6B6558]">
+          <p className="flex items-center gap-2 text-[11px] font-medium text-[var(--text-muted)]">
             <span aria-hidden className="h-px w-5 bg-black/20" />
             {eyebrow}
           </p>
-          <h2 className="max-w-[28ch] text-balance text-[clamp(1.5rem,3vw,2.1rem)] font-semibold leading-tight tracking-[-0.025em] text-[#101010]">
+          <h2 className="max-w-[28ch] text-balance text-[clamp(1.5rem,3vw,2.1rem)] font-semibold leading-tight tracking-[-0.025em] text-[var(--text)]">
             {heading}
           </h2>
         </div>
         <div className="flex items-center gap-2">
           <Stars rating={5} />
-          <span className="text-[12px] text-[#867E6E]">from verified orders</span>
+          <span className="text-[12px] text-[var(--text-faint)]">from verified orders</span>
         </div>
       </div>
 
@@ -155,14 +155,14 @@ function ReviewRail({ reviews }: { reviews: Review[] }) {
                 <div className="flex items-center gap-2.5">
                   <span
                     aria-hidden
-                    className="grid h-9 w-9 place-items-center rounded-full bg-black/[.06] text-[11px] font-semibold text-[#B8351F] ring-1 ring-black/[.08]"
+                    className="grid h-9 w-9 place-items-center rounded-full bg-black/[.06] text-[11px] font-semibold text-[var(--accent)] ring-1 ring-black/[.08]"
                   >
                     {initials(review.name)}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-[13px] font-semibold leading-tight text-[#101010]">{review.name}</p>
-                    <p className="mt-0.5 flex items-center gap-1 text-[11px] leading-none text-[#867E6E]">
-                      <span aria-hidden className="inline-block h-1 w-1 rounded-full bg-[#B8351F]" />
+                    <p className="truncate text-[13px] font-semibold leading-tight text-[var(--text)]">{review.name}</p>
+                    <p className="mt-0.5 flex items-center gap-1 text-[11px] leading-none text-[var(--text-faint)]">
+                      <span aria-hidden className="inline-block h-1 w-1 rounded-full bg-[var(--accent)]" />
                       {review.label}
                     </p>
                   </div>
@@ -170,7 +170,7 @@ function ReviewRail({ reviews }: { reviews: Review[] }) {
                 <Stars rating={review.rating} />
               </div>
 
-              <p className="text-[13px] leading-6 text-[#3A3730]">{review.body}</p>
+              <p className="text-[13px] leading-6 text-[var(--text-soft)]">{review.body}</p>
             </motion.li>
           ))}
         </AnimatePresence>
@@ -181,7 +181,7 @@ function ReviewRail({ reviews }: { reviews: Review[] }) {
           <button
             onClick={() => step(-1)}
             aria-label="Previous reviews"
-            className="grid h-8 w-8 place-items-center rounded-full bg-black/[.05] text-[#3A3730] transition hover:bg-[#B8351F] hover:text-white"
+            className="grid h-8 w-8 place-items-center rounded-full bg-black/[.05] text-[var(--text-soft)] transition hover:bg-[var(--accent)] hover:text-[#FFFFFF]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
           </button>
@@ -200,7 +200,7 @@ function ReviewRail({ reviews }: { reviews: Review[] }) {
                 <span
                   className={`block h-1 rounded-full transition-all duration-300 ${
                     Math.floor(start / perPage) === p
-                      ? "w-6 bg-[#B8351F]"
+                      ? "w-6 bg-[var(--accent)]"
                       : "w-1.5 bg-black/20 hover:bg-black/40"
                   }`}
                 />
@@ -210,7 +210,7 @@ function ReviewRail({ reviews }: { reviews: Review[] }) {
           <button
             onClick={() => step(1)}
             aria-label="Next reviews"
-            className="grid h-8 w-8 place-items-center rounded-full bg-black/[.05] text-[#3A3730] transition hover:bg-[#B8351F] hover:text-white"
+            className="grid h-8 w-8 place-items-center rounded-full bg-black/[.05] text-[var(--text-soft)] transition hover:bg-[var(--accent)] hover:text-[#FFFFFF]"
           >
             <ArrowRight className="h-3.5 w-3.5" />
           </button>

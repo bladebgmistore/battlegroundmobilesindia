@@ -20,15 +20,15 @@ export function formatDateTime(value: string | null | undefined): string {
 
 const STATUS_STYLE: Record<string, { label: string; className: string; icon: typeof Clock }> = {
   credited: { label: "CREDITED", className: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30", icon: CircleCheck },
-  reversed: { label: "REVERSED", className: "bg-red-500/10 text-[#C0392B] border-red-500/30", icon: CircleX },
-  pending: { label: "PENDING", className: "bg-[#B8351F]/10 text-[#B8351F] border-[#B8351F]/30", icon: Clock },
+  reversed: { label: "REVERSED", className: "bg-red-500/10 text-[var(--danger)] border-red-500/30", icon: CircleX },
+  pending: { label: "PENDING", className: "bg-[var(--accent)]/10 text-[var(--accent)] border-[var(--accent)]/30", icon: Clock },
   completed: { label: "COMPLETED", className: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30", icon: CircleCheck },
-  rejected: { label: "REFUNDED", className: "bg-red-500/10 text-[#C0392B] border-red-500/30", icon: CircleX },
+  rejected: { label: "REFUNDED", className: "bg-red-500/10 text-[var(--danger)] border-red-500/30", icon: CircleX },
 };
 
 /** Coloured status pill used by the dashboard, the points store and the admin panel. */
 export function StatusChip({ status }: { status: string }) {
-  const style = STATUS_STYLE[status] ?? { label: status.toUpperCase(), className: "bg-[#E4DFD2] text-[#6B6558] border-black/[.1]", icon: Clock };
+  const style = STATUS_STYLE[status] ?? { label: status.toUpperCase(), className: "bg-[var(--bg-2)] text-[var(--text-muted)] border-black/[.1]", icon: Clock };
   const Icon = style.icon;
   return (
     <span className={`inline-flex items-center gap-1 rounded-2xl border px-2 py-1 text-[11px] font-semibold ${style.className}`}>

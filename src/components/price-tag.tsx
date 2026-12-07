@@ -15,7 +15,7 @@ import { DISCOUNT_PERCENT, formatINR, mrpOf } from "@/lib/store-data";
 export function PriceTag({
   price,
   /** Tailwind classes for the big payable price. */
-  priceClass = "text-base font-semibold text-[#101010]",
+  priceClass = "text-base font-semibold text-[var(--text)]",
   /** Stack the MRP row above the price (cards) or keep everything inline. */
   layout = "stacked",
   /** Right-align the stacked variant (price chips on image corners). */
@@ -37,12 +37,12 @@ export function PriceTag({
 
   const mrp = mrpOf(price);
   const strike = (
-    <s className="text-[11px] font-bold text-[#867E6E] decoration-[#C0392B]/70 decoration-[1.5px]">
+    <s className="text-[11px] font-bold text-[var(--text-faint)] decoration-[var(--danger)]/70 decoration-[1.5px]">
       {formatINR(mrp)}
     </s>
   );
   const badge = showBadge ? (
-    <span className="rounded-xl bg-[#B8351F]/12 px-1.5 py-0.5 text-[11px] font-semibold text-[#B8351F]">
+    <span className="rounded-xl bg-[var(--accent)]/12 px-1.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
       {DISCOUNT_PERCENT}% OFF
     </span>
   ) : null;

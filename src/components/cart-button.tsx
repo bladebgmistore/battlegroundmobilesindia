@@ -23,7 +23,7 @@ export function CartButton({ className = "" }: { className?: string }) {
       onClick={toggleCart}
       aria-label={label}
       aria-expanded={isOpen}
-      className={`relative grid h-9 w-9 place-items-center rounded-2xl border border-black/[.08] bg-black/[.04] backdrop-blur-xl text-[#3A3730] transition hover:border-[#B8351F]/40 hover:text-[#B8351F] ${className}`}
+      className={`relative grid h-9 w-9 place-items-center rounded-2xl border border-black/[.08] bg-black/[.04] backdrop-blur-xl text-[var(--text-soft)] transition hover:border-[var(--accent)]/40 hover:text-[var(--accent)] ${className}`}
     >
       {/* Small nudge when something is added — pure CSS, no layout shift. */}
       <motion.span
@@ -42,7 +42,7 @@ export function CartButton({ className = "" }: { className?: string }) {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.4, opacity: 0 }}
             transition={{ type: "spring", stiffness: 480, damping: 22 }}
-            className="absolute -right-1.5 -top-1.5 grid h-[17px] min-w-[17px] place-items-center rounded-2xl bg-[#C0392B] px-1 text-[11px] font-semibold text-white shadow-sm"
+            className="absolute -right-1.5 -top-1.5 grid h-[17px] min-w-[17px] place-items-center rounded-2xl bg-[var(--danger)] px-1 text-[11px] font-semibold text-[#FFFFFF] shadow-sm"
           >
             {badge > 99 ? "99+" : badge}
           </motion.span>

@@ -50,12 +50,12 @@ export default async function DynamicPage({ params }: PageProps) {
             <div className="space-y-5">
               {paragraphs.length ? (
                 paragraphs.map((paragraph, index) => (
-                  <p key={`${page.id}-${index}`} className="whitespace-pre-line text-sm leading-7 text-[#6B6558]">
+                  <p key={`${page.id}-${index}`} className="whitespace-pre-line text-sm leading-7 text-[var(--text-muted)]">
                     {paragraph}
                   </p>
                 ))
               ) : (
-                <p className="text-sm text-[#6B6558]">This page has no content yet.</p>
+                <p className="text-sm text-[var(--text-muted)]">This page has no content yet.</p>
               )}
             </div>
           </article>

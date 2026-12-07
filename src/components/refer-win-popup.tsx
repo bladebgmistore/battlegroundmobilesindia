@@ -55,30 +55,30 @@ export default function ReferWinPopup() {
         onClick={(event) => event.stopPropagation()}
         className="modal-card w-full max-w-md overflow-hidden rounded-2xl bg-black/[.04] backdrop-blur-xl shadow-[0_30px_80px_rgba(16, 16, 16, .3)]"
       >
-        <div className="relative bg-gradient-to-br from-[#B8351F] to-[#B8351F] p-6 text-white">
+        <div className="relative bg-gradient-to-br from-[var(--accent)] to-[var(--accent)] p-6 text-[#FFFFFF]">
           <button
             type="button"
             onClick={close}
             aria-label="Close"
-            className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-black/[.35] text-white transition hover:bg-black/60"
+            className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-black/[.35] text-[#FFFFFF] transition hover:bg-black/60"
           >
             <X />
           </button>
           <span className="grid h-12 w-12 place-items-center rounded-2xl bg-black/[.04] text-2xl">
             <Gift />
           </span>
-          <p className="mt-4 text-[11px] font-semibold text-[#B8351F]">REFER &amp; WIN</p>
+          <p className="mt-4 text-[11px] font-semibold text-[var(--accent)]">REFER &amp; WIN</p>
           <h2 id="refer-win-title" className="mt-1 text-2xl font-semibold tracking-[-.03em]">
             Invite friends, earn points
           </h2>
-          <p className="mt-2 text-sm leading-6 text-[#101010]">
+          <p className="mt-2 text-sm leading-6 text-[var(--text)]">
             You earn {REFERRAL_COMMISSION_PERCENT}% of every purchase your friends confirm, as points. Redeem points for UC in the Points Store.
           </p>
         </div>
 
         <div className="space-y-4 p-6">
           <div>
-            <p className="mb-2 text-[11px] font-semibold text-[#6B6558]">YOUR REFERRAL LINK</p>
+            <p className="mb-2 text-[11px] font-semibold text-[var(--text-muted)]">YOUR REFERRAL LINK</p>
             <ReferralLinkBox code={code} />
           </div>
 

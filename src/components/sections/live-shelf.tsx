@@ -132,7 +132,7 @@ export function LiveShelf({
     return (
       <section className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <div className="glass rounded-[24px] px-6 py-14 text-center">
-          <p className="text-[13px] text-[#6B6558]">
+          <p className="text-[13px] text-[var(--text-muted)]">
             Nothing published yet — check back shortly.
           </p>
         </div>
@@ -151,17 +151,17 @@ export function LiveShelf({
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.14em] text-[#B8351F]">
+          <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.14em] text-[var(--accent)]">
             <span
               aria-hidden
-              className="inline-block h-1.5 w-1.5 rounded-full bg-[#B8351F]"
+              className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
               style={reduced ? undefined : { animation: "shelf-pip 2.4s ease-in-out infinite" }}
             />
             {eyebrow}
           </p>
           <h2
             id="shelf-heading"
-            className="mt-2 font-display text-[26px] leading-[1.1] tracking-[-.03em] text-[#101010] sm:text-[32px]"
+            className="mt-2 font-display text-[26px] leading-[1.1] tracking-[-.03em] text-[var(--text)] sm:text-[32px]"
           >
             {heading}
           </h2>
@@ -172,14 +172,14 @@ export function LiveShelf({
             <button
               onClick={() => step(-1)}
               aria-label="Previous listings"
-              className="grid h-9 w-9 place-items-center rounded-full bg-white/70 text-[#3A3730] ring-1 ring-black/10 transition hover:bg-[#B8351F] hover:text-white"
+              className="grid h-9 w-9 place-items-center rounded-full bg-white/70 text-[var(--text-soft)] ring-1 ring-black/10 transition hover:bg-[var(--accent)] hover:text-[#FFFFFF]"
             >
               <ArrowUpRight className="h-4 w-4 -rotate-[135deg]" />
             </button>
             <button
               onClick={() => step(1)}
               aria-label="Next listings"
-              className="grid h-9 w-9 place-items-center rounded-full bg-white/70 text-[#3A3730] ring-1 ring-black/10 transition hover:bg-[#B8351F] hover:text-white"
+              className="grid h-9 w-9 place-items-center rounded-full bg-white/70 text-[var(--text-soft)] ring-1 ring-black/10 transition hover:bg-[var(--accent)] hover:text-[#FFFFFF]"
             >
               <ArrowUpRight className="h-4 w-4 rotate-45" />
             </button>
@@ -220,11 +220,11 @@ export function LiveShelf({
         {/* edge fades, so cards leave the track instead of being cut off */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-[#F4F1EA] to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-[var(--bg)] to-transparent"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-[#F4F1EA] to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-[var(--bg)] to-transparent"
         />
       </div>
 
@@ -246,7 +246,7 @@ export function LiveShelf({
               >
                 <span
                   className={`block h-1 rounded-full transition-all duration-300 ${
-                    isActive ? "w-7 bg-[#B8351F]" : "w-1.5 bg-black/20 group-hover:bg-black/40"
+                    isActive ? "w-7 bg-[var(--accent)]" : "w-1.5 bg-black/20 group-hover:bg-black/40"
                   }`}
                 />
               </button>
@@ -282,9 +282,9 @@ function ShelfTile({ item, active }: { item: ShelfCard; active: boolean }) {
   return (
     <Link
       href={item.href}
-      className={`group flex h-full flex-col overflow-hidden rounded-[20px] bg-white/70 ring-1 transition-all duration-500 hover:shadow-[0_18px_44px_-22px_rgba(58,44,26,.35)] ${
+      className={`group flex h-full flex-col overflow-hidden rounded-[20px] bg-white/70 ring-1 transition-all duration-500 hover:shadow-[0_18px_44px_-22px_var(--hair-strong)] ${
         active
-          ? "ring-[#B8351F]/35 shadow-[0_18px_44px_-26px_rgba(58,44,26,.4)]"
+          ? "ring-[var(--accent)]/35 shadow-[0_18px_44px_-26px_var(--hair-strong)]"
           : "ring-black/[.09]"
       }`}
     >
@@ -292,7 +292,7 @@ function ShelfTile({ item, active }: { item: ShelfCard; active: boolean }) {
         ref={ref}
         onPointerMove={onMove}
         onPointerLeave={reset}
-        className="relative aspect-[4/3] overflow-hidden bg-[#EDE9DF]"
+        className="relative aspect-[4/3] overflow-hidden bg-[var(--bg-2)]"
         style={{ perspective: "900px" }}
       >
         {item.image || kind === "uc" ? (
@@ -308,28 +308,28 @@ function ShelfTile({ item, active }: { item: ShelfCard; active: boolean }) {
           />
         ) : (
           <div className="grid h-full place-items-center">
-            <Icon className="h-7 w-7 text-[#867E6E]" aria-hidden />
+            <Icon className="h-7 w-7 text-[var(--text-faint)]" aria-hidden />
           </div>
         )}
 
-        <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-2 py-1 text-[10px] font-semibold uppercase tracking-[.08em] text-[#3A3730] backdrop-blur">
-          <Icon className="h-3 w-3 text-[#B8351F]" aria-hidden />
+        <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-2 py-1 text-[10px] font-semibold uppercase tracking-[.08em] text-[var(--text-soft)] backdrop-blur">
+          <Icon className="h-3 w-3 text-[var(--accent)]" aria-hidden />
           {label}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col justify-between gap-3 p-3.5">
         <div>
-          <p className="line-clamp-2 text-[13px] font-semibold leading-[1.35] text-[#101010]">
+          <p className="line-clamp-2 text-[13px] font-semibold leading-[1.35] text-[var(--text)]">
             {item.title}
           </p>
-          <p className="mt-1 text-[11px] text-[#867E6E]">{item.meta}</p>
+          <p className="mt-1 text-[11px] text-[var(--text-faint)]">{item.meta}</p>
         </div>
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[14px] font-semibold text-[#B8351F]">
+          <span className="font-mono text-[14px] font-semibold text-[var(--accent)]">
             {item.price === 0 ? "Ask" : formatPrice(item.price)}
           </span>
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-black/[.05] text-[#3A3730] transition group-hover:bg-[#B8351F] group-hover:text-white">
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-black/[.05] text-[var(--text-soft)] transition group-hover:bg-[var(--accent)] group-hover:text-[#FFFFFF]">
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
           </span>
         </div>

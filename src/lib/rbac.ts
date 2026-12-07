@@ -83,22 +83,22 @@ export const ROLE_META: Record<string, { label: string; tagline: string; badge: 
   owner: {
     label: "Owner",
     tagline: "Full control — catalog, orders, settings, visitors, team.",
-    badge: "bg-[#0f4c81] text-white",
+    badge: "bg-[#0f4c81] text-[#FFFFFF]",
   },
   admin: {
     label: "Admin",
     tagline: "Everything except team management & order deletion.",
-    badge: "bg-[#7c3aed] text-white",
+    badge: "bg-[#7c3aed] text-[#FFFFFF]",
   },
   manager: {
     label: "Manager",
     tagline: "Runs the store — products, orders, coupons, inbox, reviews.",
-    badge: "bg-[#0e9f6e] text-white",
+    badge: "bg-[#0e9f6e] text-[#FFFFFF]",
   },
   moderator: {
     label: "Moderator",
     tagline: "Support desk — customer messages, order tickets & review moderation.",
-    badge: "bg-[#f59e0b] text-white",
+    badge: "bg-[#f59e0b] text-[#FFFFFF]",
   },
   customer: {
     label: "Customer",

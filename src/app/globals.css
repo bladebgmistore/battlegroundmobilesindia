@@ -24,21 +24,36 @@
    Class names are unchanged so every page keeps working.
    ════════════════════════════════════════════════════════════════════ */
 
-:root {
-  /* Paper ground — bone, warm enough to feel printed, cool enough to read */
-  --bg: #F4F1EA;
-  --bg-2: #EDE9DF;
-  --panel: rgba(255, 253, 248, .72);
-  --panel-2: rgba(252, 250, 244, .82);
-  --panel-3: rgba(250, 247, 240, .9);
+/* ════════════════════════════════════════════════════════════════════
+   THEME TOKENS — one palette, two grounds
+   ────────────────────────────────────────────────────────────────────
+   Every surface, line and letter on the site reads from this block, so
+   the theme switch is a token swap and nothing else: no component knows
+   which theme it is in.
 
-  /* Ink — near-black, stepped so hierarchy survives without relying on weight */
-  --text: #101010;
-  --text-soft: #3A3730;
-  --text-muted: #6B6558;
-  --text-faint: #8C8474;
+   The palette is achromatic on purpose — paper white, ink black, and one
+   neutral step between them for hairlines and quiet fills. The accent is
+   the only hue and is spent sparingly: prices, active state, focus.
 
-  /* Signal — vermilion is the only saturated colour on the site */
+   `data-theme` is set on <html> by the boot script in layout.tsx before
+   first paint, so there is no flash of the wrong ground.
+   ════════════════════════════════════════════════════════════════════ */
+
+:root,
+:root:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Ground — paper */
+  --bg: #FFFFFF;
+  --bg-2: #F4F4F2;
+
+  /* Ink — stepped so hierarchy survives without leaning on weight */
+  --text: #0A0A0A;
+  --text-soft: #34342F;
+  --text-muted: #5F5F57;
+  --text-faint: #8A8A80;
+
+  /* Signal — the only hue on the site */
   --accent: #B8351F;
   --accent-ink: #FFFFFF;
   --accent-strong: #9C2C19;
@@ -55,33 +70,84 @@
   --r-xl: 34px;
   --r-pill: 999px;
 
-  /* Glass — on paper the surface lifts *lighter* than the ground; the edge is
-     a warm hairline rather than a light catch. Blur is what keeps it reading
-     as glass instead of a flat card. */
-  --glass-bg: rgba(255, 254, 250, .58);
-  --glass-bg-strong: rgba(255, 254, 250, .78);
-  --glass-bg-soft: rgba(255, 254, 250, .38);
-  --glass-edge: rgba(58, 44, 26, 0.13);
-  --glass-edge-soft: rgba(58, 44, 26, 0.07);
+  /* Glass — on paper a sheet lifts lighter than the ground; the edge is a
+     neutral hairline rather than a light catch. */
+  --glass-bg: rgba(255, 255, 255, .58);
+  --glass-bg-strong: rgba(255, 255, 255, .78);
+  --glass-bg-soft: rgba(255, 255, 255, .38);
+  --glass-edge: rgba(10, 10, 10, 0.13);
+  --glass-edge-soft: rgba(10, 10, 10, 0.07);
   --glass-blur: 20px;
   --glass-blur-sm: 12px;
-  --glass-tint: rgba(244, 241, 234, .55);
+  --glass-tint: rgba(255, 255, 255, .55);
 
-  /* Structure */
-  --hair: rgba(58, 44, 26, 0.11);
-  --hair-strong: rgba(58, 44, 26, 0.22);
+  /* Structure — the ink that every wash and hairline is built from.
+     `--wash-ink` is the *base ink for translucent fills*, so `bg-black/5`
+     can mean "5% of whatever the ink is in this theme". */
+  --wash-ink: #0A0A0A;
+  --sheet: #FFFFFF;
+  --hair: rgba(10, 10, 10, 0.11);
+  --hair-strong: rgba(10, 10, 10, 0.22);
   --hair-accent: rgba(184, 53, 31, .34);
 
-  /* Depth — paper does not float 70px above itself. One tight warm shadow. */
-  --shadow-1: 0 1px 2px rgba(58, 44, 26, .06), 0 2px 8px rgba(58, 44, 26, .05);
-  --shadow-2: 0 2px 4px rgba(58, 44, 26, .07), 0 10px 30px rgba(58, 44, 26, .08);
-  --shadow-lift: 0 18px 50px rgba(58, 44, 26, .12);
+  /* Depth — paper does not float 70px above itself. One tight neutral shadow. */
+  --shadow-1: 0 1px 2px rgba(10, 10, 10, .06), 0 2px 8px rgba(10, 10, 10, .05);
+  --shadow-2: 0 2px 4px rgba(10, 10, 10, .07), 0 10px 30px rgba(10, 10, 10, .08);
+  --shadow-lift: 0 18px 50px rgba(10, 10, 10, .12);
+  --glow: rgba(10, 10, 10, .035);
+  --glow-soft: rgba(10, 10, 10, .022);
 
-  /* Type — Work Sans throughout (Figma: Header 1/2 Bold, Body Regular), JetBrains Mono for figures */
+  /* Type */
   --font-display: var(--ff-display, 'Work Sans'), system-ui, sans-serif;
   --font-body: 'Work Sans', system-ui, sans-serif;
   --font-sans: 'Work Sans', system-ui, sans-serif;
   --font-mono: var(--ff-mono, 'JetBrains Mono'), ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+/* Ground — true black. Sheets are translucent white, so glass reads as
+   smoked panels over the night instead of grey boxes. */
+:root:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #070707;
+  --bg-2: #121212;
+
+  --text: #F7F7F4;
+  --text-soft: #D7D7D0;
+  --text-muted: #9C9C93;
+  --text-faint: #74746C;
+
+  --accent: #E8563A;
+  --accent-ink: #0A0A0A;
+  --accent-strong: #C4452A;
+  --brand: #E8563A;
+  --success: #4FBF86;
+  --danger: #E86A5C;
+  --warn: #E8563A;
+
+  --glass-bg: rgba(255, 255, 255, .055);
+  --glass-bg-strong: rgba(255, 255, 255, .085);
+  --glass-bg-soft: rgba(255, 255, 255, .03);
+  --glass-edge: rgba(255, 255, 255, 0.14);
+  --glass-edge-soft: rgba(255, 255, 255, 0.075);
+  --glass-tint: rgba(255, 255, 255, .04);
+
+  /* Ink for translucent fills flips to white, so `bg-black/5`, `border-black/10`
+     and every scrim keep working untouched — they now mean "5% white". */
+  --wash-ink: #FFFFFF;
+  /* The sheet is what `bg-white/xx` mixes from. On the dark ground it is a
+     lifted neutral, not black — a black sheet at 70% over #070707 would leave
+     cards invisible against the page. */
+  --sheet: #1F1F1F;
+  --hair: rgba(255, 255, 255, 0.13);
+  --hair-strong: rgba(255, 255, 255, 0.26);
+  --hair-accent: rgba(232, 86, 58, .38);
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, .5), 0 2px 8px rgba(0, 0, 0, .4);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, .55), 0 10px 30px rgba(0, 0, 0, .5);
+  --shadow-lift: 0 18px 50px rgba(0, 0, 0, .6);
+  --glow: rgba(255, 255, 255, .045);
+  --glow-soft: rgba(255, 255, 255, .028);
 }
 
 * { box-sizing: border-box; }
@@ -112,9 +178,9 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(56rem 40rem at 12% -8%, rgba(184, 53, 31, .055), transparent 60%),
-    radial-gradient(48rem 38rem at 88% 6%, rgba(184, 53, 31, .04), transparent 62%),
-    radial-gradient(64rem 48rem at 50% 108%, rgba(184, 53, 31, .045), transparent 62%),
+    radial-gradient(56rem 40rem at 12% -8%, var(--glow), transparent 62%),
+    radial-gradient(48rem 38rem at 88% 6%, var(--glow-soft), transparent 64%),
+    radial-gradient(64rem 48rem at 50% 108%, var(--glow-soft), transparent 64%),
     var(--bg);
 }
 html { background: var(--bg); }
@@ -135,8 +201,8 @@ button { cursor: pointer; }
 
 ::-webkit-scrollbar { width: 9px; height: 9px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: #E4DFD2; }
-::-webkit-scrollbar-thumb:hover { background: #D9D3C4; }
+::-webkit-scrollbar-thumb { background: var(--hair-strong); }
+::-webkit-scrollbar-thumb:hover { background: var(--text-faint); }
 
 /* ── Editorial type scale ────────────────────────────────────────── */
 .t-display {
@@ -211,7 +277,7 @@ button { cursor: pointer; }
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.7);
   border: 1px solid var(--glass-edge);
   border-radius: var(--r-lg);
-  box-shadow: var(--shadow-2), inset 0 1px 0 rgba(58, 44, 26, 0.09);
+  box-shadow: var(--shadow-2), inset 0 1px 0 var(--hair);
 }
 /* The inner highlight is what makes a frosted sheet read as glass rather than
    as a translucent rectangle, so it lives on a pseudo-element that survives
@@ -222,7 +288,7 @@ button { cursor: pointer; }
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(58, 44, 26, .06), transparent 42%);
+  background: linear-gradient(180deg, var(--hair), transparent 42%);
 }
 
 .premium-card {
@@ -233,7 +299,7 @@ button { cursor: pointer; }
   -webkit-backdrop-filter: blur(var(--glass-blur-sm)) saturate(1.5);
   border: 1px solid var(--glass-edge-soft);
   border-radius: var(--r-lg);
-  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(58, 44, 26, 0.07);
+  box-shadow: var(--shadow-1), inset 0 1px 0 var(--hair);
   transition:
     border-color .28s ease,
     box-shadow .28s ease,
@@ -246,12 +312,12 @@ button { cursor: pointer; }
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(58, 44, 26, 0.05), transparent 38%);
+  background: linear-gradient(180deg, var(--hair), transparent 38%);
 }
 .premium-card:hover {
   border-color: var(--glass-edge);
   background: linear-gradient(165deg, var(--glass-bg-strong), var(--glass-bg));
-  box-shadow: var(--shadow-2), inset 0 1px 0 rgba(58, 44, 26, 0.11);
+  box-shadow: var(--shadow-2), inset 0 1px 0 var(--hair-strong);
   transform: translateY(-4px);
 }
 
@@ -281,7 +347,7 @@ button { cursor: pointer; }
 .premium-card.gaming-card:focus-within {
   transform: translateY(-6px);
   border-color: rgba(184, 53, 31, .3);
-  box-shadow: var(--shadow-lift), inset 0 1px 0 rgba(58, 44, 26, 0.13);
+  box-shadow: var(--shadow-lift), inset 0 1px 0 var(--hair-strong);
 }
 .premium-card.gaming-card:hover::before { opacity: 1; }
 .premium-card.gaming-card:active { transform: translateY(-2px); }
@@ -296,7 +362,7 @@ button { cursor: pointer; }
   opacity: 0;
   background: radial-gradient(
     320px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(58, 44, 26, 0.09),
+    var(--hair),
     transparent 66%
   );
   transition: opacity .3s ease;
@@ -353,11 +419,11 @@ button { cursor: pointer; }
 .btn-primary:active { transform: translateY(0); box-shadow: var(--shadow-1); }
 
 .btn-gold {
-  background: linear-gradient(180deg, #D9633F, #B8351F);
+  background: var(--accent);
   backdrop-filter: blur(var(--glass-blur-sm));
   -webkit-backdrop-filter: blur(var(--glass-blur-sm));
-  color: #101010;
-  border: 1px solid rgba(255, 255, 255, .22);
+  color: var(--accent-ink);
+  border: 1px solid var(--hair-strong);
   box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, .28);
 }
 .btn-gold:hover {
@@ -367,18 +433,18 @@ button { cursor: pointer; }
 .btn-gold:active { transform: translateY(0); box-shadow: var(--shadow-1); }
 
 .btn-whatsapp {
-  background: rgba(184, 53, 31, .1);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
   backdrop-filter: blur(var(--glass-blur-sm));
   -webkit-backdrop-filter: blur(var(--glass-blur-sm));
-  color: #B8351F;
-  border: 1px solid rgba(184, 53, 31, .32);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
 }
 .btn-whatsapp:hover {
-  background: rgba(184, 53, 31, .18);
-  border-color: rgba(184, 53, 31, .5);
-  color: #B8351F;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  color: var(--accent);
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(184, 53, 31, .16);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
 .btn-outline {
@@ -387,14 +453,14 @@ button { cursor: pointer; }
   -webkit-backdrop-filter: blur(var(--glass-blur-sm));
   color: var(--text-soft);
   border: 1px solid var(--glass-edge);
-  box-shadow: inset 0 1px 0 rgba(58, 44, 26, 0.07);
+  box-shadow: inset 0 1px 0 var(--hair);
 }
 .btn-outline:hover {
   background: var(--glass-bg-strong);
   color: var(--text);
-  border-color: rgba(58, 44, 26, 0.22);
+  border-color: var(--hair-strong);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-1), inset 0 1px 0 rgba(58, 44, 26, 0.11);
+  box-shadow: var(--shadow-1), inset 0 1px 0 var(--hair-strong);
 }
 .btn-outline:active { transform: translateY(0); }
 
@@ -412,7 +478,7 @@ button { cursor: pointer; }
 .admin-primary {
   background: linear-gradient(180deg, var(--accent-strong), var(--accent));
   color: var(--accent-ink);
-  border: 1px solid rgba(58, 44, 26, 0.27);
+  border: 1px solid var(--hair-strong);
   padding: 11px 18px;
   border-radius: var(--r-pill);
   box-shadow: var(--shadow-1), inset 0 1px 0 rgba(255, 255, 255, .28);
@@ -460,7 +526,7 @@ textarea.form-input { height: auto; padding: 15px 18px; line-height: 1.65; font-
   background: var(--glass-bg);
   box-shadow: 0 0 0 4px rgba(184, 53, 31, .1);
 }
-select.form-input option { background: #FBFAF6; color: var(--text); }
+select.form-input option { background: var(--bg-2); color: var(--text); }
 
 /* ── Bare form elements ──────────────────────────────────────────────
    ~65 <input>, <select> and <textarea> tags ship without a className.
@@ -501,7 +567,7 @@ textarea:focus-visible {
 
 /* Native dropdown panels are painted by the OS, so they need the ground
    colour spelled out or they flash white on open. */
-select option { background: #FBFAF6; color: var(--text); }
+select option { background: var(--bg-2); color: var(--text); }
 
 /* Checkboxes and radios stay native but pick up the accent. */
 input[type="checkbox"],
@@ -545,11 +611,11 @@ input[type="search"]::-webkit-search-cancel-button { filter: invert(1) opacity(.
    they reported no state and broke Hallmark Floor 7 / unslop pass 9.
    The marquee above stays — it carries content and pauses on hover. */
 .text-gradient-lime {
-  background: linear-gradient(96deg, #101010 0%, #B8351F 55%, #8E2415 100%);
+  background: linear-gradient(96deg, var(--text) 0%, var(--text-muted) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .text-gradient-gold {
-  background: linear-gradient(96deg, #101010 0%, #B8351F 55%, #8E2415 100%);
+  background: linear-gradient(96deg, var(--text) 0%, var(--text-muted) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
@@ -627,7 +693,7 @@ img { transition: opacity .3s ease; }
 
 /* Dot-grid field (hero.tsx: radial-gradient 1px dots, 24px pitch) */
 .wm-dotgrid {
-  background-image: radial-gradient(circle at center, rgba(58, 44, 26, 0.04) 1px, transparent 1px);
+  background-image: radial-gradient(circle at center, var(--hair) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -637,17 +703,17 @@ img { transition: opacity .3s ease; }
   display: grid;
   place-items: center;
   border-radius: 9999px;
-  border: 1px solid rgba(58, 44, 26, 0.05);
+  border: 1px solid var(--hair);
 }
 .wm-rings::before,
 .wm-rings::after {
   content: "";
   position: absolute;
   border-radius: 9999px;
-  border: 1px dashed rgba(58, 44, 26, 0.08);
+  border: 1px dashed var(--hair);
 }
 .wm-rings::before { inset: 12.5%; }
-.wm-rings::after { inset: 25%; border-style: solid; border-color: rgba(58, 44, 26, 0.05); }
+.wm-rings::after { inset: 25%; border-style: solid; border-color: var(--hair); }
 
 /* Edge light — the glass rim. `wm-corners` used to draw four square corner
    brackets; it is kept as a class name so markup keeps working, but it now
@@ -662,7 +728,7 @@ img { transition: opacity .3s ease; }
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  box-shadow: inset 0 1px 0 rgba(58, 44, 26, 0.09);
+  box-shadow: inset 0 1px 0 var(--hair);
 }
 /* The corner spans in the markup stay in the DOM but no longer draw anything. */
 .wm-corners::after,
@@ -678,7 +744,7 @@ img { transition: opacity .3s ease; }
 /* Soft crosshair — a light cross, not a technical mark */
 .wm-cross { position: absolute; width: 16px; height: 16px; pointer-events: none; opacity: .5; }
 .wm-cross::before,
-.wm-cross::after { content: ""; position: absolute; background: rgba(58, 44, 26, 0.14); border-radius: 2px; }
+.wm-cross::after { content: ""; position: absolute; background: var(--hair); border-radius: 2px; }
 .wm-cross::before { top: 50%; left: 0; right: 0; height: 1px; }
 .wm-cross::after { left: 50%; top: 0; bottom: 0; width: 1px; }
 .wm-cross-accent::before,
@@ -707,7 +773,7 @@ img { transition: opacity .3s ease; }
   top: 0;
   bottom: 0;
   width: 1px;
-  background: rgba(58, 44, 26, 0.05);
+  background: var(--hair);
   pointer-events: none;
 }
 .wm-guides::before { left: 0; }
@@ -728,14 +794,6 @@ img { transition: opacity .3s ease; }
    The imported Watermelon blocks use `bg-background`, `text-foreground`,
    `text-primary`, `border-black/10`, `font-heading`. Map them onto this
    store's palette so the source components work unmodified. */
-@theme inline {
-  --color-background: var(--bg);
-  --color-foreground: var(--text);
-  --color-primary: var(--accent);
-  --color-primary-foreground: var(--accent-ink);
-  --color-muted-foreground: var(--text-muted);
-  --font-heading: 'Work Sans', system-ui, sans-serif;
-}
 
 /* ── Reduced motion: one global fallback ───────────────────────────
    Hallmark Floor #7 / unslop pass 9. Every loop, marquee and entrance
@@ -780,34 +838,43 @@ body {
    components ship with, so pasted components need no colour edits.
    ════════════════════════════════════════════════════════════════════ */
 @theme inline {
-  --color-background: #F4F1EA;
-  --color-foreground: #101010;
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
 
-  --color-card: #F0ECE1;
-  --color-card-foreground: #101010;
+  --color-card: var(--bg-2);
+  --color-card-foreground: var(--text);
 
-  --color-popover: #F0ECE1;
-  --color-popover-foreground: #101010;
+  --color-popover: var(--bg-2);
+  --color-popover-foreground: var(--text);
 
-  --color-primary: #B8351F;
-  --color-primary-foreground: #FFFFFF;
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-ink);
 
-  --color-secondary: #E4DFD2;
-  --color-secondary-foreground: #3A3730;
+  --color-secondary: var(--bg-2);
+  --color-secondary-foreground: var(--text-soft);
 
-  --color-muted: #FBFAF6;
-  --color-muted-foreground: #6B6558;
+  --color-muted: var(--bg-2);
+  --color-muted-foreground: var(--text-muted);
 
-  --color-accent: #B8351F;
-  --color-accent-foreground: #100F0C;
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-ink);
 
-  --color-destructive: #C0392B;
-  --color-destructive-foreground: #F6E6E1;
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: var(--accent-ink);
 
-  --color-success: #B8351F;
-  --color-border: rgba(58, 44, 26, 0.09);
-  --color-input: rgba(58, 44, 26, 0.11);
-  --color-ring: #B8351F;
+  --color-success: var(--success);
+  --color-border: var(--hair);
+  --color-input: var(--hair);
+  --color-ring: var(--accent);
+
+  /* ── The important two ──────────────────────────────────────────
+     `black` and `white` in this codebase do not mean #000 and #fff: they
+     are the wash that tints a surface and the sheet that lifts off it.
+     Pointing them at tokens is what makes the dark theme work everywhere
+     at once, because every `bg-black/[.04]`, `border-black/10`,
+     `bg-white/70` and `text-white` in the app resolves through them. */
+  --color-black: var(--wash-ink);
+  --color-white: var(--sheet);
 
   /* Curves: nested, never uniform. Cards ride at 18px, chips at 12px, and
      the hero bezel at the large end. 34px on a data table cell was reading
@@ -819,6 +886,7 @@ body {
   --radius-2xl: 1.125rem; /* 18px — every card and sheet */
 
   --font-display: var(--ff-display, 'Work Sans'), system-ui, sans-serif;
+  --font-heading: 'Work Sans', system-ui, sans-serif;
   --font-sans: 'Work Sans', system-ui, sans-serif;
   --font-mono: var(--ff-mono, 'JetBrains Mono'), ui-monospace, 'SF Mono', Menlo, monospace;
 }
